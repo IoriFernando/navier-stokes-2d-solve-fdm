@@ -56,7 +56,7 @@ A relação de cada incógnita com os pontos adjacentes produz as três diagonai
 
 ## Princípio do algoritmo de Thomas
 
-O algoritmo de Thomas aplica a eliminação de Gauss à estrutura tridiagonal: elimina sucessivamente os coeficientes da diagonal inferior e, em seguida, calcula as incógnitas por substituição regressiva. Como cada equação envolve apenas incógnitas de posições adjacentes, a eliminação conserva somente a diagonal principal e a superior. Ford (2014, seção 9.4, p. 171–173) apresenta esse procedimento por meio da normalização sucessiva das linhas.
+O algoritmo de Thomas aplica a eliminação de Gauss à estrutura tridiagonal: elimina sucessivamente os coeficientes da diagonal inferior e, em seguida, calcula as incógnitas por substituição regressiva. Como cada equação envolve apenas incógnitas de posições adjacentes, a eliminação conserva somente a diagonal principal e a superior. Ford (2014) apresenta esse procedimento por meio da normalização sucessiva das linhas.
 
 Para explicitar a primeira eliminação, considere as duas equações iniciais do sistema. Se $b_1\neq 0$, subtrair da segunda linha a primeira multiplicada por $a_2/b_1$ elimina o termo em $\phi_1$ e resulta em
 
@@ -85,9 +85,50 @@ $$
 \quad i=n-1,\ldots,1.
 $$
 
-As duas varreduras percorrem as $n$ equações uma vez cada, de modo que o número de operações cresce linearmente com a dimensão do sistema, isto é, $O(n)$ (FORD, 2014). As divisões exigem que os pivôs modificados $b'_i$ sejam não nulos. A dominância diagonal estrita é uma condição suficiente para evitar pivôs nulos, embora não seja necessária para que o método funcione (FORD, 2014).
+As divisões exigem que os pivôs modificados $b'_i$ sejam não nulos. A dominância diagonal estrita é uma condição suficiente para evitar pivôs nulos, embora não seja necessária para que o método funcione (FORD, 2014).
 
+## Pseudocódigo
 
+O pseudocódigo a seguir usa índices matemáticos de $1$ a $n$ e apresenta uma variante sem normalização do procedimento descrito por Ford (2014), em correspondência com a implementação em Python. A diagonal inferior é fornecida por $a_2,\ldots,a_n$, e a superior por $c_1,\ldots,c_{n-1}$. A tolerância $\tau>0$ representa o limite adotado na implementação para identificar pivôs nulos ou muito próximos de zero.
+
+```text
+Entrada: a[2..n], b[1..n], c[1..n-1], d[1..n], tolerância τ > 0
+Saída: solução φ[1..n]
+
+Verificar n ≥ 1, as dimensões das diagonais e de d, e τ > 0
+b'[1] ← b[1]
+d'[1] ← d[1]
+
+Para i = 2,...,n:                  eliminação direta
+    Se |b'[i-1]| < τ: interromper por pivô inválido
+    m ← a[i] / b'[i-1]
+    b'[i] ← b[i] − m * c[i-1]
+    d'[i] ← d[i] − m * d'[i-1]
+
+Se |b'[n]| < τ: interromper por pivô inválido
+φ[n] ← d'[n] / b'[n]
+
+Para i = n-1,...,1:                substituição regressiva
+    φ[i] ← (d'[i] − c[i] * φ[i+1]) / b'[i]
+
+Retornar φ[1..n]
+```
+
+## Complexidade computacional
+
+Na versão com normalização das linhas apresentada por Ford (2014), a primeira linha requer duas divisões; as $n-2$ linhas internas, oito operações aritméticas cada; a última linha, cinco operações; e a substituição regressiva, duas operações para cada uma das $n-1$ incógnitas restantes. Para $n\geq 2$, essa contagem resulta em
+
+$$
+2+8(n-2)+5+2(n-1)=10n-11.
+$$
+
+O pseudocódigo deste trabalho mantém os pivôs sem normalização. Contando cada soma, subtração, multiplicação ou divisão como uma operação, a eliminação direta realiza cinco operações por linha após a primeira; o cálculo de $\phi_n$ realiza uma divisão; e cada passo da substituição regressiva realiza três operações. Assim, sua contagem aritmética é
+
+$$
+5(n-1)+1+3(n-1)=8n-7.
+$$
+
+As duas variantes têm complexidade temporal $O(n)$, pois percorrem as equações um número fixo de vezes. O armazenamento também é $O(n)$: utilizam-se as três diagonais e vetores de comprimento proporcional a $n$, sem formar uma matriz densa. Em comparação, a eliminação de Gauss aplicada a uma matriz geral densa requer $O(n^3)$ operações (FORD, 2014). Essas contagens descrevem operações aritméticas; não representam tempos de execução medidos.
 
 ## Conclusão
 
