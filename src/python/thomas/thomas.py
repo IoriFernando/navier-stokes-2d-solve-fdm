@@ -1,6 +1,5 @@
 import numpy as np
 
-
 def thomas(a, b, c, d, tol=1e-12):
     """Resolve um sistema linear tridiagonal pelo algoritmo de Thomas."""
     a = np.asarray(a, dtype=float)
