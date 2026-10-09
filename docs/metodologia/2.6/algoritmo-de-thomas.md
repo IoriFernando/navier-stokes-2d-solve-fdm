@@ -56,7 +56,7 @@ A relação de cada incógnita com os pontos adjacentes produz as três diagonai
 
 ## Princípio do algoritmo de Thomas
 
-O algoritmo de Thomas aplica a eliminação de Gauss à estrutura tridiagonal: elimina sucessivamente os coeficientes da diagonal inferior e, em seguida, calcula as incógnitas por substituição regressiva. Como cada equação envolve apenas incógnitas de posições adjacentes, a eliminação conserva somente a diagonal principal e a superior. Ford (2014) apresenta esse procedimento por meio da normalização sucessiva das linhas.
+O algoritmo de Thomas aplica a eliminação de Gauss à estrutura tridiagonal: elimina sucessivamente os coeficientes da diagonal inferior e, em seguida, calcula as incógnitas por substituição regressiva. Como cada equação envolve apenas incógnitas de posições adjacentes, a eliminação conserva somente a diagonal principal e a superior. Ford (2015) apresenta esse procedimento por meio da normalização sucessiva das linhas.
 
 Para explicitar a primeira eliminação, considere as duas equações iniciais do sistema. Se $b_1\neq 0$, subtrair da segunda linha a primeira multiplicada por $a_2/b_1$ elimina o termo em $\phi_1$ e resulta em
 
@@ -85,11 +85,19 @@ $$
 \quad i=n-1,\ldots,1.
 $$
 
-As divisões exigem que os pivôs modificados $b'_i$ sejam não nulos. A dominância diagonal estrita é uma condição suficiente para evitar pivôs nulos, embora não seja necessária para que o método funcione (FORD, 2014).
+### Pivôs e dominância diagonal
+
+O cálculo de $m_i$ exige $b'_{i-1}\neq 0$ para $i=2,\ldots,n$, e o cálculo de $\phi_n$ exige $b'_n\neq 0$. Portanto, todos os pivôs modificados devem ser não nulos. A implementação interrompe a solução quando $|b'_i|<\tau$, critério numérico que não equivale a afirmar que a matriz não possui solução.
+
+Uma matriz tridiagonal é estritamente dominante por linhas quando, tomando $a_1=c_n=0$,
+
+$$
+|b_i|>|a_i|+|c_i|,\qquad i=1,\ldots,n.
+$$
+
+Essa desigualdade garante que o algoritmo de Thomas não encontre pivôs nulos, mas não é necessária para seu funcionamento (FORD, 2015). Essa é uma limitação do algoritmo de Thomas sem pivotamento, e não uma prova de inexistência de solução.
 
 ## Pseudocódigo
-
-O pseudocódigo a seguir usa índices matemáticos de $1$ a $n$ e apresenta uma variante sem normalização do procedimento descrito por Ford (2014), em correspondência com a implementação em Python. A diagonal inferior é fornecida por $a_2,\ldots,a_n$, e a superior por $c_1,\ldots,c_{n-1}$. A tolerância $\tau>0$ representa o limite adotado na implementação para identificar pivôs nulos ou muito próximos de zero.
 
 ```text
 Entrada: a[2..n], b[1..n], c[1..n-1], d[1..n], tolerância τ > 0
@@ -116,20 +124,15 @@ Retornar φ[1..n]
 
 ## Complexidade computacional
 
-Na versão com normalização das linhas apresentada por Ford (2014), a primeira linha requer duas divisões; as $n-2$ linhas internas, oito operações aritméticas cada; a última linha, cinco operações; e a substituição regressiva, duas operações para cada uma das $n-1$ incógnitas restantes. Para $n\geq 2$, essa contagem resulta em
+Considerando o comportamento assintótico do pseudocódigo, as inicializações têm custo $O(1)$, enquanto os laços de eliminação direta e substituição regressiva executam $n-1$ iterações cada. Assim, o número total de iterações é $(n-1)+(n-1)=2n-2$.
 
-$$
-2+8(n-2)+5+2(n-1)=10n-11.
-$$
+Como cada iteração realiza um número constante de operações aritméticas, o tempo de execução cresce linearmente com a dimensão do sistema: $O(n)$. Esse comportamento torna o método eficiente para sistemas tridiagonais em comparação com a eliminação de Gauss aplicada a matrizes densas, cujo custo é $O(n^3)$ (FORD, 2015).
 
-O pseudocódigo deste trabalho mantém os pivôs sem normalização. Contando cada soma, subtração, multiplicação ou divisão como uma operação, a eliminação direta realiza cinco operações por linha após a primeira; o cálculo de $\phi_n$ realiza uma divisão; e cada passo da substituição regressiva realiza três operações. Assim, sua contagem aritmética é
 
-$$
-5(n-1)+1+3(n-1)=8n-7.
-$$
+Figura X – Comparação ilustrativa do crescimento assintótico \(O(n)\) e \(O(n^3)\).
 
-As duas variantes têm complexidade temporal $O(n)$, pois percorrem as equações um número fixo de vezes. O armazenamento também é $O(n)$: utilizam-se as três diagonais e vetores de comprimento proporcional a $n$, sem formar uma matriz densa. Em comparação, a eliminação de Gauss aplicada a uma matriz geral densa requer $O(n^3)$ operações (FORD, 2014). Essas contagens descrevem operações aritméticas; não representam tempos de execução medidos.
+![Esquema do algoritmo de Thomas](../../../figures/ComplexidadeThomas.png)
 
 ## Conclusão
 
-A implementação do algoritmo de Thomas constituiu a primeira etapa da estratégia incremental de desenvolvimento do solver numérico. Sua validação independente teve como objetivo estabelecer uma rotina confiável para a solução de sistemas tridiagonais antes da implementação de sua extensão para sistemas periódicos. Essa extensão será posteriormente empregada na solução dos sistemas lineares originados pela fatoração ADI utilizada nas equações de Helmholtz, estabelecendo a ligação entre este componente elementar e o solver bidimensional de Navier–Stokes.
+A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente terá como objetivo estabelecer uma rotina confiável para a solução de sistemas tridiagonais. A extensão para sistemas periódicos será desenvolvida posteriormente e empregada na solução dos sistemas lineares originados pela fatoração ADI das equações de Helmholtz, estabelecendo a ligação entre esse componente e o solver bidimensional de Navier–Stokes.
