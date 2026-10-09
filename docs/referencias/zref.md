@@ -3,3 +3,5 @@ MALISKA, Clovis Raimundo. Transferência de calor e mecânica dos fluidos comput
 DANAILA, Ionut; JOLY, Pascal; KABER, Sidi Mahmoud; POSTEL, Marie. An introduction to scientific computing: twelve computational projects solved with MATLAB. New York: Springer, 2007. 
 
 FORD, William. Numerical linear algebra with applications: using MATLAB. 1. ed. Amsterdam: Academic Press, 2015. 
+
+NUMPY DEVELOPERS. NumPy Documentation. [S. l.], 2026. Disponível em: https://numpy.org/doc/stable/. Acesso em: 8 out. 2026.
