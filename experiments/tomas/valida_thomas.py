@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.python.thomas.thomas import thomas
+from python.thomas import thomas
 
 
 def validar_thomas():
