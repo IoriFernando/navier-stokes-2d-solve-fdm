@@ -44,9 +44,25 @@ figures/         Figuras produzidas pelos experimentos
 
 ## Estado atual
 
-Arquitetura inicial definida. O algoritmo de Thomas possui implementação
-Python, validação numérica registrada e testes dos casos especiais previstos.
-As próximas etapas seguem o [roteiro de desenvolvimento](docs/roteiro-de-desenvolvimento.md).
+Arquitetura inicial definida. A etapa 1, algoritmo de Thomas não periódico em
+Python, está concluída com validação numérica e testes dos casos especiais.
+A próxima etapa é o Thomas periódico, conforme o
+[roteiro de desenvolvimento](docs/roteiro-de-desenvolvimento.md).
+
+## Requisitos
+
+Para executar a validação em Python, instale as dependências de
+`requirements.txt`. Os resultados registrados foram obtidos com Python 3.10.11
+e NumPy 2.2.6. Para compilar o modelo da monografia em LaTeX, use uma
+distribuição TeX, como o TeX Live no Windows.
+
+Na raiz do repositório, em PowerShell, crie o ambiente virtual e instale as
+dependências caso ainda não tenha feito isso:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 ## Executar a validação do Thomas
 
@@ -62,15 +78,8 @@ executa o caso numérico com solução conhecida, comparação com NumPy e resí
 Os critérios e resultados observados estão no [registro experimental](experiments/tomas/resultado-validacao.md)
 e na [nota da etapa 1](docs/monografia/etapas/01-algoritmo-de-thomas.md).
 
-Se a `.venv` não existir, crie-a com `python -m venv .venv` e instale as
-dependências com `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
-
 ## Organização da monografia no Obsidian
 
 Abra a pasta raiz deste repositório como vault e comece por [INICIO.md](INICIO.md).
 O mapa da monografia, os registros de etapas e os modelos de notas ficam em
 `docs/monografia/` e `docs/modelos/`.
-
-
-# Requisitos
-- Tex live - no windowns
