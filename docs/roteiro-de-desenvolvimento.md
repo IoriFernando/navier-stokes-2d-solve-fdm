@@ -113,6 +113,9 @@ Toda microetapa deve indicar explicitamente qual seção do Capítulo 3 recebe c
 - **NUNCA INVENTE** dados, erros, tempos, gráficos ou convergências.
 - Diferencie as origens da informação utilizando tags: `[FONTE]`, `[DERIVAÇÃO]`, `[DECISÃO DE IMPLEMENTAÇÃO]`, `[RESULTADO EXPERIMENTAL]`, `[INTERPRETAÇÃO]`.
 - Registre erros ou inconsistências da fonte bibliográfica e justifique a decisão adotada.
+- Antes de apresentar código em cada microetapa, explique a base teórica e como
+  cada fórmula se relaciona com a implementação. Recomende leituras acadêmicas
+  verificáveis, indicando capítulo ou seção e páginas quando conferidas.
 
 ---
 

@@ -1,4 +1,6 @@
-# Algoritmo de Thomas
+# Algoritmo de Thomas — fundamentação 2.6
+
+Texto em elaboração para [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|a seção 2.6]]. Conferir as páginas das fontes antes da redação definitiva.
 
 ## Contexto e aplicação
 
@@ -135,4 +137,4 @@ Figura X – Comparação ilustrativa do crescimento assintótico \(O(n)\) e \(O
 
 ## Conclusão
 
-A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente terá como objetivo estabelecer uma rotina confiável para a solução de sistemas tridiagonais. A extensão para sistemas periódicos será desenvolvida posteriormente e empregada na solução dos sistemas lineares originados pela fatoração ADI das equações de Helmholtz, estabelecendo a ligação entre esse componente e o solver bidimensional de Navier–Stokes.
+A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente foi registrada para um sistema de quatro incógnitas e para os casos especiais previstos em [[experiments/tomas/resultado-validacao|resultado-validacao.md]]. A extensão para sistemas periódicos será desenvolvida posteriormente e empregada na solução dos sistemas lineares originados pela fatoração ADI das equações de Helmholtz, estabelecendo a ligação entre esse componente e o solver bidimensional de Navier–Stokes.

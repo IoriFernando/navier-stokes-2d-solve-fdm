@@ -59,7 +59,7 @@ figures/         Figuras produzidas a partir dos experimentos
 ```
 
 Não mova arquivos, reorganize diretórios ou crie novas camadas sem necessidade
-direta para a tarefa. Consulte `README.md` e `docs/metodologia/main.md` antes de
+direta para a tarefa. Consulte `README.md` e `docs/roteiro-de-desenvolvimento.md` antes de
 alterações relacionadas ao roteiro científico.
 
 ## Fluxo obrigatório antes de implementar
@@ -74,7 +74,7 @@ Antes de criar ou modificar código:
 6. só então implemente e valide.
 
 Quando o usuário pedir a próxima etapa, aplique a regra de progressão descrita
-em `docs/metodologia/main.md`: não avance se a etapa anterior tiver erro não
+em `docs/roteiro-de-desenvolvimento.md`: não avance se a etapa anterior tiver erro não
 explicado, teste falhando ou evidência ausente.
 
 ## Estilo de implementação
@@ -94,7 +94,7 @@ explicado, teste falhando ou evidência ausente.
 - Em Fortran, traduza apenas módulos Python já validados e preserve a
   correspondência entre formulação, nomes e etapas do algoritmo.
 
-Os módulos planejados em `docs/metodologia/main.md` — como
+Os módulos planejados em `docs/roteiro-de-desenvolvimento.md` — como
 `linear_solvers.py`, `grid.py`, `operators.py`, `adi.py` e `poisson.py` — são a
 referência inicial de granularidade. Não reúna todo o solver em um único arquivo
 nem fragmente uma operação simples em muitos arquivos auxiliares.
@@ -144,6 +144,11 @@ matemática explícita. Mantenha esse estilo.
   restrições quando isso ajudar a compreender uma função numérica.
 - Preserve a notação usada na fundamentação matemática.
 - Relacione decisões de implementação à seção correspondente da metodologia.
+- Antes de implementar cada microetapa, situe o usuário na teoria: problema,
+  hipóteses, equações, limites do método e relação com o código a escrever.
+- Recomende fontes acadêmicas pertinentes, priorizando as já disponíveis no
+  projeto. Cite autor, obra e capítulo ou seção; indique páginas somente após
+  conferi-las. Separe a fundamentação teórica da documentação de bibliotecas.
 
 Em registros acadêmicos, diferencie a origem das afirmações com as tags já
 definidas pelo projeto: `[FONTE]`, `[DERIVAÇÃO]`,
@@ -242,7 +247,7 @@ necessário.
 Informe as verificações executadas, seus resultados e qualquer pendência.
 
 Ao iniciar ou concluir uma microetapa acadêmica, prevalecem o formato de 20 itens
-e o checkpoint definidos nas seções 5 e 9 de `docs/metodologia/main.md`.
+e o checkpoint definidos nas seções 5 e 9 de `docs/roteiro-de-desenvolvimento.md`.
 
 ## Reutilização em outros trabalhos acadêmicos
 
