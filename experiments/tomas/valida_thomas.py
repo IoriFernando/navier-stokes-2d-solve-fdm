@@ -1,6 +1,6 @@
 import numpy as np
 
-from python.thomas import thomas
+from src.python.thomas import Thomas
 
 
 def validar_thomas():
@@ -13,7 +13,7 @@ def validar_thomas():
     matriz = np.diag(b) + np.diag(a, k=-1) + np.diag(c, k=1)
     d = matriz @ x_real
 
-    x_thomas = thomas(a, b, c, d)
+    x_thomas = Thomas.thomas(a, b, c, d)
     x_numpy = np.linalg.solve(matriz, d)
 
     erro = np.linalg.norm(x_thomas - x_real)

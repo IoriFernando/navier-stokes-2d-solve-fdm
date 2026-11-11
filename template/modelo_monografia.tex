@@ -1,0 +1,369 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{lipsum}
+\usepackage[alf]{abntex2cite}
+
+% Comando para colorir o cronograma
+\usepackage{xcolor,colortbl}
+\definecolor{gray}{rgb}{0.9,0.9,0.9}
+\newcommand{\task}{\cellcolor{gray}X}
+
+% Margens aproximando o modelo (ABNT)
+\geometry{
+  left=3cm,
+  right=2cm,
+  top=3cm,
+  bottom=2cm
+}
+
+% Logo da UEMA (ajuste a largura se quiser)
+\newcommand{\uemaLogo}{%
+  \includegraphics[width=0.55\textwidth]{uemalogo.png}%
+}
+
+
+% Espaçamento 1.5 nas seções textuais
+\onehalfspacing
+
+% Regras de parágrafo
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% Títulos em CAIXA ALTA para capítulos
+\titleformat{\chapter}[hang]{\bfseries\Large}{\thechapter.\ }{0pt}{\MakeUppercase}
+% Seções numéricas normais
+\titleformat{\section}[hang]{\bfseries\normalsize}{\thesection.\ }{0pt}{}
+\titleformat{\subsection}[hang]{\bfseries\normalsize}{\thesubsection.\ }{0pt}{}
+\titleformat{\subsubsection}[hang]{\bfseries\normalsize}{\thesubsubsection.\ }{0pt}{}
+
+% Nomes em CAIXA ALTA para listas e sumário
+\renewcommand{\contentsname}{\MakeUppercase{Sumário}}
+\renewcommand{\listfigurename}{\MakeUppercase{Lista de Figuras}}
+\renewcommand{\listtablename}{\MakeUppercase{Lista de Tabelas}}
+
+% Variáveis para capa/folha de rosto
+\newcommand{\instituicao}{UNIVERSIDADE ESTADUAL DO MARANHÃO}
+\newcommand{\centroA}{CENTRO DE CIÊNCIAS TECNOLÓGICAS}
+\newcommand{\cursoA}{CURSO DE ENGENHARIA DE COMPUTAÇÃO}
+\newcommand{\centroB}{CENTRO DE CIÊNCIAS EXATAS E TECNOLOGIA}
+\newcommand{\cursoB}{CURSO DE ENGENHARIA DA COMPUTAÇÃO}
+\newcommand{\tituloTrabalho}{TÍTULO DO TRABALHO}
+\newcommand{\autor}{NOME DO ALUNO}
+\newcommand{\cidade}{SÃO LUÍS - MA}
+\newcommand{\ano}{\the\year{}} % ano atual
+\newcommand{\modalidade}{Graduação/Mestrado Profissional}
+\newcommand{\grau}{Bacharel/Mestre}
+\newcommand{\orientador}{Nome do Orientador}
+
+\begin{document}
+\pagestyle{plain}
+
+
+\begin{titlepage}
+\begin{center}
+
+\uemaLogo
+\vspace{0.8cm}
+
+{\normalsize\MakeUppercase{\instituicao}\par}
+{\normalsize\MakeUppercase{\centroA}\par}
+{\normalsize\MakeUppercase{\cursoA}\par}
+
+
+
+\vfill
+
+{\bfseries\Large\MakeUppercase{\tituloTrabalho}\par}
+
+\vfill
+
+{\normalsize\MakeUppercase{\autor}\par}
+
+\vfill\vfill
+
+{\normalsize\MakeUppercase{\cidade}\par}
+{\normalsize\ano\par}
+\end{center}
+\end{titlepage}
+
+
+\begin{titlepage}
+\begin{center}
+{\normalsize\MakeUppercase{\instituicao}\par}
+{\normalsize\MakeUppercase{\centroB}\par}
+{\normalsize\MakeUppercase{\cursoB}\par}
+
+\vspace*{1.5cm}
+
+{\normalsize\MakeUppercase{\autor}\par}
+
+\vspace*{2cm}
+
+{\bfseries\Large TÍTULO\par}
+
+\vspace*{2cm}
+
+\begin{minipage}{0.75\textwidth}
+\small
+Trabalho apresentado ao curso de \modalidade{} em Engenharia da Computação e Sistemas na Universidade Estadual do Maranhão como pré-requisito para obtenção do título de \grau{} sob orientação do(a) Prof.(a) \orientador.
+\end{minipage}
+
+\vfill
+
+{\normalsize\MakeUppercase{\cidade}\par}
+{\normalsize\ano\par}
+\end{center}
+\end{titlepage}
+
+
+\chapter*{\MakeUppercase{Agradecimentos}}
+\addcontentsline{toc}{chapter}{Agradecimentos}
+
+\lipsum[1-3]
+
+
+\chapter*{\MakeUppercase{Resumo}}
+\addcontentsline{toc}{chapter}{Resumo}
+
+\lipsum[1-3]
+
+\noindent\textbf{Palavras-chave:} Palavra-chave1; Palavra-chave2; Palavra-chave3; Palavra-chave4; Palavra-chave5.
+
+
+\chapter*{\MakeUppercase{Abstract}}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\lipsum[1-3]
+
+\noindent\textbf{Keywords:} Keywords 1; Keywords 2; Keywords 3; Keywords 4; Keywords 5.
+
+
+\listoffigures
+\listoftables
+
+
+\chapter*{\MakeUppercase{Lista de Abreviaturas e Siglas}}
+\addcontentsline{toc}{chapter}{Lista de Abreviaturas e Siglas}
+
+\begin{tabular}{@{}p{3cm}p{10cm}@{}}
+\textbf{ANATEL} & Agência Nacional de Telecomunicações \\
+\textbf{CEP} & Comitê de Ética e Pesquisa \\
+\textbf{IBGE} & Instituto Brasileiro de Geografia e Estatística \\
+\textbf{UE} & \textit{User Experience} \\
+\end{tabular}
+
+
+\tableofcontents
+\clearpage
+
+
+\chapter{Introdução}
+
+\lipsum[1-3]
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+\lipsum[1]
+
+\subsection{Objetivos Específicos}
+\lipsum[1]
+
+\begin{itemize}
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit;
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit;
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit;
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit;
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{itemize}
+
+\section{Metodologia}
+\lipsum[1-2]
+
+\section{Justificativa}
+\lipsum[1]
+
+\section{Aplicabilidade}
+\lipsum[1]
+
+\section{Estrutura do documento}
+Este relatório está estruturado da forma como segue. No Capítulo 2 é apresentada a fundamentação teórica. O Capítulo 3 apresenta a desenvolvimento do trabalho. Finalmente no Capítulo 4 são apresentadas as conclusões e os trabalhos futuros.
+
+
+\chapter{Fundamentação Teórica}
+
+\section{Seção 1 da fundamentação}
+\lipsum[1-2]
+
+\subsection{Subseção 1 da fundamentação}
+\lipsum[1]
+
+Outros trabalhos expandem o uso de IA como ferramenta, como o trabalho de \cite{chen2025ai4research}, que busca categorizar as tarefas em cinco blocos, como se observa na Figura \ref{fig:IA4}.
+
+\begin{figure}[H]
+\centering
+\caption{Categorização de tarefas que podem ser utilizadas com IA.}
+\includegraphics[width=0.7\textwidth]{images/AI4RESEARCH.png}
+\label{fig:IA4}
+\\
+\small{Fonte: \citeonline{chen2025ai4research}}
+\end{figure}
+
+
+\section{Trabalhos Correlatos}
+\lipsum[1-2]
+
+\begin{table}[H]
+\centering
+\caption{Relação entre usabilidade e qualidade afetiva.}
+\label{tab:usab_qualidade}
+\begin{tabular}{|p{4cm}|p{5.5cm}|p{5cm}|}
+\hline
+\textbf{Avaliação de IU} & \textbf{Usabilidade} & \textbf{Qualidade Afetiva} \\ \hline
+Usuário, tarefa, contexto & Usuário de PC, produtividade, trabalho & Visualizador, entretenimento, lazer \\ \hline
+Conceitos & Tarefa, eficácia, eficiência & Entretenimento, relaxamento \\ \hline
+Processo & Execução de tarefa & Livre exploração \\ \hline
+Construção & Conclusão da tarefa, erros, eficiência & Estado afetivo, emoções \\ \hline
+\end{tabular}
+
+
+\small{Fonte: Autor (2025) adaptado de \citeonline{barbosa:2012}}
+\end{table}
+
+Para referências indiretas usar esse forma \cite{barbosa:2012}.
+
+\chapter{Desenvolvimento \ldots}
+
+\lipsum[1-2]
+
+
+\chapter{Cronograma}
+
+\noindent\textit{(Para o caso de qualificação. Se não for o caso, retirar este item e atualizar o sumário.)}
+
+\vspace{0.5cm}
+
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+
+
+\begin{tabular}{|p{4.2cm}|*{12}{c|}}
+\hline
+\multirow{2}{*}{\textbf{Atividades}} & \multicolumn{12}{c|}{\textbf{Semanas}} \\ \cline{2-13}
+ & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8} & \textbf{S9} & \textbf{S10} & \textbf{S11} & \textbf{S12} \\ \hline
+Módulo de aceitação professor/aluno & \task & \task &    &    &    &    &    &    &    &     &     &     \\ \hline
+Módulo de login                     &    &    & \task & \task & \task &    &    &    &    &     &     &     \\ \hline
+Ambiente de geração de relatórios   &    &    &    &    & \task & \task & \task &    &    &     &     &     \\ \hline
+Testes com a aplicação              &    &    &    &    &    &    &    & \task & \task & \task &     &     \\ \hline
+Documentação                        &    &    &    &    &    &    &    &    &    &     & \task & \task \\ \hline
+Entrega                             &    &    &    &    &    &    &    &    &    &     & \task &     \\ \hline
+Defesa                              &    &    &    &    &    &    &    &    &    &     &     & \task \\ \hline
+\end{tabular}
+\end{center}
+
+\normalsize
+
+\chapter{Conclusões e Trabalhos Futuros}
+
+\noindent\textit{(Para o caso de defesa final. Se não for o caso, retirar este item e atualizar o sumário.)}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ultrices metus est, a lobortis tellus semper a. Nam egestas tortor quis hendrerit maximus. Aenean eget nulla vitae ex porta condimentum id eu lacus. Mauris sit amet semper orci. Vivamus sed rhoncus velit, a dictum lacus. Nulla hendrerit, elit in mollis aliquam, justo turpis euismod elit, id rhoncus purus lectus sed enim. Nam et metus non augue ultrices luctus sed ac tellus. Mauris aliquam sem non volutpat faucibus. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+Sed bibendum ex felis, at aliquet dui consectetur vitae. Curabitur blandit sem metus, vel blandit libero eleifend vitae. Ut placerat mauris vel odio luctus euismod ac in neque. Etiam sit amet rhoncus lorem. Vestibulum egestas rhoncus mi eget luctus. Etiam sollicitudin lacus est, vitae consequat nisi rhoncus nec. Mauris ligula mi, ultrices vel pulvinar sit amet, luctus eu ex.
+
+
+\bibliographystyle{abntex2-alf}
+\bibliography{refs}
+
+\appendix
+
+\chapter{Registro das Iterações}
+
+\noindent\textit{Caso não seja informação de autoria própria registrar como ANEXO.}
+
+\vspace{0.5cm}
+
+\noindent\textbf{ID Participante:} \rule{4cm}{0.4pt} \hfill
+\textbf{Iteração:} \rule{3cm}{0.4pt} \hfill
+\textbf{Cenário:} \rule{4cm}{0.4pt}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Completou o cenário?} [ ] Sim \quad [ ] Não
+
+\vspace{0.2cm}
+
+\noindent\textbf{Precisou de ajuda?} [ ] Não \quad [ ] Pediu uma(s) dica(s) \quad [ ] Totalmente guiado
+
+\vspace{0.5cm}
+
+\noindent\textbf{Problemas/Observações/Comentários:}
+
+\vspace{0.2cm}
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\chapter{Questionário por Iteração}
+
+\noindent\textbf{Você gostou do programa?} [ ] Sim \quad [ ] Não
+
+\noindent\textbf{Por quê?} \rule{0.75\textwidth}{0.4pt}
+
+\vspace{0.4cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\textbf{O que você mais gostou?}
+
+\vspace{0.2cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\textbf{O que você menos gostou?}
+
+\vspace{0.2cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\textbf{O que você mudaria?}
+
+\vspace{0.2cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6cm}
+\noindent\textbf{Você utilizaria uma aplicação parecida na sua casa?} [ ] Sim \quad [ ] Não
+
+\end{document}

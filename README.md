@@ -44,5 +44,33 @@ figures/         Figuras produzidas pelos experimentos
 
 ## Estado atual
 
-Arquitetura inicial definida. A implementação numérica será iniciada pelo
-algoritmo de Thomas, conforme o roteiro em `docs/metodologia/main.md`.
+Arquitetura inicial definida. O algoritmo de Thomas possui implementação
+Python, validação numérica registrada e testes dos casos especiais previstos.
+As próximas etapas seguem o [roteiro de desenvolvimento](docs/roteiro-de-desenvolvimento.md).
+
+## Executar a validação do Thomas
+
+Na raiz do repositório, em PowerShell, use o Python da `.venv`:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas
+```
+
+O primeiro comando executa os testes automatizados dos casos especiais. O segundo
+executa o caso numérico com solução conhecida, comparação com NumPy e resíduo.
+Os critérios e resultados observados estão no [registro experimental](experiments/tomas/resultado-validacao.md)
+e na [nota da etapa 1](docs/monografia/etapas/01-algoritmo-de-thomas.md).
+
+Se a `.venv` não existir, crie-a com `python -m venv .venv` e instale as
+dependências com `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+
+## Organização da monografia no Obsidian
+
+Abra a pasta raiz deste repositório como vault e comece por [INICIO.md](INICIO.md).
+O mapa da monografia, os registros de etapas e os modelos de notas ficam em
+`docs/monografia/` e `docs/modelos/`.
+
+
+# Requisitos
+- Tex live - no windowns
