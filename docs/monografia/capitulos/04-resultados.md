@@ -1,8 +1,10 @@
 # 4 Resultados e discussão
 
-Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Este capítulo será preenchido a partir de [[docs/modelos/registro-experimental|registros experimentais]] reproduzíveis. O resultado da validação isolada do algoritmo de Thomas está registrado abaixo; os demais títulos continuam como roteiro.
+Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Capítulos: [[docs/monografia/capitulos/03-metodologia|3. Metodologia]] · [[docs/monografia/capitulos/05-conclusao|5. Conclusão]]. Este capítulo será preenchido a partir de [[docs/modelos/registro-experimental|registros experimentais]] reproduzíveis. O resultado da validação isolada do algoritmo de Thomas está registrado abaixo; os demais títulos continuam como roteiro.
 
 ## 4.1 Validação dos algoritmos básicos
+
+O [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]] liga a implementação e os critérios de validação aos resultados deste capítulo.
 
 [RESULTADO EXPERIMENTAL] Para o sistema tridiagonal de quatro incógnitas descrito no [[experiments/tomas/resultado-validacao|registro experimental]], a norma euclidiana do erro em relação à solução conhecida foi $4{,}440892098500626\times10^{-16}$, a norma do resíduo foi $1{,}7763568394002505\times10^{-15}$ e a diferença para `numpy.linalg.solve` foi zero. As três métricas ficaram abaixo da tolerância absoluta de $10^{-12}$ definida para esse caso.
 

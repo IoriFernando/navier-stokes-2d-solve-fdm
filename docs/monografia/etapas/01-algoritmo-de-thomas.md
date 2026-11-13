@@ -8,11 +8,11 @@
 
 ## Ligações para a monografia
 
-- Fundamentação 2.6: [[docs/monografia/secoes/algoritmo-de-thomas|estrutura tridiagonal, eliminação e complexidade]].
+- Fundamentação 2.6: [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|estrutura tridiagonal, eliminação e complexidade]].
 - Metodologia 3.4: [[docs/monografia/capitulos/03-metodologia#3.4 Implementação de referência em Python|descrição da implementação Python]].
-- Metodologia 3.6: matriz, solução conhecida, tolerância e procedimento de validação registrados.
-- Resultados 4.1: valores observados identificados em registro experimental.
-- Bibliografia: [[docs/monografia/referencias|lista de referências]], com páginas ainda a conferir para cada afirmação.
+- Metodologia 3.6: [[docs/monografia/capitulos/03-metodologia#3.6 Casos de validação|matriz, solução conhecida, tolerância e procedimento de validação]].
+- Resultados 4.1: [[docs/monografia/capitulos/04-resultados#4.1 Validação dos algoritmos básicos|valores observados]] identificados em registro experimental.
+- Bibliografia: [[docs/referencias/zz-referencias|lista de referências]], com páginas ainda a conferir para cada afirmação.
 
 ## Validação executada
 

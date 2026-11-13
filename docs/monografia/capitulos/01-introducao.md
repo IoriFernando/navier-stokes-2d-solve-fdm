@@ -1,10 +1,10 @@
 # 1 Introdução
 
-Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Esta nota reúne o roteiro de escrita do capítulo; desenvolva cada seção aqui enquanto o texto for curto.
+Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Próximo capítulo: [[docs/monografia/capitulos/02-fundamentacao|2. Fundamentação teórica]]. Esta nota reúne o roteiro de escrita do capítulo; desenvolva cada seção aqui enquanto o texto for curto.
 
 ## 1.1 Contextualização de CFD e Navier–Stokes
 
-Apresentar computação científica, dinâmica dos fluidos computacional e o problema estudado. Vincular afirmações gerais a [[docs/monografia/referencias|fontes conferidas]].
+Apresentar computação científica, dinâmica dos fluidos computacional e o problema estudado. Vincular afirmações gerais a [[docs/referencias/zz-referencias|fontes conferidas]].
 
 ## 1.2 Problema de pesquisa
 
@@ -41,4 +41,4 @@ Relacionar objetivos verificáveis às etapas de implementação, validação nu
 Descrever os capítulos conforme o [[docs/monografia/mapa-da-monografia|mapa]] após estabilizar a estrutura final.
 
 ### Prévia: 
-Esse encontra-se organizado em quatro capítulos. O Capítulo 2 apresenta a fundamentação teórica relacionada à computação científica, às equações de Navier–Stokes incompressíveis, ao método das diferenças finitas e aos conceitos de estabilidade, convergência, erro e desempenho computacional. O Capítulo 3 descreve a metodologia adotada, incluindo a formulação do problema, sua discretização, o desenvolvimento das implementações em Python e Fortran, os procedimentos de validação e as métricas utilizadas nos experimentos. O Capítulo 4 apresenta e discute os resultados obtidos quanto à validação numérica, erro, convergência, estabilidade e desempenho computacional. Por fim, o Capítulo 5 reúne as conclusões, limitações do estudo e possibilidades de trabalhos futuros. 
+Esse encontra-se organizado em quatro capítulos. O Capítulo 2 apresenta a fundamentação teórica relacionada à computação científica, às equações de Navier–Stokes incompressíveis, ao método das diferenças finitas e aos conceitos de estabilidade, convergência, erro e desempenho computacional. O Capítulo 3 descreve a metodologia adotada, incluindo a formulação do problema, sua discretização, o desenvolvimento das implementações em Python e Fortran, os procedimentos de validação e as métricas utilizadas nos experimentos. O Capítulo 4 apresenta e discute os resultados obtidos quanto à validação numérica, erro, convergência, estabilidade e desempenho computacional. Por fim, o Capítulo 5 reúne as conclusões, limitações do estudo e possibilidades de trabalhos futuros.
