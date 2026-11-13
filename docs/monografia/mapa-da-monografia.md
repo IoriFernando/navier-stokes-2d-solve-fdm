@@ -6,16 +6,16 @@ O mapa reúne o sumário de trabalho da monografia. A organização mantém **um
 | --- | --- | --- |
 | 1. Introdução | [[docs/monografia/capitulos/01-introducao|1.1–1.6]] | Estrutura de escrita; texto a desenvolver. |
 | 2. Fundamentação teórica | [[docs/monografia/capitulos/02-fundamentacao|2.1–2.9]] | Roteiro de diferenças finitas e texto de Thomas incorporados. |
-| 3. Metodologia | [[docs/monografia/capitulos/03-metodologia|3.1–3.9]] | Descrição da implementação Python incorporada; validação do Thomas pendente. |
-| 4. Resultados e discussão | [[docs/monografia/capitulos/04-resultados|4.1–4.9]] | Roteiro sem resultados numéricos registrados. |
+| 3. Metodologia | [[docs/monografia/capitulos/03-metodologia|3.1–3.9]] | Implementação Python e validação do Thomas documentadas. |
+| 4. Resultados e discussão | [[docs/monografia/capitulos/04-resultados|4.1–4.9]] | Validação isolada do Thomas registrada; demais resultados pendentes. |
 | 5. Conclusão | [[docs/monografia/capitulos/05-conclusao|5.1–5.4]] | Depende dos resultados. |
 
 ## Material detalhado existente
 
-- Fundamentação: [[docs/monografia/capitulos/02-fundamentacao#2.3 Método das diferenças finitas|roteiro de diferenças finitas]] e [[docs/monografia/secoes/algoritmo-de-thomas|texto do algoritmo de Thomas]].
+- Fundamentação: [[docs/monografia/capitulos/02-fundamentacao#2.3 Método das diferenças finitas|roteiro de diferenças finitas]] e [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|texto do algoritmo de Thomas]].
 - Metodologia: [[docs/monografia/capitulos/03-metodologia#3.4 Implementação de referência em Python|descrição da implementação Python]].
 - Desenvolvimento: [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]].
-- Referências: [[docs/monografia/referencias|lista bibliográfica atual]] e PDFs em `docs/referencias/`.
+- Referências: [[docs/referencias/zz-referencias|lista bibliográfica atual]] e PDFs em `docs/referencias/`.
 
 A figura `figures/ComplexidadeThomas.png` ilustra crescimento assintótico; não representa medição de desempenho.
 

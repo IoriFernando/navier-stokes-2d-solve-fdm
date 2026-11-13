@@ -8,13 +8,13 @@ Esta é a página de entrada do repositório no Obsidian. O vault é a **pasta r
 - [[docs/monografia/fluxo-de-escrita|Fluxo de escrita]]: passagem do registro técnico ao texto final.
 - [[docs/monografia/etapas/01-algoritmo-de-thomas|Etapa 1 — algoritmo de Thomas]]: vínculo entre fundamentação, código e validação.
 - [[docs/roteiro-de-desenvolvimento|Roteiro de desenvolvimento]]: ordem das microetapas e critérios de progressão.
-- [[docs/monografia/referencias|Referências reunidas]]: lista bibliográfica atual, ainda sujeita a conferência.
+- [[docs/referencias/zz-referencias|Referências reunidas]]: lista bibliográfica atual, ainda sujeita a conferência.
 
 ## Estado atual
 
 [DECISÃO DE IMPLEMENTAÇÃO] O desenvolvimento está na implementação de referência em Python, na etapa do algoritmo de Thomas. O código está em `src/python/thomas.py`; o roteiro de validação está em `experiments/tomas/valida_thomas.py`. A migração para Fortran depende da validação das etapas Python anteriores.
 
-[RESULTADO EXPERIMENTAL] Ainda não há, neste vault, evidência numérica registrada que aprove a etapa. Uma tentativa de executar a validação neste ambiente parou na importação porque o NumPy não estava instalado; veja [[docs/monografia/etapas/01-algoritmo-de-thomas|o registro da etapa]].
+[RESULTADO EXPERIMENTAL] A validação do Thomas não periódico foi registrada em [[experiments/tomas/resultado-validacao|resultado-validacao.md]] e resumida na [[docs/monografia/etapas/01-algoritmo-de-thomas|nota da etapa]].
 
 ## Uso diário
 

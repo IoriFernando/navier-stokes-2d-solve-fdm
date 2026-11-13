@@ -15,3 +15,7 @@ FORD, William. Numerical linear algebra with applications: using MATLAB. 1. ed. 
 (NUMPY DEVELOPERS, 2026)
 
 NUMPY DEVELOPERS. NumPy Documentation. [S. l.], 2026. Disponível em: https://numpy.org/doc/stable/. Acesso em: 8 out. 2026.
+
+(PRESS et al., 2007)
+
+PRESS, William H.; TEUKOLSKY, Saul A.; VETTERLING, William T.; FLANNERY, Brian P. Numerical recipes: the art of scientific computing. 3. ed. Cambridge: Cambridge University Press, 2007. Seção 2.7.2, p. 79–80.

@@ -1,6 +1,6 @@
 # 2 Fundamentação teórica
 
-Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Registre fontes e derivações antes de transformar este roteiro em prosa final. O texto mais longo sobre Thomas está em uma nota da própria monografia.
+Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Capítulos: [[docs/monografia/capitulos/01-introducao|1. Introdução]] · [[docs/monografia/capitulos/03-metodologia|3. Metodologia]]. Registre fontes e derivações antes de transformar este roteiro em prosa final. O texto sobre Thomas está na seção 2.6 abaixo e se relaciona ao [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]].
 
 ## 2.1 Computação científica e CFD
 
@@ -157,8 +157,195 @@ Figura X – Comparação ilustrativa do crescimento assintótico $O(n)$ e $O(n^
 
 Fonte: Autor (2026)
 
+
+#### Melhorar fim da seção
 A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente foi registrada para um sistema de quatro incógnitas e para os casos especiais previstos em [[experiments/tomas/resultado-validacao|resultado-validacao.md]]. A extensão para sistemas periódicos será desenvolvida posteriormente e empregada na solução dos sistemas lineares originados pela fatoração ADI das equações de Helmholtz, estabelecendo a ligação entre esse componente e o solver bidimensional de Navier–Stokes.
 
+
+### Algoritmo de Thomas para sistemas tridiagonais periódicos
+
+#### Matriz tridiagonal periódica
+Um sistema tridiagonal cíclico é matriz tridiagonal acrescida de dois coeficientes nos cantos. Essa estrutura pode surgir da discretização por diferenças finitas com condições de contorno periódicas (Press et al, 2007).
+
+Considerando $n\geq 3$ incógnitas $\phi_1,\ldots,\phi_n$ e a equação $a_i\phi_{i-1}+b_i\phi_i+c_i\phi_{i+1}=d_i$. No fechamento periódico, $\phi_0=\phi_n$ e $\phi_{n+1}=\phi_1$. Portanto, a primeira e a última equações tornam-se:
+
+$$
+\begin{aligned}
+b_1\phi_1+c_1\phi_2+a_1\phi_n &= d_1,\\
+c_n\phi_1+a_n\phi_{n-1}+b_n\phi_n &= d_n.
+\end{aligned}
+$$
+
+Para as linhas internas, $2\leq i\leq n-1$, permanece a relação tridiagonal usual. Assim, $C\boldsymbol{\phi}=\mathbf{d}$ tem a forma
+
+$$
+C=\begin{bmatrix}
+b_1 & c_1 & 0 & \cdots & 0 & a_1\\
+a_2 & b_2 & c_2 & \ddots & & 0\\
+0 & a_3 & b_3 & \ddots & \ddots & \vdots\\
+\vdots & \ddots & \ddots & \ddots & c_{n-2} & 0\\
+0 & & \ddots & a_{n-1} & b_{n-1} & c_{n-1}\\
+c_n & 0 & \cdots & 0 & a_n & b_n
+\end{bmatrix}.
+$$
+
+
+
+#### Princípio do Thomas periódico
+
+Para aplicar a resolução de uma matrix tridiagonal periódica é necessário as uma variável auxiliar a fim de retirar os termos que causam a sua periodicidade sendo:
+
+b1* = b1 - a1
+bn = bn - cn
+
+Que após essa modificações chamamos a nova matrix de M* e com ela é possivel fazer o cálculo da solução mas é necessário os valores originais da matriz para correção para isso considerenado o sistema do resultado:
+
+Ax = d sendo:
+
+A a matriz tridiagonal periodica 
+x matriz de icognitas 
+d solução
+
+definiar a matriz de correção como:
+A = M* + C Logo:
+C = A - M*
+
+Demostração:
+A = 
+[b1 c1 0 a1]
+[a2 b2 c2 0]
+[0 a3 b3 c3]
+[cn 0 an bn]
+
+M*
+[b1-a1 c1 0 0]
+[a2 b2 c2 0]
+[0 a3 b3 c3]
+[0 0 an bn-cn]
+
+
+sendo C = 
+
+[a1 0 0 a1]
+[0 0 0 0]
+[0 0 0 0]
+[cn 0 0 cn]
+
+que por conversão é descrito como:
+
+C = vw^t
+
+onde:
+v = 
+[a1]
+[0]
+[0]
+[cn]
+
+w^t = [1 0 0 1]
+
+
+Logo: A = M* + vw^t
+
+Como o problema inical Ax = d podemos considerar
+
+(M* -vw^t)x = d
+ 
+fazendo a distributiva:
+
+M*x -vw^tx = d 
+
+resolvendo w^t*x obtem:
+
+w^t*x = [1 0 0 1] x [x1]
+					[x2]
+					[x3]
+					[x4]
+
+Que resulta em X* = x1 + x4 definido das definições de perídiocidade o que resulta:
+
+M*x + vX* = d
+
+logo:  M*x = d - + vX*
+
+
+#### Resolução dos sistemas auxiliares
+
+Dedução dos dois sistemas resolvidos pelo TDMA convencional.
+
+
+
+#### Fator de correção e reconstrução da solução
+
+Dedução da expressão de $(phi^*)$ e obtenção da solução original.
+
+
+#### Pseudocódigo
+```text
+
+ThommasPeriodico(a,b,c,d) --> X
+
+n = Tamanho de d
+
+// 1 - Guarda valores períodicos
+
+alpha = a[1]
+beta = c[n]
+
+// 2 - Construir os coeficientes modificados
+
+a_mod = copia a[n]
+b_mod = copia b[n]
+c_mod = copia c[n]
+
+// Remoção da peridiocidade
+
+b_mod[1] = b[1] - alpha
+c_mod[n] = c[n] - beta
+
+a_mod[1] = 0
+c_mod[n] = 0
+
+// 3 - Contruir o vetor de correção
+
+v[n] = vetor zerado de tamanho n
+v[1] = alpha
+v[n] = beta
+
+// 4 - Resolver os sistemas auxiliares
+
+x1 = thomas(a_mod,b_mod,c_mod,d)
+x2 = thomas(a_mod,b_mod,c_mod,v)
+
+// 5 - Calcular o fator de correção
+
+denominador = 1 + x2[1] + x2[n]
+
+Se denominador == 0
+	informar ERRO
+Fim se
+
+Se denominador < tolerância
+	informar ERRO
+fim se
+
+x_star = ( x1[1] + x2[n] ) / denominador
+
+// 6 -  Reconstruir solução original
+
+Faça de i até n
+	x[i] = x[i] - x_star * x2[i]
+Fim para
+
+retornar X
+```
+
+
+
+
+#### Complexidade computacional e condições de validade
+
+#### Custo temporal, armazenamento, pivôs e singularidade.
 
 ## 2.7 Estabilidade e condição CFL
 

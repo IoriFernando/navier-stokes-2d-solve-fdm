@@ -1,6 +1,6 @@
 # 3 Metodologia
 
-Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Descrever somente as escolhas e procedimentos realmente adotados. O [[docs/roteiro-de-desenvolvimento|roteiro de desenvolvimento]] define a ordem das etapas e os critérios de validação.
+Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Capítulos: [[docs/monografia/capitulos/02-fundamentacao|2. Fundamentação teórica]] · [[docs/monografia/capitulos/04-resultados|4. Resultados e discussão]]. Descrever somente as escolhas e procedimentos realmente adotados. O [[docs/roteiro-de-desenvolvimento|roteiro de desenvolvimento]] define a ordem das etapas e os critérios de validação.
 
 ## 3.1 Problema e domínio computacional
 
@@ -12,7 +12,7 @@ Registrar localização das variáveis, índices e condições de contorno imple
 
 ## 3.3 Formulação discretizada
 
-Desenvolver a formulação quando operadores e esquemas estiverem definidos. Para o sistema tridiagonal de Thomas, registrar a representação pelas três diagonais, conforme [[docs/monografia/secoes/algoritmo-de-thomas|a fundamentação]].
+Desenvolver a formulação quando operadores e esquemas estiverem definidos. Para o sistema tridiagonal de Thomas, registrar a representação pelas três diagonais, conforme [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|a fundamentação]].
 
 ## 3.4 Implementação de referência em Python
 
@@ -20,9 +20,7 @@ Desenvolver a formulação quando operadores e esquemas estiverem definidos. Par
 
 O algoritmo de Thomas foi implementado no método estático `Thomas.thomas(a, b, c, d)`, utilizando NumPy (NUMPY DEVELOPERS, 2026). As entradas representam as diagonais inferior, principal e superior e o vetor de termos independentes. Para um sistema com $n$ equações, as diagonais inferior e superior possuem $n-1$ elementos, enquanto a diagonal principal e o vetor independente possuem $n$.
 
-A implementação utiliza ponto flutuante de dupla precisão e verifica a compatibilidade das dimensões. O cálculo compreende a eliminação direta e a substituição regressiva, conforme a [[docs/monografia/secoes/algoritmo-de-thomas|fundamentação]]. Cópias da diagonal principal e do vetor independente armazenam os coeficientes modificados, preservando as entradas. O procedimento é interrompido quando o valor absoluto de um pivô é inferior a $10^{-12}$.
-
-O método retorna o vetor solução e permanece separado da rotina de validação. O procedimento de validação é descrito na seção 3.6. O código está em `src/python/thomas.py`; o [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa]] contém o estado da validação. A referência bibliográfica do NumPy está na [[docs/monografia/referencias|lista de referências]].
+A implementação utiliza ponto flutuante de dupla precisão e verifica a compatibilidade das dimensões. O cálculo compreende a eliminação direta e a substituição regressiva, conforme a [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|fundamentação]]. Cópias da diagonal principal e do vetor independente armazenam os coeficientes modificados, preservando as entradas. O procedimento é interrompido quando o valor absoluto de um pivô é inferior a $10^{-12}$.
 
 ## 3.5 Implementação em Fortran
 
