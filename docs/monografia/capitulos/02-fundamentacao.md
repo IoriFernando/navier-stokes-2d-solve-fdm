@@ -1,6 +1,6 @@
 # 2 Fundamentação teórica
 
-Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Capítulos: [[docs/monografia/capitulos/01-introducao|1. Introdução]] · [[docs/monografia/capitulos/03-metodologia|3. Metodologia]]. Registre fontes e derivações antes de transformar este roteiro em prosa final. O texto sobre Thomas está na seção 2.6 abaixo e se relaciona ao [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]].
+Voltar ao [[docs/monografia/mapa-da-monografia|mapa da monografia]]. Capítulos: [[docs/monografia/capitulos/01-introducao|1. Introdução]] · [[docs/monografia/capitulos/03-metodologia|3. Metodologia]]. Registre fontes e derivações antes de transformar este roteiro em prosa final. Os textos sobre Thomas estão na seção 2.6 abaixo e se relacionam aos registros da [[docs/monografia/etapas/01-algoritmo-de-thomas|etapa 1]] e da [[docs/monografia/etapas/02-thomas-periodico|etapa 2]].
 
 ## 2.1 Computação científica e CFD
 
@@ -159,15 +159,16 @@ Fonte: Autor (2026)
 
 
 #### Melhorar fim da seção
-A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente foi registrada para um sistema de quatro incógnitas e para os casos especiais previstos em [[experiments/tomas/resultado-validacao|resultado-validacao.md]]. A extensão para sistemas periódicos será desenvolvida posteriormente e empregada na solução dos sistemas lineares originados pela fatoração ADI das equações de Helmholtz, estabelecendo a ligação entre esse componente e o solver bidimensional de Navier–Stokes.
+A implementação do algoritmo de Thomas integra a estratégia incremental de desenvolvimento do solver numérico. Sua validação independente foi registrada para um sistema de quatro incógnitas e para os casos especiais previstos em [[experiments/tomas/resultado-validacao|resultado-validacao.md]]. A extensão para sistemas periódicos foi implementada e validada separadamente nos casos do [[experiments/tomas/resultado-validacao-periodico|registro da etapa 2]]; seu emprego na fatoração ADI das equações de Helmholtz permanece previsto para uma etapa posterior.
 
 
 ### Algoritmo de Thomas para sistemas tridiagonais periódicos
 
 #### Matriz tridiagonal periódica
-Um sistema tridiagonal cíclico é matriz tridiagonal acrescida de dois coeficientes nos cantos. Essa estrutura pode surgir da discretização por diferenças finitas com condições de contorno periódicas (Press et al, 2007).
 
-Considerando $n\geq 3$ incógnitas $\phi_1,\ldots,\phi_n$ e a equação $a_i\phi_{i-1}+b_i\phi_i+c_i\phi_{i+1}=d_i$. No fechamento periódico, $\phi_0=\phi_n$ e $\phi_{n+1}=\phi_1$. Portanto, a primeira e a última equações tornam-se:
+Uma matriz tridiagonal cíclica possui, além das três diagonais usuais, dois coeficientes nos cantos superior direito e inferior esquerdo. Essa estrutura pode surgir ao discretizar uma direção com condição de contorno periódica por diferenças finitas (PRESS et al., 2007, seção 2.7.2).
+
+Considere $n\geq 3$ incógnitas $\phi_1,\ldots,\phi_n$ e a equação $a_i\phi_{i-1}+b_i\phi_i+c_i\phi_{i+1}=d_i$. Com $\phi_0=\phi_n$ e $\phi_{n+1}=\phi_1$, a primeira e a última equações são:
 
 $$
 \begin{aligned}
@@ -176,176 +177,134 @@ c_n\phi_1+a_n\phi_{n-1}+b_n\phi_n &= d_n.
 \end{aligned}
 $$
 
-Para as linhas internas, $2\leq i\leq n-1$, permanece a relação tridiagonal usual. Assim, $C\boldsymbol{\phi}=\mathbf{d}$ tem a forma
+As linhas internas, $2\leq i\leq n-1$, conservam a forma tridiagonal. Em $A\boldsymbol{\phi}=\mathbf{d}$, os coeficientes $a_1$ e $c_n$ ocupam os cantos da matriz $A$. Para quatro incógnitas, a estrutura é:
 
 $$
-C=\begin{bmatrix}
-b_1 & c_1 & 0 & \cdots & 0 & a_1\\
-a_2 & b_2 & c_2 & \ddots & & 0\\
-0 & a_3 & b_3 & \ddots & \ddots & \vdots\\
-\vdots & \ddots & \ddots & \ddots & c_{n-2} & 0\\
-0 & & \ddots & a_{n-1} & b_{n-1} & c_{n-1}\\
-c_n & 0 & \cdots & 0 & a_n & b_n
+A=\begin{bmatrix}
+b_1 & c_1 & 0 & a_1\\
+a_2 & b_2 & c_2 & 0\\
+0 & a_3 & b_3 & c_3\\
+c_4 & 0 & a_4 & b_4
 \end{bmatrix}.
 $$
 
-
+Os termos nos cantos impedem a aplicação direta do Thomas convencional, que pressupõe uma matriz estritamente tridiagonal. Press et al. (2007, seção 2.7.2) apresentam a solução cíclica por uma correção de posto um, baseada na fórmula de Sherman–Morrison.
 
 #### Princípio do Thomas periódico
 
-Para aplicar a resolução de uma matrix tridiagonal periódica é necessário as uma variável auxiliar a fim de retirar os termos que causam a sua periodicidade sendo:
+[DERIVAÇÃO] Separe $A$ em uma matriz tridiagonal $T$ e uma correção de posto um:
 
-b1* = b1 - a1
-bn = bn - cn
+$$
+A=T+\mathbf{v}\mathbf{w}^{\mathsf T},
+\qquad
+\mathbf{v}=\begin{bmatrix}a_1&0&\cdots&0&c_n\end{bmatrix}^{\mathsf T},
+\qquad
+\mathbf{w}=\begin{bmatrix}1&0&\cdots&0&1\end{bmatrix}^{\mathsf T}.
+$$
 
-Que após essa modificações chamamos a nova matrix de M* e com ela é possivel fazer o cálculo da solução mas é necessário os valores originais da matriz para correção para isso considerenado o sistema do resultado:
+[DECISÃO DE IMPLEMENTAÇÃO] Nesta decomposição, $T$ mantém as diagonais internas de $A$, elimina os dois cantos e altera somente $b_1$ e $b_n$:
 
-Ax = d sendo:
+$$
+b_1^*=b_1-a_1,
+\qquad
+b_n^*=b_n-c_n.
+$$
 
-A a matriz tridiagonal periodica 
-x matriz de icognitas 
-d solução
+De fato, $\mathbf{v}\mathbf{w}^{\mathsf T}$ acrescenta $a_1$ às posições $(1,1)$ e $(1,n)$, e $c_n$ às posições $(n,1)$ e $(n,n)$. Para $n=4$, essa correção é:
 
-definiar a matriz de correção como:
-A = M* + C Logo:
-C = A - M*
+$$
+\mathbf{v}\mathbf{w}^{\mathsf T}=
+\begin{bmatrix}
+a_1&0&0&a_1\\
+0&0&0&0\\
+0&0&0&0\\
+c_4&0&0&c_4
+\end{bmatrix}.
+$$
 
-Demostração:
-A = 
-[b1 c1 0 a1]
-[a2 b2 c2 0]
-[0 a3 b3 c3]
-[cn 0 an bn]
-
-M*
-[b1-a1 c1 0 0]
-[a2 b2 c2 0]
-[0 a3 b3 c3]
-[0 0 an bn-cn]
-
-
-sendo C = 
-
-[a1 0 0 a1]
-[0 0 0 0]
-[0 0 0 0]
-[cn 0 0 cn]
-
-que por conversão é descrito como:
-
-C = vw^t
-
-onde:
-v = 
-[a1]
-[0]
-[0]
-[cn]
-
-w^t = [1 0 0 1]
-
-
-Logo: A = M* + vw^t
-
-Como o problema inical Ax = d podemos considerar
-
-(M* -vw^t)x = d
- 
-fazendo a distributiva:
-
-M*x -vw^tx = d 
-
-resolvendo w^t*x obtem:
-
-w^t*x = [1 0 0 1] x [x1]
-					[x2]
-					[x3]
-					[x4]
-
-Que resulta em X* = x1 + x4 definido das definições de perídiocidade o que resulta:
-
-M*x + vX* = d
-
-logo:  M*x = d - + vX*
-
+Somada a $T$, ela recupera exatamente a matriz cíclica $A$. A escolha específica de $b_1^*$ e $b_n^*$ é uma especialização da correção de posto um; Press et al. (2007, seção 2.7.2) usam um parâmetro auxiliar que permite outras escolhas de decomposição.
 
 #### Resolução dos sistemas auxiliares
 
-Dedução dos dois sistemas resolvidos pelo TDMA convencional.
+[DERIVAÇÃO] Supondo que $T$ seja invertível e que o Thomas convencional possa resolvê-la, calcule duas soluções auxiliares com a mesma matriz tridiagonal:
 
+$$
+T\boldsymbol{\phi}^{(1)}=\mathbf{d},
+\qquad
+T\boldsymbol{\phi}^{(2)}=\mathbf{v}.
+$$
 
+O primeiro sistema usa o lado direito original; o segundo mede a resposta de $T$ ao vetor de correção. Ambos usam as subdiagonais $a_2,\ldots,a_n$, a diagonal modificada $b_1^*,b_2,\ldots,b_{n-1},b_n^*$ e as superdiagonais $c_1,\ldots,c_{n-1}$.
 
 #### Fator de correção e reconstrução da solução
 
-Dedução da expressão de $(phi^*)$ e obtenção da solução original.
+[DERIVAÇÃO] Substituindo $A=T+\mathbf{v}\mathbf{w}^{\mathsf T}$ no sistema original e definindo o escalar $\phi^*=\mathbf{w}^{\mathsf T}\boldsymbol{\phi}$, obtém-se:
 
+$$
+T\boldsymbol{\phi}+\mathbf{v}\phi^*=\mathbf{d},
+\qquad
+T\boldsymbol{\phi}=\mathbf{d}-\mathbf{v}\phi^*.
+$$
+
+Pela linearidade de $T$ e pelas definições dos sistemas auxiliares,
+
+$$
+T\left(\boldsymbol{\phi}^{(1)}-\phi^*\boldsymbol{\phi}^{(2)}\right)
+=\mathbf{d}-\mathbf{v}\phi^*.
+$$
+
+Como $T$ é invertível, o vetor entre parênteses é a solução $\boldsymbol{\phi}$.
+
+Como $\mathbf{w}$ só possui valores não nulos na primeira e na última posições, $\phi^*=\phi_1+\phi_n$. Aplicar $\mathbf{w}^{\mathsf T}$ à expressão para $\boldsymbol{\phi}$ fornece:
+
+$$
+\phi^*=(\phi_1^{(1)}+\phi_n^{(1)})
+-(\phi_1^{(2)}+\phi_n^{(2)})\phi^*,
+\qquad
+\phi^*=\frac{\phi_1^{(1)}+\phi_n^{(1)}}
+{1+\phi_1^{(2)}+\phi_n^{(2)}}.
+$$
+
+Portanto, quando o denominador é não nulo, a solução do sistema periódico é:
+
+$$
+\boxed{\boldsymbol{\phi}
+=\boldsymbol{\phi}^{(1)}-\phi^*\boldsymbol{\phi}^{(2)}}.
+$$
+
+Em cada posição, isso corresponde a $\phi_i=\phi_i^{(1)}-\phi^*\phi_i^{(2)}$, para $i=1,\ldots,n$.
 
 #### Pseudocódigo
+
 ```text
-
-ThommasPeriodico(a,b,c,d) --> X
-
-n = Tamanho de d
-
-// 1 - Guarda valores períodicos
-
-alpha = a[1]
-beta = c[n]
-
-// 2 - Construir os coeficientes modificados
-
-a_mod = copia a[n]
-b_mod = copia b[n]
-c_mod = copia c[n]
-
-// Remoção da peridiocidade
-
-b_mod[1] = b[1] - alpha
-c_mod[n] = c[n] - beta
-
-a_mod[1] = 0
-c_mod[n] = 0
-
-// 3 - Contruir o vetor de correção
-
-v[n] = vetor zerado de tamanho n
-v[1] = alpha
-v[n] = beta
-
-// 4 - Resolver os sistemas auxiliares
-
-x1 = thomas(a_mod,b_mod,c_mod,d)
-x2 = thomas(a_mod,b_mod,c_mod,v)
-
-// 5 - Calcular o fator de correção
-
-denominador = 1 + x2[1] + x2[n]
-
-Se denominador == 0
-	informar ERRO
-Fim se
-
-Se denominador < tolerância
-	informar ERRO
-fim se
-
-x_star = ( x1[1] + x2[n] ) / denominador
-
-// 6 -  Reconstruir solução original
-
-Faça de i até n
-	x[i] = x[i] - x_star * x2[i]
-Fim para
-
-retornar X
+Entrada: a[1..n], b[1..n], c[1..n], d[1..n], tolerância τ > 0
+Saída: solução φ[1..n]
+Verificar n ≥ 3, as dimensões dos quatro vetores e τ > 0
+b* ← cópia de b
+b*[1] ← b[1] − a[1]
+b*[n] ← b[n] − c[n]
+v ← vetor nulo de tamanho n
+v[1] ← a[1]
+v[n] ← c[n]
+φ^(1) ← Thomas(a[2..n], b*, c[1..n-1], d)
+φ^(2) ← Thomas(a[2..n], b*, c[1..n-1], v)
+δ ← 1 + φ^(2)[1] + φ^(2)[n]
+Se |δ| < τ: interromper por denominador inválido nesta decomposição
+φ* ← (φ^(1)[1] + φ^(1)[n]) / δ
+Para i = 1,...,n:
+    φ[i] ← φ^(1)[i] − φ* × φ^(2)[i]
+Retornar φ[1..n]
 ```
 
-
-
+O pseudocódigo usa índices a partir de um; a rotina Python de Thomas existente recebe subdiagonal e superdiagonal com $n-1$ elementos. Por isso, as chamadas passam apenas $a_2,\ldots,a_n$ e $c_1,\ldots,c_{n-1}$: os coeficientes de canto $a_1$ e $c_n$ ficam fora das diagonais de $T$. Não é preciso criar `a_mod` e `c_mod` nem zerar `a_mod[1]` e `c_mod[n]`; enviar vetores com $n$ elementos à rotina atual causaria erro de dimensão. A implementação Python converte os índices para base zero e usa o limiar de $10^{-12}$ descrito na metodologia; sua adequação a outras escalas e condicionamentos ainda precisa ser avaliada.
 
 #### Complexidade computacional e condições de validade
 
-#### Custo temporal, armazenamento, pivôs e singularidade.
+[DERIVAÇÃO] Cada uma das duas chamadas ao Thomas executa duas varreduras de comprimento proporcional a $n$. A formação de $\mathbf{v}$, o cálculo do fator $\phi^*$ e a correção de $\boldsymbol{\phi}$ acrescentam, no máximo, outra varredura linear. Assim, o custo temporal permanece $O(n)$ e o armazenamento adicional é $O(n)$.
+
+A expressão exige que $T$ seja invertível e que $\delta=1+\phi_1^{(2)}+\phi_n^{(2)}\neq 0$. Também exige pivôs válidos nas duas resoluções por Thomas. Se $T$ for singular, esta decomposição não pode ser usada, mesmo que $A$ admita solução; outra escolha do parâmetro auxiliar pode ser necessária. Se $T$ for invertível e $\delta=0$, a matriz cíclica $A$ é singular. Em aritmética de ponto flutuante, $|\delta|$ muito pequeno pode amplificar erros de arredondamento, e o limiar numérico escolhido deve ser justificado na implementação.
+
+[DECISÃO DE IMPLEMENTAÇÃO] A rotina Python periódica usa esta decomposição; a comparação com solução conhecida, `numpy.linalg.solve` e resíduo está registrada em [[experiments/tomas/resultado-validacao-periodico|resultado-validacao-periodico.md]]. Os resultados sustentam apenas os casos executados. O uso na fatoração ADI permanece para uma etapa posterior.
 
 ## 2.7 Estabilidade e condição CFL
 

@@ -7,14 +7,17 @@ Esta é a página de entrada do repositório no Obsidian. O vault é a **pasta r
 - [[docs/monografia/mapa-da-monografia|Mapa da monografia]]: cinco notas de capítulo, subtópicos e material existente.
 - [[docs/monografia/fluxo-de-escrita|Fluxo de escrita]]: passagem do registro técnico ao texto final.
 - [[docs/monografia/etapas/01-algoritmo-de-thomas|Etapa 1 — algoritmo de Thomas]]: vínculo entre fundamentação, código e validação.
+- [[docs/monografia/etapas/02-thomas-periodico|Etapa 2 — Thomas periódico]]: implementação, validação e limites da decomposição cíclica.
 - [[docs/roteiro-de-desenvolvimento|Roteiro de desenvolvimento]]: ordem das microetapas e critérios de progressão.
 - [[docs/referencias/zz-referencias|Referências reunidas]]: lista bibliográfica atual, ainda sujeita a conferência.
 
 ## Estado atual
 
-[DECISÃO DE IMPLEMENTAÇÃO] O desenvolvimento está na implementação de referência em Python, na etapa do algoritmo de Thomas. O código está em `src/python/thomas.py`; o roteiro de validação está em `experiments/tomas/valida_thomas.py`. A migração para Fortran depende da validação das etapas Python anteriores.
+[DECISÃO DE IMPLEMENTAÇÃO] O desenvolvimento está na implementação de referência em Python. As etapas de Thomas convencional e periódico estão concluídas nos casos testados; a próxima etapa é malha e operadores. As rotinas estão em `src/python/thomas.py`. A migração para Fortran depende da validação das etapas Python anteriores.
 
 [RESULTADO EXPERIMENTAL] A validação do Thomas não periódico foi registrada em [[experiments/tomas/resultado-validacao|resultado-validacao.md]] e resumida na [[docs/monografia/etapas/01-algoritmo-de-thomas|nota da etapa]].
+
+[RESULTADO EXPERIMENTAL] A validação do Thomas periódico foi registrada em [[experiments/tomas/resultado-validacao-periodico|resultado-validacao-periodico.md]] e resumida na [[docs/monografia/etapas/02-thomas-periodico|nota da etapa 2]].
 
 ## Uso diário
 
