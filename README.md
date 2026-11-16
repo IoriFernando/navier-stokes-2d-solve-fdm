@@ -44,9 +44,9 @@ figures/         Figuras produzidas pelos experimentos
 
 ## Estado atual
 
-Arquitetura inicial definida. A etapa 1, algoritmo de Thomas não periódico em
-Python, está concluída com validação numérica e testes dos casos especiais.
-A próxima etapa é o Thomas periódico, conforme o
+Arquitetura inicial definida. As etapas 1 e 2, Thomas convencional e Thomas
+periódico em Python, estão concluídas nos casos de validação registrados.
+A próxima etapa é malha e operadores de diferenças finitas, conforme o
 [roteiro de desenvolvimento](docs/roteiro-de-desenvolvimento.md).
 
 ## Requisitos
@@ -77,6 +77,16 @@ O primeiro comando executa os testes automatizados dos casos especiais. O segund
 executa o caso numérico com solução conhecida, comparação com NumPy e resíduo.
 Os critérios e resultados observados estão no [registro experimental](experiments/tomas/resultado-validacao.md)
 e na [nota da etapa 1](docs/monografia/etapas/01-algoritmo-de-thomas.md).
+
+Para o Thomas periódico, execute:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas_periodico
+```
+
+O caso periódico, suas quatro métricas e os testes específicos estão no
+[registro experimental da etapa 2](experiments/tomas/resultado-validacao-periodico.md)
+e na [nota da etapa 2](docs/monografia/etapas/02-thomas-periodico.md).
 
 ## Organização da monografia no Obsidian
 
