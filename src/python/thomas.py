@@ -55,3 +55,42 @@ class Thomas():
             x[i] = (d_mod[i] - c[i] * x[i + 1]) / b_mod[i]
 
         return x
+
+    @staticmethod
+    def cyclic_thomas(a, b, c, d):
+        """Resolve um sistema tridiagonal periódico por correção de posto um.
+
+        Os vetores a, b, c e d têm n elementos; a[0] e c[-1] são os cantos.
+        A decomposição requer uma matriz tridiagonal auxiliar resolúvel.
+        """
+        a = np.asarray(a, dtype=float)
+        b = np.asarray(b, dtype=float)
+        c = np.asarray(c, dtype=float)
+        d = np.asarray(d, dtype=float)
+
+        if any(vetor.ndim != 1 for vetor in (a, b, c, d)):
+            raise ValueError("As diagonais e o vetor independente devem ser unidimensionais.")
+
+        n = len(b)
+        if n < 3:
+            raise ValueError("O sistema tridiagonal periódico deve possuir pelo menos três equações.")
+        if any(len(vetor) != n for vetor in (a, c, d)):
+            raise ValueError("Dimensões incompatíveis para um sistema tridiagonal periódico.")
+
+        b_mod = b.copy()
+        b_mod[0] -= a[0]
+        b_mod[-1] -= c[-1]
+
+        v = np.zeros(n, dtype=float)
+        v[0] = a[0]
+        v[-1] = c[-1]
+
+        y = Thomas.thomas(a[1:], b_mod, c[:-1], d)
+        z = Thomas.thomas(a[1:], b_mod, c[:-1], v)
+
+        denominador = 1.0 + z[0] + z[-1]
+        if abs(denominador) < 1e-12:
+            raise ZeroDivisionError("Denominador da correção periódica nulo ou muito próximo de zero.")
+
+        fator = (y[0] + y[-1]) / denominador
+        return y - fator * z
