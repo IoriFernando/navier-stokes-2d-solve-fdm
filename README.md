@@ -45,8 +45,9 @@ figures/         Figuras produzidas pelos experimentos
 ## Estado atual
 
 Arquitetura inicial definida. As etapas 1 e 2, Thomas convencional e Thomas
-periódico em Python, estão concluídas nos casos de validação registrados.
-A próxima etapa é malha e operadores de diferenças finitas, conforme o
+periódico em Python, e a etapa 3, malha e operadores de diferenças finitas,
+estão concluídas nos casos de validação registrados. A próxima etapa é o
+problema analítico da equação do calor, conforme o
 [roteiro de desenvolvimento](docs/roteiro-de-desenvolvimento.md).
 
 ## Requisitos
