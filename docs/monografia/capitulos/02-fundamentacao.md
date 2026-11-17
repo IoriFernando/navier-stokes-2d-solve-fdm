@@ -12,11 +12,72 @@ Apresentar conservação de massa e quantidade de movimento, hipóteses e notaç
 
 ## 2.3 Método das diferenças finitas
 
-Explicar como derivadas são aproximadas por valores da função em pontos de uma malha. O roteiro já levantado para esta seção é: conceito de discretização e malha; expansão de Taylor; diferenças progressiva, regressiva e central; aproximação da segunda derivada; erro de truncamento e ordem de precisão; ligação com Navier–Stokes. Este ainda é um plano de redação, não uma derivação concluída.
+[FONTE] LeVeque (2007, capítulo 1, seções 1.1–1.3, pp. 5–9) apresenta as aproximações por diferenças finitas e analisa seus erros de truncamento por expansão de Taylor. Danaila et al. (2007, capítulo 12, seção 12.5, pp. 256–257) aplicam diferenças centrais e índices periódicos à malha do problema bidimensional. Nesta etapa, uma malha uniforme fornece os valores de um campo nos pontos vizinhos usados para aproximar suas derivadas espaciais.
+
+[DERIVAÇÃO] Considere uma seção unidimensional $f(s)$ de um campo periódico, com derivadas contínuas e limitadas até a sexta ordem, e espaçamento $h>0$. A hipótese de periodicidade permite estender $f$ suavemente além dos extremos do intervalo. Em torno de $s$, as expansões são
+
+$$
+f(s\pm h)=f(s)\pm hf'(s)+\frac{h^2}{2}f''(s)
+\pm\frac{h^3}{6}f^{(3)}(s)+\frac{h^4}{24}f^{(4)}(s)
+\pm\frac{h^5}{120}f^{(5)}(s)+O(h^6).
+$$
+
+[DERIVAÇÃO] Subtrair $f(s)$ da expansão à direita e dividir por $h$ produz a diferença progressiva. Fazer o mesmo com $f(s)-f(s-h)$ produz a regressiva:
+
+$$
+\begin{aligned}
+D_h^+f(s)&=\frac{f(s+h)-f(s)}{h}
+=f'(s)+\frac{h}{2}f''(s)+O(h^2),\\
+D_h^-f(s)&=\frac{f(s)-f(s-h)}{h}
+=f'(s)-\frac{h}{2}f''(s)+O(h^2).
+\end{aligned}
+$$
+
+[DERIVAÇÃO] $D_h^+f$ e $D_h^-f$ são, respectivamente, as diferenças progressiva e regressiva que aproximam a **primeira derivada** $f'$. As duas aproximações têm erro de truncamento de primeira ordem em geral. A ordem da derivada indica qual grandeza é calculada; a ordem do erro indica a rapidez com que a aproximação melhora quando $h$ diminui. Subtrair as expansões em $s+h$ e $s-h$ cancela os termos pares e fornece a diferença central:
+
+$$
+D_h^0f(s)=\frac{f(s+h)-f(s-h)}{2h}
+=f'(s)+\frac{h^2}{6}f^{(3)}(s)+O(h^4).
+$$
+
+[DERIVAÇÃO] Somar as mesmas expansões e subtrair $2f(s)$ cancela os termos ímpares. A segunda derivada resulta em
+
+$$
+D_{hh}f(s)=\frac{f(s+h)-2f(s)+f(s-h)}{h^2}
+=f''(s)+\frac{h^2}{12}f^{(4)}(s)+O(h^4).
+$$
+
+[DERIVAÇÃO] Assim, $D_h^0f$ aproxima a primeira derivada $f'$, enquanto $D_{hh}f$ aproxima a segunda derivada $f''$. Ambas as diferenças centrais têm erro de truncamento $O(h^2)$ para os campos suaves considerados. Em duas dimensões, aplicar a última fórmula separadamente em $x$ e $y$ dá o **Laplaciano discreto** $\Delta_hf$, que aproxima a soma $\partial_x^2f+\partial_y^2f$ por um estêncil de cinco pontos:
+
+$$
+\Delta_h f=\Delta f
++\frac{\Delta x^2}{12}\partial_x^4 f
++\frac{\Delta y^2}{12}\partial_y^4 f
++O(\Delta x^4+\Delta y^4).
+$$
+
+[DERIVAÇÃO] Na malha escalonada, gradiente de pressão, divergência e vorticidade usam valores a meio passo de cada lado do ponto onde a derivada é avaliada. Substituir $h$ por $h/2$ nas expansões e dividir a diferença pela separação total $h$ fornece
+
+$$
+\frac{f(s+h/2)-f(s-h/2)}{h}
+=f'(s)+\frac{h^2}{24}f^{(3)}(s)+O(h^4).
+$$
+
+Essa fórmula também é de segunda ordem. Nas bordas periódicas, o vizinho oposto representa a continuação suave do mesmo campo, preservando o estêncil centrado. A ordem de truncamento caracteriza a aproximação local das derivadas; ela não demonstra, por si só, estabilidade ou convergência de um solver completo. As posições das variáveis e os operadores escolhidos para este projeto estão nas seções 3.2 e 3.3 da metodologia.
 
 ## 2.4 Discretização espacial e temporal
 
-Relacionar malha, operadores e avanço temporal quando a formulação estiver definida.
+[FONTE] Ferziger e Perić (2002, seção 7.2.2, pp. 166–167) apresentam a disposição escalonada das variáveis em coordenadas cartesianas: a pressão é associada ao interior das células e as componentes da velocidade, às faces correspondentes. Essa disposição permite avaliar diretamente nas faces os fluxos usados na equação da continuidade e favorece o acoplamento entre pressão e velocidade. A seção 7.2 trata a escolha das posições das incógnitas; o capítulo 3 do livro aborda a discretização por diferenças finitas. O exemplar consultado está em `docs/referencias/Computational methods for fluid dynamics.pdf`.
+
+[FONTE] Danaila et al. (2007, capítulo 12, seção 12.4, pp. 255–256) particularizam essa ideia em um domínio retangular bidimensional com malha cartesiana uniforme e condições periódicas. Definem uma malha primária pelos nós de coordenadas $x^c$ e $y^c$ e uma secundária pelos centros das células, de coordenadas $x^m$ e $y^m$. Nessa disposição, $u$ ocupa faces normais a $x$, $v$ ocupa faces normais a $y$ e $p$ ocupa centros. A seção 12.5 apresenta o uso de índices periódicos na discretização.
+
+[DERIVAÇÃO] Para uma partição uniforme com comprimentos $L_x,L_y$ e $N_x,N_y$ células, $\Delta x=L_x/N_x$ e $\Delta y=L_y/N_y$. As coordenadas dos centros deslocam-se em meio espaçamento em relação aos nós: $x_i^m=x_i^c+\Delta x/2$ e $y_j^m=y_j^c+\Delta y/2$. Associar cada componente da velocidade à face perpendicular à sua direção permite calcular a divergência no centro com diferenças entre fluxos de faces opostas. A identidade periódica associa os valores nas extremidades opostas; numericamente, os índices vizinhos retornam ao primeiro ou ao último valor distinto.
+
+[DERIVAÇÃO] Para a pressão, as diferenças entre dois centros adjacentes, separados por $\Delta x$ ou $\Delta y$, aproximam seu gradiente na face intermediária pela fórmula de meio passo da seção 2.3. Da mesma forma, diferenças entre as velocidades de faces opostas aproximam cada parcela da divergência no centro da célula. Diferenças de $v$ em $x$ e de $u$ em $y$ aproximam a vorticidade no vértice. Para campos periódicos suficientemente suaves, cada parcela tem erro espacial $O(\Delta x^2)$ ou $O(\Delta y^2)$ na direção correspondente.
+
+[DECISÃO DE IMPLEMENTAÇÃO] Esses operadores fornecerão, nas etapas posteriores, a difusão viscosa pelo Laplaciano, o gradiente de pressão nas equações de movimento e a divergência na condição de incompressibilidade. A etapa 3 prepara e valida apenas as operações espaciais isoladas.
+
+[DECISÃO DE IMPLEMENTAÇÃO] A convenção exata de índices, as coordenadas e as formas dos arrays previstas para este projeto constam da [[docs/monografia/capitulos/03-metodologia#3.2 Malha e condições de contorno|metodologia 3.2]]. O tratamento temporal será fundamentado quando o esquema de avanço da equação do calor ou do solver for escolhido; nesta etapa, a discussão limita-se à discretização espacial.
 
 ## 2.5 Método de projeção
 
@@ -312,7 +373,18 @@ Registrar as condições pertinentes ao esquema temporal efetivamente escolhido.
 
 ## 2.8 Erro e convergência numérica
 
-Definir métricas e ordem de convergência separadamente dos valores que serão medidos nos experimentos.
+[FONTE] LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations* (2007, capítulo 1, seções 1.1–1.3), relaciona as aproximações de diferenças finitas à expansão de Taylor e ao erro de truncamento. Para avaliar os operadores deste trabalho, as expressões analíticas do mesmo campo periódico fornecem uma referência em cada posição da malha escalonada.
+
+[DERIVAÇÃO] Seja $q^h_{i,j}$ o resultado numérico de um operador espacial e $q(x_{i,j},y_{i,j})$ sua expressão analítica na mesma posição. O erro pontual é $e_{i,j}=q^h_{i,j}-q(x_{i,j},y_{i,j})$. Para um campo com $N_xN_y$ posições, a raiz da média dos quadrados dos erros e o maior erro absoluto são
+
+$$
+E_{\mathrm{RMS}}=\sqrt{\frac{1}{N_xN_y}\sum_{i,j}e_{i,j}^2},
+\qquad E_\infty=\max_{i,j}|e_{i,j}|.
+$$
+
+[DECISÃO DE IMPLEMENTAÇÃO] Na metodologia, $E_{\mathrm{RMS}}$ recebe o nome de norma $L_2$ discreta normalizada. Essa normalização evita que a medida cresça apenas porque a malha possui mais posições. As componentes vetoriais e os operadores avaliados em posições distintas são medidos separadamente.
+
+[DERIVAÇÃO] Se o erro de uma aproximação varia predominantemente como $E_h\approx Ch^r$ para um campo suave, reduzir os espaçamentos nas duas direções à metade dá $E_h/E_{h/2}\approx2^r$. Assim, para erros positivos e finitos, a ordem observada pode ser estimada por $r_{\mathrm{obs}}=\log_2(E_h/E_{h/2})$. Essa estimativa depende das malhas, da norma e do caso escolhido; a ordem do erro de truncamento de um operador isolado não demonstra estabilidade nem convergência de um solver temporal completo.
 
 ## 2.9 Desempenho computacional em Python e Fortran
 

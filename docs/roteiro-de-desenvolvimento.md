@@ -47,9 +47,13 @@ Algoritmo de Thomas → Thomas periódico → Malha e índices periódicos → O
 
 ## 4. ROADMAP DE IMPLEMENTAÇÃO (MICROETAPAS)
 
+Antes de implementar cada microetapa numérica, concluir sua **fundamentação teórica**: delimitar problema e hipóteses; registrar as fontes com capítulo ou seção; derivar as equações e a discretização; explicitar a posição das variáveis, o contorno e o erro de truncamento quando aplicáveis; relacionar cada fórmula ao módulo previsto; e definir caso analítico, métricas e critério de aceite. Registrar esse material na nota da etapa e nas seções pertinentes do Capítulo 2 (fundamentação) e do Capítulo 3 (metodologia). O código começa apenas quando a formulação e o procedimento de validação estiverem consistentes e rastreáveis. Esta preparação faz parte de cada etapa, sem alterar a numeração das etapas numéricas.
+
 *   **ETAPA 1 — Algoritmo de Thomas:** Resolver sistemas lineares tridiagonais. Validação: Solução conhecida + `numpy.linalg.solve` + resíduo.
 *   **ETAPA 2 — Thomas Periódico:** Sistemas tridiagonais com elementos nos cantos. Validação: Comparação com `numpy`, erro absoluto/relativo e resíduo.
-*   **ETAPA 3 — Malha e Operadores:** Domínio, malha cartesiana uniforme e escalonada, índices periódicos, derivadas 1ª/2ª, Laplaciano, gradiente, divergência, vorticidade. Testes independentes.
+*   **ETAPA 3 — Malha e Operadores:** Primeiro, fundamentar diferenças finitas, malha escalonada, periodicidade e os operadores na microetapa 3.0; depois, definir domínio, malha cartesiana uniforme e escalonada, índices periódicos, derivadas 1ª/2ª, Laplaciano, gradiente, divergência e vorticidade. Testes independentes.
+
+    **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao-etapa-3|experiments/operadores/]]. A próxima etapa é a 4, problema analítico da equação do calor, iniciada pela fundamentação do esquema temporal e do critério de validação.
 *   **ETAPA 4 — Problema Analítico:** Equação do calor. Registro de erros L2/máximo, tempo e passos.
 *   **ETAPA 5 — ADI / Helmholtz:** Fatoração ADI. Relacionar com sistemas periódicos e validar separadamente.
 *   **ETAPA 6 — Poisson:** FFT em uma direção + diferenças finitas na outra (ou 2 FFTs). Tratar modo constante e não unicidade.
@@ -108,6 +112,24 @@ Ao iniciar ou concluir uma microetapa, sua resposta deve seguir **exatamente** e
 A documentação segue 3 níveis: **(1) Registro Técnico** → **(2) Rascunho** → **(3) Texto Definitivo**.
 Toda microetapa deve indicar explicitamente qual seção do Capítulo 3 recebe conteúdo:
 3.1 Problema e domínio; 3.2 Malha e contorno; 3.3 Formulação discretizada; 3.4 Implementação Python; 3.5 Implementação Fortran; 3.6 Casos de validação; 3.7 Refinamento de malha; 3.8 Métricas; 3.9 Ambiente.
+
+### Roteiro da fundamentação teórica (Capítulo 2)
+
+Desenvolver [[docs/monografia/capitulos/02-fundamentacao|o Capítulo 2]] progressivamente. Antes do código de cada etapa, concluir apenas a parte teórica necessária a ela; complementar as seções quando surgirem novos métodos ou evidências. A nota da etapa guarda fontes, derivações e decisões; o Capítulo 2 reúne a explicação teórica, e o Capítulo 3 registra a formulação e as escolhas efetivamente implementadas.
+
+| Seção | Conteúdo a fundamentar | Momento de desenvolvimento |
+| --- | --- | --- |
+| 2.1 Computação científica e CFD | Papel da simulação numérica e limites do problema estudado. | Delimitação do trabalho; revisar antes da redação final. |
+| 2.2 Navier–Stokes incompressível 2D | Conservação de massa e quantidade de movimento, hipóteses e notação. | Antes do método de projeção (etapa 7). |
+| 2.3 Diferenças finitas | Taylor, diferenças progressiva, regressiva e central, segunda derivada, truncamento e ordem. | Microetapa teórica 3.0, antes de `grid.py` e `operators.py`. |
+| 2.4 Discretização espacial e temporal | Malha e operadores espaciais; depois, esquema de avanço temporal efetivamente escolhido. | Parte espacial na etapa 3; parte temporal antes da etapa que a utilizar. |
+| 2.5 Método de projeção | Velocidade provisória, Poisson e correção que impõe divergência discreta pequena. | Antes da etapa 7. |
+| 2.6 Solucionadores | Thomas já registrado; completar ADI/Helmholtz, Poisson e FFT quando cada método for formulado. | Etapas 1–2 concluídas nos casos testados; completar antes das etapas 5–6. |
+| 2.7 Estabilidade e CFL | Condições pertinentes ao esquema temporal e às discretizações adotadas. | Antes de executar os esquemas temporais das etapas 4 e 7–8. |
+| 2.8 Erro e convergência | Definições de erro, normas e ordem observada, separadas dos resultados medidos. | Antes dos experimentos de refinamento das etapas 3 e 11–12. |
+| 2.9 Desempenho | Medidas, critérios de comparação e limites das conclusões. | Antes dos experimentos das etapas 13–14. |
+
+Uma seção teórica está pronta para sustentar código quando suas hipóteses, símbolos, equações, fontes e limites estiverem explícitos e compatíveis com o critério de validação da etapa. Isso não equivale a aprovar numericamente a implementação; essa aprovação depende de testes e evidências experimentais próprios.
 
 **Regras Acadêmicas:**
 - **NUNCA INVENTE** dados, erros, tempos, gráficos ou convergências.

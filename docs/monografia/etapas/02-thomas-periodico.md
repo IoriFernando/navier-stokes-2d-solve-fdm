@@ -48,4 +48,10 @@ Na raiz do repositório, em PowerShell:
 **Metodologia:** seções 3.4 e 3.6; resultados na seção 4.1.  
 **Decisões:** decomposição com diagonal modificada nas extremidades e limiar de `1e-12`.  
 **Pendências:** emprego em ADI, comparação com Fortran e estudos de erro/desempenho pertencem a etapas posteriores.  
-**Próxima microetapa:** malha e operadores de diferenças finitas (etapa 3).
+**Próxima microetapa:** fundamentação teórica de malha e operadores (etapa 3.0).
+
+## Reverificação e ligação com a etapa seguinte
+
+[RESULTADO EXPERIMENTAL] Em 2026-11-17, a partir da raiz do repositório, foram repetidos `.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas_periodico` e `.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v`. As quatro métricas do caso conhecido foram novamente `0.0`, `0.0`, `0.0` e `6.377745716588144e-16`; os 11 testes terminaram com `OK`. O registro original de 2026-11-16 permanece em [[experiments/tomas/resultado-validacao-periodico|resultado-validacao-periodico.md]].
+
+[INTERPRETAÇÃO] O checkpoint da referência Python permanece concluído nos casos testados. O plano e os critérios de aceite da próxima etapa estão em [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]].
