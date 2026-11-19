@@ -14,40 +14,45 @@ Apresentar conservação de massa e quantidade de movimento, hipóteses e notaç
 
 [FONTE] LeVeque (2007, capítulo 1, seções 1.1–1.3, pp. 5–9) apresenta as aproximações por diferenças finitas e analisa seus erros de truncamento por expansão de Taylor. Danaila et al. (2007, capítulo 12, seção 12.5, pp. 256–257) aplicam diferenças centrais e índices periódicos à malha do problema bidimensional. Nesta etapa, uma malha uniforme fornece os valores de um campo nos pontos vizinhos usados para aproximar suas derivadas espaciais.
 
-[DERIVAÇÃO] Considere uma seção unidimensional $f(s)$ de um campo periódico, com derivadas contínuas e limitadas até a sexta ordem, e espaçamento $h>0$. A hipótese de periodicidade permite estender $f$ suavemente além dos extremos do intervalo. Em torno de $s$, as expansões são
-
-$$
-f(s\pm h)=f(s)\pm hf'(s)+\frac{h^2}{2}f''(s)
-\pm\frac{h^3}{6}f^{(3)}(s)+\frac{h^4}{24}f^{(4)}(s)
-\pm\frac{h^5}{120}f^{(5)}(s)+O(h^6).
-$$
-
-[DERIVAÇÃO] Subtrair $f(s)$ da expansão à direita e dividir por $h$ produz a diferença progressiva. Fazer o mesmo com $f(s)-f(s-h)$ produz a regressiva:
+[DERIVAÇÃO] Considere uma seção unidimensional $f(x)$ de um campo periódico, com derivadas contínuas e limitadas até a sexta ordem, e espaçamento $\Delta x>0$. A hipótese de periodicidade permite estender $f$ suavemente além dos extremos do intervalo. Em torno de $x$, as expansões são
 
 $$
 \begin{aligned}
-D_h^+f(s)&=\frac{f(s+h)-f(s)}{h}
-=f'(s)+\frac{h}{2}f''(s)+O(h^2),\\
-D_h^-f(s)&=\frac{f(s)-f(s-h)}{h}
-=f'(s)-\frac{h}{2}f''(s)+O(h^2).
+f(x+\Delta x)&=f(x)+\Delta x f'(x)+\frac{\Delta x^2}{2}f''(x)
++\frac{\Delta x^3}{6}f^{(3)}(x)+\frac{\Delta x^4}{24}f^{(4)}(x)
++\frac{\Delta x^5}{120}f^{(5)}(x)+O(\Delta x^6),\\
+f(x-\Delta x)&=f(x)-\Delta x f'(x)+\frac{\Delta x^2}{2}f''(x)
+-\frac{\Delta x^3}{6}f^{(3)}(x)+\frac{\Delta x^4}{24}f^{(4)}(x)
+-\frac{\Delta x^5}{120}f^{(5)}(x)+O(\Delta x^6).
 \end{aligned}
 $$
 
-[DERIVAÇÃO] $D_h^+f$ e $D_h^-f$ são, respectivamente, as diferenças progressiva e regressiva que aproximam a **primeira derivada** $f'$. As duas aproximações têm erro de truncamento de primeira ordem em geral. A ordem da derivada indica qual grandeza é calculada; a ordem do erro indica a rapidez com que a aproximação melhora quando $h$ diminui. Subtrair as expansões em $s+h$ e $s-h$ cancela os termos pares e fornece a diferença central:
+[DERIVAÇÃO] Subtrair $f(x)$ da expansão em $x+\Delta x$ e dividir por $\Delta x$ produz a diferença progressiva. Fazer o mesmo com $f(x)-f(x-\Delta x)$ produz a regressiva:
 
 $$
-D_h^0f(s)=\frac{f(s+h)-f(s-h)}{2h}
-=f'(s)+\frac{h^2}{6}f^{(3)}(s)+O(h^4).
+\begin{aligned}
+D_x^+f(x)&=\frac{f(x+\Delta x)-f(x)}{\Delta x}
+=f'(x)+\frac{\Delta x}{2}f''(x)+O(\Delta x^2),\\
+D_x^-f(x)&=\frac{f(x)-f(x-\Delta x)}{\Delta x}
+=f'(x)-\frac{\Delta x}{2}f''(x)+O(\Delta x^2).
+\end{aligned}
 $$
 
-[DERIVAÇÃO] Somar as mesmas expansões e subtrair $2f(s)$ cancela os termos ímpares. A segunda derivada resulta em
+[DERIVAÇÃO] $D_x^+f$ e $D_x^-f$ são, respectivamente, as diferenças progressiva e regressiva que aproximam a **primeira derivada** $f'$. As duas aproximações têm erro de truncamento de primeira ordem em geral. A ordem da derivada indica qual grandeza é calculada; a ordem do erro indica a rapidez com que a aproximação melhora quando $\Delta x$ diminui. Subtrair as expansões em $x+\Delta x$ e $x-\Delta x$ cancela os termos pares e fornece a diferença central:
 
 $$
-D_{hh}f(s)=\frac{f(s+h)-2f(s)+f(s-h)}{h^2}
-=f''(s)+\frac{h^2}{12}f^{(4)}(s)+O(h^4).
+D_x^0f(x)=\frac{f(x+\Delta x)-f(x-\Delta x)}{2\Delta x}
+=f'(x)+\frac{\Delta x^2}{6}f^{(3)}(x)+O(\Delta x^4).
 $$
 
-[DERIVAÇÃO] Assim, $D_h^0f$ aproxima a primeira derivada $f'$, enquanto $D_{hh}f$ aproxima a segunda derivada $f''$. Ambas as diferenças centrais têm erro de truncamento $O(h^2)$ para os campos suaves considerados. Em duas dimensões, aplicar a última fórmula separadamente em $x$ e $y$ dá o **Laplaciano discreto** $\Delta_hf$, que aproxima a soma $\partial_x^2f+\partial_y^2f$ por um estêncil de cinco pontos:
+[DERIVAÇÃO] Somar as mesmas expansões e subtrair $2f(x)$ cancela os termos ímpares. A segunda derivada resulta em
+
+$$
+D_{xx}f(x)=\frac{f(x+\Delta x)-2f(x)+f(x-\Delta x)}{\Delta x^2}
+=f''(x)+\frac{\Delta x^2}{12}f^{(4)}(x)+O(\Delta x^4).
+$$
+
+[DERIVAÇÃO] Assim, $D_x^0f$ aproxima a primeira derivada $f'$, enquanto $D_{xx}f$ aproxima a segunda derivada $f''$. Ambas as diferenças centrais têm erro de truncamento $O(\Delta x^2)$ para os campos suaves considerados. Em duas dimensões, aplicar a última fórmula separadamente em $x$ e $y$ dá o **Laplaciano discreto** $\Delta_hf$, que aproxima a soma $\partial_x^2f+\partial_y^2f$ por um estêncil de cinco pontos:
 
 $$
 \Delta_h f=\Delta f
@@ -56,11 +61,11 @@ $$
 +O(\Delta x^4+\Delta y^4).
 $$
 
-[DERIVAÇÃO] Na malha escalonada, gradiente de pressão, divergência e vorticidade usam valores a meio passo de cada lado do ponto onde a derivada é avaliada. Substituir $h$ por $h/2$ nas expansões e dividir a diferença pela separação total $h$ fornece
+[DERIVAÇÃO] Na malha escalonada, gradiente de pressão, divergência e vorticidade usam valores a meio passo de cada lado do ponto onde a derivada é avaliada. Substituir $\Delta x$ por $\Delta x/2$ nas expansões e dividir a diferença pela separação total $\Delta x$ fornece
 
 $$
-\frac{f(s+h/2)-f(s-h/2)}{h}
-=f'(s)+\frac{h^2}{24}f^{(3)}(s)+O(h^4).
+\frac{f(x+\Delta x/2)-f(x-\Delta x/2)}{\Delta x}
+=f'(x)+\frac{\Delta x^2}{24}f^{(3)}(x)+O(\Delta x^4).
 $$
 
 Essa fórmula também é de segunda ordem. Nas bordas periódicas, o vizinho oposto representa a continuação suave do mesmo campo, preservando o estêncil centrado. A ordem de truncamento caracteriza a aproximação local das derivadas; ela não demonstra, por si só, estabilidade ou convergência de um solver completo. As posições das variáveis e os operadores escolhidos para este projeto estão nas seções 3.2 e 3.3 da metodologia.
@@ -73,11 +78,11 @@ Essa fórmula também é de segunda ordem. Nas bordas periódicas, o vizinho opo
 
 [DERIVAÇÃO] Para uma partição uniforme com comprimentos $L_x,L_y$ e $N_x,N_y$ células, $\Delta x=L_x/N_x$ e $\Delta y=L_y/N_y$. As coordenadas dos centros deslocam-se em meio espaçamento em relação aos nós: $x_i^m=x_i^c+\Delta x/2$ e $y_j^m=y_j^c+\Delta y/2$. Associar cada componente da velocidade à face perpendicular à sua direção permite calcular a divergência no centro com diferenças entre fluxos de faces opostas. A identidade periódica associa os valores nas extremidades opostas; numericamente, os índices vizinhos retornam ao primeiro ou ao último valor distinto.
 
-[DERIVAÇÃO] Para a pressão, as diferenças entre dois centros adjacentes, separados por $\Delta x$ ou $\Delta y$, aproximam seu gradiente na face intermediária pela fórmula de meio passo da seção 2.3. Da mesma forma, diferenças entre as velocidades de faces opostas aproximam cada parcela da divergência no centro da célula. Diferenças de $v$ em $x$ e de $u$ em $y$ aproximam a vorticidade no vértice. Para campos periódicos suficientemente suaves, cada parcela tem erro espacial $O(\Delta x^2)$ ou $O(\Delta y^2)$ na direção correspondente.
+[DERIVAÇÃO] Para a pressão, as diferenças entre dois centros adjacentes, separados por $\Delta x$ ou $\Delta y$, aproximam seu gradiente na face intermediária pela fórmula de meio passo da seção 2.3. Da mesma forma, diferenças entre as velocidades de faces opostas aproximam cada parcela da divergência no centro da célula. Diferenças de $v$ em $x$ e de $u$ em $y$ aproximam a vorticidade no vértice. Para campos periódicos suficientemente suaves, cada parcela tem erro espacial $O(\Delta x^2)$ ou $O(\Delta y^2)$ na direção correspondente. A divergência do gradiente entre centros e faces resulta na soma das segundas diferenças centrais, isto é, no Laplaciano discreto de cinco pontos, quando se usam os mesmos espaçamentos e vizinhos em ambos os operadores.
 
 [DECISÃO DE IMPLEMENTAÇÃO] Esses operadores fornecerão, nas etapas posteriores, a difusão viscosa pelo Laplaciano, o gradiente de pressão nas equações de movimento e a divergência na condição de incompressibilidade. A etapa 3 prepara e valida apenas as operações espaciais isoladas.
 
-[DECISÃO DE IMPLEMENTAÇÃO] A convenção exata de índices, as coordenadas e as formas dos arrays previstas para este projeto constam da [[docs/monografia/capitulos/03-metodologia#3.2 Malha e condições de contorno|metodologia 3.2]]. O tratamento temporal será fundamentado quando o esquema de avanço da equação do calor ou do solver for escolhido; nesta etapa, a discussão limita-se à discretização espacial.
+[DECISÃO DE IMPLEMENTAÇÃO] A convenção exata de índices, as coordenadas e as formas dos arrays previstas para este projeto constam da [[docs/monografia/capitulos/03-metodologia#3.2 Malha e condições de contorno|metodologia 3.2]]; os estênceis adotados estão na [[docs/monografia/capitulos/03-metodologia#3.3 Formulação discretizada|seção 3.3]]. O tratamento temporal será fundamentado quando o esquema de avanço da equação do calor ou do solver for escolhido; nesta etapa, a discussão limita-se à discretização espacial.
 
 ## 2.5 Método de projeção
 
