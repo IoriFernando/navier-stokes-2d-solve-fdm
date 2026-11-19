@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$
 
-[DERIVAÇÃO] $(D_xf)_{i,j}$ e $(D_yf)_{i,j}$ são aproximações numéricas das **primeiras derivadas** $\partial_xf$ e $\partial_yf$, respectivamente. $(\Delta_hf)_{i,j}$ é o **Laplaciano discreto**: soma as aproximações das segundas derivadas $\partial_x^2f$ e $\partial_y^2f$ no mesmo ponto. O índice $h$ indica a discretização espacial. "Primeira derivada" descreve a grandeza calculada; a precisão espacial destas diferenças centrais é de segunda ordem para campos suaves, conforme a seção 2.3.
+[DECISÃO DE IMPLEMENTAÇÃO] Os três resultados permanecem na posição de $f_{i,j}$. A derivação e a ordem de truncamento dessas diferenças estão na seção 2.3.
 
 [DECISÃO DE IMPLEMENTAÇÃO] Para os campos escalonados da seção 3.2, avaliar o gradiente de $p$ nas faces, a divergência no centro e a componente da vorticidade perpendicular ao plano nos vértices:
 
@@ -54,7 +54,7 @@ $$
 \end{aligned}
 $$
 
-[DECISÃO DE IMPLEMENTAÇÃO] $(G_xp)_{i,j}$ aproxima $\partial_xp$ na face ocupada por $u$; $(G_yp)_{i,j}$ aproxima $\partial_yp$ na face ocupada por $v$. Ambos são componentes do gradiente discreto da pressão, calculados entre centros de células vizinhas.
+[DECISÃO DE IMPLEMENTAÇÃO] $(G_xp)_{i,j}$ é calculado na face de $u$ e $(G_yp)_{i,j}$ na face de $v$, entre centros de células vizinhas.
 
 $$
 \boxed{
@@ -66,16 +66,16 @@ $$
 }
 $$
 
-[DECISÃO DE IMPLEMENTAÇÃO] $\operatorname{div}_h(u,v)_{i,j}$ é a **divergência discreta** da velocidade, calculada no centro da célula: a diferença de $u$ entre as faces verticais opostas aproxima $\partial_xu$, e a diferença de $v$ entre as faces horizontais opostas aproxima $\partial_yv$.
+[DECISÃO DE IMPLEMENTAÇÃO] $\operatorname{div}_h(u,v)_{i,j}$ é calculada no centro da célula a partir dos valores nas faces opostas.
 
 $$
 \omega_{i,j}=\frac{v(i,j)-v(i-1,j)}{\Delta x}
 -\frac{u(i,j)-u(i,j-1)}{\Delta y}.
 $$
 
-[DECISÃO DE IMPLEMENTAÇÃO] $\omega_{i,j}$ é a **vorticidade escalar discreta** no vértice da célula. Ela aproxima a componente perpendicular ao plano do rotacional da velocidade, $\partial_xv-\partial_yu$.
+[DECISÃO DE IMPLEMENTAÇÃO] $\omega_{i,j}$ é calculada no vértice da célula.
 
-[DERIVAÇÃO] Substituir $G_xp$ e $G_yp$ na expressão de $\operatorname{div}_h(u,v)$ produz exatamente $\operatorname{div}_h(G_xp,G_yp)=\Delta_h p$ na aritmética simbólica. A seção 2.3 justifica o erro de truncamento de segunda ordem para campos periódicos suficientemente suaves. Os operadores escalares da microetapa 3.2 e os operadores escalonados da 3.3 foram verificados numericamente nos casos registrados, incluindo a identidade discreta. O avanço temporal e os termos completos do solver serão formulados em suas respectivas etapas. Para o sistema tridiagonal de Thomas, a representação pelas três diagonais está na [[docs/monografia/capitulos/02-fundamentacao#2.6 Solução de Helmholtz, Poisson, ADI, FFT e Thomas|fundamentação]].
+[DECISÃO DE IMPLEMENTAÇÃO] Com os índices e espaçamentos adotados, esses estênceis satisfazem $\operatorname{div}_h(G_xp,G_yp)=\Delta_h p$. A identidade e os operadores foram verificados nos casos registrados na seção 3.6. A fundamentação das aproximações espaciais está nas seções 2.3–2.4.
 
 ## 3.4 Implementação de referência em Python
 
