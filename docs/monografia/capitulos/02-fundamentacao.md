@@ -82,7 +82,64 @@ Essa fórmula também é de segunda ordem. Nas bordas periódicas, o vizinho opo
 
 [DECISÃO DE IMPLEMENTAÇÃO] Esses operadores fornecerão, nas etapas posteriores, a difusão viscosa pelo Laplaciano, o gradiente de pressão nas equações de movimento e a divergência na condição de incompressibilidade. A etapa 3 prepara e valida apenas as operações espaciais isoladas.
 
-[DECISÃO DE IMPLEMENTAÇÃO] A convenção exata de índices, as coordenadas e as formas dos arrays previstas para este projeto constam da [[docs/monografia/capitulos/03-metodologia#3.2 Malha e condições de contorno|metodologia 3.2]]; os estênceis adotados estão na [[docs/monografia/capitulos/03-metodologia#3.3 Formulação discretizada|seção 3.3]]. O tratamento temporal será fundamentado quando o esquema de avanço da equação do calor ou do solver for escolhido; nesta etapa, a discussão limita-se à discretização espacial.
+[DECISÃO DE IMPLEMENTAÇÃO] A convenção exata de índices, as coordenadas e as formas dos arrays previstos para a etapa 3 constam da [[docs/monografia/capitulos/03-metodologia#3.2 Malha e condições de contorno|metodologia 3.2]]; os estênceis adotados estão na [[docs/monografia/capitulos/03-metodologia#3.3 Formulação discretizada|seção 3.3]]. A etapa 3 limitou-se à discretização espacial.
+
+### Equação do calor com fonte e solução analítica
+
+[FONTE] Danaila et al. (2007, capítulo 12, seção 12.8.2, pp. 271–273, equações (12.72)–(12.75)) usam a equação do calor bidimensional com fonte e contorno periódico como problema de validação. O Exercício 12.2 particulariza $L_x=1$ e $L_y=2$ e fornece uma solução estacionária conhecida. Nesta seção, $u$ é o campo escalar do calor, não a velocidade horizontal do escoamento.
+
+[DECISÃO DE IMPLEMENTAÇÃO] Para $t\geq0$ e $\Omega=[0,1)\times[0,2)$, com extremos identificados periodicamente, considerar
+
+$$
+\frac{\partial u}{\partial t}=\nabla^2u+f(x,y),\qquad
+u(0,x,y)=0,\qquad
+f(x,y)=5\pi^2\sin(2\pi x)\cos(\pi y).
+$$
+
+[DERIVAÇÃO] Definir $g(x,y)=\sin(2\pi x)\cos(\pi y)$. Como $\partial_{xx}g=-4\pi^2g$ e $\partial_{yy}g=-\pi^2g$, segue que $\nabla^2g=-5\pi^2g$. Logo, $f=-\nabla^2g$ e a solução estacionária particular é
+
+$$
+u_{\mathrm{ex}}(x,y)=g(x,y)=\sin(2\pi x)\cos(\pi y),
+\qquad -\nabla^2u_{\mathrm{ex}}=f.
+$$
+
+[DERIVAÇÃO] Para obter a evolução a partir de $u(0,x,y)=0$, escrever $u(t,x,y)=A(t)g(x,y)$. Substituir na equação produz $A'(t)=5\pi^2[1-A(t)]$, com $A(0)=0$. A solução dessa equação para a amplitude é $A(t)=1-e^{-5\pi^2t}$; portanto,
+
+$$
+u(t,x,y)=\bigl(1-e^{-5\pi^2t}\bigr)\sin(2\pi x)\cos(\pi y),
+\qquad \lim_{t\to\infty}u(t,x,y)=u_{\mathrm{ex}}(x,y).
+$$
+
+[DERIVAÇÃO] No domínio periódico, a equação estacionária permite adicionar uma constante a $u_{\mathrm{ex}}$. Integrar a equação do calor em $\Omega$ elimina a integral do Laplaciano. Como a média de $f$ e a média inicial são nulas, a média de $u$ permanece zero; essa condição fixa a constante da solução estacionária alcançada neste problema.
+
+### Avanço por Euler explícito
+
+[FONTE] Danaila et al. (2007, capítulo 12, seção 12.8.2, p. 272, equações (12.76)–(12.77)) usam Euler explícito com o Laplaciano de diferenças centrais e vizinhos periódicos.
+
+[DERIVAÇÃO] Para $t_n=n\Delta t$, a expansão de Taylor da solução suave é $u(t_n+\Delta t)=u(t_n)+\Delta t\,\partial_tu(t_n)+O(\Delta t^2)$. Substituir $\partial_tu=\nabla^2u+f$ e usar o Laplaciano discreto da seção 2.3 fornece
+
+$$
+u^{n+1}_{i,j}=u^n_{i,j}+\Delta t\bigl[(\Delta_hu^n)_{i,j}+f_{i,j}\bigr],
+\qquad u^0_{i,j}=0,
+$$
+
+em que todos os termos do lado direito são avaliados em $t_n$. A diferença temporal tem erro $O(\Delta t)$ e o Laplaciano central tem erro $O(\Delta x^2+\Delta y^2)$ para campos suaves; a equação discreta tem erro de truncamento $O(\Delta t+\Delta x^2+\Delta y^2)$. Estabilidade e erro observado da solução requerem verificações próprias.
+
+[DERIVAÇÃO] Na malha periódica com $N_x$ e $N_y$ posições distintas, amostrar $g_{i,j}=\sin(2\pi x_i^c)\cos(\pi y_j^m)$. As diferenças centrais preservam esse modo e dão $(\Delta_hg)_{i,j}=-\lambda_hg_{i,j}$, com
+
+$$
+\lambda_h=\frac{4\sin^2(\pi/N_x)}{\Delta x^2}
++\frac{4\sin^2(\pi/N_y)}{\Delta y^2}.
+$$
+
+[DERIVAÇÃO] Como $f_{i,j}=5\pi^2g_{i,j}$, a amplitude numérica obedece $A_{n+1}=(1-\Delta t\lambda_h)A_n+5\pi^2\Delta t$, com $A_0=0$. Sua solução, usada como referência independente para testar o avanço discreto, é
+
+$$
+A_n=\frac{5\pi^2}{\lambda_h}\left[1-(1-\Delta t\lambda_h)^n\right],
+\qquad u^n_{i,j}=A_ng_{i,j}.
+$$
+
+[DECISÃO DE IMPLEMENTAÇÃO] A [[docs/monografia/capitulos/03-metodologia#3.3 Formulação discretizada|seção 3.3]] especifica as posições e índices usados no código. A [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] guarda os critérios definidos antes da implementação e os resultados dos testes.
 
 ## 2.5 Método de projeção
 
@@ -374,7 +431,33 @@ A expressão exige que $T$ seja invertível e que $\delta=1+\phi_1^{(2)}+\phi_n^
 
 ## 2.7 Estabilidade e condição CFL
 
-Registrar as condições pertinentes ao esquema temporal efetivamente escolhido.
+[FONTE] Para o Euler explícito aplicado à equação do calor bidimensional, Danaila et al. (2007, capítulo 12, seção 12.8.2, p. 272, equação (12.79)) relacionam o passo temporal aos espaçamentos por $\Delta t(1/\Delta x^2+1/\Delta y^2)=c_{\mathrm{fl}}/2$, com $c_{\mathrm{fl}}\leq1$. Essa condição é difusiva; a restrição de advecção do futuro solver de Navier–Stokes será tratada na etapa correspondente.
+
+[DERIVAÇÃO] Para examinar a estabilidade, comparar duas soluções discretas sob a mesma fonte. Sua diferença $v^n$ obedece à atualização sem o termo $f$. Um modo periódico $v^n_{i,j}=G^n e^{\mathrm{i}(i\theta_x+j\theta_y)}$ é autovetor de $\Delta_h$, com autovalor
+
+$$
+-4\left(\frac{\sin^2(\theta_x/2)}{\Delta x^2}
++\frac{\sin^2(\theta_y/2)}{\Delta y^2}\right).
+$$
+
+[DERIVAÇÃO] Substituir esse autovalor no passo explícito fornece o fator de amplificação
+
+$$
+G(\theta_x,\theta_y)=1-4\Delta t\left(
+\frac{\sin^2(\theta_x/2)}{\Delta x^2}
++\frac{\sin^2(\theta_y/2)}{\Delta y^2}\right).
+$$
+
+[DERIVAÇÃO] Para $\Delta t>0$, temos $G\leq1$. Como $0\leq\sin^2(\theta/2)\leq1$, exigir $G\geq-1$ para todos os modos fornece a condição
+
+$$
+\boxed{\Delta t\left(\frac{1}{\Delta x^2}+\frac{1}{\Delta y^2}\right)\leq\frac12},
+\qquad
+\Delta t=\frac{c_{\mathrm{fl}}}{2(1/\Delta x^2+1/\Delta y^2)},
+\quad 0<c_{\mathrm{fl}}\leq1.
+$$
+
+[INTERPRETAÇÃO] Em malhas com números pares de pontos nas duas direções, $c_{\mathrm{fl}}=1$ permite o modo extremo $\theta_x=\theta_y=\pi$ com $G=-1$: ele alterna de sinal a cada passo e não decai. O caso do Exercício 12.2, $N_x=20$, $N_y=50$, $\Delta x=0{,}05$ e $\Delta y=0{,}04$, dá $\Delta t=1/2050\approx0{,}000487804878$. Esses parâmetros, seu caráter limítrofe e a verificação aritmética estão na [[docs/monografia/etapas/04-equacao-do-calor#4.3 — Estabilidade e cálculo de Δt|nota da microetapa 4.3]].
 
 ## 2.8 Erro e convergência numérica
 
@@ -389,7 +472,17 @@ $$
 
 [DECISÃO DE IMPLEMENTAÇÃO] Na metodologia, $E_{\mathrm{RMS}}$ recebe o nome de norma $L_2$ discreta normalizada. Essa normalização evita que a medida cresça apenas porque a malha possui mais posições. As componentes vetoriais e os operadores avaliados em posições distintas são medidos separadamente.
 
+[FONTE] Para decidir quando parar a evolução do calor, Danaila et al. (2007, capítulo 12, seção 12.8.2, p. 272, equação (12.78)) usam a norma espacial integral da diferença entre dois estados sucessivos. Na malha periódica uniforme, sua aproximação é
+
+$$
+\varepsilon_n=\left[\Delta x\Delta y\sum_{i,j}(u^{n+1}_{i,j}-u^n_{i,j})^2\right]^{1/2}.
+$$
+
+[DERIVAÇÃO] $\varepsilon_n$ mede a mudança entre passos; o erro $E_{\mathrm{RMS}}$ compara $u^n$ com uma solução analítica no mesmo instante ou com o estado estacionário. Uma pequena mudança entre passos não determina, por si só, a precisão do resultado. No domínio da etapa 4, cuja área é 2, $\varepsilon_n=\sqrt{2}$ vezes o RMS da mudança entre passos. A metodologia 3.8 especifica qual norma é usada em cada comparação.
+
 [DERIVAÇÃO] Se o erro de uma aproximação varia predominantemente como $E_h\approx Ch^r$ para um campo suave, reduzir os espaçamentos nas duas direções à metade dá $E_h/E_{h/2}\approx2^r$. Assim, para erros positivos e finitos, a ordem observada pode ser estimada por $r_{\mathrm{obs}}=\log_2(E_h/E_{h/2})$. Essa estimativa depende das malhas, da norma e do caso escolhido; a ordem do erro de truncamento de um operador isolado não demonstra estabilidade nem convergência de um solver temporal completo.
+
+[DERIVAÇÃO] Para o calor avançado por Euler explícito e Laplaciano central, o erro global em tempo físico fixo, sob estabilidade e regularidade suficientes, tem contribuições $O(\Delta t)$ e $O(\Delta x^2+\Delta y^2)$. Quando $\Delta t$ segue a restrição difusiva com $c_{\mathrm{fl}}$ fixo e ambos os espaçamentos são divididos por dois, também $\Delta t$ é dividido por quatro. Nesse refinamento acoplado, ambas as contribuições podem produzir ordem observada próxima de dois. Essa medida não separa a ordem temporal da espacial; a [[docs/monografia/capitulos/03-metodologia#3.7 Refinamento de malha|metodologia 3.7]] define o experimento aplicado.
 
 ## 2.9 Desempenho computacional em Python e Fortran
 
