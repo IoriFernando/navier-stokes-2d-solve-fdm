@@ -53,8 +53,10 @@ Antes de implementar cada microetapa numérica, concluir sua **fundamentação t
 *   **ETAPA 2 — Thomas Periódico:** Sistemas tridiagonais com elementos nos cantos. Validação: Comparação com `numpy`, erro absoluto/relativo e resíduo.
 *   **ETAPA 3 — Malha e Operadores:** Primeiro, fundamentar diferenças finitas, malha escalonada, periodicidade e os operadores na microetapa 3.0; depois, definir domínio, malha cartesiana uniforme e escalonada, índices periódicos, derivadas 1ª/2ª, Laplaciano, gradiente, divergência e vorticidade. Testes independentes.
 
-    **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao-etapa-3|experiments/operadores/]]. A próxima etapa é a 4, problema analítico da equação do calor, iniciada pela fundamentação do esquema temporal e do critério de validação.
+    **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao-etapa-3|experiments/operadores/]].
 *   **ETAPA 4 — Problema Analítico:** Equação do calor. Registro de erros L2/máximo, tempo e passos.
+
+    **Estado atual:** a [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] registra as microetapas 4.1–4.6 concluídas nos casos testados, incluindo a [[experiments/calor/resultado-validacao-explicito|validação da solução transiente e estacionária]] e o [[experiments/calor/resultado-refinamento|refinamento de malha]] com erros, ordens e contagem de atualizações. A próxima etapa é a 5, ADI/Helmholtz.
 *   **ETAPA 5 — ADI / Helmholtz:** Fatoração ADI. Relacionar com sistemas periódicos e validar separadamente.
 *   **ETAPA 6 — Poisson:** FFT em uma direção + diferenças finitas na outra (ou 2 FFTs). Tratar modo constante e não unicidade.
 *   **ETAPA 7 — Método de Projeção:** Integrar módulos validados: (A) Termos convectivos, (B) $u^*, v^*$, (C) Poisson para $\phi$, (D) Projeção, (E) Atualização da pressão. Validação: $div(u,v) \approx 0$.
