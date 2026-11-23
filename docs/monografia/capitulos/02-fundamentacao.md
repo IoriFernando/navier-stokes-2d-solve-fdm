@@ -274,9 +274,9 @@ Considerando o comportamento assintótico do pseudocódigo, as inicializações 
 
 Como cada iteração realiza um número constante de operações aritméticas, o tempo de execução cresce linearmente com a dimensão do sistema: $O(n)$. Esse comportamento torna o método eficiente para sistemas tridiagonais em comparação com a eliminação de Gauss aplicada a matrizes densas, cujo custo é $O(n^3)$ (FORD, 2015).
 
-![Comparativo](/img/thomas-compatativo.png)
+![Crescimento assintótico ilustrativo do algoritmo de Thomas e da eliminação de Gauss densa](../../../figures/ComplexidadeThomas.png)
 
-Figura X – Comparação ilustrativa do crescimento assintótico $O(n)$ e $O(n^3)$.
+Figura X – Comparação ilustrativa do crescimento assintótico $O(n)$ e $O(n^3)$; as curvas não representam tempos medidos.
 
 Fonte: Autor (2026)
 

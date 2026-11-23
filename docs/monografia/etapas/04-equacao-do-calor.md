@@ -288,7 +288,7 @@ $$
 - **STATUS:** concluído e validado no caso do Exercício 12.2; etapa 4 permanece concluída.
 - **IMPLEMENTADO:** histórico de $\varepsilon_n$ no experimento existente e visualização separada em `scripts/plot_heat_validation.py`.
 - **VALIDADO:** duas figuras inspecionadas, histórico com 404 valores, parada abaixo de $10^{-6}$, erros finitos e 31 testes aprovados.
-- **EVIDÊNCIAS:** [[figures/figure_12_4_heat_contours.png|isocontornos]], [[figures/figure_12_4_heat_convergence.png|convergência]] e [[experiments/calor/resultado-figura-12-4|registro experimental]].
+- **EVIDÊNCIAS:** [[figures/heat_contours.png|isocontornos]], [[figures/heat_convergence.png|convergência]] e [[experiments/calor/resultado-figura-12-4|registro experimental]].
 - **METODOLOGIA:** seções 3.6, 3.8 e 3.9; resultados na seção 4.4.
 - **DECISÕES:** manter o núcleo `heat_explicit.py` como rotina de um passo, usar `figures/` para o PNG e informar $L_2$ integral e normalizado.
 - **PENDÊNCIAS:** nenhuma para esta atividade visual.
