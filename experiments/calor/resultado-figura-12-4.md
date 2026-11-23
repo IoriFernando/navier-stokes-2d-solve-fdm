@@ -17,3 +17,16 @@ py -3.12 -B -m scripts.plot_heat_validation
 [RESULTADO EXPERIMENTAL] A suíte passou com `Ran 31 tests` e `OK`. O experimento anterior preservou os mesmos valores numéricos da parada e dos erros. Os PNGs finais são [[figures/figure_12_4_heat_contours.png|isocontornos]] (2400×2400 pixels, página quadrada) e [[figures/figure_12_4_heat_convergence.png|convergência]] (2400×1500 pixels). Ambos foram salvos a 300 dpi, com metadado PNG de aproximadamente 299,9994 dpi em cada direção devido ao arredondamento do formato. Os arquivos foram abertos e conferidos visualmente. No gráfico espacial, o campo foi centralizado e a barra de cores foi colocada abaixo dele; a proporção física $L_x:L_y=1:2$ permanece preservada dentro da página quadrada.
 
 [INTERPRETAÇÃO] As duas figuras apresentam os mesmos tipos de informação da Fig. 12.4 em arquivos independentes: contornos próximos no gráfico espacial e queda aproximadamente linear de $\varepsilon_n$ no eixo semilogarítmico até a tolerância perto de 400 iterações no gráfico temporal. A parada observada foi na iteração 404. O degradê, os estilos, as cores, a legenda e a proporção física dos eixos diferem da apresentação do livro para facilitar a leitura. O pequeno desvio entre contornos é coerente com o erro de discretização espacial e com a parada antes do equilíbrio exato; o erro $L_2$ ponderado difere do $L_2$ normalizado anterior pelo fator $\sqrt{2}$, pois a área do domínio é 2.
+
+## Atualização visual em 2026-11-23
+
+[DECISÃO DE IMPLEMENTAÇÃO] Os nomes atuais são `figures/heat_contours.png` e `figures/heat_convergence.png`. O script mantém os níveis de contorno idênticos nas duas soluções, o domínio na proporção física 1:2 e a curva de $\varepsilon_n$ em escala semilogarítmica. Os arquivos com prefixo `figure_12_4_` citados acima pertencem ao registro histórico de 2026-11-19.
+
+[RESULTADO EXPERIMENTAL] Com Python 3.12.8, NumPy 2.4.4 e Matplotlib 3.10.8, foram executados na raiz do repositório:
+
+```powershell
+py -3.12 -B -m scripts.plot_heat_validation
+py -3.12 -B -m unittest discover -s tests -q
+```
+
+[RESULTADO EXPERIMENTAL] A geração terminou com $N_x=20$, $N_y=50$, $\Delta t=4{,}878048780488\times10^{-4}$, 404 iterações e $\varepsilon_{403}=9{,}903155100330\times10^{-7}$. Os erros estacionários foram $E_{L_2}=4{,}815996790829\times10^{-3}$, $L_2$ normalizado $=3{,}405423988968\times10^{-3}$ e $E_\infty=6{,}797408325241\times10^{-3}$. A suíte terminou com 31 testes e `OK`. Os PNGs atuais foram abertos e inspecionados; as dimensões são 1950×2400 e 2400×1500 pixels, respectivamente, com metadado de aproximadamente 300 dpi.

@@ -34,7 +34,11 @@ Apresentar casos físicos com parâmetros, condições iniciais e figuras identi
 
 [RESULTADO EXPERIMENTAL] No [[experiments/calor/resultado-refinamento|refinamento transiente do calor]], em tempo efetivo próximo de $0{,}05$, os erros $L_2$ normalizados foram $3{,}691192720144\times10^{-3}$, $9{,}197194068265\times10^{-4}$ e $2{,}297310025458\times10^{-4}$ nas malhas $20\times50$, $40\times100$ e $80\times200$. Os erros máximos correspondentes foram $7{,}367817988967\times10^{-3}$, $1{,}838531161638\times10^{-3}$ e $4{,}594053224043\times10^{-4}$.
 
-[RESULTADO EXPERIMENTAL] O [[figures/figure_12_4_heat_contours.png|gráfico espacial]] sobrepõe os contornos numéricos e analíticos do estado estacionário sobre um degradê da solução analítica. O [[figures/figure_12_4_heat_convergence.png|gráfico de convergência]] mostra os 404 valores registrados de $\varepsilon_n$ em escala semilogarítmica. O erro estacionário $E_{L_2}$ pela soma ponderada foi $4{,}815996790829\times10^{-3}$; a norma normalizada anterior foi $3{,}405423988968\times10^{-3}$. O erro máximo foi $6{,}797408325241\times10^{-3}$. Os dados, a comparação visual com a Fig. 12.4 e as condições de reprodução estão no [[experiments/calor/resultado-figura-12-4|registro do complemento visual]].
+[RESULTADO EXPERIMENTAL] O gráfico espacial abaixo sobrepõe os contornos numéricos e analíticos do estado estacionário sobre um degradê da solução analítica. O erro estacionário $E_{L_2}$ pela soma ponderada foi $4{,}815996790829\times10^{-3}$; a norma normalizada anterior foi $3{,}405423988968\times10^{-3}$. O erro máximo foi $6{,}797408325241\times10^{-3}$. Os dados, a comparação visual com a Fig. 12.4 e as condições de reprodução estão no [[experiments/calor/resultado-figura-12-4|registro do complemento visual]].
+
+![Isocontornos das soluções estacionárias analítica e numérica da equação do calor](../../../figures/heat_contours.png)
+
+Figura — Isocontornos no domínio periódico $[0,1)\times[0,2)$, com os mesmos níveis para as duas soluções. Fonte: elaboração própria com os dados da etapa 4.
 
 ## 4.5 Análise de convergência
 
@@ -48,7 +52,11 @@ Apresentar casos físicos com parâmetros, condições iniciais e figuras identi
 
 ## 4.6 Estabilidade numérica
 
-Discutir comportamentos observados dentro das condições efetivamente testadas.
+[RESULTADO EXPERIMENTAL] Com $c_{\mathrm{fl}}=1$ e $\Delta t=1/2050$, o histórico de $\varepsilon_n$ diminuiu até ficar abaixo de $10^{-6}$ no passo 404. A figura mostra os 404 valores registrados em escala semilogarítmica e a tolerância de parada. Esse comportamento foi observado no caso periódico testado; não constitui uma prova de estabilidade para outras configurações. Os valores e o critério estão no [[experiments/calor/resultado-figura-12-4|registro do complemento visual]].
+
+![Histórico de epsilon por iteração para o esquema explícito da equação do calor](../../../figures/heat_convergence.png)
+
+Figura — Evolução de $\varepsilon_n$ e tolerância $10^{-6}$ no caso da etapa 4. Fonte: elaboração própria com os dados do experimento.
 
 ## 4.7 Comparação Python × Fortran
 

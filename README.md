@@ -117,8 +117,8 @@ instale as dependências declaradas e execute:
 .\.venv\Scripts\python.exe -B -m scripts.plot_heat_validation
 ```
 
-Os PNGs ficam em [isocontornos](figures/figure_12_4_heat_contours.png) e
-[convergência](figures/figure_12_4_heat_convergence.png), com parâmetros e resultados
+Os PNGs ficam em [isocontornos](figures/heat_contours.png) e
+[convergência](figures/heat_convergence.png), com parâmetros e resultados
 no [registro das figuras](experiments/calor/resultado-figura-12-4.md).
 Neste ambiente, as figuras foram geradas com `py -3.12 -B -m scripts.plot_heat_validation`.
 

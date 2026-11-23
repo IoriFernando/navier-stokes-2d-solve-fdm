@@ -1,14 +1,12 @@
-"""Gera os gráficos de validação da equação do calor."""
+"""Validação numérica e figuras académicas da equação do calor periódica (Fig. 12.4)."""
 
 from pathlib import Path
 
 import matplotlib
+matplotlib.use("Agg")  # Permite salvar figuras sem abrir uma janela gráfica.
 
-matplotlib.use("Agg")
-
+from matplotlib.colors import BoundaryNorm
 import matplotlib.pyplot as plt
-from matplotlib.colors import Normalize
-from matplotlib.lines import Line2D
 import numpy as np
 
 from experiments.calor.valida_calor_explicit import run_simulation
@@ -16,208 +14,168 @@ from src.python.heat_explicit import stable_time_step
 
 
 FIGURES = Path(__file__).resolve().parents[1] / "figures"
-OUTPUT_SPATIAL = FIGURES / "figure_12_4_heat_contours.png"
-OUTPUT_CONVERGENCE = FIGURES / "figure_12_4_heat_convergence.png"
+OUTPUT_SPATIAL = FIGURES / "heat_contours.png"
+OUTPUT_CONVERGENCE = FIGURES / "heat_convergence.png"
+
+TOLERANCE = 1e-6
+LEVELS_DISCRETE = np.linspace(-1.0, 1.0, 11)  # Faixas de 0.2 de -1.0 a 1.0
+
+# Cores e estilos consistentes, também distinguíveis em escala de cinza.
+ANALYTIC_COLOR = "#263746"
+CONVERGENCE_COLOR = "#245b77"
+
+PLOT_STYLE = {
+    "font.family": "serif",
+    "font.serif": ["DejaVu Serif"],
+    "mathtext.fontset": "dejavuserif",
+    "axes.titlesize": 11,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 9,
+    "figure.facecolor": "white",
+    "savefig.facecolor": "white",
+    "svg.fonttype": "none",  # Mantém textos editáveis em programas vetoriais.
+}
 
 
 def validate_result(result):
-    """Confere a simulação e calcula os erros frente ao estado estacionário."""
+    """Valida a consistência dos dados e calcula L2, RMSE e L-infinito."""
     grid = result["grid"]
-    u, exact = result["u"], result["u_exact"]
-    history = result["epsilon_history"]
+    u = np.asarray(result["u"])
+    exact = np.asarray(result["u_exact"])
+    history = np.asarray(result["epsilon_history"])
+    nx, ny = grid["nx"], grid["ny"]
+    dx, dy = grid["dx"], grid["dy"]
+    iterations = int(result["iterations"])
+    epsilon = float(result["epsilon"])
+    dt = float(result["dt"])
 
-    if (grid["nx"], grid["ny"]) != (20, 50) or u.shape != (20, 50) or exact.shape != u.shape:
-        raise RuntimeError("A malha ou os campos não têm as dimensões esperadas.")
+    if (nx, ny) != (20, 50) or u.shape != (20, 50) or exact.shape != u.shape:
+        raise RuntimeError("As dimensões da malha ou dos campos estão incorretas.")
     if u.dtype != np.float64 or exact.dtype != np.float64:
-        raise RuntimeError("Os campos devem usar float64.")
-    if not np.isclose(result["dt"], stable_time_step(grid, 1.0), rtol=0, atol=1e-15):
-        raise RuntimeError("O passo temporal não corresponde ao CFL do exercício.")
-    if history.shape != (result["iterations"],) or not np.all(np.isfinite(history)):
-        raise RuntimeError("O histórico deve conter um valor finito por iteração.")
-    if np.any(history <= 0) or not np.all(np.isfinite(u)) or not np.all(np.isfinite(exact)):
-        raise RuntimeError("A simulação produziu valores inválidos.")
-    if history[-1] != result["epsilon"] or result["epsilon"] >= 1e-6:
+        raise RuntimeError("Os campos devem usar precisão float64.")
+    if not np.isclose(dx, 0.05, rtol=0, atol=1e-14) or not np.isclose(
+        dy, 0.04, rtol=0, atol=1e-14
+    ):
+        raise RuntimeError("Os espaçamentos não correspondem ao Exercício 12.2.")
+    if not np.isclose(dt, stable_time_step(grid, 1.0), rtol=0, atol=1e-14):
+        raise RuntimeError("O passo de tempo não corresponde à condição CFL.")
+    if not np.isclose(dt, 1.0 / 2050.0, rtol=0, atol=1e-14):
+        raise RuntimeError("O passo de tempo difere do valor esperado.")
+    if history.ndim != 1 or iterations < 1 or history.size != iterations:
+        raise RuntimeError("É necessário um valor de epsilon por iteração.")
+    if not np.all(np.isfinite(history)) or np.any(history <= 0):
+        raise RuntimeError("O histórico possui valores inválidos para escala logarítmica.")
+    if not np.all(np.isfinite(u)) or not np.all(np.isfinite(exact)):
+        raise RuntimeError("Os campos contêm NaN ou infinito.")
+    if not np.isclose(epsilon, history[-1], rtol=1e-12, atol=1e-15):
+        raise RuntimeError("O epsilon final difere do último valor do histórico.")
+    if epsilon >= TOLERANCE:
         raise RuntimeError("O critério de parada não foi satisfeito.")
 
+    x, y = grid["u"]
+    x, y = np.asarray(x), np.asarray(y)
+    if x.shape != (nx,) or y.shape != (ny,):
+        raise RuntimeError("As coordenadas x e y devem ser vetores unidimensionais.")
+    # Verifica a convenção x nas faces e y nos centros das células.
+    expected_x = np.arange(nx) * dx
+    expected_y = (np.arange(ny) + 0.5) * dy
+    if not (np.allclose(x, expected_x, rtol=0, atol=1e-13) and
+            np.allclose(y, expected_y, rtol=0, atol=1e-13)):
+        raise RuntimeError("As coordenadas da malha não seguem a convenção esperada.")
+
     error = u - exact
-    l2_integral = np.sqrt(grid["dx"] * grid["dy"] * np.sum(error**2))
-    l2_normalized = np.sqrt(np.mean(error**2))
-    maximum = np.max(np.abs(error))
-    return l2_integral, l2_normalized, maximum
+    l2_integral = np.sqrt(np.sum(error**2) * dx * dy)
+    rmse = np.sqrt(np.mean(error**2))
+    linf = np.max(np.abs(error))
+    return float(l2_integral), float(rmse), float(linf)
 
 
 def plot_spatial(result):
-    """
-    Gera a comparacao academica dos isocontornos
-    das solucoes analitica e numerica estacionarias.
+    """Gera o mapa de faixas preenchidas no domínio periódico completo."""
+    grid = result["grid"]
+    x, y = grid["u"]
+    x_plot = np.append(x, grid["lx"])
+    y_plot = np.concatenate(([y[-1] - grid["ly"]], y, [y[0] + grid["ly"]]))
+    exact = np.pad(result["u_exact"], ((0, 1), (1, 1)), mode="wrap").T
 
-    Preserva a proporcao geometrica do dominio.
-    """
+    cmap = plt.get_cmap("coolwarm")
+    norm = BoundaryNorm(LEVELS_DISCRETE, ncolors=cmap.N, clip=True)
 
-    x, y = result["grid"]["u"]
+    style = {
+        **PLOT_STYLE,
+        "axes.labelsize": 13,
+        "xtick.labelsize": 12,
+        "ytick.labelsize": 12,
+    }
 
-    # Extensao periodica para representar todo o dominio
-    x_plot = np.append(x, x[0] + 1.0)
-    y_plot = np.concatenate((
-        [y[-1] - 2.0],
-        y,
-        [y[0] + 2.0]
-    ))
+    with plt.rc_context(style):
+        fig, ax = plt.subplots(figsize=(6.2, 7.5))
+        try:
+            fill = ax.contourf(
+                x_plot,
+                y_plot,
+                exact,
+                levels=LEVELS_DISCRETE,
+                cmap=cmap,
+                norm=norm,
+            )
+            ax.set(
+                xlim=(0, grid["lx"]),
+                ylim=(0, grid["ly"]),
+                xlabel="$x$",
+                ylabel="$y$",
+            )
+            ax.set_aspect("equal", adjustable="box")
+            ax.tick_params(direction="out", length=6, width=0.9, top=False, right=False)
 
-    exact = np.pad(
-        result["u_exact"],
-        ((0, 1), (1, 1)),
-        mode="wrap"
-    ).T
+            cbar = fig.colorbar(
+                fill,
+                ax=ax,
+                orientation="vertical",
+                ticks=LEVELS_DISCRETE,
+                pad=0.04,
+                aspect=22,
+            )
+            cbar.set_label("Solução analítica $u(x,y)$", size=13)
+            cbar.ax.tick_params(labelsize=11, length=5, width=0.9)
 
-    numeric = np.pad(
-        result["u"],
-        ((0, 1), (1, 1)),
-        mode="wrap"
-    ).T
-
-    # Niveis identicos para as duas solucoes
-    levels = np.linspace(-0.8, 0.8, 9)
-    fill_levels = np.linspace(-1.0, 1.0, 25)
-
-    fig, ax = plt.subplots(
-        figsize=(8.0, 8.0)
-    )
-    ax.set_position([0.33, 0.24, 0.34, 0.68])
-
-    try:
-        # Fundo suave: valores do campo analitico
-        fill = ax.contourf(
-            x_plot,
-            y_plot,
-            exact,
-            levels=fill_levels,
-            cmap="RdBu_r",
-            norm=Normalize(vmin=-1, vmax=1),
-            alpha=0.28
-        )
-
-        # Isocontornos analiticos: linha continua
-        ax.contour(
-            x_plot,
-            y_plot,
-            exact,
-            levels=levels,
-            colors="#1f2937",
-            linestyles="-",
-            linewidths=1.4
-        )
-
-        # Isocontornos numericos: linha tracejada
-        ax.contour(
-            x_plot,
-            y_plot,
-            numeric,
-            levels=levels,
-            colors="#b91c1c",
-            linestyles="--",
-            linewidths=1.2
-        )
-
-        # Limites fisicos
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 2)
-
-        # Preserva a escala espacial real
-        ax.set_aspect("equal", adjustable="box")
-
-        # Identificacao dos eixos
-        ax.set_xlabel("$x$", fontsize=11)
-        ax.set_ylabel("$y$", fontsize=11)
-
-        ax.set_title(
-            "Comparacao das solucoes estacionarias",
-            fontsize=12,
-            pad=14
-        )
-
-        # Marcacoes uniformes
-        ax.set_xticks(np.linspace(0, 1, 5))
-        ax.set_yticks(np.linspace(0, 2, 5))
-        ax.tick_params(labelsize=9)
-
-        # Legenda com estilos correspondentes
-        ax.legend(
-            handles=[
-                Line2D(
-                    [0], [0],
-                    color="#1f2937",
-                    linestyle="-",
-                    linewidth=1.4,
-                    label="Solucao analitica"
-                ),
-                Line2D(
-                    [0], [0],
-                    color="#b91c1c",
-                    linestyle="--",
-                    linewidth=1.2,
-                    label="Solucao numerica"
-                )
-            ],
-            loc="upper center",
-            bbox_to_anchor=(0.5, -0.12),
-            ncol=2,
-            frameon=False,
-            fontsize=9
-        )
-
-        # Barra horizontal para manter o campo no centro da pagina quadrada
-        color_axis = fig.add_axes([0.26, 0.05, 0.48, 0.035])
-        colorbar = fig.colorbar(
-            fill,
-            cax=color_axis,
-            orientation="horizontal",
-            ticks=[-1, -0.5, 0, 0.5, 1]
-        )
-
-        colorbar.set_label(
-            "Valor de $u(x,y)$",
-            fontsize=10
-        )
-
-        colorbar.ax.tick_params(labelsize=9)
-
-        # Exportacao em alta resolucao
-        FIGURES.mkdir(parents=True, exist_ok=True)
-
-        fig.savefig(
-            OUTPUT_SPATIAL,
-            dpi=300,
-            facecolor="white"
-        )
-
-    finally:
-        plt.close(fig)
+            fig.tight_layout()
+            FIGURES.mkdir(parents=True, exist_ok=True)
+            fig.savefig(OUTPUT_SPATIAL, dpi=300)
+        finally:
+            plt.close(fig)
 
 
 def plot_convergence(result):
-    """Salva o histórico de epsilon em escala semilogarítmica."""
-    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
-    try:
-        iterations = np.arange(1, result["iterations"] + 1)
-        ax.semilogy(iterations, result["epsilon_history"], color="#c2410c",
-                    label="$\\varepsilon_n$")
-        ax.axhline(1e-6, color="#475569", linestyle=":", linewidth=1,
-                   label="Tolerância $10^{-6}$")
-        ax.set(xlabel="Iteração $n$", ylabel="$\\varepsilon_n$",
-               title="Convergência de Euler explícito", xlim=(1, 500))
-        ax.grid(True, which="major", alpha=0.25)
-        ax.legend()
-
-        FIGURES.mkdir(parents=True, exist_ok=True)
-        fig.savefig(OUTPUT_CONVERGENCE, dpi=300, bbox_inches="tight", facecolor="white")
-    finally:
-        plt.close(fig)
+    """Salva o histórico da mudança entre passos em escala semilogarítmica."""
+    with plt.rc_context(PLOT_STYLE):
+        fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+        try:
+            iterations = np.arange(1, result["iterations"] + 1)
+            ax.semilogy(
+                iterations, result["epsilon_history"],
+                color=CONVERGENCE_COLOR, label=r"$\varepsilon_n$",
+            )
+            ax.axhline(
+                TOLERANCE, color=ANALYTIC_COLOR, linestyle=":",
+                label=r"Tolerância $10^{-6}$",
+            )
+            ax.set(xlabel="Iteração $n$", ylabel=r"$\varepsilon_n$",
+                   title="Convergência de Euler explícito",
+                   xlim=(1, result["iterations"]))
+            ax.grid(True, which="major", alpha=0.25)
+            ax.legend()
+            FIGURES.mkdir(parents=True, exist_ok=True)
+            fig.savefig(OUTPUT_CONVERGENCE, dpi=300)
+        finally:
+            plt.close(fig)
 
 
 def main():
     result = run_simulation()
-    l2_integral, l2_normalized, maximum = validate_result(result)
+    l2_integral, rmse, linf = validate_result(result)
     plot_spatial(result)
     plot_convergence(result)
 
@@ -229,8 +187,8 @@ def main():
     print(f"Nx={grid['nx']} Ny={grid['ny']} dx={grid['dx']:.12e} dy={grid['dy']:.12e} CFL=1")
     print(f"dt={result['dt']:.12e} iteracoes={result['iterations']} "
           f"epsilon_final={result['epsilon']:.12e}")
-    print(f"L2_integral={l2_integral:.12e} L2_normalizado={l2_normalized:.12e} "
-          f"Linf={maximum:.12e}")
+    print(f"L2_integral={l2_integral:.12e} L2_normalizado={rmse:.12e} "
+          f"Linf={linf:.12e}")
     print(f"png_contornos={OUTPUT_SPATIAL}")
     print(f"png_convergencia={OUTPUT_CONVERGENCE}")
 
