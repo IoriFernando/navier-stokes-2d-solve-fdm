@@ -8,10 +8,10 @@
 
 ## Ligações para a monografia
 
-- Fundamentação 2.6: [[docs/monografia/capitulos/02-fundamentacao#Algoritmo de Thomas para sistemas tridiagonais periódicos|matriz cíclica, correção de posto um e limitações]].
-- Metodologia 3.4: [[docs/monografia/capitulos/03-metodologia#3.4 Implementação de referência em Python|interface e implementação Python]].
-- Metodologia 3.6: [[docs/monografia/capitulos/03-metodologia#3.6 Casos de validação|caso, métricas e critério]].
-- Resultados 4.1: [[docs/monografia/capitulos/04-resultados#4.1 Validação dos algoritmos básicos|valores observados]].
+- Fundamentação 2.6: [[docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas#Algoritmo de Thomas para sistemas tridiagonais periódicos|matriz cíclica, correção de posto um e limitações]].
+- Metodologia 3.4: [[docs/monografia/capitulos/cap3/3.4-implementacao-de-referencia-em-python|interface e implementação Python]].
+- Metodologia 3.6: [[docs/monografia/capitulos/cap3/3.6-casos-de-validacao|caso, métricas e critério]].
+- Resultados 4.1: [[docs/monografia/capitulos/cap4/4.1-validacao-dos-algoritmos-basicos|valores observados]].
 - Evidência: [[experiments/tomas/resultado-validacao-periodico|registro experimental da etapa 2]].
 
 ## Fundamentação e decisão

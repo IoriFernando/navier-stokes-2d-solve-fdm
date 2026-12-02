@@ -3,7 +3,7 @@
 **Data:** 2026-11-10  
 **Microetapa:** [[docs/monografia/etapas/01-algoritmo-de-thomas|1 — algoritmo de Thomas]]
 
-**Seções da monografia:** [[docs/monografia/capitulos/03-metodologia#3.4 Implementação de referência em Python|3.4]], [[docs/monografia/capitulos/03-metodologia#3.6 Casos de validação|3.6]] e [[docs/monografia/capitulos/04-resultados#4.1 Validação dos algoritmos básicos|4.1]]
+**Seções da monografia:** [[docs/monografia/capitulos/cap3/3.4-implementacao-de-referencia-em-python|3.4]], [[docs/monografia/capitulos/cap3/3.6-casos-de-validacao|3.6]] e [[docs/monografia/capitulos/cap4/4.1-validacao-dos-algoritmos-basicos|4.1]]
 
 **Revisão do código:** árvore de trabalho local, com alterações ainda não registradas em commit.  
 **Ambiente:** Windows, Python 3.10.11 e NumPy 2.2.6 no ambiente `.venv`.

@@ -3,7 +3,7 @@
 ## Três níveis de texto
 
 1. **Registro técnico:** mantenha uma nota por microetapa, com hipótese, formulação, implementação, teste, comando, saída e pendências. Use [[docs/modelos/registro-de-etapa|o modelo de etapa]].
-2. **Rascunho:** transforme registros aprovados em parágrafos sob o subtópico da nota de capítulo indicada em [[docs/monografia/mapa-da-monografia|o mapa]]. Assuntos extensos podem ter uma nota em `docs/monografia/secoes/`, ligada ao capítulo correspondente.
+2. **Rascunho.** Use o [[docs/monografia/mapa-da-monografia|mapa]] para abrir o índice do capítulo. Transforme os registros aprovados em parágrafos na nota da subseção numerada correspondente.
 3. **Texto definitivo:** revise coerência, citações, notação, numeração de figuras e formato exigido pela instituição. Só incorpore resultados com evidência reproduzível.
 
 ## Origem de cada afirmação

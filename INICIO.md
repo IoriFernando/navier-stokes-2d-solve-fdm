@@ -4,7 +4,7 @@ Esta é a página de entrada do repositório no Obsidian. O vault é a **pasta r
 
 ## Onde começar
 
-- [[docs/monografia/mapa-da-monografia|Mapa da monografia]]: cinco notas de capítulo, subtópicos e material existente.
+- [[docs/monografia/mapa-da-monografia|Mapa da monografia]] reúne os índices dos cinco capítulos, suas subseções e o material existente.
 - [[docs/monografia/fluxo-de-escrita|Fluxo de escrita]]: passagem do registro técnico ao texto final.
 - [[docs/monografia/etapas/01-algoritmo-de-thomas|Etapa 1 — algoritmo de Thomas]]: vínculo entre fundamentação, código e validação.
 - [[docs/monografia/etapas/02-thomas-periodico|Etapa 2 — Thomas periódico]]: implementação, validação e limites da decomposição cíclica.
@@ -26,6 +26,6 @@ Esta é a página de entrada do repositório no Obsidian. O vault é a **pasta r
 2. Para uma nova microetapa, copie [[docs/modelos/registro-de-etapa|o modelo de etapa]] e relacione código, teste, evidências e seções da monografia.
 3. Para cada referência utilizada, copie [[docs/modelos/ficha-de-fonte|a ficha de fonte]] e anote página, afirmação e seção apoiada.
 4. Para cada execução que produza dados, copie [[docs/modelos/registro-experimental|o registro experimental]] e mantenha saídas reproduzíveis em `experiments/` e figuras em `figures/`.
-5. Escreva sob o subtópico da nota de capítulo indicada no [[docs/monografia/mapa-da-monografia|mapa]] e atualize seu estado quando houver texto ou evidência correspondente.
+5. Use o [[docs/monografia/mapa-da-monografia|mapa]] para abrir o índice do capítulo e escreva na nota da subseção correspondente. Atualize o estado no mapa quando houver texto ou evidência.
 
 Os modelos são notas Markdown comuns. Para usar o comando **Inserir modelo**, mantenha o plugin nativo **Modelos** ativo e defina `docs/modelos` como pasta de modelos nas configurações do Obsidian.

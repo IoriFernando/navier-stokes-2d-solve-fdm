@@ -58,6 +58,8 @@ Antes de implementar cada microetapa numérica, concluir sua **fundamentação t
 
     **Estado atual:** a [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] registra as microetapas 4.1–4.6 concluídas nos casos testados, incluindo a [[experiments/calor/resultado-validacao-explicito|validação da solução transiente e estacionária]] e o [[experiments/calor/resultado-refinamento|refinamento de malha]] com erros, ordens e contagem de atualizações. A próxima etapa é a 5, ADI/Helmholtz.
 *   **ETAPA 5 — ADI / Helmholtz:** Fatoração ADI. Relacionar com sistemas periódicos e validar separadamente.
+
+    **Progresso teórico informado pelo autor:** concluída a seção 3.3 — Formulação discretizada, com a derivação por substituição incremental e aplicação da linearidade do Laplaciano. Na verificação de entendimento, o autor registrou 14/14 em Crank–Nicolson, 4/4 no passo 1 de Helmholtz e 5/5 no passo 2, totalizando 23/23 (100%).
 *   **ETAPA 6 — Poisson:** FFT em uma direção + diferenças finitas na outra (ou 2 FFTs). Tratar modo constante e não unicidade.
 *   **ETAPA 7 — Método de Projeção:** Integrar módulos validados: (A) Termos convectivos, (B) $u^*, v^*$, (C) Poisson para $\phi$, (D) Projeção, (E) Atualização da pressão. Validação: $div(u,v) \approx 0$.
 *   **ETAPA 8 — Solver Navier-Stokes:** Integração final. Testes unitários devem continuar passando.
@@ -115,9 +117,11 @@ A documentação segue 3 níveis: **(1) Registro Técnico** → **(2) Rascunho**
 Toda microetapa deve indicar explicitamente qual seção do Capítulo 3 recebe conteúdo:
 3.1 Problema e domínio; 3.2 Malha e contorno; 3.3 Formulação discretizada; 3.4 Implementação Python; 3.5 Implementação Fortran; 3.6 Casos de validação; 3.7 Refinamento de malha; 3.8 Métricas; 3.9 Ambiente.
 
+Adote nos capítulos, nas notas de etapa e nos registros experimentais a notação matemática definida na [[docs/monografia/capitulos/cap3/3.3-formulacao-discretizada|seção 3.3 da metodologia]].
+
 ### Roteiro da fundamentação teórica (Capítulo 2)
 
-Desenvolver [[docs/monografia/capitulos/02-fundamentacao|o Capítulo 2]] progressivamente. Antes do código de cada etapa, concluir apenas a parte teórica necessária a ela; complementar as seções quando surgirem novos métodos ou evidências. A nota da etapa guarda fontes, derivações e decisões; o Capítulo 2 reúne a explicação teórica, e o Capítulo 3 registra a formulação e as escolhas efetivamente implementadas.
+Desenvolver [[docs/monografia/capitulos/cap2/02-fundamentacao|o Capítulo 2]] progressivamente. Antes do código de cada etapa, concluir apenas a parte teórica necessária a ela; complementar as seções quando surgirem novos métodos ou evidências. A nota da etapa guarda fontes, derivações e decisões; o Capítulo 2 reúne a explicação teórica, e o Capítulo 3 registra a formulação e as escolhas efetivamente implementadas.
 
 | Seção | Conteúdo a fundamentar | Momento de desenvolvimento |
 | --- | --- | --- |
