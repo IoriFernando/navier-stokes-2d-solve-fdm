@@ -4,7 +4,7 @@
 
 ## Configuração e critérios
 
-[DECISÃO DE IMPLEMENTAÇÃO] Domínio $[0,1)\times[0,2)$, malha com $N_x=20$ e $N_y=50$ pontos periódicos independentes, $\Delta x=0{,}05$, $\Delta y=0{,}04$, $c_{\mathrm{fl}}=1$, $\Delta t=1/2050$, $u^0=0$ e $f=5\pi^2\sin(2\pi x)\cos(\pi y)$. O campo ocupa $(x_i^c,y_j^m)$.
+[DECISÃO DE IMPLEMENTAÇÃO] Domínio $[0,1)\times[0,2)$, malha com $N_x=20$ e $N_y=50$ pontos periódicos independentes, $\Delta x=0{,}05$, $\Delta y=0{,}04$, $c_{\mathrm{fl}}=1$, $\delta t=1/2050$, $u^0=0$ e $f=5\pi^2\sin(2\pi x)\cos(\pi y)$. O campo ocupa $(x_i^c,y_j^m)$.
 
 [DECISÃO DE IMPLEMENTAÇÃO] Parar quando $\varepsilon_n=[\Delta x\Delta y\sum(u^{n+1}-u^n)^2]^{1/2}<10^{-6}$, em no máximo 1000 passos. Comparar o passo 100 com $u(t_{100},x,y)=(1-e^{-5\pi^2t_{100}})\sin(2\pi x)\cos(\pi y)$ e a solução final com $u_{\mathrm{ex}}=\sin(2\pi x)\cos(\pi y)$. Para ambos, exigir $L_2\leq0{,}005$ e $L_\infty\leq0{,}01$, com $L_2$ discreto normalizado (RMS). Exigir ainda média final de módulo $\leq10^{-12}$ e a suíte Python aprovada. Os limites foram justificados na nota antes da execução.
 
