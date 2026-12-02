@@ -95,7 +95,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/monografia/secoes/algoritmo-de-thomas.md",
+                "file": "docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +114,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/monografia/secoes/algoritmo-de-thomas.md",
+                "file": "docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -157,7 +157,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/monografia/secoes/algoritmo-de-thomas.md",
+                "file": "docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,20 +186,21 @@
   },
   "active": "475b092c7209e5d6",
   "lastOpenFiles": [
-    "docs/monografia/capitulos/01-introducao.md",
+    "docs/monografia/capitulos/1-introdução/1.6-organizacao-do-trabalho.md",
+    "docs/monografia/capitulos/cap1/01-introducao.md",
     "docs/monografia/fluxo-de-escrita.md",
     "docs/referencias/zz-referencias.md",
-    "docs/monografia/capitulos/02-fundamentacao.md",
+    "docs/monografia/capitulos/cap2/02-fundamentacao.md",
     "docs/monografia/mapa-da-monografia.md",
-    "docs/monografia/capitulos/03-metodologia.md",
+    "docs/monografia/capitulos/cap3/03-metodologia.md",
     "docs/referencias/Numerical Recipes-The Art of Scientific Computing 3rd Edition (Press et al).pdf",
     "img/Numerical Recipes-The Art of Scientific Computing 3rd Edition (Press et al).pdf",
     "img/Numerical Recipes-The Art of Scientific Computing 3rd Edition (Press et al).pdf.crdownload",
     "docs/monografia/etapas/01-algoritmo-de-thomas.md",
-    "docs/monografia/capitulos/05-conclusao.md",
-    "docs/monografia/capitulos/04-resultados.md",
+    "docs/monografia/capitulos/cap5/05-conclusao.md",
+    "docs/monografia/capitulos/cap4/04-resultados.md",
     "experiments/tomas/resultado-validacao.md",
-    "docs/monografia/secoes/algoritmo-de-thomas.md",
+    "docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md",
     "docs/referencias/referencias.md",
     "tests/test_thomas.py",
     "img/thomas-compatativo.png",
@@ -209,11 +210,10 @@
     "docs/roteiro-de-desenvolvimento.md",
     "experiments/README.MD",
     "INICIO.md",
-    "docs/fundamentação/2.3/metodo-diferencas-finitas.md",
+    "docs/monografia/capitulos/cap2/2.3-metodo-das-diferencas-finitas.md",
     "template/images/AI4RESEARCH.png",
     "docs/monografia/referencias.md",
-    "docs/monografia/secoes/2.6-algoritmo-de-thomas.md",
-    "docs/monografia/secoes",
+    "docs/monografia/capitulos/cap2",
     "docs/monografia/capitulos",
     "rascunho.md",
     "template/uemalogo.png",
@@ -223,6 +223,6 @@
     "docs/modelos/registro-experimental.md",
     "docs/modelos/ficha-de-fonte.md",
     "docs/modelos/registro-de-etapa.md",
-    "docs/metodologia/3.4/implementa_pyhon.md"
+    "docs/monografia/capitulos/cap3/3.4-implementacao-de-referencia-em-python.md"
   ]
 }
