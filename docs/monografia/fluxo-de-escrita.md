@@ -6,6 +6,30 @@
 2. **Rascunho.** Use o [[docs/monografia/mapa-da-monografia|mapa]] para abrir o índice do capítulo. Transforme os registros aprovados em parágrafos na nota da subseção numerada correspondente.
 3. **Texto definitivo:** revise coerência, citações, notação, numeração de figuras e formato exigido pela instituição. Só incorpore resultados com evidência reproduzível.
 
+## Nomenclatura comum aos capítulos
+
+Use os símbolos abaixo de forma consistente na fundamentação, na metodologia e nos resultados. $I$ atua sobre campos; $I_N$ é sua representação matricial para $N=N_xN_y$ pontos independentes.
+
+| Símbolo | Significado |
+| --- | --- |
+| $N_x,N_y$ | Quantidade de pontos independentes. |
+| $L_x,L_y$ | Dimensões do domínio. |
+| $\Delta x,\Delta y$ | Espaçamentos espaciais. |
+| $\delta t$ | Passo temporal. |
+| $\delta u$ | Variável incremental. |
+| $\Delta$ | Laplaciano contínuo. |
+| $\Delta_h$ | Laplaciano discreto. |
+| $D_{xx,h}$ | Operador discreto horizontal. |
+| $D_{yy,h}$ | Operador discreto vertical. |
+| $I$ | Operador identidade. |
+| $I_N$ | Matriz identidade. |
+| $r_x,r_y$ | Coeficientes direcionais. |
+| $a_C$ | Coeficiente central. |
+| $\mathbf L_h$ | Matriz do Laplaciano discreto. |
+| $\mathbf A$ | Matriz global de Helmholtz. |
+| $\mathbf x$ | Vetor de incógnitas incrementais. |
+| $\mathbf b$ | Vetor de termos conhecidos. |
+
 ## Origem de cada afirmação
 
 Use as marcas do [[docs/roteiro-de-desenvolvimento|roteiro]] nos registros de trabalho:
