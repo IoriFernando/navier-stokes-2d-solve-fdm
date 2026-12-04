@@ -1,0 +1,133 @@
+\ProvidesPackage{estilo}[2026/12/03 Customizacoes do modelo abnTeX2]
+
+% --------------------------------------------------------
+% Capa
+% Os dados vêm de \instituicao, \autor, \titulo, \local e \data (main.tex)
+% --------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \imprimirinstituicao\\[4cm]
+	{\MakeTextUppercase{\large\imprimirautor}}
+   \vfill
+        \begin{center}
+        {\MakeTextUppercase{\bfseries\large\imprimirtitulo}}
+        \end{center}
+    \vfill
+	{\large\imprimirlocal}
+	\par
+	{\large\imprimirdata}
+  \end{capa}
+}
+
+% --------------------------------------------------------
+% Folha de rosto
+% --------------------------------------------------------
+\renewcommand{\folhaderostocontent}{
+\begin{center}
+
+{\MakeTextUppercase{\large\imprimirautor}}
+
+\vspace*{\fill}\vspace*{\fill}
+
+{\MakeTextUppercase{\bfseries\large\imprimirtitulo}}
+
+\vspace*{\fill}
+
+\abntex@ifnotempty{\imprimirpreambulo}{%
+  \hspace{.45\textwidth}
+  {\begin{minipage}{.5\textwidth}
+  	\SingleSpacing
+  	\imprimirpreambulo\par
+  	\vspace*{8pt}
+  	{\imprimirorientadorRotulo~\imprimirorientador\par}
+  	\abntex@ifnotempty{\imprimircoorientador}{%
+  	{\imprimircoorientadorRotulo~\imprimircoorientador}%
+	}%
+  \end{minipage}}%
+}%
+\vspace*{\fill}\vspace*{\fill}
+
+{\large\imprimirlocal}
+\par
+{\large\imprimirdata}
+\end{center}
+}
+
+% --------------------------------------------------------
+% Fontes de part, chapter, section, subsection e subsubsection
+% --------------------------------------------------------
+% --- Chapter ---
+\renewcommand{\ABNTEXchapterfont}{\fontseries{b}}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+% --- Part ---
+\renewcommand{\ABNTEXpartfont}{\ABNTEXchapterfont}
+\renewcommand{\ABNTEXpartfontsize}{\LARGE}
+% --- Section ---
+\renewcommand{\ABNTEXsectionfont}{\fontseries{b}}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+% --- SubSection ---
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+% --- SubSubSection ---
+% Itálico para diferenciá-la da subseção (NBR 6024: destaque gradativo)
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont\itshape}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% --------------------------------------------------------
+% Fontes das entradas do sumário
+% --------------------------------------------------------
+\renewcommand{\cftpartfont}{\ABNTEXpartfont\selectfont}
+\renewcommand{\cftpartpagefont}{\normalsize\selectfont}
+
+\renewcommand{\cftchapterfont}{\ABNTEXchapterfont\selectfont}
+\renewcommand{\cftchapterpagefont}{\normalsize\selectfont}
+
+\renewcommand{\cftsectionfont}{\ABNTEXsectionfont\selectfont}
+\renewcommand{\cftsectionpagefont}{\normalsize\selectfont}
+
+\renewcommand{\cftsubsectionfont}{\ABNTEXsubsectionfont\selectfont}
+\renewcommand{\cftsubsectionpagefont}{\normalsize\selectfont}
+
+\renewcommand{\cftsubsubsectionfont}{\ABNTEXsubsubsectionfont\selectfont}
+\renewcommand{\cftsubsubsectionpagefont}{\normalsize\selectfont}
+
+\renewcommand{\cftparagraphfont}{\normalfont\selectfont}
+\renewcommand{\cftparagraphpagefont}{\normalsize\selectfont}
+
+% --------------------------------------------------------
+% Nomes de APÊNDICES e ANEXOS
+% --------------------------------------------------------
+\renewcommand{\apendicesname}{AP\^ENDICES}
+\renewcommand{\anexosname}{ANEXOS}
+
+% Manipulação de strings
+\RequirePackage{xstring}
+
+% Inverte sobrenome e nome: "Nome do {}Autor" -> "Autor, Nome do"
+\newcommand{\invertname}[1]{%
+  \StrBehind{#1}{{}}, \StrBefore{#1}{{}}%
+}
+
+% --------------------------------------------------------
+% Estilo da legenda e do comando \fonte
+% --------------------------------------------------------
+\renewcommand{\fonte}[2][\fontename]{%
+  \M@gettitle{#2}%
+  \memlegendinfo{#2}%
+  \par
+  \begingroup
+     \@parboxrestore
+     \if@minipage
+       \@setminipage
+     \fi
+     \ABNTEXfontereduzida
+     \configureseparator
+     \captiondelim{\ABNTEXcaptionfontedelim}
+     \@makecaption{#1}{\ignorespaces #2}\par
+  \endgroup}
+
+\captionstyle[\raggedright]{\raggedright}

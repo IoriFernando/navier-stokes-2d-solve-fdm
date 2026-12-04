@@ -1,0 +1,31 @@
+\chapter{Fundamentação Teórica}
+\label{cap:fundamentacao}
+
+Apresente os conceitos e trabalhos que embasam a pesquisa.
+
+\section{Exemplo de figura}
+
+A \autoref{fig:exemplo} mostra como inserir uma figura com legenda e fonte. Coloque os arquivos de imagem na pasta \texttt{FIGURAS}, de preferência com nomes sem espaços e sem acentos.
+
+\begin{figure}[H]
+	\centering
+	\caption{Título da figura}
+	\includegraphics[width=0.6\textwidth]{FIGURAS/exemplo.pdf}
+	\fonte{\citeonline{livro-exemplo}.}
+	\label{fig:exemplo}
+\end{figure}
+
+\section{Exemplo de equação}
+
+A \autoref{eq:exemplo} é um exemplo de equação numerada:
+
+\begin{equation}
+	\label{eq:exemplo}
+	f(x) = \sum_{i=1}^{n} a_i x^i
+\end{equation}
+
+\section{Exemplo de citação direta longa}
+
+\begin{citacao}
+Citações diretas com mais de três linhas devem ser destacadas com recuo de 4 cm da margem esquerda, com letra menor que a do texto e sem aspas \cite[p. 10]{livro-exemplo}.
+\end{citacao}

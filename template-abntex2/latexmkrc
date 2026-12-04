@@ -1,0 +1,4 @@
+# Cria as subpastas de build/ usadas pelos \include{Pasta/Arquivo}.
+# Sem elas o LaTeX não consegue gravar os .aux e a compilação para.
+use File::Path qw(make_path);
+make_path('build/PreTextuais', 'build/Textuais', 'build/PosTextuais');
