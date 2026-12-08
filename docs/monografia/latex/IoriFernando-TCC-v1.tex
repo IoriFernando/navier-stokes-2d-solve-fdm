@@ -1,0 +1,108 @@
+% !LW recipe = latexmk
+% =================================================================
+% Modelo de Trabalho Acadêmico (TCC, Monografia, Dissertação)
+% Baseado na classe abnTeX2 -- normas ABNT
+% Compilar com pdfLaTeX + BibTeX (ex.: latexmk -pdf IoriFernando-TCC-v1.tex)
+% =================================================================
+
+\documentclass[
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	%twoside,			% para impressão em frente e verso. Oposto a oneside
+	oneside,
+	a4paper,			% tamanho do papel
+	chapter = TITLE,	% títulos de capítulos em maiúsculas
+	sumario = abnt-6027-2012,
+	english,			% idioma adicional para hifenização
+	brazil				% o último idioma é o principal do documento
+	]{abntex2}
+
+\usepackage{estilo}		% Customizações de capa, folha de rosto e fontes
+\input{PacotesBasicos}	% Pacotes básicos
+
+% -----------------------------------------------------------------
+% Adicione seus pacotes a partir desta linha
+% -----------------------------------------------------------------
+
+\usepackage{float}
+\usepackage{pdfpages}
+
+% -----------------------------------------------------------------
+% Informações para CAPA e FOLHA DE ROSTO
+% -----------------------------------------------------------------
+
+\titulo{Implementação e Análise de Desempenho de um Solver Numérico por Diferenças Finitas para as Equações de Navier–Stokes Bidimensionais em CFD}
+
+% Separe o sobrenome com {} para que \invertname funcione (ficha catalográfica)
+\autor{IORI FERNANDO CARVALHO {RODRIGUES}}
+
+\orientador[Orientador(a):]{Me. Henrique Mariano Costa do {Amaral}}
+%\coorientador[Coorientador(a):]{Prof. Dr. Nome do {}Coorientador}
+
+\instituicao{%
+	UNIVERSIDADE ESTADUAL DO MARANHÃO\\
+	CENTRO DE CIÊNCIAS TECNOLÓGICAS - CCT\\
+	ENGENHARIA DE COMPUTAÇÃO}
+
+\tipotrabalho{Trabalho de Conclusão de Curso}
+
+\preambulo{Trabalho de Conclusão de Curso apresentado ao Curso de Engenharia de Computação da Universidade Estadual do Maranhão como elemento obrigatório para obtenção do grau de Bacharel em Engenharia de Computação.}
+
+\local{São Luís - MA}
+\data{\the\year}
+
+% Compila o índice remissivo
+\makeindex
+
+% -----------------------------------------------------------------
+% Início do documento
+% -----------------------------------------------------------------
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing	% Retira espaço extra obsoleto entre as frases
+
+% -----------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% Comente os elementos que não deseja em seu trabalho
+% -----------------------------------------------------------------
+\pretextual
+
+\include{PreTextuais/Capa}					% Obrigatório
+\include{PreTextuais/FolhadeRosto}			% Obrigatório
+\include{PreTextuais/FichaCatalografica}	% Obrigatório (verso da folha de rosto)
+%\includepdf{FichaCatalografica}			% Alternativa: PDF fornecido pela biblioteca
+%\include{PreTextuais/Errata}				% Opcional
+\include{PreTextuais/FolhadeAprovacao}		% Obrigatório
+\include{PreTextuais/Dedicatoria}			% Opcional
+\include{PreTextuais/Agradecimentos}		% Opcional
+\include{PreTextuais/Epigrafe}				% Opcional
+\include{PreTextuais/Resumo}				% Obrigatório
+\include{PreTextuais/Abstract}				% Obrigatório
+\include{PreTextuais/Listas}				% Opcional
+\include{PreTextuais/Sumario}				% Obrigatório
+
+% -----------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% Evite acentos nos nomes dos arquivos (o BibTeX no Windows não os lê)
+% -----------------------------------------------------------------
+\textual
+
+\include{Textuais/01-Introducao}
+\include{Textuais/02-Fundamentacao}
+\include{Textuais/03-Metodologia}
+\include{Textuais/04-Resultados}
+\include{Textuais/05-Conclusao}
+
+% -----------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% -----------------------------------------------------------------
+\postextual
+
+\bibliography{referencias}					% Obrigatório
+%\include{PosTextuais/Glossario}			% Opcional
+\include{PosTextuais/Apendices}				% Opcional
+\include{PosTextuais/Anexos}				% Opcional
+%\include{PosTextuais/IndiceRemissivo}		% Opcional
+
+\end{document}
