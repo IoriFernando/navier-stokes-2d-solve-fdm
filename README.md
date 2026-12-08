@@ -50,13 +50,15 @@ etapa 4, equação do calor, estão concluídas nos casos de validação registr
 O refinamento do calor mostrou ordem global próxima de dois no caso analítico
 estudado. A [etapa 5, ADI/Helmholtz](docs/monografia/etapas/05-adi-helmholtz.md),
 foi validada nos casos testados, incluindo a comparação com Euler explícito.
-A próxima etapa é a equação de Poisson periódica.
+A [etapa 6, Poisson periódico](docs/monografia/etapas/06-poisson-periodico.md),
+foi validada em Python com o solver híbrido e a referência por FFT
+bidimensional. A próxima etapa é o método de projeção.
 
 ## Requisitos
 
 Para executar a validação em Python, instale as dependências de
-`requirements.txt`. Os resultados registrados foram obtidos com Python 3.10.11
-e NumPy 2.2.6. Para compilar o modelo da monografia em LaTeX, use uma
+`requirements.txt`. As versões de Python e NumPy estão nos registros de
+cada experimento. Para compilar o modelo da monografia em LaTeX, use uma
 distribuição TeX, como o TeX Live no Windows.
 
 Na raiz do repositório, em PowerShell, crie o ambiente virtual e instale as
@@ -109,6 +111,13 @@ Para gerar os [isocontornos](figures/heat_contours.png) e a curva de
 ```powershell
 .\.venv\Scripts\python.exe -B -m scripts.plot_heat_validation
 ```
+
+## Validação de Poisson
+
+Na raiz do repositório, execute a comparação e o refinamento espacial com
+`.\.venv\Scripts\python.exe -B -m experiments.poisson.validation`.
+Os critérios e resultados estão no
+[registro experimental da etapa 6](experiments/poisson/resultado-validacao-poisson.md).
 
 ## Organização da monografia no Obsidian
 

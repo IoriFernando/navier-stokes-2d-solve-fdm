@@ -14,6 +14,19 @@ from src.python.operators import (
 
 
 class TestScalarOperators(unittest.TestCase):
+    def test_laplaciano_com_quadrado_do_espacamento_fora_da_faixa(self):
+        grid = create_grid(4e155, 4e155, 4, 4)
+        field = np.broadcast_to([0.0, 1.0, 0.0, -1.0], (4, 4))
+        result = laplacian(field, grid)
+        np.testing.assert_allclose(result / 1e-310, -2 * field, rtol=0, atol=1e-12)
+
+    def test_rejeita_campos_complexos_e_nao_finitos(self):
+        grid = create_grid(2.0, 3.0, 4, 3)
+        for value, error in ((1 + 1j, "reais"), (np.nan, "finitos"), (np.inf, "finitos")):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, error):
+                    laplacian(np.full((4, 3), value), grid)
+
     def test_campo_constante(self):
         grid = create_grid(2.0, 3.0, 4, 3)
         field = np.full((4, 3), 7.0)
@@ -181,6 +194,26 @@ class TestStaggeredOperators(unittest.TestCase):
             divergence(gradient_x, gradient_y, grid), laplacian(p, grid),
             rtol=0, atol=1e-12,
         )
+
+    def test_divergencia_periodica_em_malhas_retangulares(self):
+        eps = np.finfo(np.float64).eps
+        for lx, ly, nx, ny in ((2.3, 1.7, 13, 9), (1.7, 3.2, 8, 15)):
+            with self.subTest(nx=nx, ny=ny):
+                grid = create_grid(lx, ly, nx, ny)
+                dx, dy = grid["dx"], grid["dy"]
+                x_u, y_u = grid["u"]
+                x_v, y_v = grid["v"]
+                u = 1.25 + np.sin(2 * np.pi * x_u[:, None] / lx) * np.cos(4 * np.pi * y_u / ly)
+                v = -0.75 + 0.5 * np.cos(4 * np.pi * x_v[:, None] / lx) * np.sin(2 * np.pi * y_v / ly)
+                i_next = (np.arange(nx) + 1) % nx
+                j_next = (np.arange(ny) + 1) % ny
+                expected = (u[i_next, :] - u) / dx + (v[:, j_next] - v) / dy
+                result = divergence(u, v, grid)
+
+                scale = np.max(np.abs(u)) / dx + np.max(np.abs(v)) / dy
+                np.testing.assert_allclose(result, expected, rtol=0, atol=8 * eps * scale)
+                # A soma telescópica é nula em aritmética exata.
+                self.assertLessEqual(abs(np.sum(result)), 32 * eps * result.size * scale)
 
     def test_formas_incompativeis(self):
         grid = create_grid(2.0, 3.0, 4, 3)

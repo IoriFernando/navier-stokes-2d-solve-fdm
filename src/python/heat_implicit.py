@@ -3,6 +3,7 @@
 import numpy as np
 
 from src.python.adi import PreparedAdi, prepare_adi, solve_adi
+from src.python.grid import _real_field
 from src.python.operators import laplacian
 
 
@@ -12,8 +13,8 @@ def heat_step(u, source, grid, dt, prepared, *, kappa=1.0):
     O campo e a fonte têm forma (Nx, Ny) e são preservados. Os sistemas
     devem ter sido preparados com a mesma malha, dt e kappa.
     """
-    u = np.asarray(u, dtype=np.float64)
-    source = np.asarray(source, dtype=np.float64)
+    u = _real_field(u)
+    source = _real_field(source)
     shape = (grid["nx"], grid["ny"])
     if u.shape != shape or source.shape != shape:
         raise ValueError("O campo e a fonte devem ter forma (Nx, Ny) da malha.")
@@ -73,8 +74,8 @@ def solve_heat(u, source, grid, dt, tol, max_iter, *, kappa=1.0, residual_tol=No
 
     prepared = prepare_adi(grid, dt, kappa=kappa)
     kappa = prepared.kappa
-    u = np.asarray(u, dtype=np.float64)
-    source = np.asarray(source, dtype=np.float64)
+    u = _real_field(u)
+    source = _real_field(source)
     cell_weight = np.sqrt(grid["dx"]) * np.sqrt(grid["dy"])
 
     epsilon_history = []

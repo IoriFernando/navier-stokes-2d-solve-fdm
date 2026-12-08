@@ -5,6 +5,7 @@ from math import frexp, ldexp
 
 import numpy as np
 
+from src.python.grid import _real_field
 from src.python.thomas import Thomas
 
 
@@ -79,7 +80,7 @@ def solve_adi(rhs, prepared):
     A preparação tem a ordem (x, y) retornada por prepare_adi. O lado
     direito é preservado e o incremento satisfaz A_x A_y delta_u = rhs.
     """
-    rhs = np.asarray(rhs, dtype=np.float64)
+    rhs = _real_field(rhs)
     if not isinstance(prepared, PreparedAdi):
         raise ValueError("O ADI requer os sistemas retornados por prepare_adi.")
     if rhs.shape != prepared.shape:

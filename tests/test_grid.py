@@ -57,10 +57,15 @@ class TestGrid(unittest.TestCase):
                     create_grid(1.0, 1.0, nx, ny)
 
     def test_comprimentos_invalidos(self):
-        for lx, ly in ((0.0, 1.0), (-1.0, 1.0), (1.0, np.inf), (np.nan, 1.0)):
+        for lx, ly in ((0.0, 1.0), (-1.0, 1.0), (1.0, np.inf), (np.nan, 1.0), (1 + 2j, 1)):
             with self.subTest(lx=lx, ly=ly):
                 with self.assertRaisesRegex(ValueError, "comprimentos"):
                     create_grid(lx, ly, 4, 3)
+
+    def test_espacamento_que_arredonda_para_zero(self):
+        length = float(np.finfo(np.float64).smallest_subnormal)
+        with self.assertRaisesRegex(ValueError, "espaçamentos"):
+            create_grid(length, 1.0, 4, 3)
 
     def test_indice_periodico_invalido(self):
         with self.assertRaisesRegex(ValueError, "período"):

@@ -5,12 +5,16 @@ O eixo 0 representa x e o eixo 1 representa y, como em grid.py.
 
 import numpy as np
 
+from src.python.grid import _real_field
+
 
 def _scalar_field(field, grid):
     """Exige um campo 2D da malha e usa precisão dupla nos cálculos."""
-    field = np.asarray(field, dtype=np.float64)
+    field = _real_field(field)
     if field.ndim != 2 or field.shape != (grid["nx"], grid["ny"]):
         raise ValueError("O campo escalar deve ter forma (Nx, Ny) da malha.")
+    if not np.isfinite(field).all():
+        raise ValueError("O campo escalar deve conter apenas valores finitos.")
     return field
 
 
@@ -38,13 +42,16 @@ def laplacian(field, grid):
     field = _scalar_field(field, grid)
     # Cada segunda diferença usa o ponto central e os dois vizinhos do eixo.
     # As duas direções juntas formam o estêncil periódico de cinco pontos.
-    second_x = (
-        np.roll(field, -1, axis=0) - 2 * field + np.roll(field, 1, axis=0)
-    ) / grid["dx"] ** 2
-    second_y = (
-        np.roll(field, -1, axis=1) - 2 * field + np.roll(field, 1, axis=1)
-    ) / grid["dy"] ** 2
-    return second_x + second_y
+    # Dividir duas vezes evita formar um quadrado fora da faixa de float64.
+    dx, dy = grid["dx"], grid["dy"]
+    with np.errstate(over="raise", invalid="raise", divide="raise"):
+        second_x = (
+            np.roll(field, -1, axis=0) - 2 * field + np.roll(field, 1, axis=0)
+        ) / dx / dx
+        second_y = (
+            np.roll(field, -1, axis=1) - 2 * field + np.roll(field, 1, axis=1)
+        ) / dy / dy
+        return second_x + second_y
 
 
 def pressure_gradient(p, grid):

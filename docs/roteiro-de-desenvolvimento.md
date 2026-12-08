@@ -63,6 +63,9 @@ Antes de implementar cada microetapa numérica, concluir sua **fundamentação t
 
     **Progresso em Python:** as microetapas 5.1 a 5.7 foram validadas nos casos registrados, incluindo a comparação do ADI e do Euler explícito com um alvo comum de resíduo estacionário. O [[docs/monografia/etapas/05-adi-helmholtz|checkpoint da etapa 5]] registra a conclusão. A próxima etapa é a 6 — Poisson periódico.
 *   **ETAPA 6 — Poisson:** FFT em uma direção + diferenças finitas na outra (ou 2 FFTs). Tratar modo constante e não unicidade.
+
+    **Progresso em Python:** as microetapas 6.1 a 6.12 foram concluídas nos casos registrados. O [[docs/monografia/etapas/06-poisson-periodico|checkpoint da etapa 6]] reúne a fundamentação e a [[experiments/poisson/resultado-validacao-poisson|validação comparativa]] dos solvers híbrido e FFT2, com o refinamento espacial. A próxima etapa é a 7 — método de projeção.
+
 *   **ETAPA 7 — Método de Projeção:** Integrar módulos validados: (A) Termos convectivos, (B) $u^*, v^*$, (C) Poisson para $\phi$, (D) Projeção, (E) Atualização da pressão. Validação: $div(u,v) \approx 0$.
 *   **ETAPA 8 — Solver Navier-Stokes:** Integração final. Testes unitários devem continuar passando.
 *   **ETAPA 9 — Casos Físicos:** Instabilidade de Kelvin-Helmholtz; Dipolo de vórtices.

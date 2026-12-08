@@ -22,6 +22,10 @@ class TestHeatExplicit(unittest.TestCase):
             0.5,
         )
 
+    def test_passo_temporal_com_um_espacamento_muito_grande(self):
+        grid = create_grid(4e155, 2.0, 4, 4)
+        np.testing.assert_allclose(stable_time_step(grid, 1.0), 0.125, rtol=0, atol=1e-15)
+
     def test_primeiro_passo_e_entradas_preservadas(self):
         dt = stable_time_step(self.grid, 1.0)
         initial = np.zeros_like(self.source)
@@ -74,6 +78,9 @@ class TestHeatExplicit(unittest.TestCase):
             with self.subTest(shape=(field.shape, source.shape)):
                 with self.assertRaisesRegex(ValueError, "forma"):
                     heat_step(field, source, self.grid, dt)
+
+        with self.assertRaisesRegex(ValueError, "reais"):
+            heat_step(valid, np.full_like(valid, 1j, dtype=np.complex128), self.grid, dt)
 
         for value in (np.nan, np.inf):
             invalid_field = valid.copy()

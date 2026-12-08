@@ -3,35 +3,73 @@ import numpy as np
 class Thomas():
     @staticmethod
     def thomas(a, b, c, d):
+        """Resolve um sistema tridiagonal real para um lado direito real ou complexo."""
+        a, b, c, d = Thomas._tridiagonal_arrays(a, b, c, d)
+        factors = Thomas._factor_tridiagonal(a, b.copy(), c)
+        return Thomas._solve_tridiagonal(factors, d)
+
+    @staticmethod
+    def prepare_thomas(a, b, c):
+        """Prepara as diagonais reais de comprimentos (n-1, n, n-1).
+
+        O resultado guarda a fatoração da matriz em arrays de somente leitura.
         """
-        Resolve um sistema linear tridiagonal pelo algoritmo de Thomas.
+        a, b, c = Thomas._tridiagonal_arrays(a, b, c)
+        factors = Thomas._factor_tridiagonal(a, b.copy(), c.copy())
+        for array in factors:
+            array.setflags(write=False)
+        return factors
 
-            Recebe: vetores das diagonais a,b e c e os valores independentes d
-            Retorna: vetor x com os valores de resolução do sistema linear
-        """
+    @staticmethod
+    def solve_thomas(prepared, d):
+        """Resolve a matriz preparada para um vetor real ou complexo de n elementos."""
+        d = Thomas._rhs_array(d)
+        if d.ndim != 1:
+            raise ValueError("O vetor independente deve ser unidimensional.")
+        if len(d) != len(prepared[1]):
+            raise ValueError("Dimensões incompatíveis para um sistema tridiagonal.")
+        if not np.isfinite(d).all():
+            raise ValueError("O vetor independente deve conter apenas valores finitos.")
+        return Thomas._solve_tridiagonal(prepared, d)
 
-        # garante que o valor recebido é array e define o tipo como ponto flutuante.
-        a = np.asarray(a, dtype=float)
-        b = np.asarray(b, dtype=float)
-        c = np.asarray(c, dtype=float)
-        d = np.asarray(d, dtype=float)
+    @staticmethod
+    def _is_complex(array):
+        return np.iscomplexobj(array) or (
+            array.dtype.kind == "O"
+            and any(isinstance(value, (complex, np.complexfloating)) for value in array.flat)
+        )
 
-        # Verificação de unidimencionalidade dos vetores
-        if any(vetor.ndim != 1 for vetor in (a, b, c, d)):
+    @staticmethod
+    def _rhs_array(rhs):
+        """Converte o lado direito para dupla precisão, preservando a parte imaginária."""
+        rhs = np.asarray(rhs)
+        dtype = np.complex128 if Thomas._is_complex(rhs) else np.float64
+        return rhs.astype(dtype, copy=False)
+
+    @staticmethod
+    def _real_diagonal(diagonal):
+        diagonal = np.asarray(diagonal)
+        if Thomas._is_complex(diagonal):
+            raise ValueError("As diagonais do sistema devem ser reais.")
+        return diagonal.astype(np.float64, copy=False)
+
+    @staticmethod
+    def _tridiagonal_arrays(a, b, c, *right_hand_sides):
+        a, b, c = (Thomas._real_diagonal(vector) for vector in (a, b, c))
+        rhs_arrays = tuple(Thomas._rhs_array(rhs) for rhs in right_hand_sides)
+        vectors = (a, b, c, *rhs_arrays)
+        if any(vector.ndim != 1 for vector in vectors):
             raise ValueError("As diagonais e o vetor independente devem ser unidimensionais.")
 
         n = len(b)
         if n == 0:
             raise ValueError("O sistema tridiagonal deve possuir pelo menos uma equação.")
 
-        # Verificação da lei de formação de matrizes tridimencionais
-        if len(a) != n - 1 or len(c) != n - 1 or len(d) != n:
+        if len(a) != n - 1 or len(c) != n - 1 or any(len(rhs) != n for rhs in rhs_arrays):
             raise ValueError("Dimensões incompatíveis para um sistema tridiagonal.")
-        if not all(np.isfinite(vector).all() for vector in (a, b, c, d)):
+        if not all(np.isfinite(vector).all() for vector in vectors):
             raise ValueError("As diagonais e o vetor independente devem ser finitos.")
-
-        factors = Thomas._factor_tridiagonal(a, b.copy(), c)
-        return Thomas._solve_tridiagonal(factors, d)
+        return vectors
 
     @staticmethod
     def _factor_tridiagonal(a, b_mod, c):
@@ -62,13 +100,16 @@ class Thomas():
         """Aplica as recorrências ao longo do primeiro eixo de d."""
         multipliers, pivots, c = factors
         x = d.copy()
+        # Cada parte de um RHS complexo é uma coluna real para os mesmos fatores.
+        # Isso evita calcular o recíproco complexo de um pivô real subnormal.
+        values = x.view(np.float64).reshape(len(x), -1) if np.iscomplexobj(x) else x
         with np.errstate(over="raise", invalid="raise", divide="raise"):
-            for i in range(1, len(x)):
-                x[i] -= multipliers[i - 1] * x[i - 1]
+            for i in range(1, len(values)):
+                values[i] -= multipliers[i - 1] * values[i - 1]
 
-            x[-1] /= pivots[-1]
-            for i in range(len(x) - 2, -1, -1):
-                x[i] = (x[i] - c[i] * x[i + 1]) / pivots[i]
+            values[-1] /= pivots[-1]
+            for i in range(len(values) - 2, -1, -1):
+                values[i] = (values[i] - c[i] * values[i + 1]) / pivots[i]
 
         return x
 
@@ -77,6 +118,7 @@ class Thomas():
         """Resolve um sistema tridiagonal periódico por correção de posto um.
 
         Os vetores a, b, c e d têm n elementos; a[0] e c[-1] são os cantos.
+        As diagonais são reais e o lado direito pode ser real ou complexo.
         A decomposição requer uma matriz tridiagonal auxiliar resolúvel.
         """
         a, b, c, d = Thomas._cyclic_arrays(a, b, c, d)
@@ -88,16 +130,18 @@ class Thomas():
         """Prepara uma matriz cíclica para resolver vários lados direitos.
 
         As três diagonais têm n elementos; a[0] e c[-1] são os cantos.
-        O resultado corresponde à matriz no momento da preparação.
+        Os arrays preparados são de somente leitura.
         """
         a, b, c = Thomas._cyclic_arrays(a, b, c)
-        return Thomas._prepare_cyclic_thomas(a, b, c)
+        factors, z, denominator = Thomas._prepare_cyclic_thomas(a, b, c)
+        for array in (*factors, z):
+            array.setflags(write=False)
+        return factors, z, denominator
 
     @staticmethod
     def _cyclic_arrays(a, b, c, *right_hand_sides):
-        vectors = tuple(
-            np.asarray(vector, dtype=float) for vector in (a, b, c, *right_hand_sides)
-        )
+        diagonals = tuple(Thomas._real_diagonal(vector) for vector in (a, b, c))
+        vectors = diagonals + tuple(Thomas._rhs_array(rhs) for rhs in right_hand_sides)
         if any(vector.ndim != 1 for vector in vectors):
             raise ValueError("As diagonais e o vetor independente devem ser unidimensionais.")
 
@@ -133,8 +177,8 @@ class Thomas():
 
     @staticmethod
     def solve_cyclic_thomas(prepared, d):
-        """Resolve a matriz preparada para um lado direito unidimensional."""
-        d = np.asarray(d, dtype=float)
+        """Resolve a matriz preparada para um vetor real ou complexo."""
+        d = Thomas._rhs_array(d)
         if d.ndim != 1:
             raise ValueError("O vetor independente deve ser unidimensional.")
         if len(d) != len(prepared[1]):
@@ -145,8 +189,8 @@ class Thomas():
 
     @staticmethod
     def solve_cyclic_thomas_batch(prepared, rhs):
-        """Resolve um lote de lados direitos (n, m), um por coluna."""
-        rhs = np.asarray(rhs, dtype=float)
+        """Resolve um lote real ou complexo (n, m), um lado direito por coluna."""
+        rhs = Thomas._rhs_array(rhs)
         if rhs.ndim != 2 or rhs.shape[0] != len(prepared[1]) or rhs.shape[1] == 0:
             raise ValueError("O lote deve ter forma (n, m), com m positivo.")
         if not np.isfinite(rhs).all():

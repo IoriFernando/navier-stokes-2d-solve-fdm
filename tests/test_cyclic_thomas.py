@@ -6,6 +6,26 @@ from src.python.thomas import Thomas
 
 
 class TestCyclicThomas(unittest.TestCase):
+    def test_lote_complexo_com_coeficientes_subnormais(self):
+        escala = 1e-310
+        vizinhos = np.full(3, -escala)
+        diagonal = np.full(3, 4 * escala)
+        preparado = Thomas.prepare_cyclic_thomas(vizinhos, diagonal, vizinhos)
+        matriz = np.full((3, 3), -1.0)
+        np.fill_diagonal(matriz, 4.0)
+        esperado = np.array([[1 + 2j, 2 - 1j], [-2 + 1j, 3j], [2 + 4j, 0.5 - 1j]])
+        rhs = escala * (matriz @ esperado)
+        resultado = Thomas.solve_cyclic_thomas_batch(preparado, rhs)
+        np.testing.assert_allclose(resultado, esperado, rtol=0, atol=1e-12)
+
+    def test_diagonal_complexa_rejeitada_antes_da_conversao(self):
+        vizinhos = np.ones(3)
+        diagonal = np.full(3, 4 + 1j)
+        with self.assertRaisesRegex(ValueError, "diagonais.*reais"):
+            Thomas.cyclic_thomas(vizinhos, diagonal, vizinhos, [1.0] * 3)
+        with self.assertRaisesRegex(ValueError, "diagonais.*reais"):
+            Thomas.prepare_cyclic_thomas(vizinhos, diagonal, vizinhos)
+
     def test_solucao_conhecida_numpy_e_residuo(self):
         a = np.array([-1.0, -1.0, -1.0, -1.0])
         b = np.array([4.0, 4.0, 4.0, 4.0])
@@ -42,6 +62,55 @@ class TestCyclicThomas(unittest.TestCase):
         x_ciclico = Thomas.cyclic_thomas(a, b, c, matriz @ x_real)
 
         np.testing.assert_allclose(x_ciclico, x_real, rtol=0, atol=1e-12)
+
+    def test_rhs_complexo_direto_preparado_e_em_lote(self):
+        a = np.array([-0.25, -1.0, -0.75])
+        b = np.array([4.0, 5.0, 6.0])
+        c = np.array([-0.5, -0.25, -1.0])
+        matriz = np.diag(b) + np.diag(a[1:], k=-1) + np.diag(c[:-1], k=1)
+        matriz[0, -1], matriz[-1, 0] = a[0], c[-1]
+        esperado = np.array([[1 + 2j, -2 + 1j], [2 - 1j, 0.5 + 2j], [3 + 0.5j, 4 - 3j]])
+        rhs = (matriz @ esperado).astype(np.complex64)
+        original = rhs.copy()
+        preparado = Thomas.prepare_cyclic_thomas(a, b, c)
+        fatores, correcao, _ = preparado
+        coeficientes = (*fatores, correcao)
+        self.assertTrue(all(not coeficiente.flags.writeable for coeficiente in coeficientes))
+        copias = [coeficiente.copy() for coeficiente in coeficientes]
+        direto = np.column_stack([
+            Thomas.cyclic_thomas(a, b, c, coluna.tolist()) for coluna in rhs.T
+        ])
+        individual = np.column_stack([
+            Thomas.solve_cyclic_thomas(preparado, coluna) for coluna in rhs.T
+        ])
+        lote = Thomas.solve_cyclic_thomas_batch(preparado, rhs)
+        referencia = np.linalg.solve(matriz, rhs)
+
+        for metodo, resultado in (("direto", direto), ("individual", individual), ("lote", lote)):
+            with self.subTest(metodo=metodo):
+                erro = np.linalg.norm(resultado - esperado, axis=0)
+                self.assertEqual(resultado.dtype, np.dtype(np.complex128))
+                self.assertLessEqual(np.max(erro), 1e-12)
+                self.assertLessEqual(np.max(erro / np.linalg.norm(esperado, axis=0)), 1e-12)
+                self.assertLessEqual(np.max(np.linalg.norm(resultado - referencia, axis=0)), 1e-12)
+                self.assertLessEqual(np.max(np.linalg.norm(matriz @ resultado - rhs, axis=0)), 1e-12)
+        np.testing.assert_array_equal(rhs, original)
+        for coeficiente, copia in zip(coeficientes, copias):
+            np.testing.assert_array_equal(coeficiente, copia)
+
+    def test_parte_imaginaria_nao_finita(self):
+        a = c = [-1.0] * 3
+        b = [4.0] * 3
+        preparado = Thomas.prepare_cyclic_thomas(a, b, c)
+        for invalido in (np.nan, np.inf):
+            rhs = np.array([1 + 2j, complex(2, invalido), 3 - 1j])
+            with self.subTest(invalido=invalido):
+                with self.assertRaisesRegex(ValueError, "finitos"):
+                    Thomas.cyclic_thomas(a, b, c, rhs)
+                with self.assertRaisesRegex(ValueError, "finitos"):
+                    Thomas.solve_cyclic_thomas(preparado, rhs)
+                with self.assertRaisesRegex(ValueError, "finitos"):
+                    Thomas.solve_cyclic_thomas_batch(preparado, rhs[:, None])
 
     def test_preparacao_reutilizada_com_dois_lados_direitos(self):
         a = np.array([-0.25, -1.0, -0.75])

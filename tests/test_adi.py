@@ -93,6 +93,9 @@ class TestAdiSolve(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     solve_adi(rhs, prepared)
 
+        with self.assertRaisesRegex(ValueError, "reais"):
+            solve_adi(np.full((4, 3), 1j), prepared)
+
         for value in (np.inf, np.nan):
             rhs = np.zeros((4, 3))
             rhs[0, 0] = value

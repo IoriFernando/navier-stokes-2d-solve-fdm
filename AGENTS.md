@@ -29,20 +29,14 @@ O desenvolvimento previsto possui duas fases:
 1. implementação de referência e validação em Python;
 2. migração modular para Fortran e comparação com a referência em Python.
 
-O repositório ainda está na fase inicial de documentação e definição da
-arquitetura. Não existem módulos numéricos nem testes implementados. Portanto:
+A implementação de referência em Python inclui Thomas, malha, operadores,
+equação do calor, ADI e Poisson periódico, com testes e registros experimentais.
+Use o código existente como referência para as interfaces e preserve a
+separação Python/Fortran e a sequência de desenvolvimento definida no roteiro.
 
-- não afirme que há um padrão de funções, classes ou tratamento de erros já
-  consolidado;
-- trate as convenções de código deste documento como diretrizes iniciais;
-- quando exemplos reais surgirem, use-os como referência principal;
-- preserve a separação Python/Fortran e a sequência de desenvolvimento já
-  definida.
-
-As tecnologias atualmente identificadas são Markdown para documentação, Python
-para a implementação de referência e Fortran para a implementação posterior. O
-uso de NumPy está planejado, mas `requirements.txt` ainda não declara
-dependências instaláveis.
+As tecnologias são Markdown para documentação, Python e NumPy para a
+implementação de referência e Fortran para a implementação posterior.
+`requirements.txt` declara NumPy e Matplotlib, usado na geração de figuras.
 
 ## Estrutura do repositório
 
@@ -101,8 +95,7 @@ nem fragmente uma operação simples em muitos arquivos auxiliares.
 
 ## Nomenclatura e organização interna
 
-Ainda não há código suficiente para inferir uma convenção autoral completa. Até
-que o próprio repositório estabeleça exemplos mais específicos:
+Use os módulos existentes como referência para nomenclatura e organização:
 
 - mantenha os nomes de arquivos de código previstos no roteiro;
 - use nomes descritivos e consistentes dentro de cada linguagem;
@@ -118,7 +111,7 @@ Não renomeie símbolos apenas por preferência pessoal.
 
 ## Entradas, saídas e erros
 
-Como ainda não há padrão implementado, adote uma abordagem mínima e explícita:
+Adote uma abordagem mínima e explícita:
 
 - módulos numéricos recebem seus dados por parâmetros e retornam resultados;
 - leitura de arquivos, impressão e geração de gráficos ficam em scripts ou

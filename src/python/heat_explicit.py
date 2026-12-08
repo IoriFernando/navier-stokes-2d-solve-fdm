@@ -6,6 +6,7 @@ e o limite de estabilidade estão nas seções 2.4 e 2.7 da fundamentação.
 
 import numpy as np
 
+from src.python.grid import _real_field
 from src.python.operators import laplacian
 
 
@@ -19,10 +20,16 @@ def stable_time_step(grid, cfl):
     if not np.isfinite(cfl) or not 0 < cfl <= 1:
         raise ValueError("O cfl deve ser finito e estar no intervalo (0, 1].")
 
-    # A soma dos inversos quadráticos expressa o limite difusivo obtido
-    # pelo fator de amplificação do Laplaciano central em duas dimensões.
-    inverse_spacing = 1 / grid["dx"] ** 2 + 1 / grid["dy"] ** 2
-    return cfl / (2 * inverse_spacing)
+    dx, dy = float(grid["dx"]), float(grid["dy"])
+    if not (np.isfinite(dx) and np.isfinite(dy) and dx > 0.0 and dy > 0.0):
+        raise ValueError("Os espaçamentos da malha devem ser positivos e finitos.")
+    small, large = min(dx, dy), max(dx, dy)
+    # Fatorar pelo menor espaçamento evita formar dx**2 ou dy**2 isoladamente.
+    ratio = small / large
+    dt = (cfl * small / (2 * (1 + ratio * ratio))) * small
+    if not np.isfinite(dt) or dt <= 0.0:
+        raise ValueError("O limite estável do passo temporal está fora da precisão dupla.")
+    return dt
 
 
 def heat_step(u, source, grid, dt):
@@ -31,8 +38,8 @@ def heat_step(u, source, grid, dt):
     Campo e fonte ocupam as mesmas posições periódicas; as entradas não
     são alteradas. O chamador fornece dt e o estado no instante n.
     """
-    u = np.asarray(u, dtype=np.float64)
-    source = np.asarray(source, dtype=np.float64)
+    u = _real_field(u)
+    source = _real_field(source)
     shape = (grid["nx"], grid["ny"])
     if u.shape != shape or source.shape != shape:
         raise ValueError("O campo e a fonte devem ter forma (Nx, Ny) da malha.")
