@@ -46,6 +46,7 @@ class TestHeatImplicit(unittest.TestCase):
             (self.initial, invalid_shape, "forma"),
             (invalid_value, self.source, "finitos"),
             (self.initial, invalid_value, "finitos"),
+            (self.initial, np.full(self.initial.shape, 1j), "reais"),
         ):
             with self.subTest(message=message):
                 with self.assertRaisesRegex(ValueError, message):
