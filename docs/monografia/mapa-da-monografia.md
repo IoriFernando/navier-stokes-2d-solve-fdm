@@ -14,7 +14,7 @@ O mapa reúne o sumário de trabalho da monografia. Cada pasta de capítulo, de 
 
 - Fundamentação: [[docs/monografia/capitulos/cap2/2.3-metodo-das-diferencas-finitas|diferenças finitas]], [[docs/monografia/capitulos/cap2/2.4-discretizacao-espacial-e-temporal|equação do calor e Euler explícito]], [[docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas|Thomas]], [[docs/monografia/capitulos/cap2/2.7-estabilidade-e-condicao-cfl|estabilidade]] e [[docs/monografia/capitulos/cap2/2.8-erro-e-convergencia-numerica|métricas de erro]].
 - Metodologia: [[docs/monografia/capitulos/cap3/3.4-implementacao-de-referencia-em-python|descrição da implementação Python]].
-- Desenvolvimento: [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]], [[docs/monografia/etapas/02-thomas-periodico|registro da etapa 2]], [[docs/monografia/etapas/03-malha-e-operadores|checkpoint da etapa 3]] e [[docs/monografia/etapas/04-equacao-do-calor|etapa 4 validada]].
+- Desenvolvimento: [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]], [[docs/monografia/etapas/02-thomas-periodico|registro da etapa 2]], [[docs/monografia/etapas/03-malha-e-operadores|checkpoint da etapa 3]], [[docs/monografia/etapas/04-equacao-do-calor|etapa 4 validada]] e [[docs/monografia/etapas/05-adi-helmholtz|plano e checkpoint da etapa 5]].
 - Referências: [[docs/referencias/zz-referencias|lista bibliográfica atual]] e PDFs em `docs/referencias/`.
 
 A figura `figures/ComplexidadeThomas.png` ilustra crescimento assintótico; não representa medição de desempenho.

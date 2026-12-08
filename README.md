@@ -48,8 +48,9 @@ Arquitetura inicial definida. As etapas 1 e 2, Thomas convencional e Thomas
 periódico em Python, a etapa 3, malha e operadores de diferenças finitas, e a
 etapa 4, equação do calor, estão concluídas nos casos de validação registrados.
 O refinamento do calor mostrou ordem global próxima de dois no caso analítico
-estudado. O próximo passo é a fundamentação da etapa 5, ADI/Helmholtz, conforme a
-[nota da etapa 4](docs/monografia/etapas/04-equacao-do-calor.md).
+estudado. A [etapa 5, ADI/Helmholtz](docs/monografia/etapas/05-adi-helmholtz.md),
+foi validada nos casos testados, incluindo a comparação com Euler explícito.
+A próxima etapa é a equação de Poisson periódica.
 
 ## Requisitos
 
@@ -90,37 +91,24 @@ O caso periódico, suas quatro métricas e os testes específicos estão no
 [registro experimental da etapa 2](experiments/tomas/resultado-validacao-periodico.md)
 e na [nota da etapa 2](docs/monografia/etapas/02-thomas-periodico.md).
 
-Para reproduzir a validação da equação do calor por Euler explícito, execute:
+## Experimentos do calor
+
+Na raiz do repositório, execute o módulo correspondente com o Python do
+ambiente virtual. Por exemplo, `.\.venv\Scripts\python.exe -B -m experiments.calor.valida_calor_explicit`.
+
+| Experimento | Módulo | Registro |
+| --- | --- | --- |
+| Validação de Euler explícito | `experiments.calor.valida_calor_explicit` | [Euler explícito](experiments/calor/resultado-calor-explicito.md) |
+| Validação do ADI e do laço implícito | `experiments.calor.valida_calor_implicit` | [ADI/Helmholtz](experiments/calor/resultado-calor-implicito.md) |
+| Refinamento de Euler e do ADI | `experiments.calor.refina_calor` | [Euler explícito](experiments/calor/resultado-calor-explicito.md) · [ADI/Helmholtz](experiments/calor/resultado-calor-implicito.md) |
+| Comparação até o equilíbrio e varreduras em lote | `experiments.calor.compara_calor` | [Desempenho](experiments/calor/resultado-desempenho-calor.md) |
+
+Para gerar os [isocontornos](figures/heat_contours.png) e a curva de
+[convergência](figures/heat_convergence.png), execute:
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
-.\.venv\Scripts\python.exe -B -m experiments.calor.valida_calor_explicit
-```
-
-Os critérios e resultados observados estão no
-[registro experimental da etapa 4.5](experiments/calor/resultado-validacao-explicito.md).
-
-Para reproduzir o refinamento da etapa 4.6, execute:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m experiments.calor.refina_calor_explicit
-```
-
-As malhas, ordens e contagens de atualizações estão no
-[registro do refinamento](experiments/calor/resultado-refinamento.md).
-
-Para gerar a figura de validação visual da equação do calor no ambiente virtual,
-instale as dependências declaradas e execute:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -B -m scripts.plot_heat_validation
 ```
-
-Os PNGs ficam em [isocontornos](figures/heat_contours.png) e
-[convergência](figures/heat_convergence.png), com parâmetros e resultados
-no [registro das figuras](experiments/calor/resultado-figura-12-4.md).
-Neste ambiente, as figuras foram geradas com `py -3.12 -B -m scripts.plot_heat_validation`.
 
 ## Organização da monografia no Obsidian
 

@@ -56,10 +56,12 @@ Antes de implementar cada microetapa numérica, concluir sua **fundamentação t
     **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao-etapa-3|experiments/operadores/]].
 *   **ETAPA 4 — Problema Analítico:** Equação do calor. Registro de erros L2/máximo, tempo e passos.
 
-    **Estado atual:** a [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] registra as microetapas 4.1–4.6 concluídas nos casos testados, incluindo a [[experiments/calor/resultado-validacao-explicito|validação da solução transiente e estacionária]] e o [[experiments/calor/resultado-refinamento|refinamento de malha]] com erros, ordens e contagem de atualizações. A próxima etapa é a 5, ADI/Helmholtz.
+    **Estado atual:** a [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] registra as microetapas 4.1–4.6 concluídas nos casos testados, incluindo a [[experiments/calor/resultado-calor-explicito#Solução de referência|validação da solução transiente e estacionária]] e o [[experiments/calor/resultado-calor-explicito#Refinamento|refinamento de malha]] com erros, ordens e contagem de atualizações. A próxima etapa é a 5, ADI/Helmholtz.
 *   **ETAPA 5 — ADI / Helmholtz:** Fatoração ADI. Relacionar com sistemas periódicos e validar separadamente.
 
     **Progresso teórico informado pelo autor:** concluída a seção 3.3 — Formulação discretizada, com a derivação por substituição incremental e aplicação da linearidade do Laplaciano. Na verificação de entendimento, o autor registrou 14/14 em Crank–Nicolson, 4/4 no passo 1 de Helmholtz e 5/5 no passo 2, totalizando 23/23 (100%).
+
+    **Progresso em Python:** as microetapas 5.1 a 5.7 foram validadas nos casos registrados, incluindo a comparação do ADI e do Euler explícito com um alvo comum de resíduo estacionário. O [[docs/monografia/etapas/05-adi-helmholtz|checkpoint da etapa 5]] registra a conclusão. A próxima etapa é a 6 — Poisson periódico.
 *   **ETAPA 6 — Poisson:** FFT em uma direção + diferenças finitas na outra (ou 2 FFTs). Tratar modo constante e não unicidade.
 *   **ETAPA 7 — Método de Projeção:** Integrar módulos validados: (A) Termos convectivos, (B) $u^*, v^*$, (C) Poisson para $\phi$, (D) Projeção, (E) Atualização da pressão. Validação: $div(u,v) \approx 0$.
 *   **ETAPA 8 — Solver Navier-Stokes:** Integração final. Testes unitários devem continuar passando.

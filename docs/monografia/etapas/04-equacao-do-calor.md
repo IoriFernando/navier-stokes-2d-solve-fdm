@@ -233,7 +233,7 @@ $$
 
 [DECISÃO DE IMPLEMENTAÇÃO] Aprovar a microetapa 4.5 somente se: (1) os 30 testes existentes continuarem passando; (2) a parada ocorrer até o passo 1000 com $\varepsilon_n<10^{-6}$; (3) os erros $L_2$ e $L_\infty$ no passo 100 e na parada forem finitos e não excederem $0{,}005$ e $0{,}01$, respectivamente; (4) a média espacial do campo na parada tiver módulo $\leq10^{-12}$, compatível com a condição inicial e a fonte de média nula; e (5) as métricas e os comandos ficarem registrados em `experiments/calor/`. A diferença para $u_h^*$ será informada separadamente para mostrar o quanto ainda falta até o equilíbrio discreto.
 
-[RESULTADO EXPERIMENTAL] Em 2026-11-19, a suíte Python teve 30 testes com `OK`. O [[experiments/calor/resultado-validacao-explicito|experimento reproduzível]] atingiu a parada no passo 404, com tempo simulado $0{,}1970731707317$ e $\varepsilon_n=9{,}903155100330\times10^{-7}$. No passo 100, os erros $L_2$ e $L_\infty$ frente à solução transiente foram $3{,}693499927745\times10^{-3}$ e $7{,}372423298675\times10^{-3}$. Na parada, os erros frente a $u_{\mathrm{ex}}$ foram $3{,}405423988968\times10^{-3}$ e $6{,}797408325241\times10^{-3}$. Todos os critérios de aceite foram atendidos.
+[RESULTADO EXPERIMENTAL] Em 2026-11-19, a suíte Python teve 30 testes com `OK`. O [[experiments/calor/resultado-calor-explicito#Solução de referência|experimento reproduzível]] atingiu a parada no passo 404, com tempo simulado $0{,}1970731707317$ e $\varepsilon_n=9{,}903155100330\times10^{-7}$. No passo 100, os erros $L_2$ e $L_\infty$ frente à solução transiente foram $3{,}693499927745\times10^{-3}$ e $7{,}372423298675\times10^{-3}$. Na parada, os erros frente a $u_{\mathrm{ex}}$ foram $3{,}405423988968\times10^{-3}$ e $6{,}797408325241\times10^{-3}$. Todos os critérios de aceite foram atendidos.
 
 [INTERPRETAÇÃO] A solução final ficou muito mais próxima do equilíbrio discreto, com $L_\infty=5{,}706609612544\times10^{-5}$, do que do estado estacionário contínuo, com $L_\infty=6{,}797408325241\times10^{-3}$. A parada por mudança entre passos e a precisão espacial são medidas distintas. O caso em uma única malha não estabelece ordem de convergência nem custo de refinamento.
 
@@ -242,7 +242,7 @@ $$
 - **STATUS:** concluída no caso analítico executado; etapa 4 ainda parcial.
 - **IMPLEMENTADO:** experimento de evolução e comparação analítica em `experiments/calor/valida_calor_explicit.py`.
 - **VALIDADO:** parada até 1000 passos, erros abaixo dos limites, média preservada e 30 testes aprovados.
-- **EVIDÊNCIAS:** [[experiments/calor/resultado-validacao-explicito|registro experimental]] com comandos, ambiente e métricas.
+- **EVIDÊNCIAS:** [[experiments/calor/resultado-calor-explicito#Solução de referência|registro experimental]] com comandos, ambiente e métricas.
 - **METODOLOGIA:** seções 3.6 e 3.8; resultados relacionados às seções 4.1 e 4.4.
 - **DECISÕES:** norma integral para $\varepsilon_n$, RMS normalizado para o erro $L_2$, comparação transiente no passo 100.
 - **PENDÊNCIAS:** refinar a malha, examinar erro e custo sob configurações reproduzíveis e consolidar a documentação da etapa 4.
@@ -258,16 +258,16 @@ $$
 
 [DECISÃO DE IMPLEMENTAÇÃO] Critérios de aceite fixados antes do script: (1) todas as simulações alcançam $t_n\geq t_*$, com $\delta t$ positivo e dentro do limite CFL; (2) $E_2$ e $E_\infty$ são positivos e finitos, diminuem estritamente em cada refinamento e dão $p\geq1{,}8$ nas duas transições; (3) a solução em cada malha coincide com a amplitude discreta $A_ng$ da seção 2.4 com erro máximo de até $10^{-10}$; (4) a suíte de testes anterior continua aprovada. O limite $p\geq1{,}8$ admite os termos de ordem superior presentes em malhas finitas e verifica a tendência esperada de segunda ordem neste caso suave.
 
-[RESULTADO EXPERIMENTAL] Em 2026-11-19, o [[experiments/calor/resultado-refinamento|experimento de refinamento]] terminou nas três malhas e a suíte de 30 testes passou com `OK`. Para $(N_x,N_y)=(20,50),(40,100),(80,200)$, os erros $E_2$ foram $3{,}691192720144\times10^{-3}$, $9{,}197194068265\times10^{-4}$ e $2{,}297310025458\times10^{-4}$. As ordens nas duas transições foram $2{,}004821376$ e $2{,}001248219$ em $E_2$, e $2{,}002683793$ e $2{,}000714153$ em $E_\infty$. O maior desvio da amplitude discreta foi $3{,}330669073875\times10^{-15}$.
+[RESULTADO EXPERIMENTAL] Em 2026-11-19, o [[experiments/calor/resultado-calor-explicito#Refinamento|experimento de refinamento]] terminou nas três malhas e a suíte de 30 testes passou com `OK`. Para $(N_x,N_y)=(20,50),(40,100),(80,200)$, os erros $E_2$ foram $3{,}691192720144\times10^{-3}$, $9{,}197194068265\times10^{-4}$ e $2{,}297310025458\times10^{-4}$. As ordens nas duas transições foram $2{,}004821376$ e $2{,}001248219$ em $E_2$, e $2{,}002683793$ e $2{,}000714153$ em $E_\infty$. O maior desvio da amplitude discreta foi $3{,}330669073875\times10^{-15}$.
 
 [INTERPRETAÇÃO] As ordens medidas superaram $1{,}8$ e são compatíveis com a previsão combinada $O(h^2)$ para este problema e este acoplamento de $\delta t$ à malha. O número de atualizações $N_xN_yn$ foi 103000, 1640000 e 26240000, respectivamente. Esse indicador conta trabalho lógico; não houve medição de tempo de parede nem comparação de linguagens.
 
 ## Checkpoint da microetapa 4.6 e da etapa 4
 
 - **STATUS:** concluída nos casos analíticos e malhas registrados.
-- **IMPLEMENTADO:** experimento reproduzível de refinamento em `experiments/calor/refina_calor_explicit.py` e documentação da etapa 4.
+- **IMPLEMENTADO:** experimento reproduzível de refinamento em `experiments/calor/refina_calor.py` e documentação da etapa 4.
 - **VALIDADO:** erros finitos e decrescentes, $p\geq1{,}8$ nas duas normas e transições, amplitude discreta dentro de $10^{-10}$ e 30 testes aprovados.
-- **EVIDÊNCIAS:** [[experiments/calor/resultado-refinamento|registro do refinamento]] e [[experiments/calor/resultado-validacao-explicito|registro da validação anterior]].
+- **EVIDÊNCIAS:** [[experiments/calor/resultado-calor-explicito#Refinamento|registro do refinamento]] e [[experiments/calor/resultado-calor-explicito#Solução de referência|registro da validação anterior]].
 - **METODOLOGIA:** seções 3.6–3.9, com resultados nas seções 4.4, 4.5 e 4.9.
 - **DECISÕES:** três malhas proporcionais, comparação transiente no tempo efetivamente alcançado, $c_{\mathrm{fl}}=1$ e custo contado em atualizações de célula.
 - **PENDÊNCIAS:** nenhuma para o aceite da etapa 4; tempo de parede, memória e comparação Python–Fortran pertencem às etapas posteriores de desempenho.
@@ -281,14 +281,14 @@ $$
 
 [DECISÃO DE IMPLEMENTAÇÃO] Critérios prévios para as figuras: malha $(20,50)$ em `float64`, $\Delta x=0{,}05$, $\Delta y=0{,}04$, $\delta t=1/2050$ dentro de $10^{-15}$, histórico finito e positivo com um valor por iteração, parada com $\varepsilon_n<10^{-6}$, campos e erros finitos, dois conjuntos de isocontornos nos mesmos níveis, histórico real na escala semilogarítmica e arquivos PNG salvos a pelo menos 300 dpi. As figuras não substituem os testes numéricos da etapa 4.
 
-[RESULTADO EXPERIMENTAL] O [[experiments/calor/resultado-figura-12-4|registro visual]] reúne os comandos, versões, valores, conferência dos PNGs e comparação com a figura do livro. As duas figuras foram produzidas a 300 dpi, com parada após 404 iterações e 31 testes aprovados. O cálculo numérico anterior manteve os mesmos resultados registrados na microetapa 4.5.
+[RESULTADO EXPERIMENTAL] O [[experiments/calor/resultado-calor-explicito#Figuras|registro visual]] reúne os comandos, versões, valores, conferência dos PNGs e comparação com a figura do livro. As duas figuras foram produzidas a 300 dpi, com parada após 404 iterações e 31 testes aprovados. O cálculo numérico anterior manteve os mesmos resultados registrados na microetapa 4.5.
 
 ## Checkpoint do complemento visual
 
 - **STATUS:** concluído e validado no caso do Exercício 12.2; etapa 4 permanece concluída.
 - **IMPLEMENTADO:** histórico de $\varepsilon_n$ no experimento existente e visualização separada em `scripts/plot_heat_validation.py`.
 - **VALIDADO:** duas figuras inspecionadas, histórico com 404 valores, parada abaixo de $10^{-6}$, erros finitos e 31 testes aprovados.
-- **EVIDÊNCIAS:** [[figures/heat_contours.png|isocontornos]], [[figures/heat_convergence.png|convergência]] e [[experiments/calor/resultado-figura-12-4|registro experimental]].
+- **EVIDÊNCIAS:** [[figures/heat_contours.png|isocontornos]], [[figures/heat_convergence.png|convergência]] e [[experiments/calor/resultado-calor-explicito#Figuras|registro experimental]].
 - **METODOLOGIA:** seções 3.6, 3.8 e 3.9; resultados na seção 4.4.
 - **DECISÕES:** manter o núcleo `heat_explicit.py` como rotina de um passo, usar `figures/` para o PNG e informar $L_2$ integral e normalizado.
 - **PENDÊNCIAS:** nenhuma para esta atividade visual.

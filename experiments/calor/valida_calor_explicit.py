@@ -2,24 +2,14 @@
 
 import numpy as np
 
-from src.python.grid import create_grid
+from experiments.calor.caso_periodico import autovalores, create_heat_case, error_norms
 from src.python.heat_explicit import heat_step, stable_time_step
-
-
-def error_norms(field, reference):
-    """Retorna o erro L2 discreto normalizado e o maior erro absoluto."""
-    error = field - reference
-    return np.sqrt(np.mean(error**2)), np.max(np.abs(error))
 
 
 def run_simulation():
     """Retorna a evolução do Exercício 12.2 e um epsilon por passo realizado."""
-    grid = create_grid(1.0, 2.0, 20, 50)
-    x, y = grid["u"]
-    mode = np.sin(2 * np.pi * x[:, None]) * np.cos(np.pi * y[None, :])
-    source = 5 * np.pi**2 * mode
+    grid, u, source, mode = create_heat_case(20, 50)
     dt = stable_time_step(grid, 1.0)
-    u = np.zeros_like(mode)
 
     transient = None
     epsilon_history = []
@@ -66,10 +56,8 @@ def main():
     transient_l2, transient_max = error_norms(transient, transient_exact)
     steady_l2, steady_max = error_norms(u, mode)
 
-    dx, dy = grid["dx"], grid["dy"]
     nx, ny = grid["nx"], grid["ny"]
-    eigenvalue = 4 * np.sin(np.pi / nx) ** 2 / dx**2
-    eigenvalue += 4 * np.sin(np.pi / ny) ** 2 / dy**2
+    eigenvalue = sum(autovalores(grid))
     discrete_steady = (5 * np.pi**2 / eigenvalue) * mode
     discrete_l2, discrete_max = error_norms(u, discrete_steady)
     mean = np.mean(u)
