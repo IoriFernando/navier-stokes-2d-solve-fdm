@@ -1,0 +1,75 @@
+{
+  "snapshots": [
+    {
+      "requested_time": 0.0,
+      "published": {
+        "effective_time": 0.0,
+        "x_dipole_discrete": 0.25,
+        "x_dipole_subcell": 0.25,
+        "omega_min": -1.682767686718885,
+        "omega_max": 1.682767686718884
+      },
+      "alternative": {
+        "effective_time": 0.0,
+        "x_dipole_discrete": 0.25,
+        "x_dipole_subcell": 0.24999999999999997,
+        "omega_min": -16.82767686718885,
+        "omega_max": 16.827676867188835
+      }
+    },
+    {
+      "requested_time": 0.070822,
+      "published": {
+        "effective_time": 0.051344999999999995,
+        "x_dipole_discrete": 0.25,
+        "x_dipole_subcell": 0.2512056015473256,
+        "omega_min": -1.6421059263111313,
+        "omega_max": 1.6421059263776203
+      },
+      "alternative": {
+        "effective_time": 0.07188299999999999,
+        "x_dipole_discrete": 0.265625,
+        "x_dipole_subcell": 0.2664497134201233,
+        "omega_min": -16.251680342988074,
+        "omega_max": 16.25168036139239
+      }
+    },
+    {
+      "requested_time": 0.92068,
+      "published": {
+        "effective_time": 0.9242099999999996,
+        "x_dipole_discrete": 0.265625,
+        "x_dipole_subcell": 0.2659919645292231,
+        "omega_min": -1.1307513935945699,
+        "omega_max": 1.130751390484897
+      },
+      "alternative": {
+        "effective_time": 0.9190755000000024,
+        "x_dipole_discrete": 0.390625,
+        "x_dipole_subcell": 0.3924021033228841,
+        "omega_min": -11.100513952524937,
+        "omega_max": 11.100512542357066
+      }
+    },
+    {
+      "requested_time": 2.0538,
+      "published": {
+        "effective_time": 2.0537999999999994,
+        "x_dipole_discrete": 0.28125,
+        "x_dipole_subcell": 0.27907980741161575,
+        "omega_min": -0.7448865011306782,
+        "omega_max": 0.7448864889952154
+      },
+      "alternative": {
+        "effective_time": 2.0538000000000114,
+        "x_dipole_discrete": 0.546875,
+        "x_dipole_subcell": 0.5521977446949868,
+        "omega_min": -7.060638824499293,
+        "omega_max": 7.06063575510788
+      }
+    }
+  ],
+  "displacement_figure": 0.28586673970846893,
+  "displacement_published": 0.02787420586429018,
+  "displacement_alternative": 0.28574803127486353
+}
