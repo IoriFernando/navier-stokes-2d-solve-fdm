@@ -3,4 +3,56 @@
 \section{Justificativa}
 \label{sec:justificativa}
 
-% Texto a transcrever do rascunho em Markdown.
+As equações de \mbox{Navier--Stokes} reúnem as leis de conservação que
+descrevem a evolução de um escoamento de fluido, líquido ou gasoso.
+Embora essas leis estejam estabelecidas desde o século XIX, a descrição
+completa de suas propriedades ainda é um tema desafiador da física e da
+matemática \cite[p.~251]{danaila2007}. Soluções analíticas só existem
+sob hipóteses simplificativas que, em problemas de engenharia, costumam
+afastar o modelo do fenômeno real, e por isso a simulação numérica se
+tornou uma ferramenta central na análise de escoamentos
+\cite[seção~1.2]{maliska2004}. Segundo \citeonline[seção~1.1]{maliska2004},
+o crescimento da capacidade computacional tem tornado a dinâmica dos
+fluidos computacional um assunto obrigatório também no ensino de
+graduação e na indústria.
+
+Do ponto de vista numérico, resolver essas equações exige decisões sobre
+a discretização espacial e temporal, o acoplamento entre velocidade e
+pressão e a solução dos sistemas lineares resultantes, e cada uma delas
+afeta a estabilidade e a convergência do método. Em diferenças finitas,
+um método consistente e estável é convergente, resultado que
+\citeonline[p.~19--20]{leveque2007} registra como o teorema fundamental
+dos métodos de diferenças finitas. Por isso, um código só merece
+confiança depois de comparado com outras soluções, analíticas ou
+numéricas, procedimento que \citeonline[seção~1.2]{maliska2004} denomina
+validação numérica.
+
+Embora o problema considerado seja simplificado, com escoamento
+incompressível, bidimensional e condições de contorno periódicas, essas
+hipóteses tornam as equações tratáveis com métodos numéricos
+relativamente simples e ainda permitem estudar fenômenos como a
+instabilidade de \mbox{Kelvin--Helmholtz} e a evolução de um dipolo de
+vórtices \cite[p.~251--252]{danaila2007}. O mesmo problema reúne
+algoritmos de interesse geral, como a malha escalonada, o método ADI para
+a equação de Helmholtz, o \textit{solver} de Poisson baseado em
+transformadas rápidas de Fourier e o algoritmo de Thomas
+\cite[p.~252]{danaila2007}, que podem ser implementados e validados
+separadamente antes da integração.
+
+A implementação em duas linguagens atende a necessidades diferentes.
+Python, com a biblioteca NumPy, permite escrever e testar cada etapa com
+rapidez e serve como referência para a validação. Fortran tem tradição
+consolidada no desenvolvimento de aplicações científicas e de alto
+desempenho, e a migração dos módulos já validados permite comparar as
+duas implementações sob as mesmas condições, medindo tempo de execução,
+uso de memória e custo computacional em vez de supor diferenças de
+desempenho.
+% [PENDENTE] Citar uma fonte sobre o uso de Fortran em computação
+% científica, por exemplo Metcalf, Reid e Cohen (2018), citada no
+% pré-projeto, após conferir o trecho no exemplar.
+
+Além disso, o trabalho contribui para a formação do engenheiro de
+computação ao integrar métodos numéricos, modelagem matemática,
+programação científica e análise experimental de algoritmos,
+competências necessárias ao desenvolvimento de \textit{software}
+científico e de sistemas voltados à simulação numérica.

@@ -3,4 +3,56 @@
 \section{Contextualização de CFD e Navier–Stokes}
 \label{sec:contextualizacao-de-cfd-e-navier-stokes}
 
-% Texto a transcrever do rascunho em Markdown.
+O escoamento de fluidos está presente em processos de produção de
+energia, em fenômenos ambientais, em equipamentos térmicos e nas
+engenharias aeronáutica e aeroespacial, entre outras áreas, e a
+simulação numérica desses escoamentos tem papel fundamental no
+entendimento e na quantificação dos fenômenos envolvidos
+\cite[seção~1.5]{maliska2004}. Para analisar um problema desse tipo, o
+engenheiro dispõe de métodos analíticos, de métodos numéricos e da
+experimentação em laboratório. Os dois primeiros resolvem as equações
+diferenciais do modelo matemático e diferem na complexidade das equações
+que conseguem tratar \cite[seção~1.2]{maliska2004}. A dinâmica dos
+fluidos computacional (CFD, do inglês \textit{Computational Fluid
+Dynamics}) reúne os métodos numéricos voltados a esses problemas e faz
+parte do campo mais amplo da computação científica, que transforma
+modelos contínuos em problemas algébricos resolvidos por computador.
+
+As equações de \mbox{Navier--Stokes} expressam a conservação da massa e
+da quantidade de movimento de um fluido. No caso incompressível e
+bidimensional, o escoamento é descrito pelo vetor velocidade
+$\mathbf{q} = (u, v)$ e pela pressão $p$, que devem satisfazer a
+condição de divergência nula da velocidade e as equações de quantidade
+de movimento \cite[p.~252]{danaila2007}. Escritas em forma
+adimensional, essas equações dependem do número de Reynolds,
+$Re = V_0 L / \nu$, que mede a importância relativa dos termos
+convectivos e viscosos do escoamento \cite[p.~253]{danaila2007}. Os
+termos convectivos tornam as equações não lineares, e a pressão não tem
+equação de evolução própria: ela aparece apenas como o campo que mantém
+a velocidade com divergência nula. Essas duas características,
+não linearidade e acoplamento entre velocidade e pressão, concentram boa
+parte da dificuldade de resolver as equações numericamente.
+
+Os métodos tradicionais para a solução numérica de equações diferenciais
+são os métodos de diferenças finitas, de volumes finitos e de elementos
+finitos. Historicamente, o método das diferenças finitas foi empregado na
+mecânica dos fluidos e se desenvolveu sobre sistemas de coordenadas
+ortogonais, como o cartesiano; nele, cada operador diferencial é
+substituído pelo seu correspondente numérico
+\cite[seção~1.3]{maliska2004}. Em domínios retangulares com malha
+cartesiana uniforme, essa substituição é direta, o que torna o método
+adequado para estudar com detalhe cada etapa da discretização.
+
+Este trabalho trata das equações de \mbox{Navier--Stokes}
+incompressíveis bidimensionais em um domínio retangular com condições de
+contorno periódicas nas duas direções. Essas hipóteses tornam o problema
+tratável com métodos numéricos relativamente simples
+\cite[p.~251]{danaila2007}. A solução segue um método de passo
+fracionado, da classe dos métodos de projeção, que se tornou popular em
+dinâmica dos fluidos computacional \cite[p.~253]{danaila2007}: uma
+velocidade provisória é calculada a partir das equações de quantidade de
+movimento e, em seguida, corrigida pela solução de uma equação de
+Poisson, de modo que o campo final tenha divergência nula. A formulação
+é implementada primeiro em Python, como referência validada, e depois
+migrada para Fortran, e as duas implementações são comparadas quanto ao
+desempenho computacional.
