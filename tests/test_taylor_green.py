@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 from experiments.projection.validation import _l2
-from experiments.solver.valida_taylor_green import (
+from experiments.solver.validacao.valida_taylor_green import (
     CAMPOS, PERIODO, TOLERANCIA_DIV, VELOCIDADES, energia_exata, erros_l2, executar, solucao_analitica,
 )
 from src.python.grid import create_grid

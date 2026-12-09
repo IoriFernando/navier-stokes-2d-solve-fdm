@@ -1,0 +1,30 @@
+ensaio,grandeza,resolucao,erro,referencia,ordem_observada
+Taylor–Green espacial (h),u,0.39269908169872414,0.0065853939284248675,solução analítica,
+Taylor–Green espacial (h),u,0.19634954084936207,0.0016511115269325558,solução analítica,1.995832170269975
+Taylor–Green espacial (h),u,0.09817477042468103,0.00041306394914852445,solução analítica,1.9990005154919246
+Taylor–Green espacial (h),u,0.04908738521234052,0.00010327209460744517,solução analítica,1.9999146791656826
+Taylor–Green espacial (h),p,0.39269908169872414,0.03488110539395939,solução analítica,
+Taylor–Green espacial (h),p,0.19634954084936207,0.00877584367357684,solução analítica,1.9908360283557593
+Taylor–Green espacial (h),p,0.09817477042468103,0.002196841791661166,solução analítica,1.9981068508669046
+Taylor–Green espacial (h),p,0.04908738521234052,0.0005488035949259686,solução analítica,2.0010691389982793
+Taylor–Green espacial (h),omega,0.39269908169872414,0.019904436242176148,solução analítica,
+Taylor–Green espacial (h),omega,0.19634954084936207,0.004962701833553355,solução analítica,2.003892327126542
+Taylor–Green espacial (h),omega,0.09817477042468103,0.0012398560107821967,solução analítica,2.0009531933421107
+Taylor–Green espacial (h),omega,0.04908738521234052,0.00030993625676097454,solução analítica,2.0001291463316293
+Taylor–Green temporal (dt),u,0.05,1.0692957425638424e-06,solução numérica com passo fino,
+Taylor–Green temporal (dt),u,0.025,2.673109892412543e-07,solução numérica com passo fino,2.0000698708811866
+Taylor–Green temporal (dt),u,0.0125,6.681546561849361e-08,solução numérica com passo fino,2.000265164770346
+Taylor–Green temporal (dt),u,0.00625,1.669162639831572e-08,solução numérica com passo fino,2.001057543740736
+Taylor–Green temporal (dt),u,0.003125,4.1606693196492615e-09,solução numérica com passo fino,2.0042369988415905
+Taylor–Green temporal (dt),p,0.05,0.010389642611748766,solução numérica com passo fino,
+Taylor–Green temporal (dt),p,0.025,0.005222591133798472,solução numérica com passo fino,0.9923083609942531
+Taylor–Green temporal (dt),p,0.0125,0.0026180707572091614,solução numérica com passo fino,0.9962616736619506
+Taylor–Green temporal (dt),p,0.00625,0.0013107082415976102,solução numérica com passo fino,0.9981575056020356
+Taylor–Green temporal (dt),p,0.003125,0.0006557694696515525,solução numérica com passo fino,0.9990859416236472
+Escalar espacial (h),chi,0.08333333333333333,0.00016500986810090554,solução analítica,
+Escalar espacial (h),chi,0.041666666666666664,4.1501234246714346e-05,solução analítica,1.9913261567193705
+Escalar espacial (h),chi,0.020833333333333332,1.0390725257168544e-05,solução analítica,1.9978578871237054
+Escalar temporal (dt),chi,0.004,1.1044012732678716e-07,"solução numérica com dt = 0,00025",
+Escalar temporal (dt),chi,0.002,2.7282637144309162e-08,"solução numérica com dt = 0,00025",2.017209448966562
+Escalar temporal (dt),chi,0.001,6.495567105535025e-09,"solução numérica com dt = 0,00025",2.0704557092412683
+Escalar temporal (dt),chi,0.0005,1.2990850019756226e-09,"solução numérica com dt = 0,00025",2.3219596553252018

@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiments.solver.valida_integracao import DT, RE, caso_acoplado
+from experiments.solver.validacao.valida_integracao import DT, RE, caso_acoplado
 from src.python.adi import prepare_adi
 from src.python.convection import convective_terms
 from src.python.navier_stokes import advance_step, prepare_navier_stokes, solve_navier_stokes
