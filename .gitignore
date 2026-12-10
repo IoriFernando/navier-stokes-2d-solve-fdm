@@ -12,6 +12,8 @@ venv/
 *.mod
 *.smod
 *.exe
+*.a
+*.lib
 
 build/
 dist/

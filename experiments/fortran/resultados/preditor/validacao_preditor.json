@@ -1,0 +1,225 @@
+{
+  "aprovados": 24,
+  "total": 24,
+  "bits_iguais": 22,
+  "linhas": [
+    {
+      "perfil": "debug",
+      "caso": "conveccao caso_adi 8x6 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "preditor caso_adi 8x6 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 2.6320001155438155e-16,
+      "limite": 1.684480073948042e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "preditor caso_adi 8x6 sem historico",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 1.3160000577719078e-16,
+      "limite": 1.4210854715202004e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "conveccao KH 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "preditor KH 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 3.090764178556721e-16,
+      "limite": 1.9780890742763013e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "conveccao dipolo 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "preditor dipolo 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 5.36455856843806e-16,
+      "limite": 3.433317483800358e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "conveccao irregular 17x23",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "preditor irregular 17x23",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 4.782606955644211e-16,
+      "limite": 3.060868451612295e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "AB2 sem historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "AB2 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido dt negativo",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "conveccao caso_adi 8x6 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "preditor caso_adi 8x6 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 2.6320001155438155e-16,
+      "limite": 1.684480073948042e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "preditor caso_adi 8x6 sem historico",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 1.3160000577719078e-16,
+      "limite": 1.4210854715202004e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "conveccao KH 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "preditor KH 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 3.090764178556721e-16,
+      "limite": 1.9780890742763013e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "conveccao dipolo 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "preditor dipolo 64x64",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 5.36455856843806e-16,
+      "limite": 3.433317483800358e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "conveccao irregular 17x23",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "preditor irregular 17x23",
+      "stat": 0,
+      "rel": 0.0,
+      "rel_h": 0.0,
+      "s_ulp": 4.782606955644211e-16,
+      "limite": 3.060868451612295e-14,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "AB2 sem historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "AB2 com historico",
+      "stat": 0,
+      "rel": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido dt negativo",
+      "stat": 2,
+      "aprovado": true
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "criterio": "||F-P||_inf <= 64 eps max|P|",
+  "limite": 1.4210854715202004e-14,
+  "iteracoes_equilibrio_python": 404,
+  "aprovados": 34,
+  "total": 34,
+  "bits_iguais": 32,
+  "linhas": [
+    {
+      "perfil": "debug",
+      "caso": "dt 20x50 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 20x50 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 20x50 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 4x4 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 4x4 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 4x4 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 64x64 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 64x64 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 64x64 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 17x23 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 17x23 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt 17x23 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "1 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "10 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "100 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "404 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "dt acima do limite",
+      "stat": 3,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 20x50 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 20x50 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 20x50 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 4x4 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 4x4 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 4x4 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 64x64 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 64x64 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 64x64 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 17x23 cfl=1.0",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 17x23 cfl=0.5",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt 17x23 cfl=0.123",
+      "stat": 0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "1 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "10 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "100 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "404 passos",
+      "stat": 0,
+      "abs_max": 0.0,
+      "l2": 0.0,
+      "rel": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "dt acima do limite",
+      "stat": 3,
+      "aprovado": true
+    }
+  ]
+}
