@@ -3,4 +3,418 @@
 \section{Discretização espacial e temporal}
 \label{sec:discretizacao-espacial-e-temporal}
 
-% Texto a transcrever do rascunho em Markdown.
+Esta seção aplica as aproximações da
+\autoref{sec:metodo-das-diferencas-finitas} ao problema deste trabalho.
+Apresentam-se a malha escalonada e os operadores espaciais nela
+definidos, os esquemas de avanço temporal e a formulação incremental que
+conduz à equação de Helmholtz, seguindo o algoritmo de
+\citeonline[cap.~12]{danaila2007}. As escolhas de índices e de
+estênceis adotadas no código estão na
+\autoref{sec:malha-e-condicoes-de-contorno} e na
+\autoref{sec:formulacao-discretizada}.
+
+\subsection{Malha escalonada}
+\label{subsec:malha-escalonada}
+
+\citeonline[p.~255--256]{danaila2007} discretizam o domínio retangular
+periódico por uma malha cartesiana uniforme e definem duas malhas: uma
+primária, formada pelos nós de coordenadas $x^c$ e $y^c$, e uma
+secundária, formada pelos centros das células, de coordenadas $x^m$ e
+$y^m$. As variáveis não ocupam os mesmos pontos: $u$ é calculada nas
+faces normais a $x$, $v$ nas faces normais a $y$ e $p$ nos centros das
+células. Segundo os autores, essa disposição escalonada produz um forte
+acoplamento entre pressão e velocidade e evita problemas de estabilidade
+e de convergência observados nas disposições colocalizadas, em que todas
+as variáveis ocupam os mesmos pontos \cite[p.~256]{danaila2007}.
+
+Para comprimentos $L_x$, $L_y$ e $N_x \times N_y$ células, os
+espaçamentos são $\Delta x = L_x/N_x$ e $\Delta y = L_y/N_y$, e os
+centros se deslocam meio espaçamento em relação aos nós:
+$x_i^m = x_i^c + \Delta x/2$ e $y_j^m = y_j^c + \Delta y/2$. Como cada
+componente da velocidade fica na face perpendicular à sua direção, a
+divergência no centro da célula é calculada por diferenças entre faces
+opostas. A periodicidade identifica os valores nas extremidades opostas
+do domínio, e, numericamente, os índices vizinhos retornam ao primeiro
+ou ao último valor distinto.
+
+Os operadores espaciais da malha escalonada usam a diferença central a
+meio passo da \autoref{eq:diferenca-meio-passo}:
+\begin{enumerate}[label=(\alph*)]
+	\item a diferença entre dois centros adjacentes, separados por
+	$\Delta x$ ou $\Delta y$, aproxima o gradiente da pressão na face
+	intermediária, $G_h p$;
+	\item a diferença entre as velocidades de faces opostas aproxima cada
+	parcela da divergência no centro da célula,
+	$\operatorname{div}_h(\mathbf{q})$;
+	\item as diferenças de $v$ em $x$ e de $u$ em $y$ aproximam a
+	vorticidade, \autoref{eq:vorticidade}, no vértice da célula.
+\end{enumerate}
+Para campos periódicos suficientemente suaves, cada parcela tem erro
+$O(\Delta x^2)$ ou $O(\Delta y^2)$ na direção correspondente. Quando os
+dois operadores usam os mesmos espaçamentos e vizinhos, a divergência do
+gradiente, tomada dos centros às faces e de volta aos centros, resulta na
+soma das segundas diferenças centrais:
+\begin{equation}
+	\operatorname{div}_h(G_h p) = \Delta_h p,
+	\label{eq:div-grad-discreto}
+\end{equation}
+isto é, no laplaciano discreto de cinco pontos da
+\autoref{eq:laplaciano-discreto-erro}. Esses operadores fornecem a
+difusão viscosa, o gradiente de pressão nas equações do movimento e a
+divergência na condição de incompressibilidade.
+
+\subsection{Termos convectivos conservativos}
+\label{subsec:termos-convectivos}
+
+\citeonline[p.~258]{danaila2007} discretizam a divergência dos fluxos
+convectivos, \autoref{eq:ns-h}, nas mesmas posições das velocidades,
+equações~(12.31) e (12.32) dos autores. Os produtos $u^2$, $uv$ e $v^2$
+exigem valores das velocidades fora das faces em que elas são
+armazenadas, obtidos por médias de duas velocidades adjacentes. Essa
+média aproxima a velocidade no ponto médio com erro quadrático no
+espaçamento da direção, e as diferenças entre fluxos em pontos
+simétricos em torno da face mantêm a aproximação de segunda ordem para
+campos suaves. Por ser escrita na forma conservativa, a contribuição de
+cada fluxo às duas células de controle adjacentes tem sinais opostos; em
+domínio periódico, essas contribuições se cancelam na soma global da
+respectiva componente.
+
+\subsection{Equação do calor com fonte e solução analítica}
+\label{subsec:equacao-do-calor}
+
+Antes de resolver as equações de \mbox{Navier--Stokes},
+\citeonline[p.~271--272]{danaila2007} validam os módulos numéricos na
+equação do calor bidimensional com fonte e contorno periódico, equações
+(12.72)--(12.75), e o Exercício~12.2 particulariza $L_x = 1$ e $L_y = 2$
+\cite[p.~272]{danaila2007}. Nesta subseção, $u$ é o campo escalar do
+calor, e não a velocidade horizontal. Em
+$\Omega = [0, 1) \times [0, 2)$, com extremos identificados
+periodicamente, o problema é
+\begin{equation}
+	\frac{\partial u}{\partial t} = \Delta u + f(x, y), \qquad
+	u(0, x, y) = 0, \qquad
+	f(x, y) = 5\pi^2 \sin(2\pi x) \cos(\pi y).
+	\label{eq:calor}
+\end{equation}
+
+Seja $g(x, y) = \sin(2\pi x)\cos(\pi y)$. Como
+$\partial^2 g/\partial x^2 = -4\pi^2 g$ e
+$\partial^2 g/\partial y^2 = -\pi^2 g$, tem-se $\Delta g = -5\pi^2 g$ e,
+portanto, $f = -\Delta g$. A solução estacionária é
+\begin{equation}
+	u_{\mathrm{ex}}(x, y) = \sin(2\pi x) \cos(\pi y), \qquad
+	-\Delta u_{\mathrm{ex}} = f.
+	\label{eq:calor-estacionaria}
+\end{equation}
+Para obter a evolução a partir de $u(0, x, y) = 0$, escreve-se
+$u(t, x, y) = A(t)\,g(x, y)$. A substituição na
+\autoref{eq:calor} leva a $A'(t) = 5\pi^2[1 - A(t)]$, com $A(0) = 0$,
+cuja solução é $A(t) = 1 - e^{-5\pi^2 t}$. Logo,
+\begin{equation}
+	u(t, x, y) = \left(1 - e^{-5\pi^2 t}\right) \sin(2\pi x) \cos(\pi y),
+	\qquad
+	\lim_{t \to \infty} u(t, x, y) = u_{\mathrm{ex}}(x, y).
+	\label{eq:calor-transiente}
+\end{equation}
+
+No domínio periódico, a equação estacionária admite a adição de uma
+constante a $u_{\mathrm{ex}}$. Integrando a equação do calor em
+$\Omega$, a integral do laplaciano se anula; como $f$ e a condição
+inicial têm média nula, a média de $u$ permanece nula, e essa condição
+fixa a constante da solução estacionária alcançada.
+
+\subsection{Avanço por Euler explícito}
+\label{subsec:euler-explicito}
+
+O esquema mais simples para a \autoref{eq:calor} é o de Euler explícito
+com o laplaciano de diferenças centrais e vizinhos periódicos, equações
+(12.76) e (12.77) de \citeonline[p.~272]{danaila2007}. Com passo de tempo
+$\delta t$ constante e $t_n = n\,\delta t$, a expansão de Taylor
+$u(t_n + \delta t) = u(t_n) + \delta t\,\partial_t u(t_n) + O(\delta t^2)$,
+com $\partial_t u = \Delta u + f$ e o laplaciano discreto da
+\autoref{eq:laplaciano-discreto-erro}, fornece
+\begin{equation}
+	u^{n+1}_{i,j} = u^{n}_{i,j}
+	+ \delta t \left[ (\Delta_h u^n)_{i,j} + f_{i,j} \right],
+	\qquad u^0_{i,j} = 0,
+	\label{eq:euler-explicito}
+\end{equation}
+em que todo o lado direito é avaliado em $t_n$. A diferença temporal tem
+erro $O(\delta t)$, e o laplaciano central, $O(\Delta x^2 + \Delta y^2)$;
+o erro de truncamento do esquema é
+$O(\delta t + \Delta x^2 + \Delta y^2)$. A estabilidade e o erro
+observado exigem verificações próprias
+(\autoref{sec:estabilidade-e-condicao-cfl}).
+
+O esquema discreto também admite solução exata. Na malha periódica com
+$N_x$ e $N_y$ posições distintas, amostrando
+$g_{i,j} = \sin(2\pi x_i^c)\cos(\pi y_j^m)$, as diferenças centrais
+preservam esse modo: $(\Delta_h g)_{i,j} = -\lambda_h g_{i,j}$, com
+\begin{equation}
+	\lambda_h = \frac{4\sin^2(\pi/N_x)}{\Delta x^2}
+	+ \frac{4\sin^2(\pi/N_y)}{\Delta y^2}.
+	\label{eq:autovalor-discreto}
+\end{equation}
+Como $f_{i,j} = 5\pi^2 g_{i,j}$, a amplitude numérica obedece
+$A_{n+1} = (1 - \delta t\,\lambda_h)A_n + 5\pi^2\,\delta t$, com
+$A_0 = 0$, e
+\begin{equation}
+	A_n = \frac{5\pi^2}{\lambda_h}
+	\left[ 1 - (1 - \delta t\,\lambda_h)^n \right],
+	\qquad u^n_{i,j} = A_n\, g_{i,j}.
+	\label{eq:euler-amplitude}
+\end{equation}
+Essa expressão serve de referência independente para testar o avanço
+discreto, sem misturar o erro de discretização espacial ao teste do
+código.
+
+\subsection{Adams--Bashforth de segunda ordem}
+\label{subsec:adams-bashforth}
+
+No algoritmo de \citeonline[p.~254]{danaila2007}, equação~(12.9), a
+parcela convectiva $H$ é tratada explicitamente pelo esquema de
+\mbox{Adams--Bashforth} de segunda ordem, com passo constante. A reta
+que passa pelos valores $H^{n-1}$ e $H^n$ dos dois últimos instantes
+fornece $H^n + \tau(H^n - H^{n-1})/\delta t$ em $t_n + \tau$. Sua
+integral no passo seguinte, dividida por $\delta t$, é
+\begin{equation}
+	\frac{3}{2}H^n - \frac{1}{2}H^{n-1}.
+	\label{eq:adams-bashforth}
+\end{equation}
+A integral da reta é exata se $H$ for linear no tempo; para $H$ suave, o
+erro local do incremento é $O(\delta t^3)$.
+
+\subsection{Formulação incremental}
+\label{subsec:formulacao-incremental}
+
+Para $\partial_t u = H + \Delta u$ com passo constante, o esquema
+combina \mbox{Adams--Bashforth} na parcela explícita e
+\mbox{Crank--Nicolson}, a média dos laplacianos em $t_n$ e $t_{n+1}$, na
+parcela difusiva. \citeonline[p.~273]{danaila2007} escrevem essa
+combinação, equação~(12.80), como
+\begin{equation}
+	\frac{u^{n+1} - u^n}{\delta t}
+	= \frac{3}{2}H^n - \frac{1}{2}H^{n-1}
+	+ \frac{1}{2}\Delta\left(u^{n+1} + u^n\right).
+	\label{eq:ab-cn}
+\end{equation}
+Com o incremento $\delta u = u^{n+1} - u^n$, a linearidade do laplaciano
+permite escrever a média como $\Delta u^n + \frac{1}{2}\Delta(\delta u)$.
+Multiplicando por $\delta t$ e reunindo no lado esquerdo os termos que
+dependem de $\delta u$,
+\begin{equation}
+	\delta u - \frac{\delta t}{2}\Delta(\delta u)
+	= \delta t \left( \frac{3}{2}H^n - \frac{1}{2}H^{n-1}
+	+ \Delta u^n \right).
+	\label{eq:incremental}
+\end{equation}
+A reorganização separa a incógnita $\delta u$ das parcelas conhecidas em
+$t_n$ e define um problema linear implícito para o incremento.
+
+O operador identidade $I$ preserva cada função de seu domínio, de modo
+que $I(\delta u) = \delta u$. Pelas propriedades de soma e de
+multiplicação por escalar de operadores lineares, o lado esquerdo da
+\autoref{eq:incremental} assume a forma
+\begin{equation}
+	\left( I - \frac{\delta t}{2}\Delta \right) \delta u.
+	\label{eq:operador-helmholtz}
+\end{equation}
+A transformação é algebricamente exata. Após a discretização espacial e
+a organização vetorial das incógnitas, $I$ é representado pela matriz
+identidade $I_N$, de ordem igual ao número $N$ de pontos independentes
+da malha.
+
+\subsection{Equação de Helmholtz}
+\label{subsec:equacao-de-helmholtz}
+
+Para a equação do calor com fonte independente do tempo,
+$H^n = H^{n-1} = f(x, y)$, e a \autoref{eq:incremental} se reduz a
+\begin{equation}
+	\left( I - \frac{\delta t}{2}\Delta \right) \delta u
+	= \delta t \left( f + \Delta u^n \right),
+	\qquad \delta u = u^{n+1} - u^n,
+	\label{eq:helmholtz-calor}
+\end{equation}
+que é a equação de Helmholtz de \citeonline[p.~273]{danaila2007},
+equação~(12.81). O operador do lado esquerdo atua sobre o incremento
+desconhecido; o lado direito é formado pelo termo fonte e pelo
+laplaciano de $u^n$, conhecidos em $t_n$. Determinado o incremento, a
+solução é atualizada por $u^{n+1} = u^n + \delta u$. A formulação trata
+implicitamente a parcela difusiva, e as transformações algébricas
+preservam a discretização temporal de \mbox{Crank--Nicolson}.
+
+Denotando por $\mathcal{H} = I - (\delta t/2)\Delta$ o operador de
+Helmholtz e por $b = \delta t(f + \Delta u^n)$ o termo conhecido, a
+equação assume a forma $\mathcal{H}\,\delta u = b$. Se um passo atinge o
+regime estacionário, $\delta u = 0$ e, como $\delta t > 0$, segue
+$-\Delta u^n = f$, a equação de Poisson associada ao problema contínuo;
+após a discretização espacial, a relação correspondente é
+$-\Delta_h u^n = f$ nos pontos da malha.
+
+\subsubsection{Discretização espacial}
+
+Substituindo $\Delta$ pelo laplaciano discreto de cinco pontos, cuja
+dedução e cujo erro $O(\Delta x^2 + \Delta y^2)$ foram apresentados na
+\autoref{sec:metodo-das-diferencas-finitas}, obtém-se, em cada ponto
+independente da malha,
+\begin{equation}
+	\left[ \left( I - \frac{\delta t}{2}\Delta_h \right) \delta u
+	\right]_{i,j}
+	= \delta t \left[ f_{i,j} + (\Delta_h u^n)_{i,j} \right].
+	\label{eq:helmholtz-discreta}
+\end{equation}
+Definindo
+\begin{equation}
+	r_x = \frac{\delta t}{2\Delta x^2}, \qquad
+	r_y = \frac{\delta t}{2\Delta y^2}, \qquad
+	a_C = 1 + 2r_x + 2r_y, \qquad
+	b_{i,j} = \delta t \left[ f_{i,j} + (\Delta_h u^n)_{i,j} \right],
+	\label{eq:coeficientes-helmholtz}
+\end{equation}
+a expansão do operador resulta em
+\begin{equation}
+	a_C\,\delta u_{i,j}
+	- r_x \left( \delta u_{i-1,j} + \delta u_{i+1,j} \right)
+	- r_y \left( \delta u_{i,j-1} + \delta u_{i,j+1} \right)
+	= b_{i,j}.
+	\label{eq:estencil-helmholtz}
+\end{equation}
+O estêncil contém o ponto central e seus quatro vizinhos, com
+coeficientes
+\begin{equation}
+	\begin{bmatrix}
+		0    & -r_y & 0    \\
+		-r_x & a_C  & -r_x \\
+		0    & -r_y & 0
+	\end{bmatrix}.
+	\label{eq:estencil-matriz}
+\end{equation}
+O coeficiente central reúne a identidade e as contribuições das segundas
+diferenças nas duas direções. Em contorno periódico, os índices dos
+vizinhos retornam à extremidade oposta da malha, conforme os vetores de
+índices periódicos de \citeonline[p.~257]{danaila2007}, equações~(12.28)
+e (12.29). Os incrementos desconhecidos ficam, assim, acoplados em um
+sistema linear.
+
+\subsubsection{Representação matricial e propriedades}
+
+A malha periódica contém $N = N_x N_y$ pontos independentes. Com índices
+de base zero, uma enumeração possível é $k = i + N_x j$, para
+$0 \leq i < N_x$ e $0 \leq j < N_y$. Organizando incrementos e termos
+conhecidos nessa ordem, a \autoref{eq:estencil-helmholtz} define o
+sistema
+\begin{equation}
+	\mathbf{A}\mathbf{x} = \mathbf{b}, \qquad
+	\mathbf{A} = I_N - \frac{\delta t}{2}\mathbf{L}_h,
+	\label{eq:sistema-helmholtz}
+\end{equation}
+em que $\mathbf{x}$ representa $\delta u$, $\mathbf{b}$ reúne os
+$b_{i,j}$ e $\mathbf{L}_h$ é a matriz do laplaciano periódico. A
+enumeração estabelece apenas a correspondência entre os índices da malha
+e os dos vetores; ela não altera o operador discreto.
+
+Para $N_x, N_y \geq 3$, cada ponto tem quatro vizinhos distintos, e
+$\mathbf{A}$ tem as seguintes propriedades:
+\begin{enumerate}[label=(\alph*)]
+	\item os acoplamentos periódicos são recíprocos, logo
+	$\mathbf{A} = \mathbf{A}^{\mathsf{T}}$;
+	\item se $\delta t > 0$, então $r_x, r_y > 0$ e
+	$a_C - (2r_x + 2r_y) = 1 > 0$: a matriz é estritamente diagonal
+	dominante por linhas e, portanto, não singular, e o sistema tem
+	solução única;
+	\item como o laplaciano discreto anula campos constantes,
+	$\mathbf{L}_h \mathbf{1}_N = \mathbf{0}$ e
+	$\mathbf{A}\mathbf{1}_N = \mathbf{1}_N$, isto é, cada linha de
+	$\mathbf{A}$ soma um;
+	\item cada linha contém exatamente cinco coeficientes não nulos; a
+	matriz tem $5N$ entradas não nulas e $N^2 - 5N$ nulas, uma fração de
+	zeros de $1 - 5/N$. A estrutura esparsa decorre do acoplamento local,
+	inclusive nas extremidades periódicas.
+\end{enumerate}
+Essas identidades servem como verificações algébricas da montagem, sem
+substituir a validação da solução numérica.
+
+Separando as segundas diferenças por direção,
+$\Delta_h = D_{xx,h} + D_{yy,h}$, e
+\begin{equation}
+	I - \frac{\delta t}{2}\Delta_h
+	= I - \frac{\delta t}{2}D_{xx,h} - \frac{\delta t}{2}D_{yy,h}.
+	\label{eq:separacao-direcional}
+\end{equation}
+Essa separação é uma identidade exata dos operadores discretos; resolver
+sucessivamente problemas unidimensionais exige, porém, uma fatoração
+adicional. \citeonline[p.~258--259, 273--274]{danaila2007} apresentam a
+fatoração ADI e os sistemas direcionais periódicos, tratados na
+\autoref{sec:solucao-de-helmholtz-poisson-adi-fft-e-thomas}.
+
+\subsection{Preditor incremental com fatoração ADI}
+\label{subsec:preditor-adi}
+
+Nas equações de \mbox{Navier--Stokes}, o avanço provisório da velocidade
+combina a pressão explícita, \mbox{Adams--Bashforth} na parcela
+convectiva e \mbox{Crank--Nicolson} na parcela viscosa, equação~(12.9) de
+\citeonline[p.~254]{danaila2007}, e é resolvido por duas varreduras
+periódicas sobre o incremento, equações~(12.33)--(12.36)
+\cite[p.~258--259]{danaila2007}. Na forma direta, a incógnita da
+equação de Helmholtz é a velocidade provisória $\mathbf{q}^*$; a
+substituição $\mathbf{q}^* = \mathbf{q}^n + \delta\mathbf{q}$ transfere
+para o lado direito o operador aplicado à velocidade conhecida e produz
+o problema incremental. Com $\alpha = \delta t/(2Re)$, o produto dos
+fatores direcionais é
+\begin{equation}
+	(I - \alpha D_{xx})(I - \alpha D_{yy})
+	= I - \alpha (D_{xx} + D_{yy}) + \alpha^2 D_{xx} D_{yy},
+	\label{eq:fatoracao-adi}
+\end{equation}
+e difere do operador de Helmholtz pelo termo
+$\alpha^2 D_{xx} D_{yy}\,\delta\mathbf{q}$, de ordem $\delta t^2$.
+\citeonline[p.~259]{danaila2007} desprezam esse termo e classificam a
+fatoração como de segunda ordem.
+
+\subsection{Avanço completo pelo método de projeção}
+\label{subsec:avanco-completo}
+
+O Algoritmo~12.1 de \citeonline[p.~254--255]{danaila2007} calcula a
+velocidade provisória, determina um potencial de correção $\phi$ pela
+equação de Poisson e corrige a velocidade; a atualização da pressão,
+equação~(12.20), inclui o termo $-\delta t\,\Delta\phi/(2Re)$. O método
+é apresentado na \autoref{sec:metodo-de-projecao}. Duas propriedades
+discretas são relevantes aqui:
+\begin{enumerate}[label=(\alph*)]
+	\item o gradiente discreto de uma constante é nulo na malha periódica,
+	de modo que a média da pressão pode ser subtraída após a atualização,
+	o que fixa a sua referência;
+	\item em aritmética exata, aplicar a divergência discreta à correção
+	$\mathbf{q}^{n+1} = \mathbf{q}^* - \delta t\,G_h\phi$ e usar a
+	\autoref{eq:div-grad-discreto} dá
+	$\operatorname{div}_h(\mathbf{q}^{n+1}) = \delta t\,\left[
+	\operatorname{div}_h(\mathbf{q}^*)/\delta t - \Delta_h\phi \right]$,
+	que se anula quando $\phi$ satisfaz a equação de Poisson discreta.
+\end{enumerate}
+
+\subsection{Modo periódico de Taylor--Green}
+\label{subsec:taylor-green}
+
+O vórtice de \mbox{Taylor--Green} bidimensional é uma solução analítica
+transiente e suave das equações de \mbox{Navier--Stokes} incompressíveis
+com condições de contorno periódicas, muito usada para testar a precisão
+de esquemas numéricos \cite[seção~3.4.2]{fambri2016}. Ele complementa os
+casos de \citeonline{danaila2007} na verificação do \textit{solver}.
+Para
+\begin{equation}
+	\mathbf{q} = a(t)\,\bigl(\sin x \cos y,\; -\cos x \sin y\bigr),
+	\label{eq:taylor-green}
+\end{equation}
+tem-se $\operatorname{div}(\mathbf{q}) = 0$, e o termo convectivo é um
+gradiente,
+$-\operatorname{div}(\mathbf{q}\otimes\mathbf{q})
+= G\bigl[a^2(\cos 2x + \cos 2y)/4\bigr]$, equilibrado pela pressão
+$p = a^2(\cos 2x + \cos 2y)/4$. Resta a difusão, e a evolução da
+velocidade se reduz a $a' = -2a/Re$, isto é, $a(t) = e^{-2t/Re}$ para
+amplitude inicial unitária. A vorticidade é
+$\omega = 2a\sin x \sin y$, e a energia cinética
+$E = \frac{1}{2}\int_\Omega |\mathbf{q}|^2\,d\Omega = \pi^2 a^2$ no
+quadrado periódico de lado $2\pi$. Na forma de
+\citeonline[seção~3.4.2]{fambri2016}, com viscosidade cinemática $\nu$
+no lugar de $1/Re$, a velocidade decai com $e^{-2\nu t}$ e a pressão com
+$e^{-4\nu t}$.
