@@ -3,4 +3,186 @@
 \section{Método de projeção}
 \label{sec:metodo-de-projecao}
 
-% Texto a transcrever do rascunho em Markdown.
+Em escoamento incompressível, a pressão não tem equação evolutiva
+própria e age como a variável que mantém o campo de velocidade
+solenoidal (\autoref{subsec:papel-da-pressao}). Os métodos de projeção
+contornam esse acoplamento separando o avanço no tempo em duas etapas:
+um avanço provisório da velocidade, que não satisfaz a conservação da
+massa, e uma correção que a restabelece por meio de uma equação de
+Poisson. A ideia remonta a \citeonline{chorin1968}. Este trabalho
+adota o método de passo fracionado de
+\citeonline[p.~253]{danaila2007}, que pertence a essa classe e se
+tornou popular em dinâmica dos fluidos computacional.
+
+\subsection{Separação de operadores}
+\label{subsec:separacao-de-operadores}
+
+\citeonline[p.~563]{pozrikidis2017} descreve a ideia como uma separação
+do operador de \mbox{Navier--Stokes}: em um pequeno intervalo $\delta t$,
+a velocidade é atualizada em duas etapas sucessivas, a primeira devida
+à inércia e à viscosidade e a segunda apenas ao gradiente de pressão.
+Essa decomposição simplifica a implementação, porque permite tratar a
+convecção e a difusão separadamente da pressão, cada uma com o método
+numérico mais adequado.
+
+Na segunda etapa, a variável que multiplica o gradiente deixa de ser a
+pressão hidrodinâmica e passa a ser uma função de projeção, cujo papel
+é garantir que o campo de velocidade seja solenoidal ao fim do passo.
+Essa etapa recebe a velocidade da etapa de convecção e difusão, em geral
+não solenoidal, e remove a sua componente não solenoidal, o que se
+descreve como uma projeção sobre o espaço das funções solenoidais
+\cite[p.~563--564]{pozrikidis2017}; daí o nome do método.
+
+\subsection{Passo preditor}
+\label{subsec:passo-preditor}
+
+No primeiro passo, as equações do movimento na forma da
+\autoref{eq:ns-h} são avançadas de $t_n$ a $t_{n+1} = t_n + \delta t$
+com \mbox{Adams--Bashforth} na parcela convectiva e
+\mbox{Crank--Nicolson} na parcela viscosa
+(\autoref{subsec:adams-bashforth} e
+\autoref{subsec:formulacao-incremental}), equação~(12.9) de
+\citeonline[p.~254]{danaila2007}:
+\begin{equation}
+	\frac{\mathbf{q}^* - \mathbf{q}^n}{\delta t}
+	= -Gp^n
+	+ \frac{3}{2}H^n - \frac{1}{2}H^{n-1}
+	+ \frac{1}{Re}\,\Delta\!\left(
+	\frac{\mathbf{q}^* + \mathbf{q}^n}{2} \right).
+	\label{eq:preditor}
+\end{equation}
+A pressão é tratada explicitamente, avaliada em $t_n$. Por isso, a
+velocidade provisória $\mathbf{q}^*$ não satisfaz a conservação da
+massa, \autoref{eq:incompressibilidade} \cite[p.~254]{danaila2007}. A
+\autoref{eq:preditor} é uma equação de Helmholtz para cada componente
+de $\mathbf{q}^*$, resolvida na forma incremental e com a fatoração ADI
+descritas na \autoref{subsec:preditor-adi}.
+
+\subsection{Passo corretor}
+\label{subsec:passo-corretor}
+
+No segundo passo, a velocidade provisória é corrigida de modo que o
+campo $\mathbf{q}^{n+1}$ tenha divergência nula, pela equação~(12.10) de
+\citeonline[p.~254]{danaila2007}:
+\begin{equation}
+	\mathbf{q}^{n+1} - \mathbf{q}^* = -\delta t\, G\phi.
+	\label{eq:correcao}
+\end{equation}
+A variável $\phi$ está relacionada à pressão, mas não tem significado
+físico \cite[p.~254]{danaila2007}. Ela é determinada tomando-se o
+divergente da \autoref{eq:correcao}: impondo
+$\operatorname{div}(\mathbf{q}^{n+1}) = 0$ e usando
+$\operatorname{div}(G\phi) = \Delta\phi$, obtém-se a equação de Poisson,
+equação~(12.11),
+\begin{equation}
+	\Delta\phi = \frac{1}{\delta t}\operatorname{div}(\mathbf{q}^*).
+	\label{eq:poisson-phi}
+\end{equation}
+Como a correção é um gradiente, cujo rotacional é nulo,
+$\mathbf{q}^*$ e $\mathbf{q}^{n+1}$ têm o mesmo rotacional
+\cite[p.~254]{danaila2007}: a correção altera apenas a parte não
+solenoidal da velocidade provisória. Em domínio periódico, a
+\autoref{eq:poisson-phi} dispensa condições de contorno, e $\phi$ fica
+determinada a menos de uma constante aditiva, que não afeta a correção,
+pois só o seu gradiente entra na \autoref{eq:correcao}.
+
+\subsection{Atualização da pressão}
+\label{subsec:atualizacao-da-pressao}
+
+Para fechar o algoritmo, a pressão do passo seguinte é obtida pela
+equação~(12.12) de \citeonline[p.~254]{danaila2007}:
+\begin{equation}
+	p^{n+1} = p^n + \phi - \frac{\delta t}{2Re}\,\Delta\phi.
+	\label{eq:atualizacao-pressao}
+\end{equation}
+Os autores obtêm essa expressão escrevendo a
+\autoref{eq:preditor} com a pressão implícita, em $t_{n+1}$, e com
+$\mathbf{q}^{n+1}$ no lugar de $\mathbf{q}^*$, e subtraindo dela a
+\autoref{eq:preditor}. Substituindo $\mathbf{q}^{n+1} - \mathbf{q}^*$
+pela \autoref{eq:correcao}, resulta
+\begin{equation}
+	-G\phi = -G\left(p^{n+1} - p^n\right)
+	- \frac{\delta t}{2Re}\,\Delta(G\phi),
+	\label{eq:deducao-pressao}
+\end{equation}
+e, como $\Delta(G\phi) = G(\Delta\phi)$, a
+\autoref{eq:atualizacao-pressao} segue a menos de uma constante aditiva.
+Essa constante é descartada porque apenas o gradiente da pressão entra
+nas equações do movimento \cite[p.~254]{danaila2007}. O termo
+$-\delta t\,\Delta\phi/(2Re)$ decorre do tratamento semi-implícito da
+difusão; sem ele, a pressão seria apenas $p^n + \phi$.
+
+\subsection{Algoritmo}
+\label{subsec:algoritmo-projecao}
+
+Reunindo os passos, cada avanço de $t_n$ a $t_{n+1}$ do Algoritmo~12.1
+de \citeonline[p.~254--255]{danaila2007}, dado o campo
+$(u^n, v^n, p^n)$, consiste em:
+\begin{enumerate}[label=(\Alph*)]
+	\item calcular os termos explícitos $H^n$, a partir de
+	$\operatorname{div}(\mathbf{q}^n \otimes \mathbf{q}^n)$
+	(\autoref{eq:ns-h});
+	\item calcular o campo provisório $\mathbf{q}^* = (u^*, v^*)$,
+	resolvendo as equações de Helmholtz da \autoref{eq:preditor};
+	\item calcular $\phi$, resolvendo a equação de Poisson
+	(\autoref{eq:poisson-phi});
+	\item calcular o campo solenoidal $\mathbf{q}^{n+1}$ pela
+	\autoref{eq:correcao};
+	\item atualizar a pressão pela \autoref{eq:atualizacao-pressao}.
+\end{enumerate}
+Os passos (A)--(E) se repetem a cada passo de tempo. O passo (B)
+emprega a fatoração ADI e o algoritmo de Thomas periódico; o passo (C),
+o \textit{solver} de Poisson periódico baseado em transformadas rápidas
+de Fourier (\autoref{sec:solucao-de-helmholtz-poisson-adi-fft-e-thomas}).
+
+\subsection{Forma discreta e propriedades}
+\label{subsec:projecao-discreta}
+
+Na malha escalonada (\autoref{subsec:malha-escalonada}), $\phi$ é
+calculada nos centros das células, como a pressão. A equação de
+Poisson é discretizada com o laplaciano de cinco pontos e o lado direito
+é a divergência discreta da velocidade provisória, equações (12.44) e
+(12.49) de \citeonline[p.~261--262]{danaila2007}:
+\begin{equation}
+	\Delta_h\phi = Q, \qquad
+	Q = \frac{1}{\delta t}\operatorname{div}_h(\mathbf{q}^*).
+	\label{eq:poisson-discreta}
+\end{equation}
+A correção usa o gradiente discreto nas faces, e a pressão é atualizada
+com o mesmo laplaciano discreto, equações (12.53)--(12.55)
+\cite[p.~263]{danaila2007}:
+\begin{equation}
+	\mathbf{q}^{n+1} = \mathbf{q}^* - \delta t\, G_h\phi, \qquad
+	p^{n+1} = p^n + \phi - \frac{\delta t}{2Re}\,\Delta_h\phi.
+	\label{eq:correcao-discreta}
+\end{equation}
+
+A projeção discreta herda as propriedades do problema contínuo por causa
+da identidade $\operatorname{div}_h(G_h\phi) = \Delta_h\phi$,
+\autoref{eq:div-grad-discreto}. Aplicando $\operatorname{div}_h$ à
+\autoref{eq:correcao-discreta}, obtém-se
+\begin{equation}
+	\operatorname{div}_h(\mathbf{q}^{n+1})
+	= \delta t\left( Q - \Delta_h\phi \right),
+	\label{eq:divergencia-residual}
+\end{equation}
+isto é, a divergência discreta após a correção é $\delta t$ vezes o
+resíduo da equação de Poisson. Se a \autoref{eq:poisson-discreta} for
+resolvida exatamente, a velocidade corrigida é solenoidal no sentido
+discreto; na prática, a divergência final fica limitada pela precisão
+com que se resolve o sistema e pelos erros de arredondamento.
+
+Em domínio periódico, o laplaciano discreto anula campos constantes, e
+o sistema da \autoref{eq:poisson-discreta} é singular: $\phi$ é
+determinada a menos de uma constante aditiva, e
+\citeonline[p.~262]{danaila2007} escolhem a solução de média nula. O
+sistema só tem solução se o lado direito tiver média nula, condição de
+compatibilidade. A soma das diferenças periódicas que formam
+$\operatorname{div}_h(\mathbf{q}^*)$ se cancela exatamente, de modo que
+$Q$ tem média nula em aritmética exata; em ponto flutuante, resta uma
+média espúria da ordem do arredondamento.
+\citeonline[p.~569--570]{pozrikidis2017} discute a mesma dificuldade em
+cavidades com contorno de Neumann, em que a forma discreta da condição de
+compatibilidade não é satisfeita à precisão de máquina e o lado direito
+precisa ser ajustado. O tratamento adotado neste trabalho e a fixação da
+média da pressão estão na \autoref{sec:formulacao-discretizada}.

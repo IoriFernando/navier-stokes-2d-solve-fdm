@@ -1,3 +1,5 @@
 {
-    "latex-workshop.latex.outDir": "%DIR%/build"
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "fortran.fortls.disabled": true,
+    "cmake.sourceDirectory": "C:/Users/Simula/Desktop/outra pasta/navier-stokes-fdm/src/fortran"
 }

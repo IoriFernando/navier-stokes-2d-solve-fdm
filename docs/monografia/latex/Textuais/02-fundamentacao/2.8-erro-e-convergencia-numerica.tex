@@ -3,4 +3,152 @@
 \section{Erro e convergência numérica}
 \label{sec:erro-e-convergencia-numerica}
 
-% Texto a transcrever do rascunho em Markdown.
+As seções anteriores estimaram o erro de truncamento de cada
+aproximação por expansões de Taylor
+(\autoref{sec:metodo-das-diferencas-finitas}) e discutiram a
+estabilidade dos esquemas temporais
+(\autoref{sec:estabilidade-e-condicao-cfl}). Esta seção relaciona essas
+duas propriedades à convergência, define as medidas de erro usadas para
+comparar resultados numéricos com soluções analíticas e mostra como a
+ordem de convergência é estimada a partir de malhas sucessivas.
+
+\subsection{Consistência, estabilidade e convergência}
+\label{subsec:consistencia-estabilidade-convergencia}
+
+Um esquema é consistente quando seu erro de truncamento local tende a
+zero com o refinamento. Para equações diferenciais parciais dependentes
+do tempo, espera-se que a consistência, somada a alguma forma de
+estabilidade, garanta a convergência em cada ponto $(X, T)$ fixo quando
+a malha é refinada no espaço e no tempo, e que, para um método estável,
+a ordem global coincida com a ordem do erro de truncamento local
+\cite[p.~184]{leveque2007}. Para métodos lineares, esse resultado é o
+teorema de equivalência de Lax: um método linear consistente é
+convergente se, e somente se, for estável no sentido de
+\mbox{Lax--Richtmyer} \cite[seção~9.5, p.~189]{leveque2007}.
+
+O teorema, porém, aplica-se apenas a métodos lineares, que surgem
+tipicamente da discretização de equações lineares como a do calor; para
+equações não lineares, a estabilidade precisa ser demonstrada por
+técnicas específicas, e não há uma teoria geral equivalente
+\cite[p.~191]{leveque2007}. Neste trabalho, o teorema fundamenta a
+expectativa de convergência nos testes da equação do calor. Para o
+\textit{solver} de \mbox{Navier--Stokes}, cujo termo convectivo é não
+linear, a convergência é verificada experimentalmente, por comparação
+com a solução analítica de \mbox{Taylor--Green}
+(\autoref{subsec:taylor-green}).
+
+A ordem do erro de truncamento de um operador isolado não demonstra,
+portanto, a estabilidade nem a convergência de um \textit{solver}
+temporal completo. Cada componente é verificado separadamente, e a
+ordem observada do conjunto é medida no problema integrado.
+
+\subsection{Medidas de erro}
+\label{subsec:medidas-de-erro}
+
+Um método de diferenças finitas produz valores em pontos da malha, e não
+uma função. Antes de medir o erro, é preciso decidir o que cada valor
+discreto aproxima: em geral, o valor pontual da função no ponto
+correspondente \cite[seção~A.5, p.~251]{leveque2007}. Na malha
+escalonada, as grandezas ocupam posições distintas, e cada uma é
+comparada com a expressão analítica avaliada na sua própria posição.
+Seja $q^h_{i,j}$ o resultado numérico e $q(x_{i,j}, y_{i,j})$ a
+expressão analítica na mesma posição. O erro pontual é
+\begin{equation}
+	e_{i,j} = q^h_{i,j} - q(x_{i,j}, y_{i,j}).
+	\label{eq:erro-pontual}
+\end{equation}
+
+Somar diretamente os valores $|e_{i,j}|$ daria uma medida enganosa,
+proporcional ao número de pontos: ao refinar a malha, ela poderia
+crescer mesmo que o erro em cada ponto diminuísse. A norma deve, por
+isso, discretizar a integral correspondente, com o fator de área da
+célula. Em duas dimensões, a norma $2$ de uma função de malha é
+\begin{equation}
+	\|e\|_2 = \left( \Delta x\,\Delta y \sum_{i,j} e_{i,j}^2 \right)^{1/2},
+	\label{eq:norma-malha}
+\end{equation}
+enquanto a norma do máximo dispensa esse fator
+\cite[p.~252]{leveque2007}. Neste trabalho, para um campo com $N_x N_y$
+posições, usam-se a raiz da média dos quadrados dos erros e o maior erro
+absoluto,
+\begin{equation}
+	E_{\mathrm{RMS}} = \left( \frac{1}{N_x N_y}
+	\sum_{i,j} e_{i,j}^2 \right)^{1/2},
+	\qquad
+	E_\infty = \max_{i,j} |e_{i,j}|.
+	\label{eq:erros-rms-max}
+\end{equation}
+Na malha periódica uniforme, $N_x\Delta x = L_x$ e $N_y\Delta y = L_y$,
+e as duas medidas em norma $2$ diferem apenas por um fator constante:
+$\|e\|_2 = \sqrt{L_x L_y}\,E_{\mathrm{RMS}}$. A medida
+$E_{\mathrm{RMS}}$, que a metodologia chama de norma $L_2$ discreta
+normalizada, também não cresce apenas porque a malha tem mais pontos.
+As componentes vetoriais e os operadores avaliados em posições distintas
+são medidos separadamente.
+
+Para funções suaves, com erro de magnitude semelhante em todos os
+pontos, a taxa de convergência observada costuma ser a mesma em qualquer
+norma; quando a solução tem descontinuidades, as normas podem indicar
+taxas diferentes \cite[p.~253--254]{leveque2007}. Por isso, as duas
+medidas da \autoref{eq:erros-rms-max} são registradas.
+
+\subsection{Mudança entre passos e erro}
+\label{subsec:mudanca-entre-passos}
+
+O critério de parada da equação do calor,
+\autoref{eq:criterio-parada}, usa a norma integral da diferença entre
+dois estados sucessivos, equação~(12.78) de
+\citeonline[p.~272]{danaila2007}, aproximada na forma da
+\autoref{eq:norma-malha}. A quantidade $\varepsilon_n$ mede a mudança
+entre passos; o erro $E_{\mathrm{RMS}}$ compara $u^n$ com uma solução
+analítica no mesmo instante ou com o estado estacionário. Uma pequena
+mudança entre passos não determina, por si só, a precisão do resultado.
+No domínio do Exercício~12.2, $[0, 1) \times [0, 2)$, de área $2$,
+$\varepsilon_n$ é $\sqrt{2}$ vezes o valor RMS da mudança entre passos.
+
+\subsection{Ordem de convergência observada}
+\label{subsec:ordem-observada}
+
+Se o método tem ordem $p$, espera-se que o erro, medido em alguma norma,
+se comporte como $E(h) \approx C h^p$ para $h$ suficientemente pequeno.
+Refinando a malha por um fator $2$, a razão entre os erros é
+$E(h)/E(h/2) \approx 2^p$, e a ordem pode ser estimada por
+\begin{equation}
+	p_{\mathrm{obs}} = \log_2 \frac{E(h)}{E(h/2)},
+	\qquad
+	p_{\mathrm{obs}} = \frac{\log\left[ E(h_1)/E(h_2) \right]}
+	{\log(h_1/h_2)},
+	\label{eq:ordem-observada}
+\end{equation}
+a segunda forma valendo para dois espaçamentos quaisquer
+\cite[seção~A.6.1, p.~255--256]{leveque2007}. A estimativa só é válida
+quando $h$ é pequeno o bastante para que o termo dominante prevaleça, e
+exige erros positivos e finitos. Ela depende das malhas, da norma e do
+caso escolhido.
+
+Os testes com solução exata permitem verificar não só que o erro é
+pequeno em uma malha, mas também que a ordem esperada é observada com o
+refinamento; um erro sutil de programação pode produzir resultados de
+aparência razoável, ou mesmo convergentes, com ordem inferior à
+esperada \cite[p.~254]{leveque2007}. Por outro lado, verificar a ordem
+de convergência apenas confirma que o código converge para alguma
+função com a taxa desejada: ele pode convergir corretamente para a
+solução de um problema errado, e outros testes continuam necessários
+\cite[p.~256]{leveque2007}.
+
+\subsection{Refinamento acoplado no tempo e no espaço}
+\label{subsec:refinamento-acoplado}
+
+Para a equação do calor avançada por Euler explícito com laplaciano
+central, o erro de truncamento é
+$O(\delta t + \Delta x^2 + \Delta y^2)$
+(\autoref{subsec:euler-explicito}). Sob estabilidade e regularidade
+suficientes, o erro global em um tempo físico fixo tem as mesmas
+contribuições. Quando $\delta t$ segue a restrição difusiva da
+\autoref{eq:passo-calor} com $c_{\mathrm{fl}}$ fixo e os dois
+espaçamentos são divididos por $2$, o passo de tempo é dividido por
+$4$. Nesse refinamento acoplado, as duas contribuições diminuem por um
+fator próximo de $4$, e a ordem observada em relação a $h$ fica próxima
+de $2$. Essa medida, contudo, não separa a ordem temporal da espacial.
+O experimento de refinamento aplicado está definido na
+\autoref{sec:refinamento-de-malha}.
