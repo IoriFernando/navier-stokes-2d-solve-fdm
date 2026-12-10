@@ -1,0 +1,342 @@
+{
+  "aprovados": 36,
+  "total": 36,
+  "linhas": [
+    {
+      "perfil": "debug",
+      "caso": "2.0x3.0 4x3",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "2.0x1.0 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "1.0x1.0 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "0.7x1.3 17x23",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "1e-06x300000.0 5x7",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "6.283185307179586x6.283185307179586 16x16",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "6.283185307179586x6.283185307179586 32x32",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "6.283185307179586x6.283185307179586 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "6.283185307179586x6.283185307179586 128x128",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "6.283185307179586x6.283185307179586 256x256",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido 1.0x1.0 2x3",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido 1.0x1.0 3x2",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido 0.0x1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido -1.0x1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido 1.0xinf 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido nanx1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido 5e-324x1.0 4x3",
+      "stat": 3,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "periodic_index (32 casos + periodo 2)",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "2.0x3.0 4x3",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "2.0x1.0 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "1.0x1.0 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "0.7x1.3 17x23",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "1e-06x300000.0 5x7",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "6.283185307179586x6.283185307179586 16x16",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "6.283185307179586x6.283185307179586 32x32",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "6.283185307179586x6.283185307179586 64x64",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "6.283185307179586x6.283185307179586 128x128",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "6.283185307179586x6.283185307179586 256x256",
+      "stat": 0,
+      "escalares": true,
+      "x_primary": true,
+      "y_primary": true,
+      "x_secondary": true,
+      "y_secondary": true,
+      "vizinhos": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido 1.0x1.0 2x3",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido 1.0x1.0 3x2",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido 0.0x1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido -1.0x1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido 1.0xinf 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido nanx1.0 4x3",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido 5e-324x1.0 4x3",
+      "stat": 3,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "periodic_index (32 casos + periodo 2)",
+      "stat": 1,
+      "aprovado": true
+    }
+  ]
+}

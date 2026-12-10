@@ -1,0 +1,242 @@
+{
+  "configuracoes": 6,
+  "validacao_numerica": true,
+  "divergencia_maxima": 1.7053025658242404e-13,
+  "deriva_medias_maxima": 4.134942706073964e-18,
+  "deriva_massa_maxima": 2.220446049250313e-16,
+  "figuras": [
+    "consolidacao_etapa09/figuras/figura_12_5.png",
+    "consolidacao_etapa09/figuras/figura_12_6.png",
+    "consolidacao_etapa09/figuras/figura_12_7.png",
+    "consolidacao_etapa09/figuras/figura_12_8.png"
+  ],
+  "paineis_4_instantes": [
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso1.png",
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso2.png",
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso3_001.png",
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso3_01.png",
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso4_001.png",
+    "consolidacao_etapa09/figuras/painel_4_instantes_caso4_01.png"
+  ],
+  "evidencias_visuais_arquivadas": {
+    "paineis_4_instantes": 6,
+    "gifs": 18,
+    "snapshots_png_vorticidade": 24,
+    "quadros_por_gif": [
+      41,
+      80
+    ],
+    "arquivos_numericos_identicos": 18,
+    "arquivo": "resultados_anteriores_etapa09.zip"
+  },
+  "comparacao_fisica": {
+    "caso1": {
+      "referencia": "figura_12_5.png",
+      "comprimento_de_onda": "lambda_x/Lx = 0,5",
+      "tempos": [
+        0.15000000000000008,
+        0.45000000000000034,
+        1.0499999999999887
+      ],
+      "vortices_por_camada": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "caso2": {
+      "referencia": "figura_12_6.png",
+      "comprimento_de_onda": "lambda_x/Lx = 0,25",
+      "tempos": [
+        0.14999999999999974,
+        0.4499999999999987,
+        0.8749999999999972
+      ],
+      "vortices_por_camada": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "caso3_001": {
+      "tempos": [
+        0.051344999999999995,
+        0.9242099999999996,
+        2.0537999999999994
+      ],
+      "x_dipolo": [
+        0.25,
+        0.265625,
+        0.28125
+      ]
+    },
+    "caso3_01": {
+      "tempos": [
+        0.07188299999999999,
+        0.9190755000000024,
+        2.0538000000000114
+      ],
+      "x_dipolo": [
+        0.265625,
+        0.390625,
+        0.546875
+      ]
+    },
+    "figura_12_7": {
+      "tempos": [
+        0.070822,
+        0.92068,
+        2.0538
+      ],
+      "x_dipolo": [
+        0.27558205688567344,
+        0.4003346003345443,
+        0.5614487965941424
+      ]
+    },
+    "caso4_001": {
+      "tempos": [
+        0.051344999999999995,
+        1.3349699999999995,
+        2.0537999999999994
+      ],
+      "nucleos": [
+        {
+          "positive_1": [
+            0.75,
+            0.421875
+          ],
+          "positive_2": [
+            0.25,
+            0.578125
+          ],
+          "negative_1": [
+            0.25,
+            0.421875
+          ],
+          "negative_2": [
+            0.75,
+            0.578125
+          ]
+        },
+        {
+          "positive_1": [
+            0.734375,
+            0.40625
+          ],
+          "positive_2": [
+            0.265625,
+            0.59375
+          ],
+          "negative_1": [
+            0.265625,
+            0.40625
+          ],
+          "negative_2": [
+            0.734375,
+            0.59375
+          ]
+        },
+        {
+          "positive_1": [
+            0.71875,
+            0.40625
+          ],
+          "positive_2": [
+            0.28125,
+            0.59375
+          ],
+          "negative_1": [
+            0.28125,
+            0.40625
+          ],
+          "negative_2": [
+            0.71875,
+            0.59375
+          ]
+        }
+      ]
+    },
+    "caso4_01": {
+      "tempos": [
+        0.07188299999999999,
+        1.3452390000000058,
+        2.0538000000000114
+      ],
+      "nucleos": [
+        {
+          "positive_1": [
+            0.734375,
+            0.421875
+          ],
+          "positive_2": [
+            0.265625,
+            0.578125
+          ],
+          "negative_1": [
+            0.265625,
+            0.421875
+          ],
+          "negative_2": [
+            0.734375,
+            0.578125
+          ]
+        },
+        {
+          "positive_1": [
+            0.609375,
+            0.359375
+          ],
+          "positive_2": [
+            0.390625,
+            0.640625
+          ],
+          "negative_1": [
+            0.390625,
+            0.359375
+          ],
+          "negative_2": [
+            0.609375,
+            0.640625
+          ]
+        },
+        {
+          "positive_1": [
+            0.59375,
+            0.28125
+          ],
+          "positive_2": [
+            0.40625,
+            0.71875
+          ],
+          "negative_1": [
+            0.40625,
+            0.28125
+          ],
+          "negative_2": [
+            0.59375,
+            0.71875
+          ]
+        }
+      ]
+    }
+  }
+}

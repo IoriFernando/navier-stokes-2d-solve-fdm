@@ -3,4 +3,316 @@
 \section{Equações de Navier–Stokes incompressíveis 2D}
 \label{sec:equacoes-de-navier-stokes-incompressiveis-2d}
 
-% Texto a transcrever do rascunho em Markdown.
+Esta seção apresenta o modelo matemático resolvido neste trabalho: as
+equações de conservação da massa e da quantidade de movimento para um
+fluido newtoniano incompressível em escoamento bidimensional, as
+hipóteses que as simplificam e a notação adotada nos capítulos
+seguintes. A notação e a forma final das equações seguem
+\citeonline[cap.~12]{danaila2007}, referência principal do algoritmo
+implementado.
+
+\subsection{Hipóteses e notação}
+
+O modelo segue as hipóteses simplificadoras adotadas por
+\citeonline[p.~251]{danaila2007}, que tornam as equações de
+\mbox{Navier--Stokes} tratáveis por métodos numéricos relativamente
+simples:
+\begin{enumerate}[label=(\alph*)]
+	\item a massa específica do fluido é constante, $\rho = \rho_0$, isto
+	é, o fluido é incompressível;
+	\item as grandezas do escoamento dependem apenas de duas coordenadas
+	espaciais, $x$ e $y$, isto é, o escoamento é bidimensional;
+	\item todas as variáveis são funções periódicas de $x$ e de $y$, o que
+	corresponde a condições de contorno periódicas.
+\end{enumerate}
+Admite-se ainda que o fluido é newtoniano, com viscosidade uniforme, e
+que não há forças de corpo além das que podem ser incorporadas à
+pressão, como se discute na
+\autoref{subsec:conservacao-da-quantidade-de-movimento}.
+
+O domínio é o retângulo $\Omega = [0, L_x) \times [0, L_y)$, com
+intervalos semiabertos porque, pela periodicidade, $x = L_x$ e $x = 0$
+representam o mesmo ponto, e o mesmo vale para $y$. O
+escoamento é descrito pelo vetor velocidade
+$\mathbf{q} = (u, v) \in \mathbb{R}^2$, em que $u(x, y, t)$ e
+$v(x, y, t)$ são as componentes nas direções $x$ e $y$, e pela pressão
+$p(x, y, t) \in \mathbb{R}$ \cite[p.~252]{danaila2007}. Para um campo
+vetorial $\mathbf{a} = (a_x, a_y)$ e um campo escalar $\phi$, os
+operadores divergente, gradiente e laplaciano em duas dimensões são
+\cite[p.~252]{danaila2007}
+\begin{equation}
+	\operatorname{div}(\mathbf{a}) = \frac{\partial a_x}{\partial x}
+	+ \frac{\partial a_y}{\partial y}, \qquad
+	G\phi = \left( \frac{\partial \phi}{\partial x},
+	\frac{\partial \phi}{\partial y} \right), \qquad
+	\Delta \phi = \operatorname{div}(G\phi)
+	= \frac{\partial^2 \phi}{\partial x^2}
+	+ \frac{\partial^2 \phi}{\partial y^2}.
+	\label{eq:operadores-2d}
+\end{equation}
+Aplicado a um vetor, $\Delta \mathbf{a} = (\Delta a_x, \Delta a_y)$. O
+símbolo $\otimes$ denota o produto tensorial
+\cite[p.~252]{danaila2007}; para o vetor velocidade,
+\begin{equation}
+	\mathbf{q} \otimes \mathbf{q} =
+	\begin{pmatrix}
+		u^2 & uv \\
+		uv  & v^2
+	\end{pmatrix},
+	\qquad
+	\operatorname{div}(\mathbf{q} \otimes \mathbf{q}) =
+	\begin{pmatrix}
+		\dfrac{\partial (u^2)}{\partial x} + \dfrac{\partial (uv)}{\partial y} \\[2ex]
+		\dfrac{\partial (uv)}{\partial x} + \dfrac{\partial (v^2)}{\partial y}
+	\end{pmatrix},
+	\label{eq:produto-tensorial}
+\end{equation}
+em que o divergente de um tensor é tomado linha a linha. Essa é a
+correspondência entre a forma compacta e a forma explícita das equações
+de \citeonline[p.~252]{danaila2007}.
+
+\subsection{Conservação da massa}
+\label{subsec:conservacao-da-massa}
+
+O balanço de massa em uma região fixa no espaço iguala a taxa de
+variação da massa contida na região ao fluxo líquido de massa que entra
+por sua fronteira. Como a região é arbitrária, o balanço leva à equação
+da continuidade \cite[p.~106--107]{pozrikidis2017}:
+\begin{equation}
+	\frac{\partial \rho}{\partial t}
+	+ \operatorname{div}(\rho\,\mathbf{q}) = 0.
+	\label{eq:continuidade-geral}
+\end{equation}
+\citeonline[seção~2.2.1]{maliska2004} obtém a mesma equação por um
+balanço sobre um volume de controle infinitesimal.
+
+Um fluido é incompressível quando o volume de cada parcela se conserva
+durante o movimento. Como a massa da parcela também se conserva, a
+massa específica de cada partícula permanece constante,
+$\mathrm{D}\rho/\mathrm{D}t = 0$, e a \autoref{eq:continuidade-geral} se
+reduz à condição de campo de velocidade solenoidal
+\cite[p.~120--121]{pozrikidis2017}. Na notação de
+\citeonline[p.~252]{danaila2007}, a conservação da massa se escreve
+\begin{equation}
+	\operatorname{div}(\mathbf{q}) = 0,
+	\label{eq:incompressibilidade}
+\end{equation}
+ou, na forma explícita,
+\begin{equation}
+	\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0.
+	\label{eq:incompressibilidade-2d}
+\end{equation}
+A incompressibilidade, por si só, não exige massa específica uniforme no
+domínio \cite[p.~121]{pozrikidis2017}; a uniformidade decorre da
+hipótese~(a).
+
+A \autoref{eq:incompressibilidade} não contém derivada temporal. Ela é
+uma restrição cinemática: as componentes da velocidade não podem ser
+prescritas arbitrariamente, pois devem satisfazê-la em todo o domínio e
+em todo instante \cite[p.~121]{pozrikidis2017}.
+
+\subsection{Conservação da quantidade de movimento}
+\label{subsec:conservacao-da-quantidade-de-movimento}
+
+A conservação da quantidade de movimento é expressa pela equação do
+movimento de Cauchy, que relaciona a aceleração de uma parcela de fluido
+às forças de superfície e de corpo que atuam sobre ela. Para fechá-la, é
+preciso uma equação constitutiva que relacione o tensor das tensões à
+taxa de deformação \cite[seção~2.2.2]{maliska2004}. Para um fluido
+newtoniano incompressível com viscosidade uniforme, a força das tensões
+por unidade de volume se reduz à soma da força de pressão com uma força
+viscosa proporcional ao laplaciano da velocidade, o que resulta na
+equação de \mbox{Navier--Stokes} \cite[p.~394--395]{pozrikidis2017}. A
+força de corpo, aqui a gravidade, pode ser incorporada à pressão quando
+a massa específica é constante, tomando-se como pressão o desvio em
+relação à distribuição hidrostática \cite[p.~409]{pozrikidis2017}.
+
+\citeonline[p.~252]{danaila2007} escreve a conservação da quantidade de
+movimento como lei de conservação, já na forma adimensional apresentada
+na \autoref{subsec:forma-adimensional}. Na forma compacta, equação~(12.3)
+do autor,
+\begin{equation}
+	\frac{\partial \mathbf{q}}{\partial t}
+	+ \operatorname{div}(\mathbf{q} \otimes \mathbf{q})
+	= -Gp + \frac{1}{Re}\,\Delta \mathbf{q},
+	\label{eq:ns-compacta}
+\end{equation}
+e, na forma explícita, equação~(12.4),
+\begin{align}
+	\frac{\partial u}{\partial t}
+	+ \frac{\partial (u^2)}{\partial x}
+	+ \frac{\partial (uv)}{\partial y}
+	&= -\frac{\partial p}{\partial x}
+	+ \frac{1}{Re} \left( \frac{\partial^2 u}{\partial x^2}
+	+ \frac{\partial^2 u}{\partial y^2} \right),
+	\label{eq:ns-u}\\
+	\frac{\partial v}{\partial t}
+	+ \frac{\partial (uv)}{\partial x}
+	+ \frac{\partial (v^2)}{\partial y}
+	&= -\frac{\partial p}{\partial y}
+	+ \frac{1}{Re} \left( \frac{\partial^2 v}{\partial x^2}
+	+ \frac{\partial^2 v}{\partial y^2} \right).
+	\label{eq:ns-v}
+\end{align}
+A passagem de uma forma à outra é a \autoref{eq:produto-tensorial}. Os
+termos representam, respectivamente, a variação local da velocidade, o
+transporte convectivo, a força de pressão e a difusão viscosa;
+\citeonline[p.~253]{danaila2007} chama os termos convectivos de
+inerciais e os termos do laplaciano de viscosos ou difusivos.
+
+Na forma de \citeonline[p.~252]{danaila2007}, o termo convectivo aparece
+na forma divergente, ou conservativa. A forma advectiva, em que ele
+aparece como produto da velocidade pelas derivadas da própria
+velocidade \cite[p.~395]{pozrikidis2017}, é equivalente pela
+conservação da massa. Na direção $x$,
+\begin{equation}
+	\frac{\partial (u^2)}{\partial x} + \frac{\partial (uv)}{\partial y}
+	= u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y}
+	+ u \left( \frac{\partial u}{\partial x}
+	+ \frac{\partial v}{\partial y} \right),
+	\label{eq:convectivo-identidade}
+\end{equation}
+e, de modo análogo, na direção $y$; pela
+\autoref{eq:incompressibilidade-2d}, o último termo se anula. A
+igualdade vale para o campo contínuo. No problema discreto, a
+\autoref{eq:incompressibilidade} só é satisfeita aproximadamente, e as
+duas formas deixam de ser idênticas. A forma conservativa de
+\citeonline{danaila2007} é a discretizada neste trabalho.
+
+Para o método de passo fracionado, \citeonline[p.~253]{danaila2007}
+reúne os termos convectivos no vetor $H$ e reescreve a
+\autoref{eq:ns-compacta} como, equações~(12.7) e (12.8) do autor,
+\begin{equation}
+	\frac{\partial \mathbf{q}}{\partial t}
+	= -Gp + H + \frac{1}{Re}\,\Delta \mathbf{q},
+	\qquad
+	-H = \operatorname{div}(\mathbf{q} \otimes \mathbf{q}) =
+	\begin{pmatrix}
+		\dfrac{\partial (u^2)}{\partial x} + \dfrac{\partial (uv)}{\partial y} \\[2ex]
+		\dfrac{\partial (uv)}{\partial x} + \dfrac{\partial (v^2)}{\partial y}
+	\end{pmatrix}.
+	\label{eq:ns-h}
+\end{equation}
+É essa a forma que orienta a implementação: $H$ é avançado no tempo pelo
+esquema explícito de \mbox{Adams--Bashforth} e $\Delta \mathbf{q}$ pelo
+esquema semi-implícito de \mbox{Crank--Nicolson}
+\cite[p.~253--254]{danaila2007}, como se detalha na
+\autoref{sec:metodo-de-projecao}.
+
+\subsection{Forma adimensional e número de Reynolds}
+\label{subsec:forma-adimensional}
+
+As equações de \citeonline[p.~253]{danaila2007} estão escritas em forma
+adimensional, com as variáveis escaladas por um comprimento de
+referência $L$ e uma velocidade de referência $V_0$ característicos do
+escoamento, equação~(12.5) do autor:
+\begin{equation}
+	x = \frac{x^{*}}{L}, \quad
+	y = \frac{y^{*}}{L}, \quad
+	u = \frac{u^{*}}{V_0}, \quad
+	v = \frac{v^{*}}{V_0}, \quad
+	t = \frac{t^{*}}{L/V_0}, \quad
+	p = \frac{p^{*}}{\rho_0 V_0^2},
+	\label{eq:adimensionalizacao}
+\end{equation}
+em que o asterisco indica grandezas em unidades físicas. O único
+parâmetro que resta é o número de Reynolds, equação~(12.6),
+\begin{equation}
+	Re = \frac{V_0 L}{\nu},
+	\label{eq:reynolds}
+\end{equation}
+em que $\nu$ é a viscosidade cinemática; $Re$ mede a importância relativa
+dos termos inerciais (convectivos) e viscosos (difusivos)
+\cite[p.~253]{danaila2007}. A massa específica $\rho_0$ entra apenas na
+escala da pressão, e a viscosidade, apenas em $Re$; por isso nenhuma das
+duas aparece explicitamente na \autoref{eq:ns-compacta} nem nas
+formas explícitas, \autoref{eq:ns-u} e \autoref{eq:ns-v}. Escoamentos com o mesmo número
+de Reynolds em geometrias semelhantes são dinamicamente semelhantes, isto
+é, um pode ser obtido do outro por mudança de escala
+\cite[seção~6.7]{pozrikidis2017}.
+
+O sistema resolvido neste trabalho é, portanto, o de
+\citeonline[p.~253]{danaila2007}, formado pela
+\autoref{eq:incompressibilidade-2d}, pela \autoref{eq:ns-u} e pela
+\autoref{eq:ns-v}: três equações para três incógnitas, $u$, $v$
+e $p$, com $Re$ como único parâmetro físico.
+
+\subsection{Papel da pressão no escoamento incompressível}
+\label{subsec:papel-da-pressao}
+
+Em um escoamento compressível, a equação da continuidade é a equação
+evolutiva da massa específica, e uma equação de estado fornece a
+pressão. Com massa específica constante, essa via deixa de existir: a
+pressão não possui equação evolutiva própria e aparece apenas por seu
+gradiente nas equações do movimento, enquanto a equação da conservação
+da massa deixa de servir de equação evolutiva para qualquer variável e
+passa a ser uma restrição sobre o campo de velocidade
+\cite[seção~6.3.1]{maliska2004}. O problema é determinar uma pressão
+que, inserida nas equações do movimento, produza uma velocidade que
+satisfaça a conservação da massa; essa dificuldade é o acoplamento
+pressão--velocidade \cite[seção~6.3.1]{maliska2004}.
+
+Tomando o divergente da equação do movimento e impondo que
+$\operatorname{div}(\mathbf{q})$ permaneça nulo, obtém-se uma equação de
+Poisson para a pressão \cite[p.~559--560]{pozrikidis2017}. Aplicando
+$\operatorname{div}$ à \autoref{eq:ns-compacta}, com
+$\operatorname{div}(\mathbf{q}) = 0$ e
+$\operatorname{div}(G p) = \Delta p$, ela se escreve
+\begin{equation}
+	\Delta p = -\operatorname{div}\!\left[
+	\operatorname{div}(\mathbf{q} \otimes \mathbf{q}) \right].
+	\label{eq:poisson-pressao}
+\end{equation}
+A pressão age, assim, como a variável que mantém o campo de velocidade
+solenoidal em cada instante. O método de projeção, apresentado na
+\autoref{sec:metodo-de-projecao}, explora essa estrutura: avança a
+velocidade sem impor a \autoref{eq:incompressibilidade} e depois a
+corrige pela solução de uma equação de Poisson
+\cite[p.~253--254]{danaila2007}.
+
+Entre as formulações possíveis para escoamentos incompressíveis, este
+trabalho usa as variáveis primitivas velocidade e pressão. A
+alternativa é resolver a equação de transporte da vorticidade e
+recuperar a velocidade a partir dela, o que dispensa o cálculo da
+pressão, mas exige condições de contorno para a vorticidade
+\cite[p.~521--522]{pozrikidis2017}. Aqui, a vorticidade é usada apenas
+no pós-processamento: em escoamentos bidimensionais, o vetor vorticidade
+tem uma única componente não nula, perpendicular ao plano do escoamento,
+\begin{equation}
+	\omega = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y},
+	\label{eq:vorticidade}
+\end{equation}
+cujas isolinhas permitem identificar as estruturas vorticais do
+escoamento \cite[p.~264--265]{danaila2007}.
+
+\subsection{Condições iniciais e de contorno}
+\label{subsec:condicoes-iniciais-e-de-contorno}
+
+Pela hipótese~(c), $u$, $v$ e $p$ são periódicas nas duas direções:
+\begin{equation}
+	\phi(x + L_x, y, t) = \phi(x, y, t), \qquad
+	\phi(x, y + L_y, t) = \phi(x, y, t), \qquad
+	\phi \in \{u, v, p\}.
+	\label{eq:periodicidade}
+\end{equation}
+Com essa condição, o domínio não tem paredes, e não é preciso formular
+condições de contorno para a pressão. Como $p$ aparece nas equações
+apenas por suas derivadas, ela fica determinada a menos de uma
+constante aditiva; neste trabalho, essa constante é fixada pela
+condição de média nula da pressão
+(\autoref{sec:formulacao-discretizada}).
+
+A condição inicial é um campo de velocidade
+$\mathbf{q}(x, y, 0) = \mathbf{q}_0(x, y)$ periódico. Pela restrição da
+\autoref{eq:incompressibilidade}, $\mathbf{q}_0$ deve ser solenoidal
+para ser fisicamente admissível \cite[p.~121]{pozrikidis2017}.
+\citeonline[p.~268]{danaila2007} observa que condições iniciais
+construídas por superposição, como a do dipolo de vórtices, não são
+compatíveis com as equações de \mbox{Navier--Stokes}, e que os campos de
+velocidade e pressão se ajustam após o primeiro passo de tempo. No caso
+de \mbox{Kelvin--Helmholtz} deste trabalho, a condição inicial é
+projetada antes do primeiro passo, de modo a partir de um campo
+solenoidal, e a pressão inicial é nula
+(\autoref{sec:problema-e-dominio-computacional}). As
+condições iniciais dos casos estudados são definidas na
+\autoref{sec:casos-de-validacao}.

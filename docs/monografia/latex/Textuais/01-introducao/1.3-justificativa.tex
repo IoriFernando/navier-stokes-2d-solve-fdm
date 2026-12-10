@@ -41,15 +41,16 @@ separadamente antes da integração.
 
 A implementação em duas linguagens atende a necessidades diferentes.
 Python, com a biblioteca NumPy, permite escrever e testar cada etapa com
-rapidez e serve como referência para a validação. Fortran tem tradição
-consolidada no desenvolvimento de aplicações científicas e de alto
-desempenho, e a migração dos módulos já validados permite comparar as
-duas implementações sob as mesmas condições, medindo tempo de execução,
-uso de memória e custo computacional em vez de supor diferenças de
-desempenho.
-% [PENDENTE] Citar uma fonte sobre o uso de Fortran em computação
-% científica, por exemplo Metcalf, Reid e Cohen (2018), citada no
-% pré-projeto, após conferir o trecho no exemplar.
+rapidez e serve como referência para a validação. Fortran permanece
+entre as principais linguagens da programação científica, numérica e de
+engenharia, e a execução eficiente em diferentes sistemas computacionais
+está entre os objetivos declarados de sua padronização
+\cite[p.~v]{metcalf2023}; historicamente, sua superioridade sempre
+esteve nas aplicações numéricas, científicas e de engenharia
+\cite[seção~1.3]{metcalf2023}. A migração dos módulos já validados
+permite comparar as duas implementações sob as mesmas condições, medindo
+tempo de execução, uso de memória e custo computacional em vez de supor
+diferenças de desempenho.
 
 Além disso, o trabalho contribui para a formação do engenheiro de
 computação ao integrar métodos numéricos, modelagem matemática,
