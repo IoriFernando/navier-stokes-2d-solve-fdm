@@ -1,0 +1,491 @@
+{
+  "aprovados": 46,
+  "total": 46,
+  "bits_iguais": 40,
+  "linhas": [
+    {
+      "perfil": "debug",
+      "caso": "convective_flux aleatório 32x24",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics aleatório 32x24 sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics aleatório 32x24 com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "measure aleatório 32x24",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "convective_flux irregular 17x23",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics irregular 17x23 sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics irregular 17x23 com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "measure irregular 17x23",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "convective_flux caso1 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics caso1 64x64 inicial sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics caso1 64x64 inicial com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "measure caso1 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "convective_flux caso3_01 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics caso3_01 64x64 inicial sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "scalar_diagnostics caso3_01 64x64 inicial com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "measure caso3_01 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "advance_scalar modo uniforme 32x24 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 196.57065478001132,
+      "limite": 5.586874032701738e-11,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "advance_scalar constante 32x24 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 1.0,
+      "limite": 2.8421709430404007e-13,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "advance_scalar caso1 64x64 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 27.97705255261282,
+      "limite": 7.951556583695043e-12,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "advance_scalar caso3_01 64x64 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 3.2157672629215357,
+      "limite": 9.139760274256149e-13,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido Pe nulo",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido Pe negativo",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "caso": "invalido chi não finito",
+      "stat": 2,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "convective_flux aleatório 32x24",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics aleatório 32x24 sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics aleatório 32x24 com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "measure aleatório 32x24",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "convective_flux irregular 17x23",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics irregular 17x23 sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics irregular 17x23 com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "measure irregular 17x23",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "convective_flux caso1 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics caso1 64x64 inicial sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics caso1 64x64 inicial com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "measure caso1 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "convective_flux caso3_01 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "ulp_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics caso3_01 64x64 inicial sem faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "scalar_diagnostics caso3_01 64x64 inicial com faixa",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "measure caso3_01 64x64 inicial",
+      "stat": 0,
+      "limite": 1.4210854715202004e-14,
+      "rel_max": 0.0,
+      "bits_iguais": true,
+      "chaves_nao_identicas": [],
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "advance_scalar modo uniforme 32x24 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 196.57065478001132,
+      "limite": 5.586874032701738e-11,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "advance_scalar constante 32x24 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 1.0,
+      "limite": 2.8421709430404007e-13,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "advance_scalar caso1 64x64 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 27.97705255261282,
+      "limite": 7.951556583695043e-12,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "advance_scalar caso3_01 64x64 N=20",
+      "stat": 0,
+      "passos": 20,
+      "G": 3.2157672629215357,
+      "limite": 9.139760274256149e-13,
+      "rel_campos": {
+        "chi": 0.0,
+        "H_current": 0.0,
+        "H_previous": 0.0
+      },
+      "rel_max": 0.0,
+      "rel_diagnosticos": 0.0,
+      "deriva_massa_fortran": 0.0,
+      "bits_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido Pe nulo",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido Pe negativo",
+      "stat": 1,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "caso": "invalido chi não finito",
+      "stat": 2,
+      "aprovado": true
+    }
+  ]
+}

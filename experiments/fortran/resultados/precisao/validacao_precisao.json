@@ -1,0 +1,463 @@
+{
+  "experimento": "10.2 — propriedades de real(dp) e complex(dp) contra NumPy",
+  "data": "2026-12-09T20:21:53",
+  "commit": "b2ed867f28e09fe9cf9341244d9cfb3e0698bf64",
+  "python": "3.10.11",
+  "numpy": "2.2.6",
+  "compilador": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+  "perfis": [
+    {
+      "perfil": "debug",
+      "codigo_saida": 0,
+      "valores": {
+        "storage_size_real_dp": 64,
+        "storage_size_complex_dp": 128,
+        "storage_size_int32": 32,
+        "storage_size_int64": 64,
+        "kind_complex_igual_dp": 1,
+        "radix": 2,
+        "digits": 53,
+        "precision": 15,
+        "range": 307,
+        "minexponent": -1021,
+        "maxexponent": 1024,
+        "precision_complex": 15,
+        "huge_int32": 2147483647,
+        "huge_int64": 9223372036854775807,
+        "epsilon": 2.220446049250313e-16,
+        "tiny": 2.2250738585072014e-308,
+        "huge": 1.7976931348623157e+308,
+        "epsilon_complex": 2.220446049250313e-16,
+        "literal_0_1_dp": 0.1,
+        "ieee_support_datatype": true,
+        "ieee_support_inf": true,
+        "ieee_support_nan": true,
+        "ieee_support_denormal": true,
+        "ieee_support_rounding_nearest": true,
+        "ieee_support_sqrt": true,
+        "rounding_mode_nearest": true,
+        "inf_nao_finito": true,
+        "nan_detectado": true,
+        "menor_subnormal": 5e-324,
+        "ieee_support_standard": true,
+        "falhas": 0
+      },
+      "comparacoes": [
+        {
+          "propriedade": "storage_size_real_dp",
+          "fortran": 64,
+          "numpy": 64,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_complex_dp",
+          "fortran": 128,
+          "numpy": 128,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_int32",
+          "fortran": 32,
+          "numpy": 32,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_int64",
+          "fortran": 64,
+          "numpy": 64,
+          "aprovada": true
+        },
+        {
+          "propriedade": "kind_complex_igual_dp",
+          "fortran": 1,
+          "numpy": 1,
+          "aprovada": true
+        },
+        {
+          "propriedade": "radix",
+          "fortran": 2,
+          "numpy": 2,
+          "aprovada": true
+        },
+        {
+          "propriedade": "digits",
+          "fortran": 53,
+          "numpy": 53,
+          "aprovada": true
+        },
+        {
+          "propriedade": "precision",
+          "fortran": 15,
+          "numpy": 15,
+          "aprovada": true
+        },
+        {
+          "propriedade": "range",
+          "fortran": 307,
+          "numpy": 307,
+          "aprovada": true
+        },
+        {
+          "propriedade": "minexponent",
+          "fortran": -1021,
+          "numpy": -1021,
+          "aprovada": true
+        },
+        {
+          "propriedade": "maxexponent",
+          "fortran": 1024,
+          "numpy": 1024,
+          "aprovada": true
+        },
+        {
+          "propriedade": "precision_complex",
+          "fortran": 15,
+          "numpy": 15,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge_int32",
+          "fortran": 2147483647,
+          "numpy": 2147483647,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge_int64",
+          "fortran": 9223372036854775807,
+          "numpy": 9223372036854775807,
+          "aprovada": true
+        },
+        {
+          "propriedade": "falhas",
+          "fortran": 0,
+          "numpy": 0,
+          "aprovada": true
+        },
+        {
+          "propriedade": "epsilon",
+          "fortran": 2.220446049250313e-16,
+          "numpy": 2.220446049250313e-16,
+          "aprovada": true
+        },
+        {
+          "propriedade": "tiny",
+          "fortran": 2.2250738585072014e-308,
+          "numpy": 2.2250738585072014e-308,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge",
+          "fortran": 1.7976931348623157e+308,
+          "numpy": 1.7976931348623157e+308,
+          "aprovada": true
+        },
+        {
+          "propriedade": "epsilon_complex",
+          "fortran": 2.220446049250313e-16,
+          "numpy": 2.220446049250313e-16,
+          "aprovada": true
+        },
+        {
+          "propriedade": "literal_0_1_dp",
+          "fortran": 0.1,
+          "numpy": 0.1,
+          "aprovada": true
+        },
+        {
+          "propriedade": "menor_subnormal",
+          "fortran": 5e-324,
+          "numpy": 5e-324,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_datatype",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_inf",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_nan",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_denormal",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_rounding_nearest",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_sqrt",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "rounding_mode_nearest",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "inf_nao_finito",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "nan_detectado",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_standard",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        }
+      ],
+      "flags": "-std=f2008 -O0 -g -Wall -Wextra -Wimplicit-interface -fcheck=all -fbacktrace -ffpe-trap=invalid,zero,overflow"
+    },
+    {
+      "perfil": "release",
+      "codigo_saida": 0,
+      "valores": {
+        "storage_size_real_dp": 64,
+        "storage_size_complex_dp": 128,
+        "storage_size_int32": 32,
+        "storage_size_int64": 64,
+        "kind_complex_igual_dp": 1,
+        "radix": 2,
+        "digits": 53,
+        "precision": 15,
+        "range": 307,
+        "minexponent": -1021,
+        "maxexponent": 1024,
+        "precision_complex": 15,
+        "huge_int32": 2147483647,
+        "huge_int64": 9223372036854775807,
+        "epsilon": 2.220446049250313e-16,
+        "tiny": 2.2250738585072014e-308,
+        "huge": 1.7976931348623157e+308,
+        "epsilon_complex": 2.220446049250313e-16,
+        "literal_0_1_dp": 0.1,
+        "ieee_support_datatype": true,
+        "ieee_support_inf": true,
+        "ieee_support_nan": true,
+        "ieee_support_denormal": true,
+        "ieee_support_rounding_nearest": true,
+        "ieee_support_sqrt": true,
+        "rounding_mode_nearest": true,
+        "inf_nao_finito": true,
+        "nan_detectado": true,
+        "menor_subnormal": 5e-324,
+        "ieee_support_standard": true,
+        "falhas": 0
+      },
+      "comparacoes": [
+        {
+          "propriedade": "storage_size_real_dp",
+          "fortran": 64,
+          "numpy": 64,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_complex_dp",
+          "fortran": 128,
+          "numpy": 128,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_int32",
+          "fortran": 32,
+          "numpy": 32,
+          "aprovada": true
+        },
+        {
+          "propriedade": "storage_size_int64",
+          "fortran": 64,
+          "numpy": 64,
+          "aprovada": true
+        },
+        {
+          "propriedade": "kind_complex_igual_dp",
+          "fortran": 1,
+          "numpy": 1,
+          "aprovada": true
+        },
+        {
+          "propriedade": "radix",
+          "fortran": 2,
+          "numpy": 2,
+          "aprovada": true
+        },
+        {
+          "propriedade": "digits",
+          "fortran": 53,
+          "numpy": 53,
+          "aprovada": true
+        },
+        {
+          "propriedade": "precision",
+          "fortran": 15,
+          "numpy": 15,
+          "aprovada": true
+        },
+        {
+          "propriedade": "range",
+          "fortran": 307,
+          "numpy": 307,
+          "aprovada": true
+        },
+        {
+          "propriedade": "minexponent",
+          "fortran": -1021,
+          "numpy": -1021,
+          "aprovada": true
+        },
+        {
+          "propriedade": "maxexponent",
+          "fortran": 1024,
+          "numpy": 1024,
+          "aprovada": true
+        },
+        {
+          "propriedade": "precision_complex",
+          "fortran": 15,
+          "numpy": 15,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge_int32",
+          "fortran": 2147483647,
+          "numpy": 2147483647,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge_int64",
+          "fortran": 9223372036854775807,
+          "numpy": 9223372036854775807,
+          "aprovada": true
+        },
+        {
+          "propriedade": "falhas",
+          "fortran": 0,
+          "numpy": 0,
+          "aprovada": true
+        },
+        {
+          "propriedade": "epsilon",
+          "fortran": 2.220446049250313e-16,
+          "numpy": 2.220446049250313e-16,
+          "aprovada": true
+        },
+        {
+          "propriedade": "tiny",
+          "fortran": 2.2250738585072014e-308,
+          "numpy": 2.2250738585072014e-308,
+          "aprovada": true
+        },
+        {
+          "propriedade": "huge",
+          "fortran": 1.7976931348623157e+308,
+          "numpy": 1.7976931348623157e+308,
+          "aprovada": true
+        },
+        {
+          "propriedade": "epsilon_complex",
+          "fortran": 2.220446049250313e-16,
+          "numpy": 2.220446049250313e-16,
+          "aprovada": true
+        },
+        {
+          "propriedade": "literal_0_1_dp",
+          "fortran": 0.1,
+          "numpy": 0.1,
+          "aprovada": true
+        },
+        {
+          "propriedade": "menor_subnormal",
+          "fortran": 5e-324,
+          "numpy": 5e-324,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_datatype",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_inf",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_nan",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_denormal",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_rounding_nearest",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_sqrt",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "rounding_mode_nearest",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "inf_nao_finito",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "nan_detectado",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        },
+        {
+          "propriedade": "ieee_support_standard",
+          "fortran": true,
+          "numpy": true,
+          "aprovada": true
+        }
+      ],
+      "flags": "-std=f2008 -O3"
+    }
+  ],
+  "aprovado": true
+}
