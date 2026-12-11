@@ -1,0 +1,35 @@
+debug    dt 20x50 cfl=1.0             bits=True aprovado
+debug    dt 20x50 cfl=0.5             bits=True aprovado
+debug    dt 20x50 cfl=0.123           bits=True aprovado
+debug    dt 4x4 cfl=1.0               bits=True aprovado
+debug    dt 4x4 cfl=0.5               bits=True aprovado
+debug    dt 4x4 cfl=0.123             bits=True aprovado
+debug    dt 64x64 cfl=1.0             bits=True aprovado
+debug    dt 64x64 cfl=0.5             bits=True aprovado
+debug    dt 64x64 cfl=0.123           bits=True aprovado
+debug    dt 17x23 cfl=1.0             bits=True aprovado
+debug    dt 17x23 cfl=0.5             bits=True aprovado
+debug    dt 17x23 cfl=0.123           bits=True aprovado
+debug    1 passos                     bits=True aprovado
+debug    10 passos                    bits=True aprovado
+debug    100 passos                   bits=True aprovado
+debug    404 passos                   bits=True aprovado
+debug    dt acima do limite           bits=None aprovado
+release  dt 20x50 cfl=1.0             bits=True aprovado
+release  dt 20x50 cfl=0.5             bits=True aprovado
+release  dt 20x50 cfl=0.123           bits=True aprovado
+release  dt 4x4 cfl=1.0               bits=True aprovado
+release  dt 4x4 cfl=0.5               bits=True aprovado
+release  dt 4x4 cfl=0.123             bits=True aprovado
+release  dt 64x64 cfl=1.0             bits=True aprovado
+release  dt 64x64 cfl=0.5             bits=True aprovado
+release  dt 64x64 cfl=0.123           bits=True aprovado
+release  dt 17x23 cfl=1.0             bits=True aprovado
+release  dt 17x23 cfl=0.5             bits=True aprovado
+release  dt 17x23 cfl=0.123           bits=True aprovado
+release  1 passos                     bits=True aprovado
+release  10 passos                    bits=True aprovado
+release  100 passos                   bits=True aprovado
+release  404 passos                   bits=True aprovado
+release  dt acima do limite           bits=None aprovado
+aprovados 34/34; iterações 404

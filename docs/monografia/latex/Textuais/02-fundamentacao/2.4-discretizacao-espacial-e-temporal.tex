@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.4-discretizacao-espacial-e-temporal.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.4-discretizacao-espacial-e-temporal.md
 \section{Discretização espacial e temporal}
 \label{sec:discretizacao-espacial-e-temporal}
 
@@ -8,7 +8,7 @@ Esta seção aplica as aproximações da
 Apresentam-se a malha escalonada e os operadores espaciais nela
 definidos, os esquemas de avanço temporal e a formulação incremental que
 conduz à equação de Helmholtz, seguindo o algoritmo de
-\citeonline[cap.~12]{danaila2007}. As escolhas de índices e de
+\citeonline{danaila2007}. As escolhas de índices e de
 estênceis adotadas no código estão na
 \autoref{sec:malha-e-condicoes-de-contorno} e na
 \autoref{sec:formulacao-discretizada}.
@@ -16,7 +16,7 @@ estênceis adotadas no código estão na
 \subsection{Malha escalonada}
 \label{subsec:malha-escalonada}
 
-\citeonline[p.~255--256]{danaila2007} discretizam o domínio retangular
+\citeonline{danaila2007} discretizam o domínio retangular
 periódico por uma malha cartesiana uniforme e definem duas malhas: uma
 primária, formada pelos nós de coordenadas $x^c$ e $y^c$, e uma
 secundária, formada pelos centros das células, de coordenadas $x^m$ e
@@ -25,7 +25,13 @@ faces normais a $x$, $v$ nas faces normais a $y$ e $p$ nos centros das
 células. Segundo os autores, essa disposição escalonada produz um forte
 acoplamento entre pressão e velocidade e evita problemas de estabilidade
 e de convergência observados nas disposições colocalizadas, em que todas
-as variáveis ocupam os mesmos pontos \cite[p.~256]{danaila2007}.
+as variáveis ocupam os mesmos pontos \cite{danaila2007}.
+Essa é a disposição escalonada em coordenadas cartesianas introduzida
+por \citeonline{harlow1965}: com a pressão no interior das células e as
+velocidades nas faces, os termos de pressão e de difusão são aproximados
+por diferenças centrais sem interpolação, e os fluxos de massa da
+equação da continuidade são avaliados diretamente nas faces
+\cite{ferziger2002}.
 
 Para comprimentos $L_x$, $L_y$ e $N_x \times N_y$ células, os
 espaçamentos são $\Delta x = L_x/N_x$ e $\Delta y = L_y/N_y$, e os
@@ -66,9 +72,8 @@ divergência na condição de incompressibilidade.
 \subsection{Termos convectivos conservativos}
 \label{subsec:termos-convectivos}
 
-\citeonline[p.~258]{danaila2007} discretizam a divergência dos fluxos
-convectivos, \autoref{eq:ns-h}, nas mesmas posições das velocidades,
-equações~(12.31) e (12.32) dos autores. Os produtos $u^2$, $uv$ e $v^2$
+\citeonline{danaila2007} discretizam a divergência dos fluxos
+convectivos, \autoref{eq:ns-h}, nas mesmas posições das velocidades. Os produtos $u^2$, $uv$ e $v^2$
 exigem valores das velocidades fora das faces em que elas são
 armazenadas, obtidos por médias de duas velocidades adjacentes. Essa
 média aproxima a velocidade no ponto médio com erro quadrático no
@@ -83,10 +88,9 @@ respectiva componente.
 \label{subsec:equacao-do-calor}
 
 Antes de resolver as equações de \mbox{Navier--Stokes},
-\citeonline[p.~271--272]{danaila2007} validam os módulos numéricos na
-equação do calor bidimensional com fonte e contorno periódico, equações
-(12.72)--(12.75), e o Exercício~12.2 particulariza $L_x = 1$ e $L_y = 2$
-\cite[p.~272]{danaila2007}. Nesta subseção, $u$ é o campo escalar do
+\citeonline{danaila2007} validam os módulos numéricos na
+equação do calor bidimensional com fonte e contorno periódico e particularizam o domínio para
+$L_x = 1$ e $L_y = 2$. Nesta subseção, $u$ é o campo escalar do
 calor, e não a velocidade horizontal. Em
 $\Omega = [0, 1) \times [0, 2)$, com extremos identificados
 periodicamente, o problema é
@@ -127,8 +131,7 @@ fixa a constante da solução estacionária alcançada.
 \label{subsec:euler-explicito}
 
 O esquema mais simples para a \autoref{eq:calor} é o de Euler explícito
-com o laplaciano de diferenças centrais e vizinhos periódicos, equações
-(12.76) e (12.77) de \citeonline[p.~272]{danaila2007}. Com passo de tempo
+com o laplaciano de diferenças centrais e vizinhos periódicos \cite{danaila2007}. Com passo de tempo
 $\delta t$ constante e $t_n = n\,\delta t$, a expansão de Taylor
 $u(t_n + \delta t) = u(t_n) + \delta t\,\partial_t u(t_n) + O(\delta t^2)$,
 com $\partial_t u = \Delta u + f$ e o laplaciano discreto da
@@ -171,7 +174,7 @@ código.
 \subsection{Adams--Bashforth de segunda ordem}
 \label{subsec:adams-bashforth}
 
-No algoritmo de \citeonline[p.~254]{danaila2007}, equação~(12.9), a
+No algoritmo de \citeonline{danaila2007}, a
 parcela convectiva $H$ é tratada explicitamente pelo esquema de
 \mbox{Adams--Bashforth} de segunda ordem, com passo constante. A reta
 que passa pelos valores $H^{n-1}$ e $H^n$ dos dois últimos instantes
@@ -190,8 +193,8 @@ erro local do incremento é $O(\delta t^3)$.
 Para $\partial_t u = H + \Delta u$ com passo constante, o esquema
 combina \mbox{Adams--Bashforth} na parcela explícita e
 \mbox{Crank--Nicolson}, a média dos laplacianos em $t_n$ e $t_{n+1}$, na
-parcela difusiva. \citeonline[p.~273]{danaila2007} escrevem essa
-combinação, equação~(12.80), como
+parcela difusiva. \citeonline{danaila2007} escrevem essa
+combinação como
 \begin{equation}
 	\frac{u^{n+1} - u^n}{\delta t}
 	= \frac{3}{2}H^n - \frac{1}{2}H^{n-1}
@@ -235,8 +238,7 @@ $H^n = H^{n-1} = f(x, y)$, e a \autoref{eq:incremental} se reduz a
 	\qquad \delta u = u^{n+1} - u^n,
 	\label{eq:helmholtz-calor}
 \end{equation}
-que é a equação de Helmholtz de \citeonline[p.~273]{danaila2007},
-equação~(12.81). O operador do lado esquerdo atua sobre o incremento
+que é a equação de Helmholtz de \citeonline{danaila2007}. O operador do lado esquerdo atua sobre o incremento
 desconhecido; o lado direito é formado pelo termo fonte e pelo
 laplaciano de $u^n$, conhecidos em $t_n$. Determinado o incremento, a
 solução é atualizada por $u^{n+1} = u^n + \delta u$. A formulação trata
@@ -292,8 +294,7 @@ coeficientes
 O coeficiente central reúne a identidade e as contribuições das segundas
 diferenças nas duas direções. Em contorno periódico, os índices dos
 vizinhos retornam à extremidade oposta da malha, conforme os vetores de
-índices periódicos de \citeonline[p.~257]{danaila2007}, equações~(12.28)
-e (12.29). Os incrementos desconhecidos ficam, assim, acoplados em um
+índices periódicos de \citeonline{danaila2007}. Os incrementos desconhecidos ficam, assim, acoplados em um
 sistema linear.
 
 \subsubsection{Representação matricial e propriedades}
@@ -343,7 +344,7 @@ $\Delta_h = D_{xx,h} + D_{yy,h}$, e
 \end{equation}
 Essa separação é uma identidade exata dos operadores discretos; resolver
 sucessivamente problemas unidimensionais exige, porém, uma fatoração
-adicional. \citeonline[p.~258--259, 273--274]{danaila2007} apresentam a
+adicional. \citeonline{danaila2007} apresentam a
 fatoração ADI e os sistemas direcionais periódicos, tratados na
 \autoref{sec:solucao-de-helmholtz-poisson-adi-fft-e-thomas}.
 
@@ -352,10 +353,8 @@ fatoração ADI e os sistemas direcionais periódicos, tratados na
 
 Nas equações de \mbox{Navier--Stokes}, o avanço provisório da velocidade
 combina a pressão explícita, \mbox{Adams--Bashforth} na parcela
-convectiva e \mbox{Crank--Nicolson} na parcela viscosa, equação~(12.9) de
-\citeonline[p.~254]{danaila2007}, e é resolvido por duas varreduras
-periódicas sobre o incremento, equações~(12.33)--(12.36)
-\cite[p.~258--259]{danaila2007}. Na forma direta, a incógnita da
+convectiva e \mbox{Crank--Nicolson} na parcela viscosa e é resolvido por duas varreduras periódicas
+sobre o incremento \cite{danaila2007}. Na forma direta, a incógnita da
 equação de Helmholtz é a velocidade provisória $\mathbf{q}^*$; a
 substituição $\mathbf{q}^* = \mathbf{q}^n + \delta\mathbf{q}$ transfere
 para o lado direito o operador aplicado à velocidade conhecida e produz
@@ -368,16 +367,15 @@ fatores direcionais é
 \end{equation}
 e difere do operador de Helmholtz pelo termo
 $\alpha^2 D_{xx} D_{yy}\,\delta\mathbf{q}$, de ordem $\delta t^2$.
-\citeonline[p.~259]{danaila2007} desprezam esse termo e classificam a
+\citeonline{danaila2007} desprezam esse termo e classificam a
 fatoração como de segunda ordem.
 
 \subsection{Avanço completo pelo método de projeção}
 \label{subsec:avanco-completo}
 
-O Algoritmo~12.1 de \citeonline[p.~254--255]{danaila2007} calcula a
+O algoritmo de \citeonline{danaila2007} calcula a
 velocidade provisória, determina um potencial de correção $\phi$ pela
-equação de Poisson e corrige a velocidade; a atualização da pressão,
-equação~(12.20), inclui o termo $-\delta t\,\Delta\phi/(2Re)$. O método
+equação de Poisson e corrige a velocidade; a atualização da pressão inclui o termo $-\delta t\,\Delta\phi/(2Re)$. O método
 é apresentado na \autoref{sec:metodo-de-projecao}. Duas propriedades
 discretas são relevantes aqui:
 \begin{enumerate}[label=(\alph*)]
@@ -398,7 +396,7 @@ discretas são relevantes aqui:
 O vórtice de \mbox{Taylor--Green} bidimensional é uma solução analítica
 transiente e suave das equações de \mbox{Navier--Stokes} incompressíveis
 com condições de contorno periódicas, muito usada para testar a precisão
-de esquemas numéricos \cite[seção~3.4.2]{fambri2016}. Ele complementa os
+de esquemas numéricos \cite{fambri2016}. Ele complementa os
 casos de \citeonline{danaila2007} na verificação do \textit{solver}.
 Para
 \begin{equation}
@@ -415,6 +413,39 @@ amplitude inicial unitária. A vorticidade é
 $\omega = 2a\sin x \sin y$, e a energia cinética
 $E = \frac{1}{2}\int_\Omega |\mathbf{q}|^2\,d\Omega = \pi^2 a^2$ no
 quadrado periódico de lado $2\pi$. Na forma de
-\citeonline[seção~3.4.2]{fambri2016}, com viscosidade cinemática $\nu$
+\citeonline{fambri2016}, com viscosidade cinemática $\nu$
 no lugar de $1/Re$, a velocidade decai com $e^{-2\nu t}$ e a pressão com
 $e^{-4\nu t}$.
+
+\subsection{Transporte de escalar passivo}
+\label{subsec:transporte-escalar-passivo}
+
+Um escalar passivo $\chi(x,y,t)$ é transportado pela velocidade sem
+realimentar a equação da quantidade de movimento. Na forma
+adimensional de \citeonline{danaila2007},
+\begin{equation}
+ \partial_t\chi+\partial_x(\chi u)+\partial_y(\chi v)
+ =\frac{1}{Pe}\Delta\chi,
+ \label{eq:escalar-passivo}
+\end{equation}
+em que $Pe$ é o número de Péclet e $Pe^{-1}$ é a difusividade
+adimensional. O escalar ocupa os centros das células. O valor de
+$\chi$ em uma face é aproximado pela média dos dois centros vizinhos;
+seu produto com a velocidade dessa face forma um fluxo. A diferença
+entre fluxos opostos aproxima a divergência convectiva. Na malha
+periódica, a soma global dessas diferenças se cancela telescopicamente,
+e o laplaciano central também tem soma nula.
+
+O tratamento temporal combina o termo convectivo explícito por
+\mbox{Adams--Bashforth} de segunda ordem, com partida por Euler,
+e a difusão por \mbox{Crank--Nicolson}; a equação incremental
+resultante admite a fatoração ADI da
+\autoref{sec:solucao-de-helmholtz-poisson-adi-fft-e-thomas}.
+Cada fluxo usa $\chi$ e a velocidade no mesmo instante; após o
+passo hidrodinâmico, a nova velocidade solenoidal prepara o fluxo
+do passo seguinte. Essa é a discretização adotada neste trabalho,
+descrita na \autoref{sec:formulacao-discretizada}; a equação isolada
+do livro não prescreve todos esses detalhes. A conservação da soma
+de $\chi$ não implica positividade nem preservação de extremos:
+diferenças centradas e avanço explícito podem produzir oscilações
+perto de gradientes abruptos.

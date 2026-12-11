@@ -55,3 +55,17 @@ Na raiz do repositório, em PowerShell:
 [RESULTADO EXPERIMENTAL] Em 2026-11-17, a partir da raiz do repositório, foram repetidos `.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas_periodico` e `.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v`. As quatro métricas do caso conhecido foram novamente `0.0`, `0.0`, `0.0` e `6.377745716588144e-16`; os 11 testes terminaram com `OK`. O registro original de 2026-11-16 permanece em [[experiments/tomas/resultado-validacao-periodico|resultado-validacao-periodico.md]].
 
 [INTERPRETAÇÃO] O checkpoint da referência Python permanece concluído nos casos testados. O plano e os critérios de aceite da próxima etapa estão em [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]].
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Síntese dos registros originais, sem nova execução. A indicação anterior de que Fortran ainda não havia começado refere-se ao momento da etapa 2.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA para os sistemas cíclicos testados em Python.
+- **IMPLEMENTADO:** duas resoluções de Thomas e correção de posto um.
+- **VALIDADO:** quatro métricas abaixo de `1e-12` no caso conhecido e seis testes específicos; 11 testes na suíte daquele momento.
+- **EVIDÊNCIAS:** [registro periódico](../../../experiments/tomas/resultado-validacao-periodico.md), incluindo diferença para NumPy de `6,38e-16`.
+- **METODOLOGIA:** 3.4 e 3.6; fundamentação em 2.6 e resultados em 4.1.
+- **DECISÕES:** decomposição auxiliar com limiar `1e-12`; rejeição dessa decomposição não prova singularidade da matriz original.
+- **PENDÊNCIAS:** não extrapolar precisão ou custo para sistemas mal condicionados; revisar citações na redação.
+- **PRÓXIMO PASSO:** etapa 3 — malha e operadores, já registrada separadamente.

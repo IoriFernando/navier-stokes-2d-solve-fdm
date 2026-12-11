@@ -1,0 +1,295 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 11.97      0.14     0.14   102402     0.00     0.00  __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors
+ 10.26      0.26     0.12                             __poisson_fft_mod_MOD_direction_eigenvalues
+  7.69      0.35     0.09      200     0.45     0.56  __operators_mod_MOD_pressure_gradient
+  6.84      0.43     0.08      400     0.20     0.55  __linear_solvers_mod_MOD_solve_cyclic_thomas_batch_real
+  6.84      0.51     0.08      400     0.20     0.28  __operators_mod_MOD_laplacian
+  5.98      0.58     0.07     1705     0.04     0.04  __operators_mod_MOD_check_scalar_field
+  5.98      0.65     0.07      100     0.70     0.78  __convection_mod_MOD_convective_terms
+  5.13      0.71     0.06      200     0.30     1.40  __adi_mod_MOD_solve_adi
+  5.13      0.77     0.06      100     0.60     0.61  __poisson_fft_mod_MOD_solve_poisson_fft
+  5.13      0.83     0.06      100     0.60     5.50  __predictor_mod_MOD_predictor
+  4.27      0.88     0.05      100     0.50     2.78  __projection_mod_MOD_project_velocity
+  4.27      0.93     0.05      100     0.50     0.70  __projection_mod_MOD_projection_rhs
+  3.42      0.97     0.04   204800     0.00     0.00  passf4_
+  3.42      1.01     0.04     1102     0.04     0.04  __grid_mod_MOD_create_grid
+  2.56      1.04     0.03      101     0.30     0.54  __navier_stokes_mod_MOD_ns_diagnostics
+  2.56      1.07     0.03      101     0.30     0.31  __navier_stokes_mod_MOD_zero_mean
+  1.71      1.09     0.02   204800     0.00     0.00  passb4_
+  1.71      1.11     0.02      301     0.07     0.18  __operators_mod_MOD_divergence
+  1.71      1.13     0.02      200     0.10     0.10  __time_integration_mod_MOD_adams_bashforth
+  1.71      1.15     0.02      100     0.20     9.25  __navier_stokes_mod_MOD_advance_step
+  0.85      1.16     0.01    51200     0.00     0.00  cfftb1_
+  0.85      1.17     0.01      705     0.01     0.01  __reductions_mod_MOD_numpy_sum
+  0.00      1.17     0.00    51200     0.00     0.00  cfftf1_
+  0.00      1.17     0.00    51200     0.00     0.00  zfftb_
+  0.00      1.17     0.00    51200     0.00     0.00  zfftf_
+  0.00      1.17     0.00    11280     0.00     0.00  __heat_implicit_mod_MOD_solve_heat
+  0.00      1.17     0.00      402     0.00     0.00  __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type
+  0.00      1.17     0.00      402     0.00     0.01  __reductions_mod_MOD_numpy_mean
+  0.00      1.17     0.00      203     0.00     0.00  __navier_stokes_mod_MOD_begin_raise_region
+  0.00      1.17     0.00      106     0.00     0.00  __projection_mod_MOD_positive_scalar
+  0.00      1.17     0.00      100     0.00     0.00  __adi_mod_MOD_adi_matches
+  0.00      1.17     0.00      100     0.00     0.00  __poisson_fft_mod_MOD_fft2
+  0.00      1.17     0.00        2     0.00     0.00  __adi_mod_MOD___final_adi_mod_Adi_type
+  0.00      1.17     0.00        2     0.00     0.00  __linear_solvers_mod_MOD_prepare_cyclic_thomas
+  0.00      1.17     0.00        2     0.00     0.00  cffti1_
+  0.00      1.17     0.00        2     0.00     0.00  zffti_
+  0.00      1.17     0.00        1     0.00     0.00  __adi_mod_MOD_prepare_adi
+  0.00      1.17     0.00        1     0.00   979.96  __gcc_deregister_frame
+  0.00      1.17     0.00        1     0.00     0.00  __navier_stokes_mod_MOD_prepare_navier_stokes
+  0.00      1.17     0.00        1     0.00   979.96  __navier_stokes_mod_MOD_solve_navier_stokes
+  0.00      1.17     0.00        1     0.00     0.00  __poisson_fft_mod_MOD_prepare_poisson_fft
+
+			Call graph
+
+
+granularity: each sample hit covers 4 byte(s) for 0.85% of 1.17 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     83.8    0.00    0.98                 main [1]
+                0.00    0.98       1/1           __gcc_deregister_frame [2]
+-----------------------------------------------
+                0.00    0.98       1/1           main [1]
+[2]     83.8    0.00    0.98       1         __gcc_deregister_frame [2]
+                0.00    0.98       1/1           __navier_stokes_mod_MOD_solve_navier_stokes [3]
+-----------------------------------------------
+                0.00    0.98       1/1           __gcc_deregister_frame [2]
+[3]     83.8    0.00    0.98       1         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+                0.02    0.91     100/100         __navier_stokes_mod_MOD_advance_step [4]
+                0.03    0.02     101/101         __navier_stokes_mod_MOD_ns_diagnostics [18]
+                0.00    0.00       1/101         __navier_stokes_mod_MOD_zero_mean [23]
+                0.00    0.00       3/1705        __operators_mod_MOD_check_scalar_field [14]
+                0.00    0.00       1/1           __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+                0.00    0.00       4/106         __projection_mod_MOD_positive_scalar [132]
+                0.00    0.00       1/203         __navier_stokes_mod_MOD_begin_raise_region [131]
+-----------------------------------------------
+                0.02    0.91     100/100         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+[4]     79.1    0.02    0.91     100         __navier_stokes_mod_MOD_advance_step [4]
+                0.06    0.49     100/100         __predictor_mod_MOD_predictor [5]
+                0.05    0.23     100/100         __projection_mod_MOD_project_velocity [7]
+                0.03    0.00     100/101         __navier_stokes_mod_MOD_zero_mean [23]
+                0.02    0.01     100/400         __operators_mod_MOD_laplacian [12]
+                0.01    0.01     100/301         __operators_mod_MOD_divergence [17]
+                0.00    0.00     100/106         __projection_mod_MOD_positive_scalar [132]
+                0.00    0.00     100/203         __navier_stokes_mod_MOD_begin_raise_region [131]
+-----------------------------------------------
+                0.06    0.49     100/100         __navier_stokes_mod_MOD_advance_step [4]
+[5]     47.0    0.06    0.49     100         __predictor_mod_MOD_predictor [5]
+                0.06    0.22     200/200         __adi_mod_MOD_solve_adi [6]
+                0.07    0.01     100/100         __convection_mod_MOD_convective_terms [13]
+                0.04    0.01     100/200         __operators_mod_MOD_pressure_gradient [11]
+                0.04    0.02     200/400         __operators_mod_MOD_laplacian [12]
+                0.02    0.00     200/200         __time_integration_mod_MOD_adams_bashforth [27]
+                0.00    0.00     100/100         __adi_mod_MOD_adi_matches [133]
+-----------------------------------------------
+                0.06    0.22     200/200         __predictor_mod_MOD_predictor [5]
+[6]     23.9    0.06    0.22     200         __adi_mod_MOD_solve_adi [6]
+                0.08    0.14     400/400         __linear_solvers_mod_MOD_solve_cyclic_thomas_batch_real [8]
+-----------------------------------------------
+                0.05    0.23     100/100         __navier_stokes_mod_MOD_advance_step [4]
+[7]     23.7    0.05    0.23     100         __projection_mod_MOD_project_velocity [7]
+                0.05    0.02     100/100         __projection_mod_MOD_projection_rhs [15]
+                0.06    0.00     100/100         __poisson_fft_mod_MOD_solve_poisson_fft [16]
+                0.04    0.01     100/200         __operators_mod_MOD_pressure_gradient [11]
+                0.02    0.01     100/400         __operators_mod_MOD_laplacian [12]
+                0.01    0.00     300/1705        __operators_mod_MOD_check_scalar_field [14]
+-----------------------------------------------
+                0.08    0.14     400/400         __adi_mod_MOD_solve_adi [6]
+[8]     18.8    0.08    0.14     400         __linear_solvers_mod_MOD_solve_cyclic_thomas_batch_real [8]
+                0.14    0.00  102400/102402      __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [10]
+-----------------------------------------------
+                                                 <spontaneous>
+[9]     16.2    0.12    0.07                 __poisson_fft_mod_MOD_direction_eigenvalues [9]
+                0.00    0.04   51200/51200       zfftf_ [21]
+                0.00    0.03   51200/51200       zfftb_ [25]
+-----------------------------------------------
+                              102400             __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [10]
+                0.00    0.00       2/102402      __linear_solvers_mod_MOD_prepare_cyclic_thomas [32]
+                0.14    0.00  102400/102402      __linear_solvers_mod_MOD_solve_cyclic_thomas_batch_real [8]
+[10]    12.0    0.14    0.00  102402+102400  __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [10]
+                              102400             __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [10]
+-----------------------------------------------
+                0.04    0.01     100/200         __projection_mod_MOD_project_velocity [7]
+                0.04    0.01     100/200         __predictor_mod_MOD_predictor [5]
+[11]     9.6    0.09    0.02     200         __operators_mod_MOD_pressure_gradient [11]
+                0.01    0.00     400/1102        __grid_mod_MOD_create_grid [22]
+                0.01    0.00     200/1705        __operators_mod_MOD_check_scalar_field [14]
+-----------------------------------------------
+                0.02    0.01     100/400         __projection_mod_MOD_project_velocity [7]
+                0.02    0.01     100/400         __navier_stokes_mod_MOD_advance_step [4]
+                0.04    0.02     200/400         __predictor_mod_MOD_predictor [5]
+[12]     9.5    0.08    0.03     400         __operators_mod_MOD_laplacian [12]
+                0.02    0.00     400/1705        __operators_mod_MOD_check_scalar_field [14]
+                0.01    0.00     400/1102        __grid_mod_MOD_create_grid [22]
+-----------------------------------------------
+                0.07    0.01     100/100         __predictor_mod_MOD_predictor [5]
+[13]     6.7    0.07    0.01     100         __convection_mod_MOD_convective_terms [13]
+                0.01    0.00     200/1705        __operators_mod_MOD_check_scalar_field [14]
+-----------------------------------------------
+                0.00    0.00       3/1705        __navier_stokes_mod_MOD_solve_navier_stokes [3]
+                0.01    0.00     200/1705        __operators_mod_MOD_pressure_gradient [11]
+                0.01    0.00     200/1705        __convection_mod_MOD_convective_terms [13]
+                0.01    0.00     300/1705        __projection_mod_MOD_project_velocity [7]
+                0.02    0.00     400/1705        __operators_mod_MOD_laplacian [12]
+                0.02    0.00     602/1705        __operators_mod_MOD_divergence [17]
+[14]     6.0    0.07    0.00    1705         __operators_mod_MOD_check_scalar_field [14]
+-----------------------------------------------
+                0.05    0.02     100/100         __projection_mod_MOD_project_velocity [7]
+[15]     6.0    0.05    0.02     100         __projection_mod_MOD_projection_rhs [15]
+                0.01    0.01     100/301         __operators_mod_MOD_divergence [17]
+                0.00    0.00     100/402         __reductions_mod_MOD_numpy_mean [29]
+-----------------------------------------------
+                0.06    0.00     100/100         __projection_mod_MOD_project_velocity [7]
+[16]     5.2    0.06    0.00     100         __poisson_fft_mod_MOD_solve_poisson_fft [16]
+                0.00    0.00     100/402         __reductions_mod_MOD_numpy_mean [29]
+                0.00    0.00     200/402         __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type [130]
+                0.00    0.00     100/100         __poisson_fft_mod_MOD_fft2 [134]
+-----------------------------------------------
+                0.01    0.01     100/301         __projection_mod_MOD_projection_rhs [15]
+                0.01    0.01     100/301         __navier_stokes_mod_MOD_advance_step [4]
+                0.01    0.01     101/301         __navier_stokes_mod_MOD_ns_diagnostics [18]
+[17]     4.8    0.02    0.04     301         __operators_mod_MOD_divergence [17]
+                0.02    0.00     602/1705        __operators_mod_MOD_check_scalar_field [14]
+                0.01    0.00     301/1102        __grid_mod_MOD_create_grid [22]
+-----------------------------------------------
+                0.03    0.02     101/101         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+[18]     4.6    0.03    0.02     101         __navier_stokes_mod_MOD_ns_diagnostics [18]
+                0.01    0.01     101/301         __operators_mod_MOD_divergence [17]
+                0.00    0.00     303/705         __reductions_mod_MOD_numpy_sum [28]
+                0.00    0.00     101/402         __reductions_mod_MOD_numpy_mean [29]
+                0.00    0.00     101/203         __navier_stokes_mod_MOD_begin_raise_region [131]
+-----------------------------------------------
+                0.04    0.00  204800/204800      cfftf1_ [20]
+[19]     3.4    0.04    0.00  204800         passf4_ [19]
+-----------------------------------------------
+                0.00    0.04   51200/51200       zfftf_ [21]
+[20]     3.4    0.00    0.04   51200         cfftf1_ [20]
+                0.04    0.00  204800/204800      passf4_ [19]
+-----------------------------------------------
+                0.00    0.04   51200/51200       __poisson_fft_mod_MOD_direction_eigenvalues [9]
+[21]     3.4    0.00    0.04   51200         zfftf_ [21]
+                0.00    0.04   51200/51200       cfftf1_ [20]
+-----------------------------------------------
+                0.00    0.00       1/1102        MAIN__ [30]
+                0.01    0.00     301/1102        __operators_mod_MOD_divergence [17]
+                0.01    0.00     400/1102        __operators_mod_MOD_pressure_gradient [11]
+                0.01    0.00     400/1102        __operators_mod_MOD_laplacian [12]
+[22]     3.4    0.04    0.00    1102         __grid_mod_MOD_create_grid [22]
+-----------------------------------------------
+                0.00    0.00       1/101         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+                0.03    0.00     100/101         __navier_stokes_mod_MOD_advance_step [4]
+[23]     2.7    0.03    0.00     101         __navier_stokes_mod_MOD_zero_mean [23]
+                0.00    0.00     101/402         __reductions_mod_MOD_numpy_mean [29]
+-----------------------------------------------
+                0.01    0.02   51200/51200       zfftb_ [25]
+[24]     2.6    0.01    0.02   51200         cfftb1_ [24]
+                0.02    0.00  204800/204800      passb4_ [26]
+-----------------------------------------------
+                0.00    0.03   51200/51200       __poisson_fft_mod_MOD_direction_eigenvalues [9]
+[25]     2.6    0.00    0.03   51200         zfftb_ [25]
+                0.01    0.02   51200/51200       cfftb1_ [24]
+-----------------------------------------------
+                0.02    0.00  204800/204800      cfftb1_ [24]
+[26]     1.7    0.02    0.00  204800         passb4_ [26]
+-----------------------------------------------
+                0.02    0.00     200/200         __predictor_mod_MOD_predictor [5]
+[27]     1.7    0.02    0.00     200         __time_integration_mod_MOD_adams_bashforth [27]
+-----------------------------------------------
+                0.00    0.00     303/705         __navier_stokes_mod_MOD_ns_diagnostics [18]
+                0.01    0.00     402/705         __reductions_mod_MOD_numpy_mean [29]
+[28]     0.9    0.01    0.00     705         __reductions_mod_MOD_numpy_sum [28]
+                0.00    0.00   11280/11280       __heat_implicit_mod_MOD_solve_heat [129]
+-----------------------------------------------
+                0.00    0.00     100/402         __poisson_fft_mod_MOD_solve_poisson_fft [16]
+                0.00    0.00     100/402         __projection_mod_MOD_projection_rhs [15]
+                0.00    0.00     101/402         __navier_stokes_mod_MOD_ns_diagnostics [18]
+                0.00    0.00     101/402         __navier_stokes_mod_MOD_zero_mean [23]
+[29]     0.5    0.00    0.01     402         __reductions_mod_MOD_numpy_mean [29]
+                0.01    0.00     402/705         __reductions_mod_MOD_numpy_sum [28]
+-----------------------------------------------
+                                                 <spontaneous>
+[30]     0.0    0.00    0.00                 MAIN__ [30]
+                0.00    0.00       1/1102        __grid_mod_MOD_create_grid [22]
+-----------------------------------------------
+                0.00    0.00       2/2           __adi_mod_MOD_prepare_adi [33]
+[31]     0.0    0.00    0.00       2         __adi_mod_MOD___final_adi_mod_Adi_type [31]
+                0.00    0.00       2/2           __linear_solvers_mod_MOD_prepare_cyclic_thomas [32]
+-----------------------------------------------
+                0.00    0.00       2/2           __adi_mod_MOD___final_adi_mod_Adi_type [31]
+[32]     0.0    0.00    0.00       2         __linear_solvers_mod_MOD_prepare_cyclic_thomas [32]
+                0.00    0.00       2/102402      __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [10]
+-----------------------------------------------
+                0.00    0.00       1/1           __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+[33]     0.0    0.00    0.00       1         __adi_mod_MOD_prepare_adi [33]
+                0.00    0.00       2/2           __adi_mod_MOD___final_adi_mod_Adi_type [31]
+-----------------------------------------------
+                0.00    0.00       1/1           __navier_stokes_mod_MOD_solve_navier_stokes [3]
+[34]     0.0    0.00    0.00       1         __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+                0.00    0.00       1/1           __adi_mod_MOD_prepare_adi [33]
+                0.00    0.00       2/106         __projection_mod_MOD_positive_scalar [132]
+                0.00    0.00       1/1           __poisson_fft_mod_MOD_prepare_poisson_fft [135]
+                0.00    0.00       1/203         __navier_stokes_mod_MOD_begin_raise_region [131]
+-----------------------------------------------
+                0.00    0.00       2/2           __poisson_fft_mod_MOD_prepare_poisson_fft [135]
+[35]     0.0    0.00    0.00       2         cffti1_ [35]
+-----------------------------------------------
+                0.00    0.00       2/2           __poisson_fft_mod_MOD_prepare_poisson_fft [135]
+[36]     0.0    0.00    0.00       2         zffti_ [36]
+-----------------------------------------------
+                              276360             __heat_implicit_mod_MOD_solve_heat [129]
+                0.00    0.00   11280/11280       __reductions_mod_MOD_numpy_sum [28]
+[129]    0.0    0.00    0.00   11280+276360  __heat_implicit_mod_MOD_solve_heat [129]
+                              276360             __heat_implicit_mod_MOD_solve_heat [129]
+-----------------------------------------------
+                0.00    0.00       2/402         __poisson_fft_mod_MOD_prepare_poisson_fft [135]
+                0.00    0.00     200/402         __poisson_fft_mod_MOD_fft2 [134]
+                0.00    0.00     200/402         __poisson_fft_mod_MOD_solve_poisson_fft [16]
+[130]    0.0    0.00    0.00     402         __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type [130]
+-----------------------------------------------
+                0.00    0.00       1/203         __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+                0.00    0.00       1/203         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+                0.00    0.00     100/203         __navier_stokes_mod_MOD_advance_step [4]
+                0.00    0.00     101/203         __navier_stokes_mod_MOD_ns_diagnostics [18]
+[131]    0.0    0.00    0.00     203         __navier_stokes_mod_MOD_begin_raise_region [131]
+-----------------------------------------------
+                0.00    0.00       2/106         __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+                0.00    0.00       4/106         __navier_stokes_mod_MOD_solve_navier_stokes [3]
+                0.00    0.00     100/106         __navier_stokes_mod_MOD_advance_step [4]
+[132]    0.0    0.00    0.00     106         __projection_mod_MOD_positive_scalar [132]
+-----------------------------------------------
+                0.00    0.00     100/100         __predictor_mod_MOD_predictor [5]
+[133]    0.0    0.00    0.00     100         __adi_mod_MOD_adi_matches [133]
+-----------------------------------------------
+                0.00    0.00     100/100         __poisson_fft_mod_MOD_solve_poisson_fft [16]
+[134]    0.0    0.00    0.00     100         __poisson_fft_mod_MOD_fft2 [134]
+                0.00    0.00     200/402         __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type [130]
+-----------------------------------------------
+                0.00    0.00       1/1           __navier_stokes_mod_MOD_prepare_navier_stokes [34]
+[135]    0.0    0.00    0.00       1         __poisson_fft_mod_MOD_prepare_poisson_fft [135]
+                0.00    0.00       2/402         __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type [130]
+                0.00    0.00       2/2           cffti1_ [35]
+                0.00    0.00       2/2           zffti_ [36]
+-----------------------------------------------
+
+Index by function name
+
+  [31] __adi_mod_MOD___final_adi_mod_Adi_type [34] __navier_stokes_mod_MOD_prepare_navier_stokes [7] __projection_mod_MOD_project_velocity
+ [133] __adi_mod_MOD_adi_matches [3] __navier_stokes_mod_MOD_solve_navier_stokes [15] __projection_mod_MOD_projection_rhs
+  [33] __adi_mod_MOD_prepare_adi [23] __navier_stokes_mod_MOD_zero_mean [29] __reductions_mod_MOD_numpy_mean
+   [6] __adi_mod_MOD_solve_adi [14] __operators_mod_MOD_check_scalar_field [28] __reductions_mod_MOD_numpy_sum
+  [13] __convection_mod_MOD_convective_terms [17] __operators_mod_MOD_divergence [27] __time_integration_mod_MOD_adams_bashforth
+   [2] __gcc_deregister_frame [12] __operators_mod_MOD_laplacian [24] cfftb1_
+  [22] __grid_mod_MOD_create_grid [11] __operators_mod_MOD_pressure_gradient [20] cfftf1_
+ [129] __heat_implicit_mod_MOD_solve_heat [130] __poisson_fft_mod_MOD___final_poisson_fft_mod_Poisson_fft_type [35] cffti1_
+  [10] __linear_solvers_mod_MOD___final_linear_solvers_mod_Cyclic_factors [9] __poisson_fft_mod_MOD_direction_eigenvalues [26] passb4_
+  [32] __linear_solvers_mod_MOD_prepare_cyclic_thomas [134] __poisson_fft_mod_MOD_fft2 [19] passf4_
+   [8] __linear_solvers_mod_MOD_solve_cyclic_thomas_batch_real [135] __poisson_fft_mod_MOD_prepare_poisson_fft [25] zfftb_
+   [4] __navier_stokes_mod_MOD_advance_step [16] __poisson_fft_mod_MOD_solve_poisson_fft [21] zfftf_
+ [131] __navier_stokes_mod_MOD_begin_raise_region [5] __predictor_mod_MOD_predictor [36] zffti_
+  [18] __navier_stokes_mod_MOD_ns_diagnostics [132] __projection_mod_MOD_positive_scalar

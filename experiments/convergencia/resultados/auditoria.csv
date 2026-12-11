@@ -1,0 +1,225 @@
+item,aprovado,detalhe
+"TG fortran 16^2 160 passos: formas (n, n) e malha",True,
+TG fortran 16^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG fortran 16^2 160 passos: diagnósticos por passo,True,
+TG fortran 16^2 160 passos: erros L2 recalculados dos campos,True,
+TG fortran 16^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.006585393928425094 x 0.006585393928425094
+"TG fortran 16^2 320 passos: formas (n, n) e malha",True,
+TG fortran 16^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG fortran 16^2 320 passos: diagnósticos por passo,True,
+TG fortran 16^2 320 passos: erros L2 recalculados dos campos,True,
+"TG fortran 16^2 640 passos: formas (n, n) e malha",True,
+TG fortran 16^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG fortran 16^2 640 passos: diagnósticos por passo,True,
+TG fortran 16^2 640 passos: erros L2 recalculados dos campos,True,
+"TG fortran 32^2 160 passos: formas (n, n) e malha",True,
+TG fortran 32^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG fortran 32^2 160 passos: diagnósticos por passo,True,
+TG fortran 32^2 160 passos: erros L2 recalculados dos campos,True,
+TG fortran 32^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.001651111526932626 x 0.001651111526932626
+"TG fortran 32^2 320 passos: formas (n, n) e malha",True,
+TG fortran 32^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG fortran 32^2 320 passos: diagnósticos por passo,True,
+TG fortran 32^2 320 passos: erros L2 recalculados dos campos,True,
+"TG fortran 32^2 640 passos: formas (n, n) e malha",True,
+TG fortran 32^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG fortran 32^2 640 passos: diagnósticos por passo,True,
+TG fortran 32^2 640 passos: erros L2 recalculados dos campos,True,
+"TG fortran 64^2 20 passos: formas (n, n) e malha",True,
+TG fortran 64^2 20 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000002)
+TG fortran 64^2 20 passos: diagnósticos por passo,True,
+TG fortran 64^2 20 passos: erros L2 recalculados dos campos,True,
+"TG fortran 64^2 40 passos: formas (n, n) e malha",True,
+TG fortran 64^2 40 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000004)
+TG fortran 64^2 40 passos: diagnósticos por passo,True,
+TG fortran 64^2 40 passos: erros L2 recalculados dos campos,True,
+"TG fortran 64^2 80 passos: formas (n, n) e malha",True,
+TG fortran 64^2 80 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999984)
+TG fortran 64^2 80 passos: diagnósticos por passo,True,
+TG fortran 64^2 80 passos: erros L2 recalculados dos campos,True,
+"TG fortran 64^2 160 passos: formas (n, n) e malha",True,
+TG fortran 64^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG fortran 64^2 160 passos: diagnósticos por passo,True,
+TG fortran 64^2 160 passos: erros L2 recalculados dos campos,True,
+TG fortran 64^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.0004130639491485134 x 0.0004130639491485134
+"TG fortran 64^2 320 passos: formas (n, n) e malha",True,
+TG fortran 64^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG fortran 64^2 320 passos: diagnósticos por passo,True,
+TG fortran 64^2 320 passos: erros L2 recalculados dos campos,True,
+"TG fortran 64^2 640 passos: formas (n, n) e malha",True,
+TG fortran 64^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG fortran 64^2 640 passos: diagnósticos por passo,True,
+TG fortran 64^2 640 passos: erros L2 recalculados dos campos,True,
+"TG fortran 128^2 160 passos: formas (n, n) e malha",True,
+TG fortran 128^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG fortran 128^2 160 passos: diagnósticos por passo,True,
+TG fortran 128^2 160 passos: erros L2 recalculados dos campos,True,
+TG fortran 128^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.00010327209460747535 x 0.00010327209460747535
+"TG fortran 128^2 320 passos: formas (n, n) e malha",True,
+TG fortran 128^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG fortran 128^2 320 passos: diagnósticos por passo,True,
+TG fortran 128^2 320 passos: erros L2 recalculados dos campos,True,
+"TG fortran 128^2 640 passos: formas (n, n) e malha",True,
+TG fortran 128^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG fortran 128^2 640 passos: diagnósticos por passo,True,
+TG fortran 128^2 640 passos: erros L2 recalculados dos campos,True,
+"TG fortran 256^2 320 passos: formas (n, n) e malha",True,
+TG fortran 256^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG fortran 256^2 320 passos: diagnósticos por passo,True,
+TG fortran 256^2 320 passos: erros L2 recalculados dos campos,True,
+TG fortran 256^2 320 passos: L2(u) da etapa 12 = CSV da etapa 11,True,2.5819188579065173e-05 x 2.5819188579065173e-05
+"TG fortran 256^2 640 passos: formas (n, n) e malha",True,
+TG fortran 256^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG fortran 256^2 640 passos: diagnósticos por passo,True,
+TG fortran 256^2 640 passos: erros L2 recalculados dos campos,True,
+"TG fortran 256^2 1280 passos: formas (n, n) e malha",True,
+TG fortran 256^2 1280 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999766)
+TG fortran 256^2 1280 passos: diagnósticos por passo,True,
+TG fortran 256^2 1280 passos: erros L2 recalculados dos campos,True,
+"TG python 16^2 160 passos: formas (n, n) e malha",True,
+TG python 16^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG python 16^2 160 passos: diagnósticos por passo,True,
+TG python 16^2 160 passos: erros L2 recalculados dos campos,True,
+TG python 16^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.0065853939284248675 x 0.0065853939284248675
+"TG python 16^2 320 passos: formas (n, n) e malha",True,
+TG python 16^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG python 16^2 320 passos: diagnósticos por passo,True,
+TG python 16^2 320 passos: erros L2 recalculados dos campos,True,
+"TG python 16^2 640 passos: formas (n, n) e malha",True,
+TG python 16^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG python 16^2 640 passos: diagnósticos por passo,True,
+TG python 16^2 640 passos: erros L2 recalculados dos campos,True,
+"TG python 32^2 160 passos: formas (n, n) e malha",True,
+TG python 32^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG python 32^2 160 passos: diagnósticos por passo,True,
+TG python 32^2 160 passos: erros L2 recalculados dos campos,True,
+TG python 32^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.0016511115269325558 x 0.0016511115269325558
+"TG python 32^2 320 passos: formas (n, n) e malha",True,
+TG python 32^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG python 32^2 320 passos: diagnósticos por passo,True,
+TG python 32^2 320 passos: erros L2 recalculados dos campos,True,
+"TG python 32^2 640 passos: formas (n, n) e malha",True,
+TG python 32^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG python 32^2 640 passos: diagnósticos por passo,True,
+TG python 32^2 640 passos: erros L2 recalculados dos campos,True,
+"TG python 64^2 20 passos: formas (n, n) e malha",True,
+TG python 64^2 20 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000002)
+TG python 64^2 20 passos: diagnósticos por passo,True,
+TG python 64^2 20 passos: erros L2 recalculados dos campos,True,
+"TG python 64^2 40 passos: formas (n, n) e malha",True,
+TG python 64^2 40 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000004)
+TG python 64^2 40 passos: diagnósticos por passo,True,
+TG python 64^2 40 passos: erros L2 recalculados dos campos,True,
+"TG python 64^2 80 passos: formas (n, n) e malha",True,
+TG python 64^2 80 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999984)
+TG python 64^2 80 passos: diagnósticos por passo,True,
+TG python 64^2 80 passos: erros L2 recalculados dos campos,True,
+"TG python 64^2 160 passos: formas (n, n) e malha",True,
+TG python 64^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG python 64^2 160 passos: diagnósticos por passo,True,
+TG python 64^2 160 passos: erros L2 recalculados dos campos,True,
+TG python 64^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.00041306394914852445 x 0.00041306394914852445
+"TG python 64^2 320 passos: formas (n, n) e malha",True,
+TG python 64^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG python 64^2 320 passos: diagnósticos por passo,True,
+TG python 64^2 320 passos: erros L2 recalculados dos campos,True,
+"TG python 64^2 640 passos: formas (n, n) e malha",True,
+TG python 64^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG python 64^2 640 passos: diagnósticos por passo,True,
+TG python 64^2 640 passos: erros L2 recalculados dos campos,True,
+"TG python 128^2 160 passos: formas (n, n) e malha",True,
+TG python 128^2 160 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999974)
+TG python 128^2 160 passos: diagnósticos por passo,True,
+TG python 128^2 160 passos: erros L2 recalculados dos campos,True,
+TG python 128^2 160 passos: L2(u) da etapa 12 = CSV da etapa 11,True,0.00010327209460744517 x 0.00010327209460744517
+"TG python 128^2 320 passos: formas (n, n) e malha",True,
+TG python 128^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG python 128^2 320 passos: diagnósticos por passo,True,
+TG python 128^2 320 passos: erros L2 recalculados dos campos,True,
+"TG python 128^2 640 passos: formas (n, n) e malha",True,
+TG python 128^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG python 128^2 640 passos: diagnósticos por passo,True,
+TG python 128^2 640 passos: erros L2 recalculados dos campos,True,
+"TG python 256^2 320 passos: formas (n, n) e malha",True,
+TG python 256^2 320 passos: dt * passos = 1,True,t_final = np.float64(1.0000000000000058)
+TG python 256^2 320 passos: diagnósticos por passo,True,
+TG python 256^2 320 passos: erros L2 recalculados dos campos,True,
+TG python 256^2 320 passos: L2(u) da etapa 12 = CSV da etapa 11,True,2.5819188579078322e-05 x 2.5819188579078322e-05
+"TG python 256^2 640 passos: formas (n, n) e malha",True,
+TG python 256^2 640 passos: dt * passos = 1,True,t_final = np.float64(1.00000000000001)
+TG python 256^2 640 passos: diagnósticos por passo,True,
+TG python 256^2 640 passos: erros L2 recalculados dos campos,True,
+"TG python 256^2 1280 passos: formas (n, n) e malha",True,
+TG python 256^2 1280 passos: dt * passos = 1,True,t_final = np.float64(0.9999999999999766)
+TG python 256^2 1280 passos: diagnósticos por passo,True,
+TG python 256^2 1280 passos: erros L2 recalculados dos campos,True,
+"caso1 fortran 16^2: formas (instantes, n, n)",True,
+"caso1 fortran 16^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 fortran 16^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 fortran 16^2: critérios absolutos da etapa 9,True,
+"caso1 fortran 32^2: formas (instantes, n, n)",True,
+"caso1 fortran 32^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 fortran 32^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 fortran 32^2: critérios absolutos da etapa 9,True,
+"caso1 fortran 64^2: formas (instantes, n, n)",True,
+"caso1 fortran 64^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 fortran 64^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 fortran 64^2: critérios absolutos da etapa 9,True,
+"caso1 fortran 128^2: formas (instantes, n, n)",True,
+"caso1 fortran 128^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 fortran 128^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 fortran 128^2: critérios absolutos da etapa 9,True,
+"caso1 fortran_dt2 128^2: formas (instantes, n, n)",True,
+"caso1 fortran_dt2 128^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 fortran_dt2 128^2: tempo final = dt * passos,True,np.float64(1.0499999999999892)
+caso1 fortran_dt2 128^2: critérios absolutos da etapa 9,True,
+"caso1 python 16^2: formas (instantes, n, n)",True,
+"caso1 python 16^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 python 16^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 python 16^2: critérios absolutos da etapa 9,True,
+"caso1 python 32^2: formas (instantes, n, n)",True,
+"caso1 python 32^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 python 32^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 python 32^2: critérios absolutos da etapa 9,True,
+"caso1 python 64^2: formas (instantes, n, n)",True,
+"caso1 python 64^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso1 python 64^2: tempo final = dt * passos,True,np.float64(1.0499999999999832)
+caso1 python 64^2: critérios absolutos da etapa 9,True,
+"caso3_01 fortran 32^2: formas (instantes, n, n)",True,
+"caso3_01 fortran 32^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 fortran 32^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 fortran 32^2: critérios absolutos da etapa 9,True,
+"caso3_01 fortran 64^2: formas (instantes, n, n)",True,
+"caso3_01 fortran 64^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 fortran 64^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 fortran 64^2: critérios absolutos da etapa 9,True,
+"caso3_01 fortran 128^2: formas (instantes, n, n)",True,
+"caso3_01 fortran 128^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 fortran 128^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 fortran 128^2: critérios absolutos da etapa 9,True,
+"caso3_01 fortran 256^2: formas (instantes, n, n)",True,
+"caso3_01 fortran 256^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 fortran 256^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 fortran 256^2: critérios absolutos da etapa 9,True,
+"caso3_01 fortran_dt2 256^2: formas (instantes, n, n)",True,
+"caso3_01 fortran_dt2 256^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 fortran_dt2 256^2: tempo final = dt * passos,True,np.float64(2.0537999999998617)
+caso3_01 fortran_dt2 256^2: critérios absolutos da etapa 9,True,
+"caso3_01 python 32^2: formas (instantes, n, n)",True,
+"caso3_01 python 32^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 python 32^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 python 32^2: critérios absolutos da etapa 9,True,
+"caso3_01 python 64^2: formas (instantes, n, n)",True,
+"caso3_01 python 64^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 python 64^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 python 64^2: critérios absolutos da etapa 9,True,
+"caso3_01 python 128^2: formas (instantes, n, n)",True,
+"caso3_01 python 128^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 python 128^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 python 128^2: critérios absolutos da etapa 9,True,
+"caso3_01 python 256^2: formas (instantes, n, n)",True,
+"caso3_01 python 256^2: espaçamentos dx = Lx/N, dy = Ly/N",True,
+caso3_01 python 256^2: tempo final = dt * passos,True,np.float64(2.0538000000000145)
+caso3_01 python 256^2: critérios absolutos da etapa 9,True,
+caso1: mesmo dt em todas as malhas e linguagens,True,{0.00125}
+caso3_01: mesmo dt em todas as malhas e linguagens,True,{0.0012780336029869321}

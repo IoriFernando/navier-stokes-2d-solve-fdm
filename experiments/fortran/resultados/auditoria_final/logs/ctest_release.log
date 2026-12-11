@@ -1,0 +1,34 @@
+Internal ctest changing into directory: C:/Users/Simula/Desktop/outra pasta/navier-stokes-fdm/build/release
+Test project C:/Users/Simula/Desktop/outra pasta/navier-stokes-fdm/build/release
+      Start  1: test_precision
+ 1/14 Test  #1: test_precision ...................   Passed    0.10 sec
+      Start  2: test_thomas
+ 2/14 Test  #2: test_thomas ......................   Passed    0.14 sec
+      Start  3: test_cyclic_thomas
+ 3/14 Test  #3: test_cyclic_thomas ...............   Passed    0.09 sec
+      Start  4: test_grid
+ 4/14 Test  #4: test_grid ........................   Passed    0.06 sec
+      Start  5: test_operators
+ 5/14 Test  #5: test_operators ...................   Passed    0.09 sec
+      Start  6: test_heat_explicit
+ 6/14 Test  #6: test_heat_explicit ...............   Passed    0.11 sec
+      Start  7: test_adi
+ 7/14 Test  #7: test_adi .........................   Passed    0.11 sec
+      Start  8: test_poisson_fft
+ 8/14 Test  #8: test_poisson_fft .................   Passed    0.11 sec
+      Start  9: test_projection
+ 9/14 Test  #9: test_projection ..................   Passed    0.08 sec
+      Start 10: test_predictor
+10/14 Test #10: test_predictor ...................   Passed    0.06 sec
+      Start 11: test_navier_stokes
+11/14 Test #11: test_navier_stokes ...............   Passed    0.07 sec
+      Start 12: test_passive_scalar
+12/14 Test #12: test_passive_scalar ..............   Passed    0.22 sec
+      Start 13: test_taylor_green
+13/14 Test #13: test_taylor_green ................   Passed    0.25 sec
+      Start 14: test_initial_conditions
+14/14 Test #14: test_initial_conditions ..........   Passed    0.16 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) =   1.91 sec

@@ -51,3 +51,17 @@ O comando `python` global continua sem NumPy instalado e produz `ModuleNotFoundE
 - Danaila, Joly, Kaber e Postel, *An Introduction to Scientific Computing*, capítulo 12, pp. 251–284, para a relação dos solucionadores lineares com o projeto de Navier–Stokes. [Capítulo na Springer](https://link.springer.com/chapter/10.1007/978-0-387-49159-2_12).
 
 As três obras já possuem exemplares ou trechos em `docs/referencias/`. Antes de citar um argumento específico na monografia, conferir a página exata no exemplar utilizado.
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Este quadro foi recomposto dos registros existentes após o encerramento experimental; não representa uma nova execução. As frases acima sobre Fortran e etapas futuras descrevem o estado histórico da etapa 1.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA para os casos de referência Python registrados.
+- **IMPLEMENTADO:** Thomas tridiagonal em `src/python/thomas.py`.
+- **VALIDADO:** solução conhecida, comparação com NumPy, resíduo e cinco testes de casos especiais.
+- **EVIDÊNCIAS:** [registro do Thomas](../../../experiments/tomas/resultado-validacao.md); erro `4,44e-16`, resíduo `1,78e-15` e diferença para NumPy nula no caso de quatro incógnitas.
+- **METODOLOGIA:** 3.4 e 3.6; fundamentação em 2.6 e resultados em 4.1.
+- **DECISÕES:** tolerância `1e-12` no ensaio de escala unitária; complexidade $O(n)$ como propriedade algorítmica, não medição de tempo.
+- **PENDÊNCIAS:** conferir a edição e as páginas de Ford antes da citação definitiva; não generalizar o erro medido para matrizes arbitrárias.
+- **PRÓXIMO PASSO:** etapa 2 — Thomas periódico, já registrada separadamente.

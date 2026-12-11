@@ -1,0 +1,25 @@
+cenario,caso,linguagem,grandeza,malhas,expoentes_locais,expoente_regressao,r2
+passos_fixos,taylor_green,python,tempo_por_passo_s,16 32 64 128 256,0.283 0.313 0.723 0.764,0.5202494764222857,0.9501022498849119
+passos_fixos,taylor_green,python,memoria_incremental_mib,16 32 64 128 256,- - - 1.397,,
+passos_fixos,taylor_green,fortran,tempo_por_passo_s,16 32 64 128 256,0.993 1.514 0.903 0.975,1.1186701599936042,0.9923130376549908
+passos_fixos,taylor_green,fortran,memoria_incremental_mib,16 32 64 128 256,0.391 0.179 0.907 0.961,0.596376866578902,0.9237303610406298
+passos_fixos,caso1,python,tempo_por_passo_s,16 32 64,0.213 0.315,0.26415501591114754,0.9876672536345145
+passos_fixos,caso1,python,memoria_incremental_mib,16 32 64,0.595 0.532,0.5635723445029996,0.9989453578797182
+passos_fixos,caso1,fortran,tempo_por_passo_s,16 32 64,0.949 1.385,1.1669820665847905,0.9884697981257882
+passos_fixos,caso1,fortran,memoria_incremental_mib,16 32 64,0.321 0.393,0.3569796976438939,0.9966293472363916
+passos_fixos,caso3_01,python,tempo_por_passo_s,32 64 128 256,0.382 0.758 0.708,0.6303954279952146,0.982351979778413
+passos_fixos,caso3_01,python,memoria_incremental_mib,32 64 128 256,0.631 0.921 0.978,0.8510062114621533,0.9909987924716649
+passos_fixos,caso3_01,fortran,tempo_por_passo_s,32 64 128 256,1.433 1.002 0.890,1.0975922347932803,0.9870592965004276
+passos_fixos,caso3_01,fortran,memoria_incremental_mib,32 64 128 256,0.399 0.968 0.979,0.8007521876989799,0.9698957069216619
+tempo_fisico,taylor_green,python,tempo_por_passo_s,16 32 64 128 256,0.217 0.365 0.699 0.880,0.5387516539968121,0.9360771788151385
+tempo_fisico,taylor_green,python,memoria_incremental_mib,16 32 64 128 256,- - - 1.372,,
+tempo_fisico,taylor_green,fortran,tempo_por_passo_s,16 32 64 128 256,0.927 1.511 0.899 1.056,1.1195156794630956,0.9934797130050412
+tempo_fisico,taylor_green,fortran,memoria_incremental_mib,16 32 64 128 256,0.369 0.172 0.938 1.144,0.6353976138908783,0.9033161119860578
+tempo_fisico,caso1,python,tempo_por_passo_s,16 32 64,0.299 0.316,0.30766687023040357,0.999752657771499
+tempo_fisico,caso1,python,memoria_incremental_mib,16 32 64,0.187 0.366,0.2767156834231545,0.9663067750961362
+tempo_fisico,caso1,fortran,tempo_por_passo_s,16 32 64,1.007 1.067,1.037047434669424,0.9997194211892138
+tempo_fisico,caso1,fortran,memoria_incremental_mib,16 32 64,0.336 0.789,0.5626640683887921,0.9487300058756434
+tempo_fisico,caso3_01,python,tempo_por_passo_s,32 64 128 256,0.342 0.674 0.715,0.5866554450440915,0.9777403130711204
+tempo_fisico,caso3_01,python,memoria_incremental_mib,32 64 128 256,0.222 0.642 0.782,0.5579572230806068,0.9499189210044798
+tempo_fisico,caso3_01,fortran,tempo_por_passo_s,32 64 128 256,1.015 1.187 0.992,1.0765480393256115,0.9988138213117914
+tempo_fisico,caso3_01,fortran,memoria_incremental_mib,32 64 128 256,0.724 0.756 0.954,0.8060548983826578,0.9955066827664912

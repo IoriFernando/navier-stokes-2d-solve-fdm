@@ -313,3 +313,17 @@ Com os espaçamentos da malha, a primeira passagem pelo alvo é prevista em 637 
 [RESULTADO EXPERIMENTAL] Os 61 testes passaram. Os refinamentos confirmaram ordem próxima de dois no tempo e no espaço. A diferença máxima entre as resoluções por sistema e em lote foi zero nas três malhas medidas. A solução em lote reduziu a mediana de tempo das duas varreduras por fatores de $6{,}19$, $10{,}74$ e $18{,}74$, respectivamente. [[experiments/calor/resultado-desempenho-calor#Varreduras por sistema e em lote|Registro experimental da revisão]]
 
 [DECISÃO DE IMPLEMENTAÇÃO] O fluxo térmico aceita `kappa` e `residual_tol` como parâmetros opcionais. O padrão permanece $\kappa=1$ para o Exercício 12.3. O laço retorna `epsilon_history` e `stationary_residual`. A rotina de produção usa duas chamadas em lote, e o código por sistema é a referência usada no experimento comparativo. As correções de leitura do capítulo 12 estão na [[docs/monografia/capitulos/2-fundamentação/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas#Correções de leitura do capítulo 12|fundamentação]].
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Síntese documental das microetapas 5.1–5.7 e da revisão posterior, sem reexecutar ensaios.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA nos casos térmicos, sistemas e malhas registrados.
+- **IMPLEMENTADO:** fatoração ADI incremental com Thomas periódico preparado e solução em lote.
+- **VALIDADO:** 61 testes na revisão; ordens próximas de dois no espaço e no tempo; resultados em lote iguais aos da referência por sistema nas três malhas.
+- **EVIDÊNCIAS:** [calor implícito](../../../experiments/calor/resultado-calor-implicito.md) e [comparação de desempenho](../../../experiments/calor/resultado-desempenho-calor.md); no alvo estacionário comum, 637 passos explícitos e quatro ADI.
+- **METODOLOGIA:** 3.3, 3.4, 3.6 e 3.8; fundamentação em 2.4 e 2.6, resultados em 4.1.
+- **DECISÕES:** comparar métodos com o mesmo resíduo alvo; preparação comum e varreduras em lote.
+- **PENDÊNCIAS:** ganhos medidos no calor não quantificam o ganho do solver completo; manter explícitas as correções de leitura do livro.
+- **PRÓXIMO PASSO:** etapa 6 — Poisson periódico, já registrada separadamente.

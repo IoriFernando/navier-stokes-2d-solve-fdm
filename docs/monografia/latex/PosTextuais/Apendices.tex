@@ -1,14 +1,179 @@
 % ----------------------------------------------------------
 % Apêndices
 % Textos ou documentos elaborados pelo próprio autor.
+% Rascunho: docs/monografia/elementos-complementares/pos-textuais.md
 % ----------------------------------------------------------
 \begin{apendicesenv}
 
 % Imprime uma página indicando o início dos apêndices
 \partapendices
 
-\chapter{Título do apêndice}
+% ----------------------------------------------------------
+\chapter{Algoritmos}
+\label{apen:algoritmos}
 
-Conteúdo do apêndice.
+Este apêndice reúne, em forma de pseudocódigo, os três procedimentos
+centrais da implementação, com a notação da
+\autoref{subsec:helmholtz-adi} e da \autoref{subsec:avanco-navier-stokes}.
+
+\section{Algoritmo de Thomas}
+
+\noindent\textbf{Entrada:} diagonais $a_i$ ($i = 2, \ldots, n$),
+$b_i$ ($i = 1, \ldots, n$) e $c_i$ ($i = 1, \ldots, n-1$) e lado direito
+$d_i$. \textbf{Saída:} $\phi_1, \ldots, \phi_n$. O procedimento requer as
+condições de validade da \autoref{eq:dominancia-diagonal}.
+\begin{enumerate}
+	\item $b'_1 \leftarrow b_1$ e $d'_1 \leftarrow d_1$.
+	\item Para $i = 2, \ldots, n$: $m_i \leftarrow a_i/b'_{i-1}$;
+	$b'_i \leftarrow b_i - m_i c_{i-1}$;
+	$d'_i \leftarrow d_i - m_i d'_{i-1}$
+	(\autoref{eq:thomas-eliminacao}).
+	\item $\phi_n \leftarrow d'_n/b'_n$.
+	\item Para $i = n-1, \ldots, 1$:
+	$\phi_i \leftarrow (d'_i - c_i\phi_{i+1})/b'_i$
+	(\autoref{eq:thomas-substituicao}).
+\end{enumerate}
+
+\section{Algoritmo de Thomas periódico}
+
+\noindent\textbf{Entrada:} as diagonais do sistema periódico, com os
+cantos $a_1$ e $c_n$, e o lado direito $\mathbf{d}$.
+\textbf{Saída:} $\boldsymbol{\phi}$.
+\begin{enumerate}
+	\item Formar $T$ a partir das diagonais internas, com
+	$b_1^* = b_1 - a_1$ e $b_n^* = b_n - c_n$
+	(\autoref{eq:diagonal-modificada}).
+	\item Formar $\mathbf{v} = (a_1, 0, \ldots, 0, c_n)^{\mathsf{T}}$
+	(\autoref{eq:posto-um}).
+	\item Resolver pelo algoritmo de Thomas
+	$T\boldsymbol{\phi}^{(1)} = \mathbf{d}$ e
+	$T\boldsymbol{\phi}^{(2)} = \mathbf{v}$
+	(\autoref{eq:sistemas-auxiliares}).
+	\item $\phi^* \leftarrow (\phi_1^{(1)} + \phi_n^{(1)})
+	/ (1 + \phi_1^{(2)} + \phi_n^{(2)})$.
+	\item $\boldsymbol{\phi} \leftarrow \boldsymbol{\phi}^{(1)}
+	- \phi^*\boldsymbol{\phi}^{(2)}$ (\autoref{eq:thomas-periodico}).
+\end{enumerate}
+
+\section{Avanço do \textit{solver} de Navier--Stokes}
+
+\noindent\textbf{Entrada:} velocidade inicial $\mathbf{q}^0$ com
+divergência discreta nula, pressão $p^0$, $\delta t$, $Re$ e número de
+passos $N$. \textbf{Saída:} $\mathbf{q}^N$ e $p^N$.
+\begin{enumerate}
+	\item Preparar uma vez os coeficientes do ADI e os autovalores do
+	laplaciano usados pelo método FFT2.
+	\item Para $n = 0, \ldots, N-1$:
+	\begin{enumerate}
+		\item calcular $\mathbf{H}^n$ e extrapolar $\mathbf{H}_{\mathrm{AB2}}$
+		(\autoref{eq:adams-bashforth}), com avanço de Euler no primeiro
+		passo;
+		\item montar $\mathbf{b}$ (\autoref{eq:lado-direito-preditor}) e
+		resolver $(I - \alpha D_{xx})(I - \alpha D_{yy})\,\delta\mathbf{q}
+		= \mathbf{b}$ pelas duas varreduras ADI
+		(\autoref{eq:adi-varreduras}); fazer
+		$\mathbf{q}^* = \mathbf{q}^n + \delta\mathbf{q}$;
+		\item calcular $Q = \operatorname{div}_h(\mathbf{q}^*)/\delta t$
+		(\autoref{eq:poisson-discreta});
+		\item resolver $\Delta_h\phi = Q$ com $\phi$ de média nula e
+		corrigir $\mathbf{q}^{n+1} = \mathbf{q}^* - \delta t\,G_h\phi$
+		(\autoref{eq:correcao-discreta});
+		\item atualizar $\tilde{p}^{n+1} = p^n + \phi - \alpha\,\Delta_h\phi$
+		e subtrair a média.
+	\end{enumerate}
+\end{enumerate}
+
+% ----------------------------------------------------------
+\chapter{Instruções de reprodução}
+\label{apen:reproducao}
+
+Este apêndice resume o guia de reprodução do repositório
+(\texttt{docs/guia-de-reproducao.md}), que contém a lista completa de
+comandos. Os comandos são executados em PowerShell, na raiz do
+repositório. O ambiente está descrito na
+\autoref{sec:ambiente-computacional-dos-testes} e resumido na
+\autoref{tab:apendice-ambiente}.
+
+\begin{table}[H]
+	\centering
+	\caption{Ambiente usado na produção das evidências}
+	\label{tab:apendice-ambiente}
+	\begin{tabular}{ll}
+		\toprule
+		Componente & Versão usada \\
+		\midrule
+		Sistema & Windows 11 Pro 10.0.26200, x86\_64 \\
+		Python e pacotes & Python 3.10.11; NumPy 2.2.6; Matplotlib 3.10.9 \\
+		Fortran & GNU Fortran 13.2.0 (MinGW-W64 UCRT) \\
+		Compilação & CMake 3.29.2; Ninja 1.12.0; CTest 3.29.2 \\
+		FFT do Fortran & fftpack, revisão \texttt{0fffe7c} \\
+		\bottomrule
+	\end{tabular}
+	\fonte{\me{2026}.}
+\end{table}
+
+\begin{enumerate}
+	\item Criar o ambiente virtual com \texttt{python -m venv .venv} e
+	instalar nele as versões usadas, com
+	\texttt{pip install numpy==2.2.6 matplotlib==3.10.9}.
+	\item Compilar os perfis Debug e Release:
+	\texttt{cmake -S src/fortran -B build/<perfil> -G Ninja
+	-DCMAKE\_BUILD\_TYPE=<Perfil>} e
+	\texttt{cmake --build build/<perfil>}.
+	\item Executar os testes: \texttt{ctest --test-dir build/<perfil>
+	--output-on-failure} e, com o interpretador do ambiente virtual,
+	\texttt{python -B -X utf8 -m unittest discover -s tests}.
+	\item Reproduzir uma etapa com
+	\texttt{python -B -X utf8 -m <módulo>}, conforme a tabela de módulos
+	por etapa do guia.
+	\item Verificar sem simular: o módulo
+	\texttt{experiments.consolidacao.verifica\_reprodutibilidade} regenera
+	os resultados consolidados das etapas 12 e 13 e os compara byte a byte
+	com o repositório; \texttt{experiments.consolidacao.inventario}
+	recalcula o SHA-256 de cada evidência.
+\end{enumerate}
+
+Os tempos das etapas 5 e 13 dependem da máquina. A igualdade bit a bit
+entre execuções exige o mesmo compilador, as mesmas flags e as mesmas
+bibliotecas; entre Python e Fortran, as diferenças são de arredondamento
+(\autoref{sec:comparacao-python-fortran}).
+
+% ----------------------------------------------------------
+\chapter{Rastreabilidade das evidências}
+\label{apen:rastreabilidade}
+
+Os resultados complementares que não foram reproduzidos no texto estão
+nos registros experimentais do repositório, um por etapa
+(\autoref{tab:apendice-evidencias}). Cada registro indica os comandos, os
+parâmetros e os arquivos de dados de que provêm os valores citados nos
+Capítulos~\ref{cap:metodologia} e~\ref{cap:resultados}.
+
+\begin{table}[H]
+	\centering
+	\caption{Registro principal de cada etapa experimental}
+	\label{tab:apendice-evidencias}
+	\footnotesize
+	\begin{tabular}{lll}
+		\toprule
+		Código & Etapa & Registro principal (em \texttt{experiments/}) \\
+		\midrule
+		E1 & Thomas & \texttt{tomas/resultado-validacao.md} \\
+		E2 & Thomas periódico & \texttt{tomas/resultado-validacao-periodico.md} \\
+		E3 & Malha e operadores & \texttt{operadores/resultado-validacao-etapa-3.md} \\
+		E4 & Equação do calor & \texttt{calor/resultado-calor-explicito.md} \\
+		E5 & ADI/Helmholtz & \texttt{calor/resultado-calor-implicito.md} \\
+		E6 & Poisson & \texttt{poisson/resultado-validacao-poisson.md} \\
+		E7 & Projeção & \texttt{projection/resultado-validacao.md} \\
+		E8 & \textit{Solver} e Taylor--Green & \texttt{solver/registros/resultado-validacao-taylor-green.md} \\
+		E9 & Casos físicos & \texttt{solver/registros/resultado-consolidacao-etapa09.md} \\
+		E10 & Fortran & \texttt{fortran/registros/resultado-auditoria-final-10-15.md} \\
+		E11 & Refinamento & \texttt{refinamento/registros/resultado-refinamento-etapa11.md} \\
+		E12 & Erro e convergência & \texttt{convergencia/registros/resultado-erro-convergencia-etapa12.md} \\
+		E13 & Desempenho & \texttt{desempenho/registros/resultado-desempenho-etapa13.md} \\
+		E14 & Ambiente & \texttt{consolidacao/registros/resultado-auditoria-final-etapa14.md} \\
+		\bottomrule
+	\end{tabular}
+	\fonte{\me{2026}.}
+\end{table}
 
 \end{apendicesenv}

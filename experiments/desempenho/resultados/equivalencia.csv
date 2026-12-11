@@ -1,0 +1,101 @@
+configuracao,campo,dif_abs_max_python_fortran,dif_rel_max_python_fortran,bits_iguais_python_fortran,referencia_etapa11,fortran_bits_iguais_etapa11,python_bits_iguais_etapa11,registros_iguais_etapa11
+passos_fixos_taylor_green_n016,u,4.996003610813204e-16,5.762906190467554e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n016,v,5.551115123125783e-16,6.403229100519504e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n016,p,5.9674487573602164e-15,1.716745933756736e-14,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n032,u,3.3306690738754696e-16,3.790883235228055e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n032,v,3.3306690738754696e-16,3.790883235228055e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n032,p,3.191891195797325e-15,8.421352925602843e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n064,u,3.3306690738754696e-16,3.7783148911322464e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n064,v,2.220446049250313e-16,2.5188765940881646e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n064,p,2.192690473634684e-15,5.66363868830626e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n128,u,2.220446049250313e-16,2.516789878744894e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n128,v,2.220446049250313e-16,2.5167898787448944e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n128,p,1.3739009929736312e-15,3.5300479267709815e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n256,u,2.220446049250313e-16,2.363823092775349e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n256,v,2.220446049250313e-16,2.363823092775349e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_taylor_green_n256,p,1.5985476831126277e-15,3.62213587353393e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n016,u,1.9984014443252818e-15,1.7247380341558917e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n016,v,8.534839501805891e-16,4.130575164450993e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n016,p,6.772360450213455e-15,3.641854872825213e-14,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n016,omega,4.424238753131249e-14,2.4257526605542043e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n016,chi,6.661338147750939e-16,4.548499248855893e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n032,u,1.9984014443252818e-15,1.7120579466382152e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n032,v,1.0850695342234928e-15,5.3801941072699295e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n032,p,7.202571872255703e-15,3.478731209027255e-14,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n032,omega,1.34781075189494e-13,6.140029236632749e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n032,chi,8.881784197001252e-16,5.94682561000726e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n064,u,1.7763568394002505e-15,1.5131927604282818e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n064,v,9.54097911787244e-16,4.679477152388712e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n064,p,4.128641872824801e-15,1.8559742580426917e-14,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n064,omega,1.8429702208777599e-13,8.167920786452696e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso1_n064,chi,1.3322676295501878e-15,8.896157521472066e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n032,u,6.661338147750939e-16,8.265303495189559e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n032,v,4.718447854656915e-16,1.500639930892391e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n032,p,1.7763568394002505e-15,7.780589617429893e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n032,omega,5.240252676230739e-14,3.3730578249951205e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n032,chi,4.440892098500626e-16,3.7549754534217057e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n064,u,5.551115123125783e-16,6.72407466297308e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n064,v,3.733182670743735e-16,1.1545495684665361e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n064,p,7.771561172376096e-16,3.2293067705170492e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n064,omega,7.460698725481052e-14,4.7247448692923715e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n064,chi,5.551115123125783e-16,5.075645018719047e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n128,u,4.440892098500626e-16,5.342985515179219e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n128,v,2.636779683484747e-16,8.090145030489557e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n128,p,7.494005416219807e-16,3.089764465252204e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n128,omega,1.0125233984581428e-13,6.351281839106095e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n128,chi,2.220446049250313e-16,2.2204488350052083e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n256,u,2.220446049250313e-16,2.6663154712082013e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n256,v,1.8041124150158794e-16,5.533003242222842e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n256,p,5.273559366969494e-16,2.166496317461541e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n256,omega,1.2256862191861728e-13,7.678631376214508e-15,False,não aplicável,não aplicável,não aplicável,não aplicável
+passos_fixos_caso3_01_n256,chi,2.220446049250313e-16,2.2391450303378135e-16,False,não aplicável,não aplicável,não aplicável,não aplicável
+tempo_fisico_taylor_green_n016,u,7.771561172376096e-16,9.653453831906034e-16,False,tg_fortran-release_n016_p00160,True,True,True
+tempo_fisico_taylor_green_n016,v,6.661338147750939e-16,8.2743889987766e-16,False,tg_fortran-release_n016_p00160,True,True,True
+tempo_fisico_taylor_green_n016,p,7.299716386910404e-15,2.4351998651464473e-14,False,tg_fortran-release_n016_p00160,True,True,True
+tempo_fisico_taylor_green_n032,u,4.440892098500626e-16,5.446866355743097e-16,False,tg_fortran-release_n032_p00160,True,True,True
+tempo_fisico_taylor_green_n032,v,3.3306690738754696e-16,4.0851497668073215e-16,False,tg_fortran-release_n032_p00160,True,True,True
+tempo_fisico_taylor_green_n032,p,3.552713678800501e-15,1.0885017913018244e-14,False,tg_fortran-release_n032_p00160,True,True,True
+tempo_fisico_taylor_green_n064,u,3.3306690738754696e-16,4.0723405046588604e-16,False,tg_fortran-release_n064_p00160,True,True,True
+tempo_fisico_taylor_green_n064,v,2.220446049250313e-16,2.7148936697725734e-16,False,tg_fortran-release_n064_p00160,True,True,True
+tempo_fisico_taylor_green_n064,p,2.3592239273284576e-15,7.079119478129755e-15,False,tg_fortran-release_n064_p00160,True,True,True
+tempo_fisico_taylor_green_n128,u,2.220446049250313e-16,2.7127670772116164e-16,False,tg_fortran-release_n128_p00160,True,True,True
+tempo_fisico_taylor_green_n128,v,2.220446049250313e-16,2.7127670772116164e-16,False,tg_fortran-release_n128_p00160,True,True,True
+tempo_fisico_taylor_green_n128,p,1.3715157481941631e-15,4.094086909832237e-15,False,tg_fortran-release_n128_p00160,True,True,True
+tempo_fisico_taylor_green_n256,u,2.220446049250313e-16,2.712235931626201e-16,False,tg_fortran-release_n256_p00320,True,True,True
+tempo_fisico_taylor_green_n256,v,2.220446049250313e-16,2.712235931626201e-16,False,tg_fortran-release_n256_p00320,True,True,True
+tempo_fisico_taylor_green_n256,p,1.4467593789646571e-15,4.315791316471335e-15,False,tg_fortran-release_n256_p00320,True,True,True
+tempo_fisico_caso1_n016,u,4.6629367034256575e-15,3.4167649723337963e-15,False,cf_caso1_fortran-release_n016_a00120,True,True,True
+tempo_fisico_caso1_n016,v,2.42861286636753e-15,5.818239615937879e-15,False,cf_caso1_fortran-release_n016_a00120,True,True,True
+tempo_fisico_caso1_n016,p,9.18709552877317e-15,3.083643910922097e-14,False,cf_caso1_fortran-release_n016_a00120,True,True,True
+tempo_fisico_caso1_n016,omega,1.1657341758564144e-13,5.7259453135019065e-15,False,cf_caso1_fortran-release_n016_a00120,True,True,True
+tempo_fisico_caso1_n016,chi,5.773159728050814e-15,3.3121552503856996e-15,False,cf_caso1_fortran-release_n016_a00120,True,True,True
+tempo_fisico_caso1_n032,u,3.552713678800501e-15,2.4627800919084996e-15,False,cf_caso1_fortran-release_n032_a00120,True,True,True
+tempo_fisico_caso1_n032,v,2.4980018054066022e-15,4.7238634352349626e-15,False,cf_caso1_fortran-release_n032_a00120,True,True,True
+tempo_fisico_caso1_n032,p,8.076872504148014e-15,1.8923163824586902e-14,False,cf_caso1_fortran-release_n032_a00120,True,True,True
+tempo_fisico_caso1_n032,omega,1.5198953207118393e-13,5.7094305265835634e-15,False,cf_caso1_fortran-release_n032_a00120,True,True,True
+tempo_fisico_caso1_n032,chi,4.6629367034256575e-15,2.9732505625499726e-15,False,cf_caso1_fortran-release_n032_a00120,True,True,True
+tempo_fisico_caso1_n064,u,1.9984014443252818e-15,1.4637171549932207e-15,False,cf_caso1_fortran-release_n064_a00120,True,True,True
+tempo_fisico_caso1_n064,v,1.7763568394002505e-15,3.56405356967484e-15,False,cf_caso1_fortran-release_n064_a00120,True,True,True
+tempo_fisico_caso1_n064,p,4.107825191113079e-15,8.694134349115093e-15,False,cf_caso1_fortran-release_n064_a00120,True,True,True
+tempo_fisico_caso1_n064,omega,2.1449508835758024e-13,7.381077053545274e-15,False,cf_caso1_fortran-release_n064_a00120,True,True,True
+tempo_fisico_caso1_n064,chi,3.4416913763379853e-15,2.2981496659906816e-15,False,cf_caso1_fortran-release_n064_a00120,True,True,True
+tempo_fisico_caso3_01_n032,u,8.326672684688674e-16,9.768899083552842e-16,False,cf_caso3_01_fortran-release_n032_a01607,True,True,True
+tempo_fisico_caso3_01_n032,v,6.279698983036042e-16,1.873348392683241e-15,False,cf_caso3_01_fortran-release_n032_a01607,True,True,True
+tempo_fisico_caso3_01_n032,p,1.4988010832439613e-15,6.1948195289148375e-15,False,cf_caso3_01_fortran-release_n032_a01607,True,True,True
+tempo_fisico_caso3_01_n032,omega,5.240252676230739e-14,3.1834015090334814e-15,False,cf_caso3_01_fortran-release_n032_a01607,True,True,True
+tempo_fisico_caso3_01_n032,chi,2.55351295663786e-15,2.2303816162784058e-15,False,cf_caso3_01_fortran-release_n032_a01607,True,True,True
+tempo_fisico_caso3_01_n064,u,5.551115123125783e-16,6.350358721206298e-16,False,cf_caso3_01_fortran-release_n064_a01607,True,True,True
+tempo_fisico_caso3_01_n064,v,4.649058915617843e-16,1.3660020942447536e-15,False,cf_caso3_01_fortran-release_n064_a01607,True,True,True
+tempo_fisico_caso3_01_n064,p,1.1379786002407855e-15,4.512676272565097e-15,False,cf_caso3_01_fortran-release_n064_a01607,True,True,True
+tempo_fisico_caso3_01_n064,omega,6.572520305780927e-14,3.905779958608689e-15,False,cf_caso3_01_fortran-release_n064_a01607,True,True,True
+tempo_fisico_caso3_01_n064,chi,1.2212453270876722e-15,1.0619976715581523e-15,False,cf_caso3_01_fortran-release_n064_a01607,True,True,True
+tempo_fisico_caso3_01_n128,u,3.3306690738754696e-16,3.786494381444913e-16,False,cf_caso3_01_fortran-release_n128_a01607,True,True,True
+tempo_fisico_caso3_01_n128,v,2.3592239273284576e-16,6.925840694312254e-16,False,cf_caso3_01_fortran-release_n128_a01607,True,True,True
+tempo_fisico_caso3_01_n128,p,6.38378239159465e-16,2.5022994003237266e-15,False,cf_caso3_01_fortran-release_n128_a01607,True,True,True
+tempo_fisico_caso3_01_n128,omega,8.926193117986259e-14,5.275329787351447e-15,False,cf_caso3_01_fortran-release_n128_a01607,True,True,True
+tempo_fisico_caso3_01_n128,chi,7.771561172376096e-16,7.771561172376096e-16,False,cf_caso3_01_fortran-release_n128_a01607,True,True,True
+tempo_fisico_caso3_01_n256,u,3.3306690738754696e-16,3.780637849869928e-16,False,cf_caso3_01_fortran-release_n256_a01607,True,True,True
+tempo_fisico_caso3_01_n256,v,1.7694179454963432e-16,5.186954203194908e-16,False,cf_caso3_01_fortran-release_n256_a01607,True,True,True
+tempo_fisico_caso3_01_n256,p,4.996003610813204e-16,1.9525330096315077e-15,False,cf_caso3_01_fortran-release_n256_a01607,True,True,True
+tempo_fisico_caso3_01_n256,omega,1.3254171807090505e-13,7.820718208141247e-15,False,cf_caso3_01_fortran-release_n256_a01607,True,True,True
+tempo_fisico_caso3_01_n256,chi,2.220446049250313e-16,2.220446049250313e-16,False,cf_caso3_01_fortran-release_n256_a01607,True,True,True

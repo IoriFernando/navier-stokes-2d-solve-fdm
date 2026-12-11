@@ -28,7 +28,9 @@ O projeto será desenvolvido progressivamente:
 9. Validação;
 10. Implementação em Fortran;
 11. Refinamento de malha;
-12. Análise de desempenho.
+12. Erro e convergência;
+13. Análise de desempenho;
+14. Ambiente computacional e consolidação.
 
 ## Estrutura
 
@@ -44,15 +46,21 @@ figures/         Figuras produzidas pelos experimentos
 
 ## Estado atual
 
-Arquitetura inicial definida. As etapas 1 e 2, Thomas convencional e Thomas
-periódico em Python, a etapa 3, malha e operadores de diferenças finitas, e a
-etapa 4, equação do calor, estão concluídas nos casos de validação registrados.
-O refinamento do calor mostrou ordem global próxima de dois no caso analítico
-estudado. A [etapa 5, ADI/Helmholtz](docs/monografia/etapas/05-adi-helmholtz.md),
-foi validada nos casos testados, incluindo a comparação com Euler explícito.
-A [etapa 6, Poisson periódico](docs/monografia/etapas/06-poisson-periodico.md),
-foi validada em Python com o solver híbrido e a referência por FFT
-bidimensional. A próxima etapa é o método de projeção.
+As 14 etapas do [roteiro](docs/roteiro-de-desenvolvimento.md) estão
+concluídas, e a fase experimental foi encerrada em 2026-12-10:
+
+- implementação de referência em Python (etapas 1–9);
+- migração para Fortran (etapa 10);
+- refinamento de malha (etapa 11);
+- erro e convergência (etapa 12);
+- desempenho (etapa 13);
+- ambiente e auditoria final (etapa 14).
+
+Na última verificação, CTest 14/14 nos perfis Debug e Release e 360/360
+testes Python passaram. A situação de cada etapa está na
+[nota da etapa 14](docs/monografia/etapas/14-ambiente-computacional.md), e os
+comandos de reprodução no [guia de reprodução](docs/guia-de-reproducao.md).
+A próxima fase é a redação da monografia.
 
 ## Requisitos
 
@@ -60,6 +68,10 @@ Para executar a validação em Python, instale as dependências de
 `requirements.txt`. As versões de Python e NumPy estão nos registros de
 cada experimento. Para compilar o modelo da monografia em LaTeX, use uma
 distribuição TeX, como o TeX Live no Windows.
+
+A compilação Fortran usa GNU Fortran, CMake e Ninja. As versões usadas e os
+comandos completos (compilação, testes e experimentos de cada etapa) estão no
+[guia de reprodução](docs/guia-de-reproducao.md).
 
 Na raiz do repositório, em PowerShell, crie o ambiente virtual e instale as
 dependências caso ainda não tenha feito isso:

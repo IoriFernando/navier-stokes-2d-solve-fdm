@@ -1,0 +1,46 @@
+diff --git a/experiments/fortran/resultados/precisao/validacao_precisao.json b/experiments/fortran/resultados/precisao/validacao_precisao.json
+index fc23708..4ae9ded 100644
+--- a/experiments/fortran/resultados/precisao/validacao_precisao.json
++++ b/experiments/fortran/resultados/precisao/validacao_precisao.json
+@@ -1,7 +1,7 @@
+ {
+   "experimento": "10.2 — propriedades de real(dp) e complex(dp) contra NumPy",
+-  "data": "2026-12-09T20:21:53",
+-  "commit": "b2ed867f28e09fe9cf9341244d9cfb3e0698bf64",
++  "data": "2026-12-10T09:40:05",
++  "commit": "b0270f92eac03a3de0a1cb7c7f82f26132f0c0f5",
+   "python": "3.10.11",
+   "numpy": "2.2.6",
+   "compilador": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+diff --git a/experiments/fortran/resultados/thomas/validacao_thomas.csv b/experiments/fortran/resultados/thomas/validacao_thomas.csv
+index a147ce5..506ac8b 100644
+--- a/experiments/fortran/resultados/thomas/validacao_thomas.csv
++++ b/experiments/fortran/resultados/thomas/validacao_thomas.csv
+@@ -1,4 +1,4 @@
+-caso,algoritmo,n,m,tipo,perfil,stat_fortran,tolerancia,python_erro_rel_l2,python_numpy_rel_l2,s_ulp,limite_python_fortran,erro_abs_max,erro_abs_l2,erro_rel_l2,residuo_l2,residuo_linf,residuo_normalizado,dif_python_fortran_max,dif_python_fortran_rel,identico_bit_a_bit,dif_numpy_fortran_rel,aprovado,observacao,erro_python,erro_esperado
++caso,algoritmo,n,m,tipo,perfil,stat_fortran,tolerancia,python_erro_rel_l2,python_numpy_rel_l2,s_ulp,limite_python_fortran,erro_abs_max,erro_abs_l2,erro_rel_l2,residuo_l2,residuo_linf,residuo_normalizado,dif_python_fortran_max,dif_python_fortran_rel,identico_bit_a_bit,dif_numpy_fortran_rel,aprovado,observacao,erro_esperado,erro_python
+ conv_uma_equacao,convencional,1,1,float64,debug,0,1e-12,0.0,0.0,1.4802973661668753e-16,1.4210854715202004e-14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,0.0,True,,,
+ conv_uma_equacao,convencional,1,1,float64,release,0,1e-12,0.0,0.0,1.4802973661668753e-16,1.4210854715202004e-14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,0.0,True,,,
+ conv_python_complexo_n3,convencional,3,2,complex128,debug,0,1e-12,7.157145667461331e-17,5.3678592505959984e-17,2.830524433501838e-16,1.8115356374411762e-14,4.440892098500626e-16,4.440892098500626e-16,7.157145667461331e-17,3.552713678800501e-15,3.552713678800501e-15,8.486931155866599e-17,0.0,0.0,True,5.3678592505959984e-17,True,,,
+diff --git a/experiments/fortran/resultados/thomas/validacao_thomas.json b/experiments/fortran/resultados/thomas/validacao_thomas.json
+index 488e6a2..e78d0ef 100644
+--- a/experiments/fortran/resultados/thomas/validacao_thomas.json
++++ b/experiments/fortran/resultados/thomas/validacao_thomas.json
+@@ -1,7 +1,7 @@
+ {
+   "experimento": "10.3 — Thomas convencional e periódico, Python × Fortran",
+-  "data": "2026-12-09T20:33:57",
+-  "commit": "b2ed867",
++  "data": "2026-12-10T09:40:12",
++  "commit": "b0270f9",
+   "python": "3.10.11",
+   "numpy": "2.2.6",
+   "perfis": [
+6c6
+<       "duracao_s": 135.0,
+---
+>       "duracao_s": 111.0,
+821c821
+<       "duracao_s": 53.7,
+---
+>       "duracao_s": 35.2,

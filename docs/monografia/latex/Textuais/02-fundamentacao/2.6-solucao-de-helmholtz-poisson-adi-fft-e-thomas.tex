@@ -1,13 +1,12 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas.md
 \section{Solução de Helmholtz, Poisson, ADI, FFT e Thomas}
 \label{sec:solucao-de-helmholtz-poisson-adi-fft-e-thomas}
 
 O método de projeção exige, a cada passo de tempo, a solução de
 equações de Helmholtz para as componentes da velocidade provisória e de
 uma equação de Poisson para o potencial de correção
-(\autoref{sec:metodo-de-projecao}). \citeonline[seções~12.5 e
-12.8.1]{danaila2007} reduzem os dois problemas a sistemas tridiagonais
+(\autoref{sec:metodo-de-projecao}). \citeonline{danaila2007} reduzem os dois problemas a sistemas tridiagonais
 periódicos: as equações de Helmholtz, pela fatoração ADI; a equação de
 Poisson, por uma transformada de Fourier em $x$. Esta seção apresenta o
 algoritmo de Thomas, sua extensão periódica e os dois
@@ -23,7 +22,7 @@ algébricas cuja estrutura depende da dimensão do problema e da
 ordenação das incógnitas. Com diferenças centrais, apenas os pontos
 adjacentes participam da aproximação, e, em um problema unidimensional,
 cada equação envolve três incógnitas, o que resulta em uma matriz
-tridiagonal \cite[seção~3.9]{maliska2004}. Neste trabalho, essa
+tridiagonal \cite{maliska2004}. Neste trabalho, essa
 estrutura aparece em cada etapa unidimensional da fatoração ADI e em
 cada modo de Fourier do \textit{solver} de Poisson.
 
@@ -61,11 +60,11 @@ sistema $A\boldsymbol{\phi} = \mathbf{d}$ se escreve
 
 O algoritmo de Thomas, também chamado TDMA (\textit{TriDiagonal Matrix
 Algorithm}), é o mais conhecido dos métodos que resolvem diretamente
-uma linha da malha \cite[seção~3.11]{maliska2004}. Ele é uma forma
-particular da eliminação de Gauss \cite[p.~268]{danaila2007}: elimina
+uma linha da malha \cite{maliska2004}. Ele é uma forma
+particular da eliminação de Gauss \cite{danaila2007}: elimina
 sucessivamente os coeficientes da diagonal inferior, convertendo a
 matriz à forma triangular superior, e calcula as incógnitas por
-substituição regressiva \cite[p.~171]{ford2015}.
+substituição regressiva \cite{ford2015}.
 
 Se $b_1 \neq 0$, subtrair da segunda linha a primeira multiplicada por
 $a_2/b_1$ elimina o termo em $\phi_1$:
@@ -93,7 +92,7 @@ e a última, $b'_n\phi_n = d'_n$. A substituição regressiva começa pela
 	i = n-1, \ldots, 1.
 	\label{eq:thomas-substituicao}
 \end{equation}
-\citeonline[p.~268--269]{danaila2007}, Algoritmo~12.5, escrevem a mesma
+\citeonline{danaila2007} escrevem a mesma
 recorrência com coeficientes auxiliares equivalentes.
 
 \subsubsection{Condições de validade}
@@ -108,7 +107,7 @@ estritamente diagonal dominante quando, com $a_1 = c_n = 0$,
 \end{equation}
 Nesse caso, o algoritmo de Thomas nunca encontra um pivô nulo; a
 dominância diagonal, porém, é apenas condição suficiente, e o algoritmo
-pode funcionar sem ela \cite[p.~173]{ford2015}. A falha de um pivô é,
+pode funcionar sem ela \cite{ford2015}. A falha de um pivô é,
 assim, uma limitação da eliminação sem pivotamento, e não uma prova de
 que o sistema não tem solução. O critério numérico adotado para
 interromper a eliminação diante de um pivô pequeno está na
@@ -121,7 +120,7 @@ de substituição regressiva executam $n - 1$ iterações cada, cada uma com
 um número fixo de operações aritméticas. O custo é, portanto, linear,
 $O(n)$, enquanto a eliminação de Gauss aplicada a uma matriz densa
 $n \times n$ tem custo $O(n^3)$ e não aproveita a esparsidade do sistema
-tridiagonal \cite[p.~174]{ford2015}. A \autoref{fig:complexidade-thomas}
+tridiagonal \cite{ford2015}. A \autoref{fig:complexidade-thomas}
 ilustra a diferença de crescimento.
 
 \begin{figure}[htb]
@@ -142,7 +141,7 @@ ilustra a diferença de crescimento.
 Com condições de contorno periódicas, a discretização de uma direção
 por diferenças finitas produz uma matriz tridiagonal com dois
 coeficientes adicionais, nos cantos superior direito e inferior esquerdo
-\cite[seção~2.7.2]{press2007}. Para $n \geq 3$ incógnitas, com
+\cite{press2007}. Para $n \geq 3$ incógnitas, com
 $\phi_0 = \phi_n$ e $\phi_{n+1} = \phi_1$, a primeira e a última
 equações são
 \begin{equation}
@@ -165,10 +164,10 @@ incógnitas,
 	\label{eq:matriz-periodica}
 \end{equation}
 Os coeficientes de canto impedem a aplicação direta do algoritmo de
-Thomas. \citeonline[p.~269]{danaila2007}, Algoritmo~12.6, eliminam esses
+Thomas. \citeonline{danaila2007} eliminam esses
 coeficientes e trabalham apenas com sistemas tridiagonais, por uma
 decomposição semelhante à fórmula de \mbox{Sherman--Morrison}, que
-\citeonline[seção~2.7.2]{press2007} apresentam como uma correção de
+\citeonline{press2007} apresentam como uma correção de
 posto um.
 
 \subsubsection{Decomposição em correção de posto um}
@@ -191,15 +190,14 @@ altera apenas os extremos da diagonal principal,
 \end{equation}
 pois $\mathbf{v}\mathbf{w}^{\mathsf{T}}$ acrescenta $a_1$ às posições
 $(1, 1)$ e $(1, n)$ e $c_n$ às posições $(n, 1)$ e $(n, n)$. Essa é
-exatamente a escolha de \citeonline[p.~270]{danaila2007}.
-\citeonline[p.~79--80]{press2007} usam um parâmetro auxiliar $\gamma$ que
+exatamente a escolha de \citeonline{danaila2007}.
+\citeonline{press2007} usam um parâmetro auxiliar $\gamma$ que
 admite outras decomposições; a de Danaila corresponde a $\gamma = a_1$.
 
 Substituindo a decomposição no sistema e definindo o escalar
 $\phi^* = \mathbf{w}^{\mathsf{T}}\boldsymbol{\phi} = \phi_1 + \phi_n$,
 obtém-se $T\boldsymbol{\phi} = \mathbf{d} - \mathbf{v}\phi^*$. Se $T$ for
 invertível, resolvem-se dois sistemas tridiagonais com a mesma matriz,
-equação~(12.70),
 \begin{equation}
 	T\boldsymbol{\phi}^{(1)} = \mathbf{d}, \qquad
 	T\boldsymbol{\phi}^{(2)} = \mathbf{v},
@@ -208,7 +206,7 @@ equação~(12.70),
 e, pela linearidade de $T$,
 $\boldsymbol{\phi} = \boldsymbol{\phi}^{(1)} - \phi^*\boldsymbol{\phi}^{(2)}$.
 Aplicando $\mathbf{w}^{\mathsf{T}}$ a essa expressão, determina-se o
-fator de correção, equação~(12.71),
+fator de correção,
 \begin{equation}
 	\phi^* = \frac{\phi_1^{(1)} + \phi_n^{(1)}}
 	{1 + \phi_1^{(2)} + \phi_n^{(2)}},
@@ -220,7 +218,7 @@ fator de correção, equação~(12.71),
 \subsubsection{Custo e condições de validade}
 
 Os dois sistemas auxiliares compartilham a matriz $T$, e o programa pode
-ser otimizado aproveitando esse fato \cite[p.~270]{danaila2007}. Cada
+ser otimizado aproveitando esse fato \cite{danaila2007}. Cada
 resolução por Thomas custa $O(n)$, e a formação de $\mathbf{v}$, o
 cálculo de $\phi^*$ e a correção final acrescentam no máximo outra
 varredura linear: o custo permanece $O(n)$, com armazenamento adicional
@@ -268,20 +266,19 @@ O método implícito de direções alternadas (ADI) substitui
 $\mathcal{H}_h$ por $A_x A_y$, desprezando os termos de ordem
 $\delta t^2$ do operador; a fatoração resultante é de segunda ordem, e
 os métodos baseados nessa ideia também são chamados de fatoração
-aproximada ou métodos de separação \cite[p.~259]{danaila2007}. Os
+aproximada ou métodos de separação \cite{danaila2007}. Os
 operadores direcionais comutam nesta malha, pois atuam em eixos
 distintos com coeficientes constantes. Para uma solução suave, o
 incremento $\delta u$ é $O(\delta t)$, e o termo misto aplicado a ele é
 $O(\delta t^3)$. A ideia não é específica dessa obra:
-\citeonline[seção~9.8.2, p.~199]{leveque2007} apresenta o método ADI
+\citeonline{leveque2007} apresenta o método ADI
 clássico para a equação do calor, no qual cada etapa resolve sistemas
 tridiagonais desacoplados, um por linha da malha, e o método combinado
 tem precisão de segunda ordem no passo completo.
 
 \subsubsection{Sistemas periódicos direcionais}
 
-O incremento é obtido por duas varreduras, equação~(12.82) de
-\citeonline[p.~274]{danaila2007}: primeiro um campo intermediário $w$,
+O incremento é obtido por duas varreduras \cite{danaila2007}: primeiro um campo intermediário $w$,
 depois o próprio incremento,
 \begin{equation}
 	A_x w = b^n, \qquad A_y\,\delta u = w.
@@ -304,15 +301,15 @@ Na primeira varredura, para cada $j$ fixo, resolve-se um sistema de
 $N_x$ incógnitas; na segunda, para cada $i$ fixo, um sistema de $N_y$
 incógnitas. Os vizinhos são tomados módulo $N_x$ ou $N_y$, e, em cada
 direção, os coeficientes de canto valem $-\beta_x$ ou $-\beta_y$: as
-matrizes são as tridiagonais periódicas (12.39) e (12.41) de
-\citeonline[p.~260]{danaila2007}, resolvidas pelo algoritmo de Thomas
+matrizes são as tridiagonais periódicas de
+\citeonline{danaila2007}, resolvidas pelo algoritmo de Thomas
 periódico. Essas matrizes satisfazem a
 \autoref{eq:dominancia-diagonal}, pois
 $1 + 2\beta > 2\beta$ para $\beta > 0$. Nas equações de
 \mbox{Navier--Stokes}, o procedimento é o mesmo para cada componente da
 velocidade, com $\beta_x = \delta t/(2Re\,\Delta x^2)$ e
-$\beta_y = \delta t/(2Re\,\Delta y^2)$ (Algoritmos~12.2 e 12.3 de
-\citeonline[p.~259--261]{danaila2007}).
+$\beta_y = \delta t/(2Re\,\Delta y^2)$
+\cite{danaila2007}.
 
 Como a malha e $\delta t$ são fixos, os coeficientes das matrizes não
 mudam no tempo, e as quantidades do Thomas periódico que não dependem do
@@ -321,41 +318,40 @@ O esquema semi-implícito é
 incondicionalmente estável e permite passos de tempo arbitrariamente
 grandes; em comparação com o esquema explícito, cada passo custa mais,
 mas são necessários muito menos passos para alcançar a solução
-estacionária \cite[p.~274]{danaila2007}.
+estacionária \cite{danaila2007}.
 
-\subsubsection{Correções na leitura do capítulo 12}
+\subsubsection{Correções na leitura das expressões impressas}
 
 Ao implementar as varreduras, algumas expressões impressas em
 \citeonline{danaila2007} foram lidas com as correções do
 \autoref{tab:correcoes-danaila}. As correções decorrem das matrizes
-direcionais (12.39) e (12.41), da forma incremental (12.33) e da
+direcionais periódicas, da forma incremental e da
 identificação periódica dos pontos virtuais.
 
 \begin{table}[htb]
-	\caption{Correções adotadas na leitura do capítulo 12 de Danaila et
-	al.\ (2007)}
+	\caption{Correções adotadas na leitura de Danaila et al.\ (2007)}
 	\label{tab:correcoes-danaila}
 	\centering
 	\small
 	\begin{tabularx}{\textwidth}{|l|X|X|}
 		\hline
-		\textbf{Local} & \textbf{Expressão impressa} &
+		\textbf{Contexto} & \textbf{Expressão impressa} &
 		\textbf{Leitura adotada} \\ \hline
-		p.~260, após (12.40) &
+		Varredura em $y$ de $\delta u^*$ &
 		$(\delta u^*)(i, 0) = -(\delta u^*)(i, n_{xm})$ &
 		$(\delta u^*)(i, 0) = (\delta u^*)(i, n_{ym})$: a direção é $y$, e o
-		acoplamento periódico gera o canto $-\beta_y$ da matriz (12.41) \\
+		acoplamento periódico gera o canto $-\beta_y$ da matriz direcional em $y$ \\
 		\hline
-		p.~261, eq.~(12.43) &
+		Varredura em $y$ de $\delta v^*$ &
 		$M_y\overline{\delta v^*} = \overline{\delta v^*}$ &
 		$M_y\,\delta v^* = \overline{\delta v^*}$: o lado direito é o
-		incremento intermediário da varredura em $x$, como em (12.82) \\
+		incremento intermediário da varredura em $x$, como nas duas varreduras \\
 		\hline
-		p.~261, após (12.43) &
+		Atualização de $v^*$ &
 		$v^* = u + \delta v^*$ &
 		$v^* = v + \delta v^*$: o incremento atualiza a componente $v$ \\
 		\hline
-		p.~271, Exercício~12.1 &
+		Pontos virtuais do Thomas periódico &
 		$X(j, 1) = X(j, n)$ &
 		$X(j, 0) = X(j, n)$ e $X(j, n+1) = X(j, 1)$: com $n$ pontos
 		independentes, a periodicidade relaciona os pontos virtuais aos
@@ -371,8 +367,7 @@ identificação periódica dos pontos virtuais.
 No problema da equação do calor, após as varreduras, a solução é
 atualizada por $u^{n+1} = u^n + \delta u$. O avanço termina quando a
 solução estacionária é alcançada, segundo o critério
-$\|u^{n+1} - u^n\|_2 < 10^{-6}$, equação~(12.78) de
-\citeonline[p.~272]{danaila2007}, com a norma discreta
+$\|u^{n+1} - u^n\|_2 < 10^{-6}$ \cite{danaila2007}, com a norma discreta
 \begin{equation}
 	\varepsilon_n = \left[ \Delta x\,\Delta y
 	\sum_{i,j} \left( \delta u_{i,j} \right)^2 \right]^{1/2}.
@@ -393,9 +388,9 @@ $r_{\mathrm{est}} = 0$.
 
 A equação de Poisson discreta do método de projeção,
 $\Delta_h\phi = Q$ (\autoref{eq:poisson-discreta}), é resolvida pelo
-Algoritmo~12.4 de \citeonline[p.~261--263]{danaila2007}. Aproveitando a
+algoritmo de \citeonline{danaila2007}. Aproveitando a
 periodicidade em $x$, $\phi$ e $Q$ são expandidos em séries de Fourier
-discretas nessa direção, equação~(12.45):
+discretas nessa direção:
 \begin{equation}
 	\phi(i, j) = \sum_{l=1}^{N_x} \hat{\phi}_l(j)\,
 	e^{\mathrm{i}\frac{2\pi}{N_x}(i-1)(l-1)},
@@ -411,8 +406,7 @@ autofunção da segunda diferença central em $x$, com autovalor
 	\label{eq:autovalor-fourier}
 \end{equation}
 de modo que a expansão diagonaliza o operador em $x$ e reduz o problema
-bidimensional a $N_x$ problemas unidimensionais independentes,
-equações~(12.47) e (12.48):
+bidimensional a $N_x$ problemas unidimensionais independentes:
 \begin{equation}
 	\frac{\hat{\phi}_l(j-1) - 2\hat{\phi}_l(j) + \hat{\phi}_l(j+1)}{\Delta y^2}
 	+ k_l\,\hat{\phi}_l(j) = \hat{Q}_l(j),
@@ -423,32 +417,31 @@ Com a periodicidade em $y$, cada modo dá um sistema tridiagonal
 periódico de ordem $N_y$, resolvido pelo algoritmo de Thomas periódico.
 Os autores discretizam a direção $y$ por diferenças finitas, e não por
 outra expansão de Fourier, porque essa escolha se adapta a contornos não
-periódicos em extensões futuras \cite[p.~262]{danaila2007}.
+periódicos em extensões futuras \cite{danaila2007}.
 
 \subsubsection{Modo singular e média nula}
 
-Para $l = 1$, $k_l = 0$, e a matriz do sistema da
-\autoref{eq:poisson-modo} é singular: a solução da equação de Poisson
-periódica fica determinada a menos de uma constante aditiva, que é
-justamente o primeiro termo, ou valor médio, da expansão de Fourier.
-Como só o gradiente de $\phi$ entra na correção, a constante pode ser
-fixada livremente, e uma escolha razoável é impor $\hat{\phi}_1 = 0$, o
-que resulta em soluções de média nula \cite[p.~262]{danaila2007}. O
-sistema só é compatível se $Q$ tiver média global nula
-(\autoref{subsec:projecao-discreta}).
+Para $l = 1$, $k_l = 0$, e a matriz da segunda diferença periódica em
+$y$ é singular: apenas a componente constante também em $y$ pertence
+ao seu núcleo. O modo $\hat{\phi}_1(j)$ pode variar com $j$ e não deve
+ser integralmente anulado. A condição de compatibilidade é que a média
+global de $Q$ seja nula; após resolver a equação unidimensional desse
+modo, fixa-se a constante aditiva impondo média espacial nula a $\phi$.
+Como só $G\phi$ entra na correção, essa escolha não altera a velocidade
+\cite{danaila2007} (\autoref{subsec:projecao-discreta}).
 
 \subsubsection{Algoritmo}
 
-Os passos do Algoritmo~12.4 são:
+Os passos do algoritmo são:
 \begin{enumerate}[label=(\alph*)]
 	\item calcular $Q$ nos centros das células, pela
 	\autoref{eq:poisson-discreta};
 	\item aplicar a transformada rápida de Fourier (FFT) a cada coluna de
 	$Q$, na direção $x$, obtendo $\hat{Q}_l(j)$, que são números
 	complexos;
-	\item impor $\hat{\phi}_1 = 0$ e, para cada $l = 2, \ldots, N_x$,
-	resolver o sistema tridiagonal periódico da
-	\autoref{eq:poisson-modo};
+	\item resolver o modo $l=1$ com a condição de média nula, preservando
+	sua variação em $y$; para cada $l=2,\ldots,N_x$, resolver o sistema
+	tridiagonal periódico da \autoref{eq:poisson-modo};
 	\item aplicar a transformada inversa (IFFT) em $x$ para obter
 	$\phi(i, j)$.
 \end{enumerate}
@@ -459,20 +452,20 @@ pode ser feita uma única vez.
 
 Métodos de Fourier desse tipo aplicam-se a equações com coeficientes
 constantes e contornos alinhados às linhas coordenadas
-\cite[seção~20.4, p.~1054]{press2007}. Com condições periódicas nas duas
+\cite{press2007}. Com condições periódicas nas duas
 direções, a equação de Poisson discreta pode ser resolvida pela FFT
 bidimensional, dividindo cada coeficiente transformado do lado direito
 pelo autovalor correspondente do operador discreto e aplicando a
-transformada inversa \cite[p.~1054--1055]{press2007}. Para o problema
+transformada inversa \cite{press2007}. Para o problema
 modelo de Poisson, a variante que aplica a FFT em uma direção e resolve
-os sistemas tridiagonais na outra, como o Algoritmo~12.4, é cerca de
+os sistemas tridiagonais na outra, como o algoritmo de \citeonline{danaila2007}, é cerca de
 duas vezes mais rápida que a FFT nas duas direções
-\cite[p.~1058]{press2007}.
+\cite{press2007}.
 
-Este trabalho implementa o \textit{solver} híbrido, com FFT em $x$ e
-diferenças finitas em $y$, conforme o Algoritmo~12.4. Para
-validá-lo, implementa também a referência independente com FFT nas duas
-direções, em que o autovalor do laplaciano discreto,
+Este trabalho implementa e valida separadamente o método híbrido,
+com FFT em $x$ e diferenças finitas em $y$, conforme o
+algoritmo de \citeonline{danaila2007}. O avanço principal usa FFT nas duas direções, em que
+o autovalor do laplaciano discreto,
 $\lambda_h(k_x, k_y)$, é a soma dos autovalores direcionais da
 \autoref{eq:autovalor-fourier}. Os dois métodos resolvem o mesmo sistema
 discreto e devem concordar até o arredondamento. O tratamento do modo

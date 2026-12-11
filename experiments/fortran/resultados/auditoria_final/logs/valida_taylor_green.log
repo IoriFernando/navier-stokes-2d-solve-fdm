@@ -1,0 +1,18 @@
+debug: refinamento espacial concluído.
+debug: refinamento temporal concluído.
+debug: evolução e triagem concluídas.
+debug: critérios de Taylor–Green atendidos; 24388 linhas; 111.0 s.
+  resumo_e_erros     colunas= 41 abs_max=1.442e-12 rel_escala_max=4.427e-01 diferentes=0 presenca_diferente=0
+  diagnostico        colunas= 14 abs_max=1.758e-14 rel_escala_max=1.832e+00 diferentes=0 presenca_diferente=0
+  l2_continuo        colunas=  4 abs_max=2.662e-14 rel_escala_max=7.702e-13 diferentes=0 presenca_diferente=0
+  ordem              colunas=  4 abs_max=9.839e-08 rel_escala_max=4.909e-08 diferentes=0 presenca_diferente=0
+  ordem_mensuravel   colunas=  3 abs_max=0.000e+00 rel_escala_max=0.000e+00 diferentes=0 presenca_diferente=0
+release: refinamento espacial concluído.
+release: refinamento temporal concluído.
+release: evolução e triagem concluídas.
+release: critérios de Taylor–Green atendidos; 24388 linhas; 35.2 s.
+  resumo_e_erros     colunas= 41 abs_max=1.442e-12 rel_escala_max=4.427e-01 diferentes=0 presenca_diferente=0
+  diagnostico        colunas= 14 abs_max=1.758e-14 rel_escala_max=1.832e+00 diferentes=0 presenca_diferente=0
+  l2_continuo        colunas=  4 abs_max=2.662e-14 rel_escala_max=7.702e-13 diferentes=0 presenca_diferente=0
+  ordem              colunas=  4 abs_max=9.839e-08 rel_escala_max=4.909e-08 diferentes=0 presenca_diferente=0
+  ordem_mensuravel   colunas=  3 abs_max=0.000e+00 rel_escala_max=0.000e+00 diferentes=0 presenca_diferente=0

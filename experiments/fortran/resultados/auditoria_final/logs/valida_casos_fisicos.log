@@ -1,0 +1,13 @@
+debug    caso1      N= 420 G=   46.41 rel=9.97e-15 lim=2.77e-10 ci=8.7e-15 div=1.8e-13 massa=2.2e-16 cfl=0.1964/0.2 nucleos=True aprovado
+debug    caso2      N= 595 G=   75.39 rel=1.58e-14 lim=6.37e-10 ci=6.7e-15 div=1.3e-13 massa=1.1e-16 cfl=0.0891/0.1 nucleos=True aprovado
+debug    caso3_001  N=  40 G=   14.88 rel=2.20e-15 lim=8.46e-12 ci=6.6e-16 div=1.1e-15 massa=0.0e+00 cfl=0.3991/0.4 nucleos=True aprovado
+debug    caso3_01   N= 400 G=   17.03 rel=3.76e-15 lim=9.68e-11 ci=6.3e-16 div=7.2e-15 massa=5.6e-17 cfl=0.3991/0.4 nucleos=True aprovado
+debug    caso4_001  N=  40 G=   20.18 rel=4.57e-15 lim=1.15e-11 ci=5.4e-16 div=1.1e-15 massa=0.0e+00 cfl=0.3997/0.4 nucleos=True aprovado
+debug    caso4_01   N= 400 G=   14.28 rel=3.17e-15 lim=8.11e-11 ci=7.4e-16 div=9.3e-15 massa=5.6e-17 cfl=0.3997/0.4 nucleos=True aprovado
+release  caso1      N= 420 G=   46.41 rel=9.97e-15 lim=2.77e-10 ci=8.7e-15 div=1.8e-13 massa=2.2e-16 cfl=0.1964/0.2 nucleos=True aprovado
+release  caso2      N= 595 G=   75.39 rel=1.58e-14 lim=6.37e-10 ci=6.7e-15 div=1.3e-13 massa=1.1e-16 cfl=0.0891/0.1 nucleos=True aprovado
+release  caso3_001  N=  40 G=   14.88 rel=2.20e-15 lim=8.46e-12 ci=6.6e-16 div=1.1e-15 massa=0.0e+00 cfl=0.3991/0.4 nucleos=True aprovado
+release  caso3_01   N= 400 G=   17.03 rel=3.76e-15 lim=9.68e-11 ci=6.3e-16 div=7.2e-15 massa=5.6e-17 cfl=0.3991/0.4 nucleos=True aprovado
+release  caso4_001  N=  40 G=   20.18 rel=4.57e-15 lim=1.15e-11 ci=5.4e-16 div=1.1e-15 massa=0.0e+00 cfl=0.3997/0.4 nucleos=True aprovado
+release  caso4_01   N= 400 G=   14.28 rel=3.17e-15 lim=8.11e-11 ci=7.4e-16 div=9.3e-15 massa=5.6e-17 cfl=0.3997/0.4 nucleos=True aprovado
+aprovados 12/12; Debug = Release: {'caso1': True, 'caso2': True, 'caso3_001': True, 'caso3_01': True, 'caso4_001': True, 'caso4_01': True}

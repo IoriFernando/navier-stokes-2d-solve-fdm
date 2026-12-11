@@ -1,0 +1,7 @@
+-- The Fortran compiler identification is GNU 13.2.0
+-- Detecting Fortran compiler ABI info
+-- Detecting Fortran compiler ABI info - done
+-- Check for working Fortran compiler: C:/Strawberry/c/bin/gfortran.exe - skipped
+-- Configuring done (3.2s)
+-- Generating done (1.3s)
+-- Build files have been written to: C:/Users/Simula/Desktop/outra pasta/navier-stokes-fdm/build/release

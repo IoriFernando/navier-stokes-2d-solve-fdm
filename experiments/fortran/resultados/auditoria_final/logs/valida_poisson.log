@@ -1,0 +1,85 @@
+debug    numpy_sum 5x7                              rel=nan lim=nan res=nan bits=True aprovado
+debug    numpy_sum 17x23                            rel=nan lim=nan res=nan bits=True aprovado
+debug    numpy_sum 64x64                            rel=nan lim=nan res=nan bits=True aprovado
+debug    numpy_sum 100x100                          rel=nan lim=nan res=nan bits=True aprovado
+debug    numpy_sum 128x128                          rel=nan lim=nan res=nan bits=True aprovado
+debug    numpy_sum 256x256                          rel=nan lim=nan res=nan bits=True aprovado
+debug    autovalores 64x64                          rel=1.78e-16 lim=nan res=nan bits=False aprovado
+debug    autovalores 64x64                          rel=2.22e-16 lim=nan res=nan bits=False aprovado
+debug    autovalores 11x8                           rel=1.59e-16 lim=nan res=nan bits=False aprovado
+debug    autovalores 17x23                          rel=0.00e+00 lim=nan res=nan bits=True aprovado
+debug    autovalores 128x128                        rel=1.37e-16 lim=nan res=nan bits=False aprovado
+debug    autovalores 4x4                            rel=0.00e+00 lim=nan res=nan bits=True aprovado
+debug    fft2 64x64                                 rel=4.28e-16 lim=1.8e-13 res=nan bits=False aprovado
+debug    ifft2 64x64                                rel=4.14e-16 lim=1.8e-13 res=nan bits=False aprovado
+debug    fft2 64x64                                 rel=4.45e-16 lim=1.8e-13 res=nan bits=False aprovado
+debug    ifft2 64x64                                rel=4.48e-16 lim=1.8e-13 res=nan bits=False aprovado
+debug    fft2 11x8                                  rel=3.03e-16 lim=4.7e-14 res=nan bits=False aprovado
+debug    ifft2 11x8                                 rel=3.84e-16 lim=4.7e-14 res=nan bits=False aprovado
+debug    fft2 17x23                                 rel=3.78e-16 lim=5.7e-14 res=nan bits=False aprovado
+debug    ifft2 17x23                                rel=4.14e-16 lim=5.0e-14 res=nan bits=False aprovado
+debug    fft2 128x128                               rel=4.82e-16 lim=3.2e-13 res=nan bits=False aprovado
+debug    ifft2 128x128                              rel=5.79e-16 lim=3.2e-13 res=nan bits=False aprovado
+debug    poisson aleatorio centrado 64x64           rel=4.76e-16 lim=3.6e-14 res=5.3e-15 bits=False aprovado
+debug    poisson manufaturado 64x64                 rel=5.58e-16 lim=1.4e-14 res=1.8e-14 bits=False aprovado
+debug    poisson divergencia 64x64                  rel=1.23e-15 lim=1.2e-13 res=4.9e-16 bits=False aprovado
+debug    poisson aleatorio centrado 64x64           rel=3.99e-16 lim=2.6e-14 res=2.8e-15 bits=False aprovado
+debug    poisson manufaturado 64x64                 rel=5.58e-16 lim=1.4e-14 res=3.3e-14 bits=False aprovado
+debug    poisson divergencia 64x64                  rel=8.89e-16 lim=8.0e-14 res=4.1e-16 bits=False aprovado
+debug    poisson aleatorio centrado 11x8            rel=3.16e-16 lim=2.4e-14 res=4.5e-16 bits=False aprovado
+debug    poisson manufaturado 11x8                  rel=4.76e-16 lim=3.8e-14 res=7.9e-16 bits=False aprovado
+debug    poisson divergencia 11x8                   rel=4.84e-16 lim=2.1e-14 res=3.8e-16 bits=False aprovado
+debug    poisson aleatorio centrado 17x23           rel=6.97e-16 lim=2.5e-14 res=1.9e-15 bits=False aprovado
+debug    poisson manufaturado 17x23                 rel=9.48e-16 lim=2.1e-14 res=3.0e-15 bits=False aprovado
+debug    poisson divergencia 17x23                  rel=7.23e-16 lim=8.7e-14 res=5.7e-16 bits=False aprovado
+debug    poisson aleatorio centrado 128x128         rel=6.55e-16 lim=2.5e-14 res=1.1e-14 bits=False aprovado
+debug    poisson manufaturado 128x128               rel=7.78e-16 lim=2.8e-14 res=1.3e-13 bits=False aprovado
+debug    poisson divergencia 128x128                rel=2.15e-15 lim=1.3e-13 res=4.9e-16 bits=False aprovado
+debug    poisson subnormal 4x4                      rel=0.00e+00 lim=1.4e-14 res=0.0e+00 bits=True aprovado
+debug    invalido media incompativel                rel=nan lim=nan res=nan bits=None aprovado
+debug    invalido NaN                               rel=nan lim=nan res=nan bits=None aprovado
+debug    invalido dx 1e-200                         rel=nan lim=nan res=nan bits=None aprovado
+debug    invalido dy 1e200                          rel=nan lim=nan res=nan bits=None aprovado
+release  numpy_sum 5x7                              rel=nan lim=nan res=nan bits=True aprovado
+release  numpy_sum 17x23                            rel=nan lim=nan res=nan bits=True aprovado
+release  numpy_sum 64x64                            rel=nan lim=nan res=nan bits=True aprovado
+release  numpy_sum 100x100                          rel=nan lim=nan res=nan bits=True aprovado
+release  numpy_sum 128x128                          rel=nan lim=nan res=nan bits=True aprovado
+release  numpy_sum 256x256                          rel=nan lim=nan res=nan bits=True aprovado
+release  autovalores 64x64                          rel=1.78e-16 lim=nan res=nan bits=False aprovado
+release  autovalores 64x64                          rel=2.22e-16 lim=nan res=nan bits=False aprovado
+release  autovalores 11x8                           rel=1.59e-16 lim=nan res=nan bits=False aprovado
+release  autovalores 17x23                          rel=0.00e+00 lim=nan res=nan bits=True aprovado
+release  autovalores 128x128                        rel=1.37e-16 lim=nan res=nan bits=False aprovado
+release  autovalores 4x4                            rel=0.00e+00 lim=nan res=nan bits=True aprovado
+release  fft2 64x64                                 rel=4.28e-16 lim=1.8e-13 res=nan bits=False aprovado
+release  ifft2 64x64                                rel=4.14e-16 lim=1.8e-13 res=nan bits=False aprovado
+release  fft2 64x64                                 rel=4.45e-16 lim=1.8e-13 res=nan bits=False aprovado
+release  ifft2 64x64                                rel=4.48e-16 lim=1.8e-13 res=nan bits=False aprovado
+release  fft2 11x8                                  rel=3.03e-16 lim=4.7e-14 res=nan bits=False aprovado
+release  ifft2 11x8                                 rel=3.84e-16 lim=4.7e-14 res=nan bits=False aprovado
+release  fft2 17x23                                 rel=3.78e-16 lim=5.7e-14 res=nan bits=False aprovado
+release  ifft2 17x23                                rel=4.14e-16 lim=5.0e-14 res=nan bits=False aprovado
+release  fft2 128x128                               rel=4.82e-16 lim=3.2e-13 res=nan bits=False aprovado
+release  ifft2 128x128                              rel=5.79e-16 lim=3.2e-13 res=nan bits=False aprovado
+release  poisson aleatorio centrado 64x64           rel=4.76e-16 lim=3.6e-14 res=5.3e-15 bits=False aprovado
+release  poisson manufaturado 64x64                 rel=5.58e-16 lim=1.4e-14 res=1.8e-14 bits=False aprovado
+release  poisson divergencia 64x64                  rel=1.23e-15 lim=1.2e-13 res=4.9e-16 bits=False aprovado
+release  poisson aleatorio centrado 64x64           rel=3.99e-16 lim=2.6e-14 res=2.8e-15 bits=False aprovado
+release  poisson manufaturado 64x64                 rel=5.58e-16 lim=1.4e-14 res=3.3e-14 bits=False aprovado
+release  poisson divergencia 64x64                  rel=8.89e-16 lim=8.0e-14 res=4.1e-16 bits=False aprovado
+release  poisson aleatorio centrado 11x8            rel=3.16e-16 lim=2.4e-14 res=4.5e-16 bits=False aprovado
+release  poisson manufaturado 11x8                  rel=4.76e-16 lim=3.8e-14 res=7.9e-16 bits=False aprovado
+release  poisson divergencia 11x8                   rel=4.84e-16 lim=2.1e-14 res=3.8e-16 bits=False aprovado
+release  poisson aleatorio centrado 17x23           rel=6.97e-16 lim=2.5e-14 res=1.9e-15 bits=False aprovado
+release  poisson manufaturado 17x23                 rel=9.48e-16 lim=2.1e-14 res=3.0e-15 bits=False aprovado
+release  poisson divergencia 17x23                  rel=7.23e-16 lim=8.7e-14 res=5.7e-16 bits=False aprovado
+release  poisson aleatorio centrado 128x128         rel=6.55e-16 lim=2.5e-14 res=1.1e-14 bits=False aprovado
+release  poisson manufaturado 128x128               rel=7.78e-16 lim=2.8e-14 res=1.3e-13 bits=False aprovado
+release  poisson divergencia 128x128                rel=2.15e-15 lim=1.3e-13 res=4.9e-16 bits=False aprovado
+release  poisson subnormal 4x4                      rel=0.00e+00 lim=1.4e-14 res=0.0e+00 bits=True aprovado
+release  invalido media incompativel                rel=nan lim=nan res=nan bits=None aprovado
+release  invalido NaN                               rel=nan lim=nan res=nan bits=None aprovado
+release  invalido dx 1e-200                         rel=nan lim=nan res=nan bits=None aprovado
+release  invalido dy 1e200                          rel=nan lim=nan res=nan bits=None aprovado
+aprovados 84/84

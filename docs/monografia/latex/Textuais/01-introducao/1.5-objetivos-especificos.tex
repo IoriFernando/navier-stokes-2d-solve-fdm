@@ -3,22 +3,20 @@
 \section{Objetivos específicos}
 \label{sec:objetivos-especificos}
 
-% Texto a transcrever do rascunho em Markdown.
-Para alcançar o objetivo geral, definem-se os seguintes objetivos específicos:
+Os objetivos específicos são:
 
-\begin{alineas}
-  \item implementar e validar, em Python, a solução das equações de
-    Navier--Stokes incompressíveis bidimensionais em domínio periódico,
-    por diferenças finitas em malha escalonada, com método de projeção,
-    fatoração ADI e solução da equação de Poisson;
-  \item aplicar o solver a casos físicos de referência, como a
-    instabilidade de Kelvin--Helmholtz e o dipolo de vórtices;
-  \item migrar a implementação validada para Fortran, preservando a
-    formulação matemática, e verificar sua concordância com a
-    implementação de referência em Python;
-  \item analisar o erro, a convergência e a estabilidade das soluções
-    numéricas sob diferentes refinamentos de malha e passos de tempo;
-  \item avaliar o desempenho computacional das implementações em Python
-    e Fortran quanto a tempo de execução, uso de memória e custo
-    computacional em diferentes refinamentos de malha.
-\end{alineas}
+\begin{enumerate}
+  \item Estudar os fundamentos matemáticos das equações de Navier--Stokes e
+    sua formulação para escoamentos incompressíveis bidimensionais;
+  \item Aplicar o método das diferenças finitas para a discretização
+    espacial e temporal das equações governantes;
+  \item Implementar o algoritmo numérico em linguagem Fortran, adotando uma
+    estrutura modular e organizada;
+  \item Analisar a estabilidade e a convergência do método numérico
+    empregado, considerando diferentes parâmetros de malha e passo de
+    tempo;
+  \item Validar a implementação computacional por meio da simulação de um
+    problema clássico da literatura;
+  \item Avaliar o desempenho computacional do código desenvolvido,
+    considerando custo computacional e comportamento numérico da solução.
+\end{enumerate}

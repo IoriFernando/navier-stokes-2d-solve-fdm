@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.7-estabilidade-e-condicao-cfl.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.7-estabilidade-e-condicao-cfl.md
 \section{Estabilidade e condição CFL}
 \label{sec:estabilidade-e-condicao-cfl}
 
@@ -18,7 +18,7 @@ passo do \textit{solver} de \mbox{Navier--Stokes}.
 A análise de von Neumann baseia-se na decomposição de Fourier e, por
 isso, limita-se em geral a equações lineares com coeficientes
 constantes; ela se aplica diretamente a problemas com condições de
-contorno periódicas \cite[seção~9.6, p.~192]{leveque2007}. Sua base é o
+contorno periódicas \cite{leveque2007}. Sua base é o
 fato de que a função de malha $e^{\mathrm{i}j\xi h}$, em que
 $\mathrm{i}$ é a unidade imaginária e $\xi$ o número de onda, é
 autofunção de qualquer operador de diferenças finitas invariante por
@@ -27,13 +27,13 @@ níveis se reduz a uma recorrência escalar,
 $\hat{U}^{n+1}(\xi) = g(\xi)\,\hat{U}^n(\xi)$, desacoplada dos demais
 modos. O fator $g(\xi)$ é o fator de amplificação do esquema, e a
 estabilidade decorre de uma cota uniforme para $|g(\xi)|$ em todos os
-números de onda \cite[p.~194]{leveque2007}.
+números de onda \cite{leveque2007}.
 
 Para a equação do calor unidimensional com Euler explícito, essa
 análise leva à restrição $\delta t/h^2 \leq 1/2$; se ela for violada, os
 maiores números de onda são os primeiros a ser amplificados. O método de
 \mbox{Crank--Nicolson}, ao contrário, é estável para qualquer escolha de
-$\delta t$ e $h$ \cite[p.~194--195]{leveque2007}.
+$\delta t$ e $h$ \cite{leveque2007}.
 
 \subsection{Euler explícito na equação do calor bidimensional}
 \label{subsec:estabilidade-euler}
@@ -73,8 +73,7 @@ fornece a condição
 	\leq \frac{1}{2}.
 	\label{eq:condicao-estabilidade-calor}
 \end{equation}
-\citeonline[p.~272]{danaila2007} escrevem essa restrição, equação
-(12.79), na forma de um passo de tempo,
+\citeonline{danaila2007} escrevem essa restrição na forma de um passo de tempo,
 \begin{equation}
 	\delta t\left( \frac{1}{\Delta x^2} + \frac{1}{\Delta y^2} \right)
 	= \frac{c_{\mathrm{fl}}}{2},
@@ -90,7 +89,7 @@ $1 - \delta t\,\lambda_h$, que fica entre $-1$ e $1$.
 O valor $c_{\mathrm{fl}} = 1$ é limítrofe. Quando $N_x$ e $N_y$ são
 pares, o modo $\theta_x = \theta_y = \pi$ pertence à malha e tem
 $G = -1$: ele alterna de sinal a cada passo e não decai. No
-Exercício~12.2 de \citeonline[p.~272]{danaila2007}, com $L_x = 1$,
+exemplo de validação de \citeonline{danaila2007}, com $L_x = 1$,
 $L_y = 2$, $21 \times 51$ pontos e $c_{\mathrm{fl}} = 1$, tem-se
 $N_x = 20$, $N_y = 50$, $\Delta x = 0{,}05$ e $\Delta y = 0{,}04$, e a
 \autoref{eq:passo-calor} fornece
@@ -104,18 +103,18 @@ A restrição da \autoref{eq:condicao-estabilidade-calor} decresce com o
 quadrado do espaçamento: refinar a malha por um fator 2 reduz o passo
 admissível por um fator 4. Para o cálculo de soluções estacionárias, essa
 limitação do passo é a desvantagem do esquema explícito
-\cite[p.~272]{danaila2007}, contornada pelo tratamento implícito dos
+\cite{danaila2007}, contornada pelo tratamento implícito dos
 termos difusivos, na formulação incremental de
 \mbox{Crank--Nicolson} resolvida por ADI
 (\autoref{subsec:helmholtz-adi}). Para a equação do calor, esse
 \textit{solver} semi-implícito é incondicionalmente estável e admite
-passos de tempo arbitrariamente grandes; no Exercício~12.3, o passo é
+passos de tempo arbitrariamente grandes; em um dos exercícios, o passo é
 calculado pela \autoref{eq:passo-calor} com $c_{\mathrm{fl}} = 100$
-\cite[p.~274]{danaila2007}. Quando o termo não linear é tratado
-explicitamente, porém, o limite volta a existir: no Exercício~12.4, com
+\cite{danaila2007}. Quando o termo não linear é tratado
+explicitamente, porém, o limite volta a existir: em outro exercício, com
 uma equação de convecção--difusão não linear, os autores pedem que se
 determine experimentalmente o valor máximo de $c_{\mathrm{fl}}$ para uma
-dada malha \cite[p.~274--275]{danaila2007}.
+dada malha \cite{danaila2007}.
 
 \subsection{Condição CFL}
 \label{subsec:condicao-cfl}
@@ -132,18 +131,17 @@ $\delta t$ e $h$ tendem a zero. Para a equação de advecção
 $u_t + a u_x = 0$, com um estêncil de três pontos, isso exige que o
 número de Courant $\nu = a\,\delta t/h$ satisfaça $|\nu| \leq 1$: em um
 passo, a característica traçada para trás deve permanecer a menos de um
-espaçamento do ponto de cálculo \cite[seção~10.7,
-p.~215--217]{leveque2007}.
+espaçamento do ponto de cálculo \cite{leveque2007}.
 
 A condição CFL é apenas necessária: se for violada, o método não pode
 ser convergente; se for satisfeita, a estabilidade ainda precisa ser
-demonstrada por uma análise própria \cite[p.~217]{leveque2007}. Na
+demonstrada por uma análise própria \cite{leveque2007}. Na
 equação do calor, o domínio de dependência é toda a reta; o esquema
 explícito de três pontos o recobre no limite porque, com
 $\delta t/h^2 \leq 1/2$, o passo de tempo diminui com o quadrado do
 espaçamento, e um método implícito como o de \mbox{Crank--Nicolson} a
 satisfaz para qualquer passo, pois a solução do sistema tridiagonal
-acopla todos os pontos da malha \cite[p.~218]{leveque2007}.
+acopla todos os pontos da malha \cite{leveque2007}.
 
 No \textit{solver} de \mbox{Navier--Stokes}, a difusão é implícita, e o
 termo convectivo é avançado explicitamente pelo esquema de
@@ -151,7 +149,7 @@ termo convectivo é avançado explicitamente pelo esquema de
 semi-implícito, o esquema tem o passo limitado por uma condição CFL,
 cuja dedução por análise de estabilidade está longe de ser trivial para
 as equações de \mbox{Navier--Stokes}. Para os casos estudados,
-\citeonline[p.~264]{danaila2007} adotam, equação~(12.58),
+\citeonline{danaila2007} adotam
 \begin{equation}
 	\delta t = \frac{c_{\mathrm{fl}}}
 	{\max\left( \dfrac{|u|}{\Delta x} + \dfrac{|v|}{\Delta y} \right)},
@@ -161,7 +159,7 @@ as equações de \mbox{Navier--Stokes}. Para os casos estudados,
 em que o máximo é tomado sobre a malha e $c_{\mathrm{fl}}$ controla o
 valor do passo. Sempre que possível, o passo é mantido constante,
 calculado pela \autoref{eq:passo-cfl} a partir do campo inicial
-\cite[p.~264]{danaila2007}. A grandeza
+\cite{danaila2007}. A grandeza
 $\delta t \max\left( |u|/\Delta x + |v|/\Delta y \right)$ é um número de
 Courant bidimensional: ela compara a distância percorrida pelo
 escoamento em um passo com o espaçamento da malha.

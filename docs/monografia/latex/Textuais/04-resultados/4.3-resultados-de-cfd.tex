@@ -3,4 +3,101 @@
 \section{Resultados de CFD}
 \label{sec:resultados-de-cfd}
 
-% Texto a transcrever do rascunho em Markdown.
+As seis configurações físicas completas da etapa 9 foram calculadas
+em $64^2$, com $Re=Pe=1000$ e escalar passivo. A
+\autoref{tab:casos-fisicos-r5} reúne a divergência máxima e o mínimo
+do escalar de cada trajetória. A massa de $\chi$ variou no máximo
+$2,2\times10^{-16}$ nos jatos e $5,6\times10^{-17}$ nos dipolos.
+Conservação de massa e ausência de divergência não garantem que o
+escalar permaneça na faixa inicial.
+
+\begin{table}[htbp]
+\centering
+\caption{Diagnósticos selecionados dos seis casos físicos, malha $64^2$}
+\label{tab:casos-fisicos-r5}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Caso & Passos & $t_f$ & Div. máxima & $\min\chi$ \\
+\hline
+KH 1 & 420 & 1,05 & $1,49\times10^{-13}$ & $-0,063869$ \\
+KH 2 & 595 & 0,875 & $1,71\times10^{-13}$ & $-0,000421$ \\
+3A, $\psi_0=\pm0,01$ & 40 & 2,0538 & $9,99\times10^{-16}$ & 0 \\
+3B, $\psi_0=\pm0,1$ & 400 & 2,0538 & $7,11\times10^{-15}$ & $-0,244017$ \\
+4A, $\psi_0=\pm0,01$ & 40 & 2,0538 & $1,11\times10^{-15}$ & 0 \\
+4B, $\psi_0=\pm0,1$ & 400 & 2,0538 & $8,88\times10^{-15}$ & $-0,243777$ \\
+\hline
+\end{tabular}
+\fonte{Consolidação dos campos e diagnósticos da etapa 9.}
+\end{table}
+
+\subsection{Instabilidade de Kelvin--Helmholtz}
+
+Com $\lambda_x/L_x=0,5$ no caso 1, observaram-se duas estruturas de
+vorticidade por camada nos instantes correspondentes à figura do caso 1
+em \citeonline{danaila2007}. Com $\lambda_x/L_x=0,25$ no caso 2,
+foram quatro, como na figura do caso 2. Essa concordância diz respeito ao
+número e à forma geral das estruturas, não a um erro de campo.
+O escalar no jato mostra modulação longitudinal mais intensa do que
+a impressão do livro sugere. A hipótese de que a figura original
+tenha inicializado o escalar com a velocidade projetada não foi
+confirmada; os dados calculados não foram modificados para melhorar
+a semelhança.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{../../../experiments/solver/resultados/consolidacao_etapa09/figuras/figura_12_5.png}
+\caption{Caso 1: vorticidade e escalar calculados nos instantes da figura publicada}
+\label{fig:kh1-r5}
+\fonte{Dados da etapa 9; arranjo temporal da figura de \citeonline{danaila2007}.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{../../../experiments/solver/resultados/consolidacao_etapa09/figuras/figura_12_6.png}
+\caption{Caso 2: vorticidade e escalar calculados nos instantes da figura publicada}
+\label{fig:kh2-r5}
+\fonte{Dados da etapa 9; arranjo temporal da figura de \citeonline{danaila2007}.}
+\end{figure}
+
+\subsection{Propagação e colisão dos dipolos}
+
+O exercício publicado usa $\psi_0=\pm0,01$. No caso 3A, os centros
+horizontais simulados nos três instantes da figura publicada foram
+$0,250$, $0,266$ e $0,281$, diante das estimativas $0,276$,
+$0,400$ e $0,561$ obtidas por pixels da impressão. Com a intensidade
+alternativa $\psi_0=\pm0,1$ (3B), os centros foram $0,266$,
+$0,391$ e $0,547$: a distância para a estimativa impressa ficou
+em torno de uma célula de $64^2$. O escalar do caso 3B formou uma
+estrutura semelhante a um cogumelo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{../../../experiments/solver/resultados/consolidacao_etapa09/figuras/figura_12_7.png}
+\caption{Propagação do dipolo 3B, com $\psi_0=\pm0,1$ como hipótese experimental}
+\label{fig:dipolo3-r5}
+\fonte{Dados da etapa 9; instantes da figura de \citeonline{danaila2007}.}
+\end{figure}
+
+No caso 4A, com $\psi_0=\pm0,01$, a colisão mostrada pelos autores não ocorreu
+até $t=2,0538$. No 4B, com $\psi_0=\pm0,1$, os pares trocaram de
+parceiro e passaram a propagar-se em $y$. As posições dos núcleos
+extraídas da impressão diferiram das simuladas em até três células no
+instante intermediário e quatro no final; a separação vertical final
+foi 17\% menor na simulação. O escalar formou dois cogumelos opostos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{../../../experiments/solver/resultados/consolidacao_etapa09/figuras/figura_12_8.png}
+\caption{Colisão dos dipolos 4B, com $\psi_0=\pm0,1$ como hipótese experimental}
+\label{fig:dipolo4-r5}
+\fonte{Dados da etapa 9; instantes da figura de \citeonline{danaila2007}.}
+\end{figure}
+
+A intensidade alternativa é fortemente sustentada pelos deslocamentos
+e pela colisão observados, mas não pode ser atribuída aos autores.
+A comparação é parcial: as posições extraídas de pixels e os padrões
+visuais não substituem campos digitais para confronto ponto a ponto.
+O escalar dos casos 3B e 4B saiu da faixa inicial por oscilações do
+esquema centrado, sem recorte artificial. As implicações da resolução
+são discutidas na \autoref{sec:analise-de-convergencia}.
