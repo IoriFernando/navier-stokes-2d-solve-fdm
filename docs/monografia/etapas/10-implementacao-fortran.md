@@ -57,14 +57,19 @@ posição física. Os vizinhos periódicos são `modulo(i, n) + 1` e
 | 10.10 — Convecção, AB2 e preditor | [Passos A–B idênticos bit a bit ao Python; CFL validado com os diagnósticos da 10.11](../../../experiments/fortran/registros/resultado-conveccao-preditor-10-10.md) |
 | 10.11 — Solver completo | [Algoritmo 12.1 completo; campos dentro de 64 N G ε e diagnósticos até 2,9e-16](../../../experiments/fortran/registros/resultado-solver-navier-stokes-10-11.md) |
 | 10.12 — Escalar passivo e diagnósticos | [Transporte de χ e `measure`; 46/46, bit a bit com as mesmas velocidades](../../../experiments/fortran/registros/resultado-escalar-passivo-10-12.md) |
+| 10.13 — Taylor–Green | [Critérios da etapa 9 atendidos com o solver Fortran; ordens iguais às do Python até 1e-7](../../../experiments/fortran/registros/resultado-taylor-green-10-13.md) |
+| 10.14 — Casos físicos | [Seis configurações da etapa 9; 12/12 dentro de 64 N G ε, diferenças finais até 1,6e-14](../../../experiments/fortran/registros/resultado-casos-fisicos-10-14.md) |
+| 10.15 — Auditoria final | [Compilação limpa, CTest 14/14 nos dois perfis, validações cruzadas aprovadas e regressão 315/315](../../../experiments/fortran/registros/resultado-auditoria-final-10-15.md) |
 
-## Rascunho metodológico provisório (seção 3.5)
+## Rascunho metodológico (seção 3.5)
 
-[DECISÃO DE IMPLEMENTAÇÃO] Texto provisório. Será revisto depois da validação
-dos módulos Fortran:
+[DECISÃO DE IMPLEMENTAÇÃO] Texto revisto na 10.15, depois da validação de
+todos os módulos. A versão inicial citava o Fortran 2018; o padrão adotado
+desde a 10.2 é o Fortran 2008:
 
-> A implementação em Fortran 2018 reproduz, módulo a módulo, a referência em
-> Python. Cada arquivo `.f90` corresponde a um módulo Python de mesmo nome.
+> A implementação em Fortran 2008 reproduz, módulo a módulo, a referência em
+> Python. Cada arquivo `.f90` corresponde a um módulo Python de mesmo nome;
+> o Poisson híbrido, que não integra o solver principal, não foi migrado.
 > Os campos são matrizes `real(dp)` alocáveis de forma $(N_x,N_y)$,
 > percorridas com o índice $x$ no laço interno, de acordo com o armazenamento
 > por colunas. A periodicidade é tratada por tabelas de índices vizinhos, sem
@@ -72,7 +77,10 @@ dos módulos Fortran:
 > cíclico, sistemas do ADI e autovalores do Poisson) são guardadas em tipos
 > derivados. A equivalência com a referência é verificada lendo as mesmas
 > entradas binárias e comparando as saídas com tolerâncias derivadas do
-> arredondamento em precisão dupla.
+> arredondamento em precisão dupla. Sem a FFT, os componentes repetem as
+> operações do NumPy na mesma ordem e coincidem bit a bit; com a FFT
+> (fftpack, commit `0fffe7c`, licença MIT), a equivalência é verificada
+> dentro dessas tolerâncias.
 
 ## Critérios definidos para a etapa
 
@@ -90,15 +98,27 @@ registro da 10.1:
   - limites entre $8{,}5\times10^{-12}$ (caso3_001) e $6{,}4\times10^{-10}$
     (caso2).
 
-Não se exige igualdade bit a bit.
+Não se exige igualdade bit a bit. A distinção entre os dois tipos de
+equivalência é a seguinte:
+
+- **igualdade bit a bit:** foi observada nos componentes sem FFT (10.3–10.7,
+  10.10 e 10.12). A exceção é o caso complexo do Thomas periódico, que
+  difere em 1 ulp porque o NumPy faz a divisão complexa pelo recíproco
+  (10.3);
+- **equivalência dentro das tolerâncias:** vale onde a FFT entra (10.8,
+  10.9, 10.11, 10.13 e 10.14).
+
+Ver a seção 6 da 10.15.
 
 ## Pendências de validação
 
 [DECISÃO DE IMPLEMENTAÇÃO] As pendências da 10.1 foram fechadas:
 
-- **FFT:** fftpack da fortran-lang (v4.0.0, MIT). É Fortran puro, de raiz
-  mista e $O(N\log N)$, e vem da mesma linhagem FFTPACK do pocketfft usado
-  pelo NumPy. A FFTW3 fica reservada à etapa 13.
+- **FFT:** fftpack da fortran-lang, commit `0fffe7c`, licença MIT (registro
+  da 10.8; a tag `v4.0.0`, citada inicialmente, é de domínio público e não
+  foi a versão adotada). É Fortran puro, de raiz mista e $O(N\log N)$, e vem
+  da mesma linhagem FFTPACK do pocketfft usado pelo NumPy. A FFTW3 fica
+  reservada à etapa 13.
 - **Limites de trajetória:** calibrados por
   `experiments/fortran/validacao/calibra_tolerancias_trajetoria.py`.
 - **Cadeia de compilação:** CMake 3.29.2, Ninja 1.12.0 e gfortran 13.2.0
@@ -107,21 +127,26 @@ Não se exige igualdade bit a bit.
   NumPy.
 - **Baseline:** registrada no commit `b2ed867`.
 
-Ficam para as microetapas seguintes, por dependerem de código Fortran:
+As pendências que dependiam de código Fortran também foram resolvidas
+(conferido na 10.15):
 
-- obter o fftpack e conferir a normalização e a ordem dos modos (feito na
-  10.8; a versão adotada é o commit `0fffe7c`, MIT, e não a tag `v4.0.0`,
-  que é de domínio público);
-- fazer o ensaio de 1 ulp de cada solver linear.
+- obter o fftpack e conferir a normalização e a ordem dos modos: feito na
+  10.8, com o commit `0fffe7c`;
+- ensaio de 1 ulp de cada solver linear: feito na 10.3 (Thomas), na 10.7
+  (ADI) e na 10.8 (Poisson).
 
 ## Relação com a metodologia
 
 - **3.4** — Arquitetura Python auditada e baseline identificada por SHA-256.
 - **3.5** — Correspondência de módulos, indexação, armazenamento, interfaces,
   tratamento de erros e intercâmbio de campos.
-- **3.6 e 3.8** — Critérios de equivalência Python × Fortran.
+- **3.6** — Critérios de equivalência Python × Fortran, aplicados de 10.3 a
+  10.14 e reauditados na 10.15.
+- **3.8** — Validação das trajetórias e dos casos físicos: Taylor–Green
+  (10.13) e as seis configurações da etapa 9 (10.14).
 - **3.9** — Compilador e ferramentas (gfortran 13.2.0, CMake 3.29.2, Ninja
-  1.12.0), hardware e flags dos perfis Debug e Release (microetapa 10.2).
+  1.12.0), hardware e flags dos perfis Debug e Release (microetapa 10.2);
+  compilação limpa e reprodutibilidade Debug × Release (10.15).
 
 ## Checkpoint da microetapa 10.1
 
@@ -137,7 +162,7 @@ Ficam para as microetapas seguintes, por dependerem de código Fortran:
   `experiments/fortran/resultados/calibracao_trajetoria/`; commit `b2ed867`.
 - **METODOLOGIA:** 3.4, 3.5, 3.6, 3.8 e 3.9.
 - **DECISÕES:**
-  - Fortran 2018 com `real64`;
+  - Fortran 2018 com `real64` (revisto na 10.2: Fortran 2008);
   - índices de 1 a $N$ e tabelas periódicas;
   - tipos derivados para as preparações;
   - `stat` com `error stop`;
@@ -147,7 +172,8 @@ Ficam para as microetapas seguintes, por dependerem de código Fortran:
   - FFT fftpack (fortran-lang);
   - limite de trajetória $64\,N\,G\,\varepsilon$.
 - **PENDÊNCIAS:** nenhuma da 10.1. A obtenção do fftpack e o ensaio de 1 ulp
-  ficam para as microetapas de cada solver.
+  ficam para as microetapas de cada solver (resolvidas nas 10.3, 10.7 e
+  10.8).
 - **PRÓXIMO PASSO:** microetapa 10.2 — estrutura de compilação e Thomas
   convencional e periódico em Fortran; não iniciada.
 
@@ -230,7 +256,8 @@ e NumPy 2.2.6:
   - CMake + Ninja com Debug e Release separados;
   - comparação de constantes por padrão de bits.
 - **PENDÊNCIAS:** obter o fftpack na microetapa do Poisson; fazer o commit
-  das microetapas 10.1 e 10.2, que é decisão do autor.
+  das microetapas 10.1 e 10.2, que é decisão do autor (resolvidas: fftpack na
+  10.8; commit `888cd4d`).
 - **PRÓXIMO PASSO:** microetapa 10.3 — Thomas convencional e periódico em
   Fortran, com equivalência contra `thomas.py`; não iniciada.
 
@@ -325,7 +352,7 @@ $b_1-a_1$ e $b_n-c_n$. O custo é $O(n)$ em tempo e em memória auxiliar.
   - RHS complexo como duas colunas reais;
   - limite Python × Fortran $64\max(\varepsilon,s_{ulp})$.
 - **PENDÊNCIAS:** nenhuma desta microetapa; fazer o commit das microetapas
-  10.1–10.3 (decisão do autor).
+  10.1–10.3 (decisão do autor; resolvida no commit `888cd4d`).
 - **PRÓXIMO PASSO:** microetapa 10.4 — malha e índices periódicos (`grid`) em
   Fortran; não iniciada.
 
@@ -619,3 +646,160 @@ a deriva de massa foi nula. `tests.test_fortran_passive_scalar` passou em
   escalar; posições dos núcleos mantidas no pós-processamento Python.
 - **PENDÊNCIAS:** nenhuma.
 - **PRÓXIMO PASSO:** microetapa 10.13 — Taylor–Green.
+
+## Microetapa 10.13 — Taylor–Green
+
+[DECISÃO DE IMPLEMENTAÇÃO] Não houve código Fortran novo de produção. O
+script `experiments/fortran/validacao/valida_taylor_green.py` reutiliza o
+script da etapa 9 e substitui, só durante a execução, a função `_resolver`
+por uma versão que integra no Fortran (`solve_navier_stokes` da 10.11). Os
+blocos `_espacial`, `_temporal` e `_evolucao` rodam sem alteração e aplicam
+os critérios do Python. `main` não é chamado, e o CSV e as figuras da etapa 9
+ficam intactos. O critério de trajetória é o da seção 6.1 da 10.1: erro
+contra a solução analítica e ordens de convergência.
+
+[RESULTADO EXPERIMENTAL] Os critérios da etapa 9 foram atendidos nos dois
+perfis. As ordens espaciais ficaram entre 1,9908 e 2,0039 para
+$u,v,p,\omega$, e as temporais das velocidades entre 2,0001 e 2,0042. Os
+24 388 registros de diagnósticos são idênticos byte a byte em Debug e
+Release. Em relação ao CSV da etapa 9, as ordens espaciais diferem até
+$1{,}7\times10^{-12}$, as temporais até $9{,}8\times10^{-8}$ e os erros L2
+contínuos até $7{,}7\times10^{-13}$ relativos. `test_taylor_green`
+(23 verificações) passou nos dois perfis, sem avisos, e
+`tests.test_fortran_taylor_green` passou em 20/20.
+
+[INTERPRETAÇÃO] A diferença maior nas ordens temporais vem de cancelamento.
+O erro temporal é a diferença entre duas soluções numéricas, de até
+$4\times10^{-9}$, e a discrepância da FFT entre os códigos é de
+$\approx4\times10^{-16}$. A ordem temporal próxima de 1 da pressão bruta
+aparece também no Python e vem da defasagem de meio passo.
+
+## Checkpoint da microetapa 10.13
+
+**🟢 CHECKPOINT**
+- **STATUS:** CONCLUÍDA.
+- **IMPLEMENTADO:** `experiments/fortran/validacao/valida_taylor_green.py`,
+  `tests/fortran/test_taylor_green.f90` (incluído no CMake),
+  `tests/test_fortran_taylor_green.py`.
+- **VALIDADO:** CTest `test_taylor_green` nos dois perfis; critérios de
+  `valida_taylor_green.py` com o Fortran; 20/20 nos testes Python.
+- **EVIDÊNCIAS:** `experiments/fortran/registros/resultado-taylor-green-10-13.md`;
+  `experiments/fortran/resultados/taylor_green/`.
+- **METODOLOGIA:** 3.5 e 3.6.
+- **DECISÕES:** substituição temporária de `_resolver` em vez de duplicar o
+  script; estados intermediários por execuções independentes, conferidas
+  contra o prefixo da execução longa.
+- **PENDÊNCIAS:** nenhuma.
+- **PRÓXIMO PASSO:** microetapa 10.14 — casos físicos.
+
+## Microetapa 10.14 — casos físicos
+
+[DECISÃO DE IMPLEMENTAÇÃO] `initial_conditions_mod` traduz as condições
+iniciais de Kelvin–Helmholtz e dos dipolos (eqs. 12.62–12.66) e a projeção
+inicial. O programa `app/run_case.f90` repete o laço de `simulate_case`. O
+estado inicial é construído em Fortran. $\Delta t$, o número de passos e os
+passos dos instantes armazenados vêm do `configuracao*.json` da etapa 9
+(seção 4.2 da 10.1). A referência são os resultados Python salvos, sem nova
+simulação.
+
+[RESULTADO EXPERIMENTAL] As seis configurações foram aprovadas nos dois
+perfis (12/12), com registros e campos idênticos byte a byte entre Debug e
+Release. As diferenças relativas dos campos ficaram entre
+$2{,}2\times10^{-15}$ e $1{,}6\times10^{-14}$, com $L=64NG\varepsilon$ entre
+$8{,}5\times10^{-12}$ e $6{,}4\times10^{-10}$. A condição inicial ficou
+abaixo de $64\varepsilon$. No Fortran, a divergência máxima foi
+$1{,}8\times10^{-13}$, a deriva de massa de $\chi$ $2{,}2\times10^{-16}$ e o
+CFL ficou abaixo do alvo. As posições dos núcleos coincidiram.
+`test_initial_conditions` (26 verificações) passou nos dois perfis, e
+`tests.test_fortran_casos_fisicos` passou em 5/5.
+
+[INTERPRETAÇÃO] A equivalência é numérica e vale dentro da tolerância, não
+bit a bit, por causa da FFT. A reprodução física das Figuras 12.5–12.8 não foi
+reavaliada e continua sendo a da etapa 9. $\psi_0=\pm0{,}1$ permanece
+hipótese experimental.
+
+## Checkpoint da microetapa 10.14
+
+**🟢 CHECKPOINT**
+- **STATUS:** CONCLUÍDA.
+- **IMPLEMENTADO:** `src/fortran/initial_conditions.f90`,
+  `src/fortran/app/run_case.f90`, `tests/fortran/test_initial_conditions.f90`,
+  `experiments/fortran/validacao/valida_casos_fisicos.py`,
+  `experiments/fortran/validacao/visualiza_casos_fisicos.py`,
+  `tests/test_fortran_casos_fisicos.py`.
+- **VALIDADO:** CTest `test_initial_conditions` nos dois perfis; 12/12; 5/5.
+- **EVIDÊNCIAS:** `experiments/fortran/registros/resultado-casos-fisicos-10-14.md`;
+  `experiments/fortran/resultados/casos_fisicos/`.
+- **METODOLOGIA:** 3.5, 3.6 e 3.8.
+- **DECISÕES:** parâmetros temporais herdados da etapa 9; núcleos, figuras e
+  exportação no pós-processamento Python.
+- **PENDÊNCIAS:** nenhuma.
+- **PRÓXIMO PASSO:** microetapa 10.15 — auditoria final e regressão completa.
+
+## Microetapa 10.15 — auditoria final e regressão completa
+
+[RESULTADO EXPERIMENTAL] Resultados da auditoria (registro
+`resultado-auditoria-final-10-15.md`; evidências em
+`experiments/fortran/resultados/auditoria_final/`):
+
+- **Integridade da referência:** os 15 módulos Python têm SHA-256 iguais à
+  baseline da 10.1 e ao commit `b2ed867`, e os 29 arquivos de teste
+  anteriores estão inalterados.
+- **Evidências da etapa 9:** 99 dos 100 arquivos do inventário são
+  idênticos. O `README.md` de resultados difere por uma nota documental
+  escrita na 10.1, que já está em `b2ed867`.
+- **Compilação limpa:** Debug e Release compilaram com 0 avisos e 0 erros, e
+  o CTest aprovou 14/14 em cada perfil (360 verificações nativas, mais as 31
+  propriedades de `test_precision`).
+- **Validações cruzadas:** as 13 foram aprovadas nos dois perfis. A
+  calibração de trajetórias da 10.1 foi reutilizada, sem nova simulação. As
+  evidências regeneradas diferiram só em metadados e foram restauradas.
+- **Regressão Python:** `-W error` executou 315 testes, todos aprovados, sem
+  falhas, erros nem testes ignorados. São os 258 da baseline anterior,
+  preservados, mais 57 novos de 10.4–10.14.
+
+[DECISÃO DE IMPLEMENTAÇÃO] Auditoria documental:
+
+- as referências ao Fortran 2018 foram corrigidas para Fortran 2008. Só o
+  fftpack de terceiros é compilado com `-std=f2018 -w`;
+- o FFTPACK adotado é o commit `0fffe7c`, licença MIT;
+- o Poisson híbrido não foi migrado, por não integrar o solver principal;
+- as pendências resolvidas foram marcadas nos checkpoints.
+
+## Checkpoint da microetapa 10.15
+
+**🟢 CHECKPOINT**
+- **STATUS:** CONCLUÍDA.
+- **IMPLEMENTADO:** `experiments/fortran/validacao/audita_integridade.py`;
+  revisão documental desta nota e do registro da 10.1.
+- **VALIDADO:** compilação limpa nos dois perfis; CTest 14/14 × 2; 13
+  validações cruzadas; regressão 315/315; integridade da baseline.
+- **EVIDÊNCIAS:** `experiments/fortran/registros/resultado-auditoria-final-10-15.md`;
+  `experiments/fortran/resultados/auditoria_final/`.
+- **METODOLOGIA:** 3.5, 3.6, 3.8 e 3.9.
+- **PENDÊNCIAS:** nenhuma.
+
+## Checkpoint final da etapa 10
+
+**🟢 CHECKPOINT — ETAPA 10 CONCLUÍDA**
+- **STATUS:** as 15 microetapas (10.1–10.15) estão concluídas, sem teste
+  falhando, teste ignorado ou erro não explicado.
+- **IMPLEMENTADO:** 17 módulos Fortran:
+  - 14 correspondem aos 15 módulos Python, todos exceto `poisson.py`;
+  - 3 são auxiliares: `precision_mod`, `reductions_mod` (somas *pairwise*)
+    e `case_diagnostics_mod` (`measure`).
+
+  Há também os programas `run_component` e `run_case`, 14 programas de teste
+  nativos, 13 validações cruzadas e 13 módulos `test_fortran_*`.
+- **EQUIVALÊNCIA:**
+  - bit a bit nos componentes sem FFT, exceto 1 ulp no Thomas periódico
+    complexo;
+  - dentro das tolerâncias da 10.1 onde a FFT entra;
+  - Taylor–Green dentro dos critérios analíticos e de ordem da etapa 9;
+  - seis casos físicos dentro de $64NG\varepsilon$, com diferenças até
+    $1{,}6\times10^{-14}$.
+- **LIMITES:** a reprodução física das figuras do livro continua sendo a da
+  etapa 9, e $\psi_0=\pm0{,}1$ permanece hipótese experimental. O desempenho
+  não foi medido.
+- **PRÓXIMO PASSO:** etapa 11 (refinamento, convergência e desempenho),
+  quando o autor decidir iniciá-la. Não foi iniciada.

@@ -1,0 +1,37 @@
+debug    2.0x3.0 4x3                              aprovado
+debug    2.0x1.0 64x64                            aprovado
+debug    1.0x1.0 64x64                            aprovado
+debug    0.7x1.3 17x23                            aprovado
+debug    1e-06x300000.0 5x7                       aprovado
+debug    6.283185307179586x6.283185307179586 16x16 aprovado
+debug    6.283185307179586x6.283185307179586 32x32 aprovado
+debug    6.283185307179586x6.283185307179586 64x64 aprovado
+debug    6.283185307179586x6.283185307179586 128x128 aprovado
+debug    6.283185307179586x6.283185307179586 256x256 aprovado
+debug    invalido 1.0x1.0 2x3                     aprovado
+debug    invalido 1.0x1.0 3x2                     aprovado
+debug    invalido 0.0x1.0 4x3                     aprovado
+debug    invalido -1.0x1.0 4x3                    aprovado
+debug    invalido 1.0xinf 4x3                     aprovado
+debug    invalido nanx1.0 4x3                     aprovado
+debug    invalido 5e-324x1.0 4x3                  aprovado
+debug    periodic_index (32 casos + periodo 2)    aprovado
+release  2.0x3.0 4x3                              aprovado
+release  2.0x1.0 64x64                            aprovado
+release  1.0x1.0 64x64                            aprovado
+release  0.7x1.3 17x23                            aprovado
+release  1e-06x300000.0 5x7                       aprovado
+release  6.283185307179586x6.283185307179586 16x16 aprovado
+release  6.283185307179586x6.283185307179586 32x32 aprovado
+release  6.283185307179586x6.283185307179586 64x64 aprovado
+release  6.283185307179586x6.283185307179586 128x128 aprovado
+release  6.283185307179586x6.283185307179586 256x256 aprovado
+release  invalido 1.0x1.0 2x3                     aprovado
+release  invalido 1.0x1.0 3x2                     aprovado
+release  invalido 0.0x1.0 4x3                     aprovado
+release  invalido -1.0x1.0 4x3                    aprovado
+release  invalido 1.0xinf 4x3                     aprovado
+release  invalido nanx1.0 4x3                     aprovado
+release  invalido 5e-324x1.0 4x3                  aprovado
+release  periodic_index (32 casos + periodo 2)    aprovado
+aprovados 36/36

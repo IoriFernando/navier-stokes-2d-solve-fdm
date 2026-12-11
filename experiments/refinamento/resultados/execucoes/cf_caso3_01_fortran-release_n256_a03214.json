@@ -1,0 +1,47 @@
+{
+  "versao": {
+    "commit": "b0270f9",
+    "src_alterados": [
+      "src/fortran/CMakeLists.txt",
+      "src/fortran/app/run_case.f90",
+      "src/fortran/initial_conditions.f90"
+    ]
+  },
+  "status": "concluido",
+  "tempo_parede_s": 84.1232813999959,
+  "tempo_inclui": "escrita do namelist, processo run_case (condição inicial, integração, diagnósticos por passo e escrita dos binários) e leitura no Python",
+  "memoria": "não medida",
+  "resumo": {
+    "tempo_final": 2.0537999999998617,
+    "cfl_max": 0.19992277319129473,
+    "cfl_alvo": 0.4,
+    "cfl_dentro_do_alvo": true,
+    "div_max": 1.0302869668521453e-13,
+    "deriva_u_mean": 2.1751806085490433e-18,
+    "deriva_v_mean": 1.5313230720724678e-18,
+    "deriva_massa_chi": 4.163336342344337e-17,
+    "finitos": true
+  },
+  "identificador": "cf_caso3_01_fortran-release_n256_a03214",
+  "parametros": {
+    "caso": "caso3_01",
+    "linguagem": "fortran",
+    "perfil": "release",
+    "lx": 1.0,
+    "ly": 1.0,
+    "nx": 256,
+    "ny": 256,
+    "re": 1000.0,
+    "pe": 1000.0,
+    "dt": 0.0006390168014934661,
+    "n_passos": 3214,
+    "argumento_time_schedule": 3214,
+    "passos_armazenados": [
+      0,
+      111,
+      1441,
+      3214
+    ],
+    "psi0": 0.1
+  }
+}

@@ -1,0 +1,47 @@
+debug    convective_flux aleatório 32x24                      rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics aleatório 32x24 sem faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics aleatório 32x24 com faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    measure aleatório 32x24                              rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    convective_flux irregular 17x23                      rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics irregular 17x23 sem faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics irregular 17x23 com faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    measure irregular 17x23                              rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    convective_flux caso1 64x64 inicial                  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics caso1 64x64 inicial sem faixa     rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics caso1 64x64 inicial com faixa     rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    measure caso1 64x64 inicial                          rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    convective_flux caso3_01 64x64 inicial               rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics caso3_01 64x64 inicial sem faixa  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    scalar_diagnostics caso3_01 64x64 inicial com faixa  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    measure caso3_01 64x64 inicial                       rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+debug    advance_scalar modo uniforme 32x24 N=20              rel=0.00e+00 lim=5.59e-11 bits=True aprovado
+debug    advance_scalar constante 32x24 N=20                  rel=0.00e+00 lim=2.84e-13 bits=True aprovado
+debug    advance_scalar caso1 64x64 N=20                      rel=0.00e+00 lim=7.95e-12 bits=True aprovado
+debug    advance_scalar caso3_01 64x64 N=20                   rel=0.00e+00 lim=9.14e-13 bits=True aprovado
+debug    invalido Pe nulo                                     rel=nan lim=nan bits=None aprovado
+debug    invalido Pe negativo                                 rel=nan lim=nan bits=None aprovado
+debug    invalido chi não finito                              rel=nan lim=nan bits=None aprovado
+release  convective_flux aleatório 32x24                      rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics aleatório 32x24 sem faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics aleatório 32x24 com faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  measure aleatório 32x24                              rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  convective_flux irregular 17x23                      rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics irregular 17x23 sem faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics irregular 17x23 com faixa         rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  measure irregular 17x23                              rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  convective_flux caso1 64x64 inicial                  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics caso1 64x64 inicial sem faixa     rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics caso1 64x64 inicial com faixa     rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  measure caso1 64x64 inicial                          rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  convective_flux caso3_01 64x64 inicial               rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics caso3_01 64x64 inicial sem faixa  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  scalar_diagnostics caso3_01 64x64 inicial com faixa  rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  measure caso3_01 64x64 inicial                       rel=0.00e+00 lim=1.42e-14 bits=True aprovado
+release  advance_scalar modo uniforme 32x24 N=20              rel=0.00e+00 lim=5.59e-11 bits=True aprovado
+release  advance_scalar constante 32x24 N=20                  rel=0.00e+00 lim=2.84e-13 bits=True aprovado
+release  advance_scalar caso1 64x64 N=20                      rel=0.00e+00 lim=7.95e-12 bits=True aprovado
+release  advance_scalar caso3_01 64x64 N=20                   rel=0.00e+00 lim=9.14e-13 bits=True aprovado
+release  invalido Pe nulo                                     rel=nan lim=nan bits=None aprovado
+release  invalido Pe negativo                                 rel=nan lim=nan bits=None aprovado
+release  invalido chi não finito                              rel=nan lim=nan bits=None aprovado
+aprovados 46/46; bit a bit 40

@@ -6,7 +6,11 @@
 ! A entrada e a saída são streams float64 sem cabeçalho, em ordem Fortran; o
 ! script Python conhece a forma de cada bloco. A saída padrão traz "stat N".
 ! Este programa só lê, chama a rotina e grava: não há cálculo próprio aqui.
+! No ramo solve_navier_stokes, a saída padrão traz também "tempo_solver_s T"
+! (etapa 13): tempo de parede da chamada, por system_clock, sem leitura e
+! escrita dos binários. O cronômetro não altera o cálculo.
 program run_component
+    use, intrinsic :: iso_fortran_env, only: int64
     use precision_mod, only: dp
     use grid_mod
     use operators_mod
@@ -37,6 +41,8 @@ program run_component
 
     character(len=512) :: path_nml, path_in, path_out
     integer :: unit_nml, unit_in, unit_out, ios, stat
+    integer(int64) :: relogio_inicio, relogio_fim, relogio_taxa
+    real(dp) :: tempo_solver
     type(grid_type) :: grid
     type(adi_type) :: adi
     type(heat_result) :: heat
@@ -75,6 +81,7 @@ program run_component
     upper = 0.0_dp
     tempo = 0.0_dp
     iteracao = 0
+    tempo_solver = -1.0_dp
     open(newunit=unit_nml, file=trim(path_nml), status='old', action='read', iostat=ios)
     if (ios /= 0) error stop 2
     read(unit_nml, nml=componente, iostat=ios)
@@ -110,6 +117,8 @@ program run_component
     close(unit_in)
     close(unit_out)
     write(*, '(a, 1x, i0)') 'stat', stat
+    if (stat == 0 .and. tempo_solver >= 0.0_dp) &
+        write(*, '(a, 1x, es24.16)') 'tempo_solver_s', tempo_solver
 
 contains
 
@@ -256,8 +265,11 @@ contains
             ! passos) e diagnosticos(13, 0:n_steps) na ordem DIAG_* (NaN em t = 0
             ! onde o Python registra None).
             call read_fields(3)
+            call system_clock(relogio_inicio, relogio_taxa)
             call solve_navier_stokes(f(:, :, 1), f(:, :, 2), f(:, :, 3), grid, dt, re, n_steps, &
                                      estado, diagnosticos, stat)
+            call system_clock(relogio_fim)
+            tempo_solver = real(relogio_fim - relogio_inicio, dp) / real(relogio_taxa, dp)
             if (stat == NS_OK) then
                 if (.not. estado%has_history) then
                     allocate(estado%hu(nx, ny), estado%hv(nx, ny))

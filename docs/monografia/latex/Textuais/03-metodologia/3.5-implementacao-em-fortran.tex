@@ -3,4 +3,90 @@
 \section{Implementação em Fortran}
 \label{sec:implementacao-em-fortran}
 
-% Texto a transcrever do rascunho em Markdown.
+\subsection{Tradução modular e precisão}
+\label{subsec:traducao-modular-fortran}
+
+A migração da etapa 10 partiu dos módulos Python já verificados e
+preservou a separação entre malha, operadores, sistemas lineares,
+avanço temporal, condições iniciais e diagnósticos. Em
+\texttt{src/fortran/}, \texttt{precision.f90} define a precisão real
+dupla; \texttt{linear\_solvers.f90} contém Thomas convencional e
+periódico; \texttt{grid.f90} e \texttt{operators.f90} reproduzem a
+malha e os estênceis. Os módulos \texttt{heat\_explicit.f90},
+\texttt{adi.f90} e \texttt{heat\_implicit.f90} tratam os problemas
+térmicos. \texttt{poisson\_fft.f90}, \texttt{convection.f90},
+\texttt{time\_integration.f90}, \texttt{predictor.f90},
+\texttt{projection.f90} e \texttt{navier\_stokes.f90} compõem o
+solucionador hidrodinâmico. \texttt{passive\_scalar.f90},
+\texttt{initial\_conditions.f90} e \texttt{case\_diagnostics.f90}
+completam os casos físicos. A correspondência entre módulos e
+verificações foi registrada na auditoria da etapa 10.
+
+Cada campo tem $N_x\times N_y$ posições periódicas distintas, com o
+primeiro índice associado a $x$. Parâmetros e campos são passados
+explicitamente; as rotinas devolvem um código \texttt{stat} em caso
+de entrada inválida ou falha numérica, preservando o estado anterior
+quando o avanço falha. A dupla precisão e as operações de arrays
+mantêm a correspondência com os valores \texttt{float64} do Python,
+sem pressupor identidade bit a bit entre compilador, NumPy e
+bibliotecas de FFT \cite{metcalf2023}.
+
+\subsection{Poisson, projeção e avanço}
+\label{subsec:poisson-avanco-fortran}
+
+O laço integrado usa o solucionador de Poisson por FFT bidimensional
+em ambas as linguagens. Em Fortran, \texttt{poisson\_fft\_mod}
+transforma os campos nas duas direções, divide cada modo não nulo
+pelo autovalor do laplaciano discreto e fixa a média nula no modo
+constante antes da transformada inversa. A FFT complexa provém do
+subconjunto do \texttt{fftpack} identificado pelo commit
+\texttt{0fffe7c}, conservado em
+\texttt{src/fortran/third\_party/fftpack/} com licença e proveniência.
+A transformada inversa é normalizada por $N_xN_y$, como em
+\texttt{numpy.fft.ifft2}. O método híbrido, FFT em $x$ e Thomas
+periódico em $y$, foi verificado separadamente em Python; ele não é
+o solucionador usado pelo avanço integrado
+(\autoref{subsec:poisson-fft}).
+
+\texttt{prepare\_navier\_stokes} prepara ADI e Poisson uma vez por
+execução. \texttt{advance\_step} aplica preditor, projeção e
+atualização da pressão, guardando o termo convectivo para o passo
+seguinte; o primeiro passo usa Euler na convecção por ausência de
+histórico. \texttt{solve\_navier\_stokes} implementa o laço de
+passo constante com diagnósticos em cada instante. O escalar passivo
+é avançado após a projeção da velocidade, com estado e histórico
+próprios, sem realimentar o momento. \texttt{run\_component} expõe
+componentes isolados, enquanto \texttt{run\_case} constrói e
+integra as seis configurações físicas por parâmetros lidos de
+\textit{namelist}, exportando campos e diagnósticos. As condições
+iniciais são construídas em Fortran e projetadas antes da integração.
+
+\subsection{Verificação cruzada e compilação}
+\label{subsec:verificacao-cruzada-fortran}
+
+A verificação incremental combina testes nativos, soluções conhecidas
+ou referências independentes e comparação Python--Fortran. Para
+operações elementares, verifica-se concordância estrita quando
+pertinente; para FFT, projeção e trajetórias, empregam-se tolerâncias
+que incluem arredondamento e amplificação temporal. Para cada campo
+armazenado $q\in\{u,v,p,\omega,\chi\}$, o critério relativo da
+etapa 10 é
+\begin{equation}
+ \frac{\|q_F-q_P\|_\infty}{\max|q_P|}\leq64NG\varepsilon,
+ \label{eq:criterio-equivalencia-fortran}
+\end{equation}
+com $N$ passos, $G$ fixado pela calibração anterior e $\varepsilon$
+da dupla precisão. Em $t=0$, usa-se $64\varepsilon$. A comparação
+mantém malha, parâmetros, passo e instantes iguais; ela verifica a
+equivalência com a referência Python, e não a reprodução quantitativa
+dos campos do livro. A definição dos casos de referência está na
+\autoref{sec:casos-de-validacao}.
+
+O projeto usa CMake e Ninja. O perfil Debug adota
+\texttt{-std=f2008 -O0 -g -Wall -Wextra -Wimplicit-interface
+-fcheck=all -fbacktrace -ffpe-trap=invalid,zero,overflow}; o perfil
+Release adota \texttt{-std=f2008 -O3}. O código de terceiros do
+\texttt{fftpack} tem configuração própria. Hardware, versões das
+bibliotecas e condições de medição são especificados na
+\autoref{sec:ambiente-computacional-dos-testes}. A equivalência é
+restrita às configurações e tolerâncias ensaiadas.

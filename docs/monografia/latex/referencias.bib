@@ -1,34 +1,8 @@
 % Referências bibliográficas (BibTeX)
 % Cite no texto com \cite{chave} ou \citeonline{chave}.
-
-@book{livro-exemplo,
-	author    = {Sobrenome, Nome},
-	title     = {Título do livro},
-	edition   = {2},
-	publisher = {Editora},
-	address   = {Cidade},
-	year      = {2020}
-}
-
-@article{artigo-exemplo,
-	author  = {Sobrenome, Nome and Sobrenome, Outro Nome},
-	title   = {Título do artigo},
-	journal = {Nome da Revista},
-	volume  = {10},
-	number  = {2},
-	pages   = {1--15},
-	year    = {2021}
-}
-
-% Autor institucional: chaves duplas e maiúsculas, para o BibTeX não o
-% inverter como nome de pessoa ("ORGANIZAÇÃO, N. da.").
-@misc{site-exemplo,
-	author        = {{NOME DA ORGANIZAÇÃO}},
-	title         = {Título da página},
-	url           = {https://www.exemplo.com},
-	urlaccessdate = {1 jan. 2025},
-	year          = {2025}
-}
+% R7: as entradas de exemplo do modelo (livro-exemplo, artigo-exemplo e
+% site-exemplo) foram removidas; nenhuma era citada. Só as obras citadas
+% no texto entram na lista final.
 
 % Fontes do TCC. Dados conferidos nos PDFs de docs/referencias/, exceto
 % quando indicado.
@@ -65,6 +39,7 @@
 
 % Relatório de domínio público; dados conferidos na capa e na página de
 % créditos do PDF obtido em nitrd.gov. URL e data de acesso a conferir.
+% R7: entrada não citada no texto atual; não aparece na lista final.
 @book{pitac2005,
 	author    = {{PRESIDENT'S INFORMATION TECHNOLOGY ADVISORY COMMITTEE}},
 	title     = {Computational science},
@@ -139,19 +114,31 @@
 	doi     = {10.1016/j.apnum.2016.07.014}
 }
 
-% Ano e editora a conferir: o PDF disponível contém só o capítulo 12
-% (p. 251--284) e não traz a página de copyright.
+% O PDF local contém só o capítulo 12 (p. 251--284), sem página de
+% copyright; o "2006" do nome do arquivo não é dado editorial.
+% R7: ano, editora, local e ISBN conferidos no registro Crossref do DOI
+% (Springer New York, 2007; ISBN 978-0-387-30889-0). O registro não
+% informa edição. Os quatro nomes e sua ordem coincidem com o Crossref,
+% que os classifica como "editor"; o PDF local não tem folha de rosto.
+% Conferir no exemplar completo se a forma é de autoria ou de organização.
 @book{danaila2007,
 	author    = {Danaila, Ionut and Joly, Pascal and Kaber, Sidi Mahmoud and Postel, Marie},
 	title     = {An introduction to scientific computing},
 	subtitle  = {twelve computational projects solved with {MATLAB}},
 	publisher = {Springer},
 	address   = {New York},
-	year      = {2007}
+	year      = {2007},
+	doi       = {10.1007/978-0-387-49159-2}
 }
 
 % Prefácio (p. v), seções 1.2 (p. 1), 1.3 (p. 2--3), 2.10.2 (p. 23),
 % 7.1 (p. 120) e 9.1.1 (p. 188) conferidos no exemplar.
+% R7: autores, editora, série, ISBN 9780198876571 e DOI conferidos na
+% página de créditos. Número da edição NÃO resolvido: a página de
+% créditos lista oito edições anteriores da série e diz "This edition
+% published 2023" (daí o 9); o prefácio chama o livro de "third edition"
+% de Modern Fortran Explained; o Crossref registra edição 6. Decidir com
+% o orientador antes da versão final.
 @book{metcalf2023,
 	author    = {Metcalf, Michael and Reid, John and Cohen, Malcolm and Bader, Reinhold},
 	title     = {Modern {Fortran} explained},
@@ -165,13 +152,31 @@
 }
 
 % Seções 9.2 (p. 166--168) e 9.4 (p. 171--174) conferidas no exemplar.
+% R7: a página de créditos do PDF local registra "First edition 2015",
+% "Copyright 2015 Elsevier Inc.", Academic Press (Londres é o primeiro
+% endereço) e ISBN 978-0-12-394435-1. O "2014" do nome do arquivo e da
+% nota da etapa 1 corresponde à data de geração do PDF, não à edição.
+% DOI conferido no Crossref (mesmo ISBN).
 @book{ford2015,
 	author    = {Ford, William},
 	title     = {Numerical linear algebra with applications},
 	subtitle  = {using {MATLAB}},
 	publisher = {Academic Press},
 	address   = {London},
-	year      = {2015}
+	year      = {2015},
+	doi       = {10.1016/C2011-0-07533-6}
+}
+
+% R7: dados conferidos na folha de rosto e na página de créditos do PDF
+% local (digitalizado): "third, rev. edition", Springer-Verlag, Berlin,
+% 2002, ISBN 3-540-42074-6. Seção 7.2.2 (p. 166--167) conferida.
+@book{ferziger2002,
+	author    = {Ferziger, Joel H. and Peri{\'c}, Milovan},
+	title     = {Computational methods for fluid dynamics},
+	edition   = {3},
+	publisher = {Springer},
+	address   = {Berlin},
+	year      = {2002}
 }
 
 % Seção 2.7.2 (p. 79--80) conferida no exemplar.

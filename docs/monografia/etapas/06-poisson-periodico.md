@@ -53,3 +53,17 @@ com média separada para modos regulares rejeitados pelo denominador
 cíclico. Os 100 testes da suíte passaram após a revisão. A próxima etapa
 é o método de projeção, que usará o Poisson validado para calcular a
 correção a partir da divergência da velocidade provisória.
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Síntese dos registros de 6.6–6.12 e da revisão pós-auditoria, sem novos cálculos. A contagem de 92 testes acima é a do encerramento original; a revisão elevou a suíte a 100.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA para os problemas periódicos compatíveis ensaiados.
+- **IMPLEMENTADO:** Poisson híbrido e referência FFT2 para o mesmo Laplaciano discreto, com tratamento do modo constante.
+- **VALIDADO:** diferença máxima de `1,33e-15` entre métodos em RHS discreto, ordens `1,973–2,012` no refinamento analítico e 100 testes após a revisão.
+- **EVIDÊNCIAS:** [validação comparativa](../../../experiments/poisson/resultado-validacao-poisson.md) e [revisão pós-auditoria](../../../experiments/poisson/resultado-revisao-pos-auditoria.md).
+- **METODOLOGIA:** 3.2–3.4 e 3.6–3.8; fundamentação em 2.6 e resultados em 4.1.
+- **DECISÕES:** média nula do potencial e compatibilidade da fonte; FFT2 como verificação independente.
+- **PENDÊNCIAS:** o híbrido foi referência Python, mas o solver Fortran principal usa FFT2; não afirmar equivalência de implementação do híbrido em Fortran.
+- **PRÓXIMO PASSO:** etapa 7 — método de projeção, registrada na nota retrospectiva correspondente.

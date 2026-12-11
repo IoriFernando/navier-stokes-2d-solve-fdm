@@ -1,0 +1,25 @@
+{
+  "experimento": "10.3 — Thomas convencional e periódico, Python × Fortran",
+  "data": "2026-12-10T09:40:12",
+  "commit": "b0270f9",
+  "python": "3.10.11",
+  "numpy": "2.2.6",
+  "perfis": [
+    "debug",
+    "release"
+  ],
+  "casos": 32,
+  "linhas": 64,
+  "aprovadas": 64,
+  "identicas_bit_a_bit": 54,
+  "maior_erro_rel_l2": 5.33495191478447e-15,
+  "maior_residuo_normalizado": 1.15857631082515e-15,
+  "maior_dif_python_fortran_rel": 1.839028152069642e-17,
+  "tolerancias": {
+    "erro_rel_l2": 1e-12,
+    "residuo_normalizado": 1e-12,
+    "python_numpy": 1e-12,
+    "python_fortran": "64 max(eps, s_ulp)"
+  },
+  "aprovado": true
+}

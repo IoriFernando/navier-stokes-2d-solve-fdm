@@ -1,0 +1,48 @@
+{
+  "versao": {
+    "commit": "b0270f9",
+    "src_alterados": [
+      "src/fortran/CMakeLists.txt",
+      "src/fortran/app/run_case.f90",
+      "src/fortran/initial_conditions.f90"
+    ]
+  },
+  "status": "concluido",
+  "tempo_parede_s": 0.9614476999995532,
+  "tempo_inclui": "amostragem inicial em Python, escrita e leitura dos binários, processo run_component (inicialização e integração) e cálculo dos erros",
+  "memoria": "não medida",
+  "resumo": {
+    "div_inicial": 8.659739592076221e-15,
+    "div_inicial_norm": 4.255966229660954e-16,
+    "div_star": 7.461285846610544e-06,
+    "div_max": 1.6653345369377348e-15,
+    "div_norm": 8.901709067109929e-17,
+    "residuo": 2.129589907196028e-15,
+    "desvio_mx": 4.617328979090289e-16,
+    "desvio_my": 2.8075821341571603e-16,
+    "limite_momento": 3.596151385123834e-10,
+    "media_p": 2.0816681711721685e-17,
+    "limite_p": 1.4210854715202004e-14,
+    "cfl_max": 0.03179264679855558
+  },
+  "erro_l2_final": {
+    "u": 0.00041307961284493626,
+    "v": 0.00041307961284495947,
+    "p": 0.0018696845396244954,
+    "omega": 0.0012398246959687605
+  },
+  "erro_energia_max": 0.0003212237537721929,
+  "identificador": "tg_fortran-release_n064_p00640",
+  "parametros": {
+    "caso": "taylor_green",
+    "linguagem": "fortran",
+    "perfil": "release",
+    "lx": 6.283185307179586,
+    "ly": 6.283185307179586,
+    "nx": 64,
+    "ny": 64,
+    "re": 10.0,
+    "dt": 0.0015625,
+    "passos": 640
+  }
+}

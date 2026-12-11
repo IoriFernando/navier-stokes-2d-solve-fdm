@@ -1,0 +1,21 @@
+# R1 — roteiro sequencial da redação completa
+
+Plano editorial baseado nos arquivos existentes. A [matriz](matriz-de-evidencias.md) fornece os destinos e a [auditoria](auditoria-documental-r1.md) fornece os limites. Cada fase produz texto apenas quando o autor iniciar a redação; R1 não redige capítulos.
+
+| Ordem | Trabalho futuro | Critério para passar à fase seguinte |
+| --- | --- | --- |
+| 1 | Congelar o conjunto de evidências a citar: percorrer E1–E14, selecionar tabelas, figuras e respectivas configurações; conferir existência dos arquivos e registrar a origem de cada número. | Lista de material selecionado com caminho, caso, malha, tempo e legenda provisória; sem números copiados sem fonte. |
+| 2 | Resolver a bibliografia de trabalho: conferir no exemplar ano/edição de Ford e Danaila, páginas usadas, entradas BibTeX, exemplos remanescentes e instruções desatualizadas. Unificar símbolos de `fluxo-de-escrita.md` e das seções 2.4/3.3. | Cada citação do texto planejado corresponde a uma chave válida e a um trecho ou seção conferidos. |
+| 3 | Reparar índices e links dos cinco capítulos; substituir referências `cap1`–`cap5` e conferir a correspondência Markdown/LaTeX. | Navegação interna sem destinos inexistentes; sumário de 1.1–5.4 coerente. |
+| 4 | Redigir a metodologia **3.1 → 3.9** a partir de E1–E14: problema/domínio; malha; operadores e avanço; Python; Fortran; casos; refinamento; métricas; ambiente. Explicitar diferenças entre híbrido/FFT2 e pressão bruta/alinhada. | Um procedimento reproduzível por subseção, com parâmetros e limites antes de qualquer resultado discutido. |
+| 5 | Redigir a fundamentação **2.1 → 2.9**, começando pelos esboços 2.1, 2.2 e 2.5, e revisando a coerência das seções já extensas. Separar equações de Danaila das derivações do projeto. | Toda fórmula possui hipóteses, símbolos definidos, fonte ou derivação, e ligação à metodologia. |
+| 6 | Redigir resultados básicos **4.1 → 4.2**: Thomas, malha, calor, ADI, Poisson, projeção, solver e Taylor–Green. Usar tabelas originais E1–E8/E10–E12. | Cada afirmação de erro, ordem ou conservação tem configuração, métrica e arquivo; pressão bruta/alinhada não confundidas. |
+| 7 | Redigir casos físicos e análise **4.3 → 4.7**: KH, dipolos, escalar, erro, convergência, estabilidade observada e equivalência Python × Fortran. Reservar a comparação visual do livro para conclusão parcial. | KH descrito sem ordem assintótica; $\psi_0=\pm0{,}1$ identificado como hipótese; sem limite de estabilidade inventado. |
+| 8 | Redigir desempenho **4.8 → 4.9** com E13 e ambiente E14: tempo, memória, variabilidade, escalabilidade e custo por malha. | Mesma fronteira de medição e configurações declaradas; conclusões limitadas à máquina e às implementações ensaiadas. |
+| 9 | Revisar pergunta e introdução **1.1 → 1.6** à luz dos resultados efetivamente discutidos, preservando os objetivos do pré-TCC. | Os seis objetivos originais correspondem à metodologia, aos resultados e aos limites; o objetivo 4 não implica limite de estabilidade medido. |
+| 10 | Redigir conclusão **5.1 → 5.4**: síntese, resposta à pergunta, limitações e trabalhos futuros. | Nenhum resultado novo; separar conclusão demonstrada, interpretação e trabalho futuro. |
+| 11 | Redigir resumo, *abstract*, palavras-chave, listas, apêndices e anexos conforme o modelo da UEMA e os materiais efetivamente citados. | Resumo e títulos refletem o corpo final; apêndices têm função clara e referências completas. |
+| 12 | Transpor/revisar o texto em `latex/Textuais/`, inserir tabelas e figuras selecionadas, normalizar legendas, unidades, citações, referências cruzadas e notação. | PDF sem marcadores de rascunho, referências faltantes ou figuras sem fonte; bibliografia coerente com os exemplares. |
+| 13 | Fazer leitura final de rastreabilidade e coerência científica: reabrir registros de cada valor citado, verificar afirmações da [auditoria R1](auditoria-documental-r1.md) e revisar a resposta aos objetivos. | Todos os números e limites localizáveis; nenhuma alegação de estabilidade geral, reprodução física integral ou convergência assintótica do KH sem evidência. |
+
+O roteiro é uma ordem de escrita e revisão, não um plano para repetir experimentos. Se um resultado não puder ser rastreado, registrar a lacuna e restringir a afirmação correspondente.

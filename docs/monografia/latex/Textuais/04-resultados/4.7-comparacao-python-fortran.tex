@@ -3,4 +3,35 @@
 \section{Comparação Python $\times$ Fortran}
 \label{sec:comparacao-python-fortran}
 
-% Texto a transcrever do rascunho em Markdown.
+A migração da etapa 10 foi confrontada com a referência Python sob
+as mesmas condições iniciais, malha, passo e instante. A tolerância
+relativa dos campos físicos segue a
+\autoref{eq:criterio-equivalencia-fortran}. Ela é um critério de
+equivalência numérica calibrado, distinto do erro frente à solução
+analítica e da ordem aparente entre malhas.
+
+Em Taylor--Green, a diferença relativa máxima entre campos Python e
+Fortran variou de $8,5\times10^{-14}$ em $16^2$ a
+$1,7\times10^{-14}$ em $256^2$; nenhum dos 60 campos foi idêntico
+bit a bit. As normas de erro diferiram em até $3,3\times10^{-11}$
+relativo e as ordens, em até $1,2\times10^{-7}$. Nos casos físicos,
+as normas das diferenças entre malhas diferiram em até
+$2,2\times10^{-13}$ relativo. O desvio entre linguagens foi muito
+menor que o menor erro de discretização de Taylor--Green nas séries
+comparadas.
+
+As 24 configurações dos benchmarks da etapa 13 foram verificadas
+pelas saídas do último aquecimento. Em 100 comparações de campo, a
+diferença relativa máxima foi $3,6\times10^{-14}$; nenhum campo foi
+bit a bit igual entre linguagens. No cenário de tempo físico, as
+saídas de cada linguagem coincidiram bit a bit com seus próprios
+arquivos anteriores da etapa 11, confirmando que a instrumentação
+do cronômetro não alterou o cálculo.
+
+As bibliotecas de FFT diferem: pocketfft no NumPy e fftpack no
+Fortran. Esse fato é compatível com diferenças de arredondamento,
+mas a comparação não isola a contribuição de cada biblioteca.
+O fator de amplificação $G$ do limite de aceitação foi calibrado em
+$64^2$ e extrapolado nas demais malhas; portanto, a equivalência
+fica demonstrada nas configurações e tolerâncias verificadas, sem
+identidade bit a bit nem reprodução física integral do livro.

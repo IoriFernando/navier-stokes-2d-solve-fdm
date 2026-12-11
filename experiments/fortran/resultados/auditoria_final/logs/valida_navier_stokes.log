@@ -1,0 +1,17 @@
+debug    acoplado 8x6 N=0               G=   1.00 rel=0.00e+00 lim=1.42e-14 cfl64eps=1/1 bits=True aprovado
+debug    acoplado 8x6 N=1               G=3630.24 rel=1.33e-14 lim=5.16e-11 cfl64eps=2/2 bits=False aprovado
+debug    acoplado 8x6 N=20              G=1701.01 rel=3.08e-13 lim=4.83e-10 cfl64eps=21/21 bits=False aprovado
+debug    acoplado 32x24 N=50            G= 430.91 rel=8.88e-14 lim=3.06e-10 cfl64eps=51/51 bits=False aprovado
+debug    caso1 64x64 N=20               G=  57.92 rel=1.23e-14 lim=1.65e-11 cfl64eps=21/21 bits=False aprovado
+debug    caso3_01 64x64 N=20            G=  41.68 rel=7.26e-15 lim=1.18e-11 cfl64eps=21/21 bits=False aprovado
+debug    invalido dt negativo           G=    nan rel=nan lim=nan cfl64eps=None/None bits=None aprovado
+debug    invalido campo inicial divergente G=    nan rel=nan lim=nan cfl64eps=None/None bits=None aprovado
+release  acoplado 8x6 N=0               G=   1.00 rel=0.00e+00 lim=1.42e-14 cfl64eps=1/1 bits=True aprovado
+release  acoplado 8x6 N=1               G=3630.24 rel=1.33e-14 lim=5.16e-11 cfl64eps=2/2 bits=False aprovado
+release  acoplado 8x6 N=20              G=1701.01 rel=3.08e-13 lim=4.83e-10 cfl64eps=21/21 bits=False aprovado
+release  acoplado 32x24 N=50            G= 430.91 rel=8.88e-14 lim=3.06e-10 cfl64eps=51/51 bits=False aprovado
+release  caso1 64x64 N=20               G=  57.92 rel=1.23e-14 lim=1.65e-11 cfl64eps=21/21 bits=False aprovado
+release  caso3_01 64x64 N=20            G=  41.68 rel=7.26e-15 lim=1.18e-11 cfl64eps=21/21 bits=False aprovado
+release  invalido dt negativo           G=    nan rel=nan lim=nan cfl64eps=None/None bits=None aprovado
+release  invalido campo inicial divergente G=    nan rel=nan lim=nan cfl64eps=None/None bits=None aprovado
+aprovados 16/16; bit a bit 2

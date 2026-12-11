@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.9-desempenho-computacional-em-python-e-fortran.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.9-desempenho-computacional-em-python-e-fortran.md
 \section{Desempenho computacional em Python e Fortran}
 \label{sec:desempenho-computacional-em-python-e-fortran}
 
@@ -19,7 +19,7 @@ necessária, o custo de indexação dos arrays e o controle dos laços,
 entre outros. Como as operações em ponto flutuante são caras em relação
 às demais, sua contagem permite comparar algoritmos; o algoritmo é dito
 $O(n^k)$ quando o termo dominante dessa contagem é $Cn^k$
-\cite[seção~9.2, p.~166--167]{ford2015}.
+\cite{ford2015}.
 
 Com $N = N_x N_y$ células, as etapas de um passo de tempo do
 \textit{solver} têm custos conhecidos. Os operadores de diferenças
@@ -28,8 +28,8 @@ de vezes, com custo $O(N)$. A fatoração ADI resolve $N_y$ sistemas
 tridiagonais periódicos de ordem $N_x$ e $N_x$ sistemas de ordem $N_y$,
 cada um em tempo linear pelo algoritmo de Thomas
 (\autoref{subsec:thomas-periodico}), também com custo $O(N)$. A equação
-de Poisson, resolvida por FFT em $x$ e sistemas tridiagonais em $y$
-(\autoref{subsec:poisson-fft}), custa $O(N\log N_x)$. O custo de um
+de Poisson, resolvida por FFT bidimensional
+(\autoref{subsec:poisson-fft}), custa $O(N\log N)$. O custo de um
 passo é, portanto, dominado por um termo proporcional a $N$, com o fator
 logarítmico da FFT.
 
@@ -47,7 +47,7 @@ tempo de execução.
 Uma contagem de operações menor não garante um tempo menor. Um algoritmo
 pode exigir menos operações e muito mais memória, e uma implementação
 mais bem escrita de um algoritmo pode ser mais rápida que a de outro com
-contagem menor \cite[seção~9.2.1, p.~168]{ford2015}. A contagem de
+contagem menor \cite{ford2015}. A contagem de
 operações é a mesma nas duas linguagens; o tempo de execução, não.
 
 \subsection{Python e NumPy}
@@ -57,7 +57,7 @@ Na implementação de referência, os campos são arrays da biblioteca
 NumPy. Um array NumPy consiste em um ponteiro para a memória e em
 metadados que interpretam os dados armazenados, em especial o tipo de
 dado, a forma e os passos (\textit{strides}) entre elementos
-consecutivos de cada dimensão \cite[seção ``NumPy arrays'']{harris2020}.
+consecutivos de cada dimensão \cite{harris2020}.
 A programação vetorizada, que opera sobre arrays inteiros em vez de
 elementos individuais, é essencial a esse estilo de programação: a
 biblioteca percorre os elementos de forma quase ótima, levando em conta
@@ -67,7 +67,7 @@ escrita como uma única expressão em Python \cite{harris2020}. Os arrays
 podem ser armazenados na ordem de C, por linhas, ou na de Fortran, por
 colunas.
 
-\citeonline[p.~273]{danaila2007} também recomendam evitar laços e usar
+\citeonline{danaila2007} também recomendam evitar laços e usar
 a programação vetorial, mais compacta e mais fácil de comparar com as
 relações matemáticas. Os operadores de diferenças finitas com índices
 periódicos se escrevem naturalmente dessa forma. As recorrências do
@@ -82,21 +82,20 @@ longo de um mesmo sistema.
 Fortran foi criado com o objetivo de ser simples de entender e quase
 tão eficiente na execução quanto a linguagem de montagem; desde o
 início, houve grande cuidado na geração de código-objeto rápido
-\cite[seção~1.2, p.~1]{metcalf2023}. A partir do Fortran 90, a
+\cite{metcalf2023}. A partir do Fortran 90, a
 linguagem passou a incluir operações sobre arrays inteiros, seções de
 arrays, procedimentos intrínsecos para arrays e alocação dinâmica, uma
 linguagem de arrays projetada com vista à otimização
-\cite[seção~1.3, p.~3]{metcalf2023}. Esses recursos oferecem
+\cite{metcalf2023}. Esses recursos oferecem
 conveniência de notação e, ao mesmo tempo, oportunidade para otimização
-\cite[seção~7.1, p.~120]{metcalf2023}, e os procedimentos intrínsecos
+\cite{metcalf2023}, e os procedimentos intrínsecos
 que atuam sobre arrays podem explorar as características do
-\textit{hardware} durante a execução \cite[seção~9.1.1,
-p.~188]{metcalf2023}.
+\textit{hardware} durante a execução \cite{metcalf2023}.
 
 Em Fortran, a ordem dos elementos de um array é obtida variando mais
 rapidamente os primeiros índices, e a maioria das implementações
 armazena os arrays em memória contígua nessa ordem, embora o padrão não
-o exija \cite[seção~2.10.2, p.~23]{metcalf2023}. Em um array
+o exija \cite{metcalf2023}. Em um array
 bidimensional, portanto, os elementos consecutivos de uma coluna ficam
 adjacentes na memória. Como o NumPy admite as duas ordens, a ordem dos
 arrays da referência em Python deve ser considerada na tradução. Nela, a ordem dos índices e dos laços precisa ser
@@ -133,6 +132,18 @@ cada campo de $N$ células ocupa $8N$ bytes, e a memória mínima do
 simultaneamente. O ambiente computacional e o protocolo de medição estão
 na \autoref{sec:ambiente-computacional-dos-testes} e na
 \autoref{sec:metricas-de-erro-convergencia-e-desempenho}.
+
+Para explicitar a base da comparação, define-se a razão de desempenho
+$S=T_{\mathrm{py}}/T_{\mathrm{f}}$ para tempos medidos sob o mesmo
+protocolo; a redução relativa do tempo de Fortran em relação ao de
+Python é $1-1/S$. A mediana de execuções repetidas pode representar o
+tempo típico quando a distribuição é assimétrica, acompanhada de uma
+medida de dispersão. Um modelo de custo por passo é
+$T_{\mathrm{passo}}\approx c_0+c_1N+c_2N\log N$, com constantes
+dependentes da máquina e da implementação. O expoente local entre duas
+malhas, $\alpha=\log(T_2/T_1)/\log(N_2/N_1)$, descreve apenas o
+intervalo medido; isoladamente, ele não identifica se uma mudança
+decorreu da FFT, da memória ou dos custos fixos.
 
 \subsection{Limites das conclusões}
 \label{subsec:limites-desempenho}

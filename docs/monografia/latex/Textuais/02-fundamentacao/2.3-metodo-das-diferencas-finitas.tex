@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.3-metodo-das-diferencas-finitas.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.3-metodo-das-diferencas-finitas.md
 \section{Método das diferenças finitas}
 \label{sec:metodo-das-diferencas-finitas}
 
@@ -7,11 +7,11 @@ Um método de diferenças finitas substitui as derivadas da equação
 diferencial por aproximações construídas apenas com os valores da
 função em pontos discretos. O resultado é um sistema algébrico finito,
 que pode ser resolvido em computador no lugar da equação diferencial
-\cite[p.~3]{leveque2007}. Esta seção apresenta as aproximações usadas
+\cite{leveque2007}. Esta seção apresenta as aproximações usadas
 neste trabalho e o seu erro de truncamento, obtido por expansão em série
-de Taylor \cite[seções~1.1--1.3]{leveque2007}. A aplicação dessas
+de Taylor \cite{leveque2007}. A aplicação dessas
 aproximações à malha do problema bidimensional, com índices periódicos,
-segue \citeonline[seção~12.5]{danaila2007}.
+segue \citeonline{danaila2007}.
 
 \subsection{Expansões de Taylor}
 
@@ -38,7 +38,7 @@ extremos do intervalo. Em torno de $x$,
 Subtraindo $f(x)$ da expansão em $x + \Delta x$ e dividindo por
 $\Delta x$, obtém-se a diferença progressiva; procedendo da mesma forma
 com $f(x) - f(x - \Delta x)$, obtém-se a regressiva
-\cite[p.~3--4]{leveque2007}:
+\cite{leveque2007}:
 \begin{equation}
 	\begin{aligned}
 		D_x^{+} f(x) &= \frac{f(x+\Delta x) - f(x)}{\Delta x}
@@ -50,7 +50,7 @@ com $f(x) - f(x - \Delta x)$, obtém-se a regressiva
 \end{equation}
 As duas aproximam a primeira derivada $f'$ com erro de truncamento de
 primeira ordem: o erro é aproximadamente proporcional a $\Delta x$
-\cite[p.~4]{leveque2007}. A ordem da derivada indica qual grandeza é
+\cite{leveque2007}. A ordem da derivada indica qual grandeza é
 aproximada; a ordem do erro indica a rapidez com que a aproximação
 melhora quando $\Delta x$ diminui.
 
@@ -72,7 +72,7 @@ de ordem ímpar, e a segunda derivada é aproximada por
 \end{equation}
 O cancelamento dos termos de ordem ímpar é típico das aproximações
 centradas e costuma levar a uma ordem de precisão mais alta
-\cite[p.~6--8]{leveque2007}. As duas diferenças centrais têm erro de
+\cite{leveque2007}. As duas diferenças centrais têm erro de
 truncamento $O(\Delta x^2)$ para os campos suaves considerados.
 
 Em duas dimensões, aplicar a \autoref{eq:segunda-derivada}
@@ -92,7 +92,7 @@ um estêncil de cinco pontos, com erro
 Na malha escalonada, o gradiente de pressão, a divergência e a
 vorticidade usam valores situados a meio passo de cada lado do ponto em
 que a derivada é avaliada. Trata-se de uma diferença central com passo
-$\Delta x/2$ \cite[p.~8]{leveque2007}. Substituindo $\Delta x$ por
+$\Delta x/2$ \cite{leveque2007}. Substituindo $\Delta x$ por
 $\Delta x/2$ na \autoref{eq:taylor} e dividindo a diferença pela
 separação total $\Delta x$, obtém-se
 \begin{equation}
@@ -107,7 +107,7 @@ da \autoref{eq:diferenca-central}.
 
 Com condições de contorno periódicas, o vizinho de um ponto da
 fronteira é o ponto correspondente do lado oposto do domínio, que
-representa a continuação suave do mesmo campo. \citeonline[p.~257]{danaila2007}
+representa a continuação suave do mesmo campo. \citeonline{danaila2007}
 implementa essa condição substituindo os índices $i+1$ e $i-1$ por
 vetores de índices periódicos, e o mesmo para $j$; assim, o estêncil
 centrado é preservado em todos os pontos, sem fórmulas especiais nas
@@ -116,7 +116,7 @@ bordas.
 A ordem de truncamento caracteriza a aproximação local das derivadas.
 Ela não demonstra, por si só, a estabilidade ou a convergência de um
 \textit{solver} completo: a convergência depende também da estabilidade
-do método \cite[p.~19--20]{leveque2007}, discutida na
+do método \cite{leveque2007}, discutida na
 \autoref{sec:estabilidade-e-condicao-cfl}. As posições das variáveis e
 os operadores escolhidos neste trabalho estão na
 \autoref{sec:malha-e-condicoes-de-contorno} e na

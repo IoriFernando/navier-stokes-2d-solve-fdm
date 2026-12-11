@@ -1,0 +1,35 @@
+debug    T02 M01 constante                    rel_max=0.00e+00 bits=True rhs_bits=True aprovado
+debug    T03 M03 solenoidal                   rel_max=2.82e-30 bits=False rhs_bits=True aprovado
+debug    T04 M01 misto                        rel_max=3.28e-16 bits=False rhs_bits=True aprovado
+debug    T04 M02 misto                        rel_max=3.25e-16 bits=False rhs_bits=True aprovado
+debug    T04 M03 misto                        rel_max=4.44e-16 bits=False rhs_bits=True aprovado
+debug    T05 M02 gradiente                    rel_max=1.15e-15 bits=False rhs_bits=True aprovado
+debug    T06 M03 y                            rel_max=5.75e-16 bits=False rhs_bits=True aprovado
+debug    T07 M01 pressao                      rel_max=1.98e-15 bits=False rhs_bits=True aprovado
+debug    T11 M04 misto                        rel_max=6.54e-16 bits=False rhs_bits=True aprovado
+debug    T11 M05 misto                        rel_max=1.02e-15 bits=False rhs_bits=True aprovado
+debug    T11 M06 misto                        rel_max=6.47e-16 bits=False rhs_bits=True aprovado
+debug    T11 M07 anisotropico_x               rel_max=4.44e-16 bits=False rhs_bits=True aprovado
+debug    T11 M07 anisotropico_xy              rel_max=0.00e+00 bits=True rhs_bits=True aprovado
+debug    KH aleatorio                         rel_max=1.03e-15 bits=False rhs_bits=True aprovado
+debug    dipolo aleatorio                     rel_max=9.78e-16 bits=False rhs_bits=True aprovado
+debug    invalido dt negativo                 rel_max=0.00e+00 bits=None rhs_bits=None aprovado
+debug    invalido Re nulo                     rel_max=0.00e+00 bits=None rhs_bits=None aprovado
+release  T02 M01 constante                    rel_max=0.00e+00 bits=True rhs_bits=True aprovado
+release  T03 M03 solenoidal                   rel_max=2.82e-30 bits=False rhs_bits=True aprovado
+release  T04 M01 misto                        rel_max=3.28e-16 bits=False rhs_bits=True aprovado
+release  T04 M02 misto                        rel_max=3.25e-16 bits=False rhs_bits=True aprovado
+release  T04 M03 misto                        rel_max=4.44e-16 bits=False rhs_bits=True aprovado
+release  T05 M02 gradiente                    rel_max=1.15e-15 bits=False rhs_bits=True aprovado
+release  T06 M03 y                            rel_max=5.75e-16 bits=False rhs_bits=True aprovado
+release  T07 M01 pressao                      rel_max=1.98e-15 bits=False rhs_bits=True aprovado
+release  T11 M04 misto                        rel_max=6.54e-16 bits=False rhs_bits=True aprovado
+release  T11 M05 misto                        rel_max=1.02e-15 bits=False rhs_bits=True aprovado
+release  T11 M06 misto                        rel_max=6.47e-16 bits=False rhs_bits=True aprovado
+release  T11 M07 anisotropico_x               rel_max=4.44e-16 bits=False rhs_bits=True aprovado
+release  T11 M07 anisotropico_xy              rel_max=0.00e+00 bits=True rhs_bits=True aprovado
+release  KH aleatorio                         rel_max=1.03e-15 bits=False rhs_bits=True aprovado
+release  dipolo aleatorio                     rel_max=9.78e-16 bits=False rhs_bits=True aprovado
+release  invalido dt negativo                 rel_max=0.00e+00 bits=None rhs_bits=None aprovado
+release  invalido Re nulo                     rel_max=0.00e+00 bits=None rhs_bits=None aprovado
+aprovados 34/34

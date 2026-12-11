@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/2-fundamentação/2.8-erro-e-convergencia-numerica.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.8-erro-e-convergencia-numerica.md
 \section{Erro e convergência numérica}
 \label{sec:erro-e-convergencia-numerica}
 
@@ -21,16 +21,16 @@ do tempo, espera-se que a consistência, somada a alguma forma de
 estabilidade, garanta a convergência em cada ponto $(X, T)$ fixo quando
 a malha é refinada no espaço e no tempo, e que, para um método estável,
 a ordem global coincida com a ordem do erro de truncamento local
-\cite[p.~184]{leveque2007}. Para métodos lineares, esse resultado é o
+\cite{leveque2007}. Para métodos lineares, esse resultado é o
 teorema de equivalência de Lax: um método linear consistente é
 convergente se, e somente se, for estável no sentido de
-\mbox{Lax--Richtmyer} \cite[seção~9.5, p.~189]{leveque2007}.
+\mbox{Lax--Richtmyer} \cite{leveque2007}.
 
 O teorema, porém, aplica-se apenas a métodos lineares, que surgem
 tipicamente da discretização de equações lineares como a do calor; para
 equações não lineares, a estabilidade precisa ser demonstrada por
 técnicas específicas, e não há uma teoria geral equivalente
-\cite[p.~191]{leveque2007}. Neste trabalho, o teorema fundamenta a
+\cite{leveque2007}. Neste trabalho, o teorema fundamenta a
 expectativa de convergência nos testes da equação do calor. Para o
 \textit{solver} de \mbox{Navier--Stokes}, cujo termo convectivo é não
 linear, a convergência é verificada experimentalmente, por comparação
@@ -48,7 +48,7 @@ ordem observada do conjunto é medida no problema integrado.
 Um método de diferenças finitas produz valores em pontos da malha, e não
 uma função. Antes de medir o erro, é preciso decidir o que cada valor
 discreto aproxima: em geral, o valor pontual da função no ponto
-correspondente \cite[seção~A.5, p.~251]{leveque2007}. Na malha
+correspondente \cite{leveque2007}. Na malha
 escalonada, as grandezas ocupam posições distintas, e cada uma é
 comparada com a expressão analítica avaliada na sua própria posição.
 Seja $q^h_{i,j}$ o resultado numérico e $q(x_{i,j}, y_{i,j})$ a
@@ -68,7 +68,7 @@ célula. Em duas dimensões, a norma $2$ de uma função de malha é
 	\label{eq:norma-malha}
 \end{equation}
 enquanto a norma do máximo dispensa esse fator
-\cite[p.~252]{leveque2007}. Neste trabalho, para um campo com $N_x N_y$
+\cite{leveque2007}. Neste trabalho, para um campo com $N_x N_y$
 posições, usam-se a raiz da média dos quadrados dos erros e o maior erro
 absoluto,
 \begin{equation}
@@ -89,7 +89,7 @@ são medidos separadamente.
 Para funções suaves, com erro de magnitude semelhante em todos os
 pontos, a taxa de convergência observada costuma ser a mesma em qualquer
 norma; quando a solução tem descontinuidades, as normas podem indicar
-taxas diferentes \cite[p.~253--254]{leveque2007}. Por isso, as duas
+taxas diferentes \cite{leveque2007}. Por isso, as duas
 medidas da \autoref{eq:erros-rms-max} são registradas.
 
 \subsection{Mudança entre passos e erro}
@@ -97,13 +97,12 @@ medidas da \autoref{eq:erros-rms-max} são registradas.
 
 O critério de parada da equação do calor,
 \autoref{eq:criterio-parada}, usa a norma integral da diferença entre
-dois estados sucessivos, equação~(12.78) de
-\citeonline[p.~272]{danaila2007}, aproximada na forma da
+dois estados sucessivos \cite{danaila2007}, aproximada na forma da
 \autoref{eq:norma-malha}. A quantidade $\varepsilon_n$ mede a mudança
 entre passos; o erro $E_{\mathrm{RMS}}$ compara $u^n$ com uma solução
 analítica no mesmo instante ou com o estado estacionário. Uma pequena
 mudança entre passos não determina, por si só, a precisão do resultado.
-No domínio do Exercício~12.2, $[0, 1) \times [0, 2)$, de área $2$,
+No domínio $[0, 1) \times [0, 2)$, de área $2$,
 $\varepsilon_n$ é $\sqrt{2}$ vezes o valor RMS da mudança entre passos.
 
 \subsection{Ordem de convergência observada}
@@ -121,7 +120,7 @@ $E(h)/E(h/2) \approx 2^p$, e a ordem pode ser estimada por
 	\label{eq:ordem-observada}
 \end{equation}
 a segunda forma valendo para dois espaçamentos quaisquer
-\cite[seção~A.6.1, p.~255--256]{leveque2007}. A estimativa só é válida
+\cite{leveque2007}. A estimativa só é válida
 quando $h$ é pequeno o bastante para que o termo dominante prevaleça, e
 exige erros positivos e finitos. Ela depende das malhas, da norma e do
 caso escolhido.
@@ -130,11 +129,11 @@ Os testes com solução exata permitem verificar não só que o erro é
 pequeno em uma malha, mas também que a ordem esperada é observada com o
 refinamento; um erro sutil de programação pode produzir resultados de
 aparência razoável, ou mesmo convergentes, com ordem inferior à
-esperada \cite[p.~254]{leveque2007}. Por outro lado, verificar a ordem
+esperada \cite{leveque2007}. Por outro lado, verificar a ordem
 de convergência apenas confirma que o código converge para alguma
 função com a taxa desejada: ele pode convergir corretamente para a
 solução de um problema errado, e outros testes continuam necessários
-\cite[p.~256]{leveque2007}.
+\cite{leveque2007}.
 
 \subsection{Refinamento acoplado no tempo e no espaço}
 \label{subsec:refinamento-acoplado}
@@ -152,3 +151,42 @@ fator próximo de $4$, e a ordem observada em relação a $h$ fica próxima
 de $2$. Essa medida, contudo, não separa a ordem temporal da espacial.
 O experimento de refinamento aplicado está definido na
 \autoref{sec:refinamento-de-malha}.
+
+\subsection{Ordem aparente e extrapolação}
+\label{subsec:ordem-aparente-extrapolacao}
+
+Sem solução exata, uma hipótese assintótica para uma grandeza escalar
+é $q_h=q+Ch^r+o(h^r)$. Com três malhas de razão $2$ e valores
+comparáveis, as diferenças sucessivas permitem estimar
+\begin{equation}
+ r_{\mathrm{ap}}=\log_2\!\left(
+ \frac{\|q_h-q_{h/2}\|}{\|q_{h/2}-q_{h/4}\|}\right).
+ \label{eq:ordem-aparente}
+\end{equation}
+A estimativa requer diferenças não nulas, alinhamento dos campos nas
+mesmas posições físicas e domínio do termo principal $Ch^r$.
+Para uma grandeza escalar com convergência monotônica, a razão
+$R=(q_{h/2}-q_{h/4})/(q_h-q_{h/2})$ deve estar entre zero e um;
+razões negativas indicam oscilação entre malhas. A extrapolação
+de Richardson usa a mesma hipótese:
+\begin{equation}
+ q\approx q_{h/2}+\frac{q_{h/2}-q_h}{2^r-1}.
+ \label{eq:extrapolacao-richardson}
+\end{equation}
+Essas relações fundamentam a verificação por refinamento sem transformar
+uma ordem aparente isolada em prova de convergência ou validação física
+\cite{roache1998}.
+
+\subsection{Ordem temporal e pressão projetada}
+\label{subsec:ordem-temporal-projecao}
+
+Para solução suave e avanço estável, \mbox{Adams--Bashforth} de segunda
+ordem e \mbox{Crank--Nicolson} têm defeito local temporal
+$O(\delta t^3)$ e erro global $O(\delta t^2)$ em seus respectivos
+problemas. Isso não prova a ordem do método de projeção completo. Se
+uma pressão calculada representar efetivamente um tempo intermediário,
+compará-la com a pressão analítica no instante final pode introduzir
+uma defasagem de primeira ordem. Uma extrapolação entre passos
+$\delta t$ e $\delta t/2$ pode remover o termo linear somente quando
+uma expansão assintótica comum foi estabelecida. As comparações
+concretas e seus limites pertencem à \autoref{sec:refinamento-de-malha}.

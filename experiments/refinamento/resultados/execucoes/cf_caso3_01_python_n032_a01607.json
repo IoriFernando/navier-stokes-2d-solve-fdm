@@ -1,0 +1,47 @@
+{
+  "versao": {
+    "commit": "b0270f9",
+    "src_alterados": [
+      "src/fortran/CMakeLists.txt",
+      "src/fortran/app/run_case.f90",
+      "src/fortran/initial_conditions.f90"
+    ]
+  },
+  "status": "concluido",
+  "tempo_parede_s": 6.795249000002514,
+  "tempo_inclui": "condição inicial, integração, diagnósticos e posição dos núcleos por passo e cópia de até 80 quadros, no processo Python",
+  "memoria": "não medida",
+  "resumo": {
+    "tempo_final": 2.0538000000000145,
+    "cfl_max": 0.048568469629631524,
+    "cfl_alvo": 0.4,
+    "cfl_dentro_do_alvo": true,
+    "div_max": 3.9968028886505635e-15,
+    "deriva_u_mean": 7.580097844978734e-18,
+    "deriva_v_mean": 1.1156694464760017e-17,
+    "deriva_massa_chi": 2.220446049250313e-16,
+    "finitos": true
+  },
+  "identificador": "cf_caso3_01_python_n032_a01607",
+  "parametros": {
+    "caso": "caso3_01",
+    "linguagem": "python",
+    "perfil": null,
+    "lx": 1.0,
+    "ly": 1.0,
+    "nx": 32,
+    "ny": 32,
+    "re": 1000.0,
+    "pe": 1000.0,
+    "dt": 0.0012780336029869321,
+    "n_passos": 1607,
+    "argumento_time_schedule": 1607,
+    "passos_armazenados": [
+      0,
+      55,
+      720,
+      1607
+    ],
+    "psi0": 0.1
+  }
+}

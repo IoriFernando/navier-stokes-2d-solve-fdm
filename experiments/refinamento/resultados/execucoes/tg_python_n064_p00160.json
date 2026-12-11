@@ -1,0 +1,48 @@
+{
+  "versao": {
+    "commit": "b0270f9",
+    "src_alterados": [
+      "src/fortran/CMakeLists.txt",
+      "src/fortran/app/run_case.f90",
+      "src/fortran/initial_conditions.f90"
+    ]
+  },
+  "status": "concluido",
+  "tempo_parede_s": 0.5502275000035297,
+  "tempo_inclui": "amostragem inicial, integração e cálculo dos erros no processo Python",
+  "memoria": "não medida",
+  "resumo": {
+    "div_inicial": 8.659739592076221e-15,
+    "div_inicial_norm": 4.255966229660954e-16,
+    "div_star": 4.623495313516024e-05,
+    "div_max": 1.4432899320127035e-15,
+    "div_norm": 8.544159079425729e-17,
+    "residuo": 6.852157730108388e-16,
+    "desvio_mx": 4.2394623983854783e-16,
+    "desvio_my": 4.614068625849694e-16,
+    "limite_momento": 9.032455117081705e-11,
+    "media_p": 1.3877787807814457e-17,
+    "limite_p": 1.4210854715202004e-14,
+    "cfl_max": 0.1271705871942223
+  },
+  "erro_l2_final": {
+    "u": 0.00041306394914852445,
+    "v": 0.00041306394914853724,
+    "p": 0.0008869642477690512,
+    "omega": 0.0012398560107821967
+  },
+  "erro_energia_max": 0.00032121157220421637,
+  "identificador": "tg_python_n064_p00160",
+  "parametros": {
+    "caso": "taylor_green",
+    "linguagem": "python",
+    "perfil": null,
+    "lx": 6.283185307179586,
+    "ly": 6.283185307179586,
+    "nx": 64,
+    "ny": 64,
+    "re": 10.0,
+    "dt": 0.00625,
+    "passos": 160
+  }
+}

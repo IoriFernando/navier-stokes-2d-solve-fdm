@@ -50,4 +50,4 @@ Essas marcas servem para rastrear a autoria da afirmação durante a escrita. Na
 4. Execute a validação e registre os resultados com [[docs/modelos/registro-experimental|o modelo experimental]]. Se a execução falhar ou faltar dependência, anote a falha sem aprovar a etapa.
 5. Só então atualize o estado da seção no mapa e escreva o parágrafo da monografia correspondente.
 
-Não duplique o código inteiro no texto de trabalho quando um caminho e a versão do repositório bastarem. Figuras ficam em `figures/`; registros e configurações de experimentos ficam em `experiments/`.
+Não duplique o código inteiro no texto de trabalho quando um caminho e a versão do repositório bastarem. Figuras legadas do calor ficam em `figures/`; as demais figuras experimentais estão nas pastas correspondentes de `experiments/`. Registros e configurações também permanecem em `experiments/`. Para localizar a evidência de cada subseção, use a [matriz de evidências](matriz-de-evidencias.md).

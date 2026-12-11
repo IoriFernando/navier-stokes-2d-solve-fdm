@@ -1,0 +1,175 @@
+{
+  "baseline": "b2ed867",
+  "head": "b0270f92eac03a3de0a1cb7c7f82f26132f0c0f5",
+  "modulos_python": {
+    "total": 15,
+    "modulos_na_tabela": 15,
+    "modulos_no_diretorio": [
+      "adi.py",
+      "convection.py",
+      "grid.py",
+      "heat_explicit.py",
+      "heat_implicit.py",
+      "initial_conditions.py",
+      "navier_stokes.py",
+      "operators.py",
+      "passive_scalar.py",
+      "poisson.py",
+      "poisson_fft.py",
+      "predictor.py",
+      "projection.py",
+      "thomas.py",
+      "time_integration.py"
+    ],
+    "todos_iguais": true,
+    "linhas": [
+      {
+        "modulo": "adi.py",
+        "sha256_atual": "c8b3764664ac59a8d404ddaef2b1b1c1d00160cc4be2f62d895e51db10f317a2",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "convection.py",
+        "sha256_atual": "153cb23c4f7e6c6f72885751813a2f88103322164c6adb426071d328540d4c7a",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "grid.py",
+        "sha256_atual": "13478dd50f6d20bc678785c663ccc1222bc8d3eed7e17e533cd0721d52205b30",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "heat_explicit.py",
+        "sha256_atual": "71dfa77cafbb9e6468b55ec728e7a44516755c0cac7707369e40dea7028e7297",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "heat_implicit.py",
+        "sha256_atual": "f8f34711e031100398a6e2206a20f6da2359f5bfe2f1bb1a23cbd8530310a8a3",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "initial_conditions.py",
+        "sha256_atual": "b78123b9221702ed99c802441bc9cb679c892fbce795f1bfc32c6553f6dd7086",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "navier_stokes.py",
+        "sha256_atual": "7a52b522b07eb5739ad9db6933a5a752223c7939d7222e4bca3368c021119974",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "operators.py",
+        "sha256_atual": "923576bbf8143177095e27d6e4ec8430a837c97384d4bc742755e22935d6b749",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "passive_scalar.py",
+        "sha256_atual": "52aa56834e00eb0311ff5bf6c9199d3aaed361575302620ff397c0e5a869cd8e",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "poisson.py",
+        "sha256_atual": "502247fe06636c55bad5a6e59d4289c14ab5b9e6d17d69c074712d21d36eedac",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "poisson_fft.py",
+        "sha256_atual": "23222ecae403a1d83fd4ff9aa63618f260af45ff9a022ca6b34354fbccfbf0cc",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "predictor.py",
+        "sha256_atual": "8bf817802fecb91db919e5eba0d0aca0631a302b363241b2ed57a6f5a7dc3a76",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "projection.py",
+        "sha256_atual": "c45617bcca03a0a92957dec1e63f178f7c805f4273b51fc7c466cce50e628233",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "thomas.py",
+        "sha256_atual": "bb2900dde5e5c04545e4eb22424e9b7443d1362aafd364005cd0118bc4197516",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      },
+      {
+        "modulo": "time_integration.py",
+        "sha256_atual": "de120fd862fd3fc7d4e5649471a4018af923424e74be78a2e937f71fe705c0ec",
+        "igual_10_1": true,
+        "igual_b2ed867": true
+      }
+    ]
+  },
+  "testes_python_base": {
+    "arquivos_base": 29,
+    "alterados_ou_ausentes": [],
+    "novos": [
+      "tests/test_fortran_adi.py",
+      "tests/test_fortran_casos_fisicos.py",
+      "tests/test_fortran_grid.py",
+      "tests/test_fortran_heat_explicit.py",
+      "tests/test_fortran_navier_stokes.py",
+      "tests/test_fortran_operators.py",
+      "tests/test_fortran_passive_scalar.py",
+      "tests/test_fortran_poisson.py",
+      "tests/test_fortran_precision.py",
+      "tests/test_fortran_predictor.py",
+      "tests/test_fortran_projection.py",
+      "tests/test_fortran_taylor_green.py",
+      "tests/test_fortran_thomas.py"
+    ]
+  },
+  "evidencias_etapa9": {
+    "arquivos_inventario": 100,
+    "ausentes": [],
+    "divergentes": [
+      "README.md"
+    ],
+    "divergentes_explicados": {
+      "README.md": "nota da 10.1 sobre o zip apagado, posterior ao inventário; igual ao b2ed867"
+    },
+    "divergentes_nao_explicados": [],
+    "inventario_sha256": "b8188e882fdcdb15cd6071f007abccce1771da91d0071fd92f2c7e6844fe6f59",
+    "alteracoes_git_experiments_solver": [],
+    "diff_desde_b2ed867": []
+  },
+  "evidencias_etapa10": {
+    "arquivos_em_commit": 91,
+    "modificados_desde_head": [
+      "experiments/fortran/registros/checkpoint-continuacao-etapa10.md",
+      "src/fortran/CMakeLists.txt"
+    ],
+    "registros_presentes": {
+      "10.1": true,
+      "10.2": true,
+      "10.3": true,
+      "10.4": true,
+      "10.5": true,
+      "10.6": true,
+      "10.7": true,
+      "10.8": true,
+      "10.9": true,
+      "10.10": true,
+      "10.11": true,
+      "10.12": true,
+      "10.13": true,
+      "10.14": true
+    },
+    "todos_registros": true
+  }
+}

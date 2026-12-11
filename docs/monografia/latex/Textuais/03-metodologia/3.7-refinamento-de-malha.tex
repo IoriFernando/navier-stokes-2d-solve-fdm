@@ -3,4 +3,40 @@
 \section{Refinamento de malha}
 \label{sec:refinamento-de-malha}
 
-% Texto a transcrever do rascunho em Markdown.
+Os operadores foram avaliados em malhas periódicas $16^2$, $32^2$ e
+$64^2$ no domínio unitário. O campo analítico foi novamente amostrado
+em cada posição escalonada e as derivadas foram comparadas na posição
+de saída. No problema do calor, as malhas $20\times50$, $40\times100$
+e $80\times200$ mantiveram o domínio e $c_{\mathrm{fl}}=1$; para o alvo
+$t_*=0,05$, executaram-se $n=\lceil t_*/\delta t\rceil$ passos e a
+comparação foi feita em $t_n=n\delta t$.
+
+No refinamento do \textit{solver} completo, as malhas quadradas em
+número de células por direção foram $N=16,32,64,128,256$. No domínio
+$2\times1$ de Kelvin--Helmholtz, $N_x=N_y$ implica
+$\Delta x=2\Delta y$. Em Taylor--Green, adotou-se
+$\delta t=1/160$ até $128^2$ e $1/320$ em $256^2$, além das
+repetições com $\delta t/2$ e $\delta t/4$. Para cada caso físico, um
+único passo foi fixado pela política de CFL na malha mais fina
+admitida e aplicado a todas as malhas e às duas linguagens; a execução
+com metade do passo nessa malha estimou a contribuição temporal.
+
+As comparações físicas abrangeram Kelvin--Helmholtz 1 de $16^2$ a
+$128^2$ e o dipolo com $\psi_0=0,1$, hipótese experimental, de
+$32^2$ a $256^2$. Os critérios iniciais de divergência limitaram a
+série Python de Kelvin--Helmholtz a $64^2$, e a série Fortran a
+$128^2$. A largura inicial do escalar do dipolo corresponde a 21
+colunas; assim, sua condição inicial muda com a malha e ele foi
+excluído da análise de ordem espacial. Não se alteraram os limites
+previamente fixados para forçar a inclusão de malhas.
+
+Para comparar campos com razão de refinamento 2, a restrição usa
+média de quatro centros finos para $p$ e $\chi$, média das duas faces
+coincidentes para cada componente de velocidade e injeção nos
+vértices para $\omega$. A malha mais fina restrita serve como
+referência numérica, não como solução exata. Também foram comparadas
+malhas sucessivas. Na análise posterior de Taylor--Green, séries com
+passo constante $1/320$ e $1/640$ separaram a troca de passo no nível
+$256^2$; a série temporal manteve $64^2$ e variou de 20 a 640 passos
+até $t=1$. Os arquivos já disponíveis foram reaproveitados sem repetir
+as execuções.

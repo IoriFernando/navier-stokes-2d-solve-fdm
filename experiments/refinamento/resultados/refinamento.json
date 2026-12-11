@@ -1,0 +1,1398 @@
+{
+  "protocolo": {
+    "malhas": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "perfil": "release",
+    "tg_re": 10.0,
+    "tg_passos_base": {
+      "16": 160,
+      "32": 160,
+      "64": 160,
+      "128": 160,
+      "256": 320
+    },
+    "tg_fatores_dt": [
+      1,
+      2,
+      4
+    ],
+    "casos": {
+      "caso1": {
+        "argumento_64": 60,
+        "cfl_alvo": 0.2,
+        "malhas": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "malhas_python": [
+          16,
+          32,
+          64
+        ]
+      },
+      "caso3_01": {
+        "argumento_64": 400,
+        "cfl_alvo": 0.4,
+        "malhas": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "malhas_python": [
+          32,
+          64,
+          128,
+          256
+        ]
+      }
+    },
+    "campos_entre_malhas": {
+      "caso1": [
+        "u",
+        "v",
+        "p",
+        "omega",
+        "chi"
+      ],
+      "caso3_01": [
+        "u",
+        "v",
+        "p",
+        "omega"
+      ]
+    }
+  },
+  "versao": {
+    "commit": "b0270f9",
+    "src_alterados": [
+      "src/fortran/CMakeLists.txt",
+      "src/fortran/app/run_case.f90",
+      "src/fortran/initial_conditions.f90"
+    ]
+  },
+  "decisoes_passo": {
+    "caso1": {
+      "argumento": 120,
+      "tentativas": [
+        {
+          "argumento": 120,
+          "cfl_max": 0.19483306613286466
+        }
+      ],
+      "malhas": [
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    "caso3_01": {
+      "argumento": 1607,
+      "tentativas": [
+        {
+          "argumento": 1607,
+          "cfl_max": 0.39984554638258946
+        }
+      ],
+      "malhas": [
+        32,
+        64,
+        128,
+        256
+      ]
+    }
+  },
+  "bloqueio_kelvin_helmholtz_128_256": {
+    "limite": 1e-12,
+    "medidas": [
+      {
+        "n": 16,
+        "div_inicial": 1.0658141036401503e-14,
+        "div_normalizada": 8.633214054297441e-16,
+        "div_normalizada_em_eps": 3.8880539597943686,
+        "admitida": true
+      },
+      {
+        "n": 32,
+        "div_inicial": 3.552713678800501e-14,
+        "div_normalizada": 1.4172002437565414e-15,
+        "div_normalizada_em_eps": 6.382502489691336,
+        "admitida": true
+      },
+      {
+        "n": 64,
+        "div_inicial": 1.4921397450962104e-13,
+        "div_normalizada": 2.9606124494761267e-15,
+        "div_normalizada_em_eps": 13.333413124249136,
+        "admitida": true
+      },
+      {
+        "n": 128,
+        "div_inicial": 1.3997691894473974e-12,
+        "div_normalizada": 1.3868772774479468e-14,
+        "div_normalizada_em_eps": 62.45939989923181,
+        "admitida": false
+      },
+      {
+        "n": 256,
+        "div_inicial": 3.822719918389339e-12,
+        "div_normalizada": 1.893360203617993e-14,
+        "div_normalizada_em_eps": 85.2693630749212,
+        "admitida": false
+      }
+    ],
+    "run_case_128": "run_case executou 128^2"
+  },
+  "taylor_green": {
+    "fracoes": [
+      {
+        "linguagem": "python",
+        "n": 16,
+        "u": 1.8396059521337532e-06,
+        "v": 1.8396059409533702e-06,
+        "omega": 1.2094627946583148e-06,
+        "p_bruta": 0.01864478213541953,
+        "p_alinhada": 1.6923800961028114e-05,
+        "div_max": 4.440892098500626e-16,
+        "div_norm": 1.0309496769773895e-16,
+        "cfl_max": 0.031219365097588953,
+        "erro_energia_max": 0.005127154266003409,
+        "desvio_momento": 1.4876187647761555e-15,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "python",
+        "n": 32,
+        "u": 7.538347366402624e-06,
+        "v": 7.538347386860336e-06,
+        "omega": 5.008025156216511e-06,
+        "p_bruta": 0.08683273550204725,
+        "p_alinhada": 7.034681655825597e-05,
+        "div_max": 7.771561172376096e-16,
+        "div_norm": 9.059732609441736e-17,
+        "cfl_max": 0.06335542741577477,
+        "erro_energia_max": 0.0012842654496054706,
+        "desvio_momento": 3.3640157538853063e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "python",
+        "n": 64,
+        "u": 3.0336603096197446e-05,
+        "v": 3.0336603106135554e-05,
+        "omega": 2.0205451606654027e-05,
+        "p_bruta": 0.7384049284888328,
+        "p_alinhada": 0.000284166059298736,
+        "div_max": 1.4432899320127035e-15,
+        "div_norm": 8.544159079425729e-17,
+        "cfl_max": 0.1271705871942223,
+        "erro_energia_max": 0.00032121157220421637,
+        "desvio_momento": 4.614068625849694e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "python",
+        "n": 128,
+        "u": 0.00012154410137121855,
+        "v": 0.00012154410142929296,
+        "omega": 8.098990348009967e-05,
+        "p_bruta": 0.8592034332117628,
+        "p_alinhada": 0.001140675170493364,
+        "div_max": 3.3861802251067274e-15,
+        "div_norm": 9.22209943162477e-17,
+        "cfl_max": 0.25457121375780706,
+        "erro_energia_max": 8.030280646531551e-05,
+        "desvio_momento": 1.9327057060133358e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "python",
+        "n": 256,
+        "u": 0.00012158987658136769,
+        "v": 0.00012158987652274693,
+        "omega": 8.103361491523911e-05,
+        "p_bruta": 0.6319051883802829,
+        "p_alinhada": 0.001137256070058006,
+        "div_max": 5.662137425588298e-15,
+        "div_norm": 8.476854174572283e-17,
+        "cfl_max": 0.25462873442782313,
+        "erro_energia_max": 2.0076305176086606e-05,
+        "desvio_momento": 2.156849066854893e-16,
+        "limite_momento": 1.800880802846725e-10
+      },
+      {
+        "linguagem": "fortran",
+        "n": 16,
+        "u": 1.8396058915069965e-06,
+        "v": 1.8396058904365408e-06,
+        "omega": 1.2094627580872368e-06,
+        "p_bruta": 0.0186447821353712,
+        "p_alinhada": 1.6923801411664916e-05,
+        "div_max": 4.440892098500626e-16,
+        "div_norm": 1.0515073342480109e-16,
+        "cfl_max": 0.031219365097588953,
+        "erro_energia_max": 0.005127154266003631,
+        "desvio_momento": 1.1069791259157291e-15,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "fortran",
+        "n": 32,
+        "u": 7.53834723973639e-06,
+        "v": 7.538347252659454e-06,
+        "omega": 5.008025063120695e-06,
+        "p_bruta": 0.08683273550179808,
+        "p_alinhada": 7.034681715645263e-05,
+        "div_max": 7.771561172376096e-16,
+        "div_norm": 8.55507009723825e-17,
+        "cfl_max": 0.06335542741577477,
+        "erro_energia_max": 0.0012842654496054706,
+        "desvio_momento": 7.877013429276567e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "fortran",
+        "n": 64,
+        "u": 3.033660318990301e-05,
+        "v": 3.0336603169180484e-05,
+        "omega": 2.020545166458274e-05,
+        "p_bruta": 0.7384049284901895,
+        "p_alinhada": 0.00028416605785685036,
+        "div_max": 1.4432899320127035e-15,
+        "div_norm": 8.512204113115171e-17,
+        "cfl_max": 0.1271705871942223,
+        "erro_energia_max": 0.0003212115722044384,
+        "desvio_momento": 2.608282592475685e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "fortran",
+        "n": 128,
+        "u": 0.000121544100958459,
+        "v": 0.00012154410106730309,
+        "omega": 8.098990320063775e-05,
+        "p_bruta": 0.8592034332114739,
+        "p_alinhada": 0.0011406751710959075,
+        "div_max": 2.886579864025407e-15,
+        "div_norm": 8.558761597305548e-17,
+        "cfl_max": 0.25457121375780706,
+        "erro_energia_max": 8.030280646531551e-05,
+        "desvio_momento": 2.0969244012837722e-16,
+        "limite_momento": 9.032455117081705e-11
+      },
+      {
+        "linguagem": "fortran",
+        "n": 256,
+        "u": 0.00012158987806548212,
+        "v": 0.00012158987791357931,
+        "omega": 8.103361585341553e-05,
+        "p_bruta": 0.6319051883789039,
+        "p_alinhada": 0.0011372560962641482,
+        "div_max": 5.662137425588298e-15,
+        "div_norm": 8.476854174572283e-17,
+        "cfl_max": 0.25462873442782313,
+        "erro_energia_max": 2.0076305176086606e-05,
+        "desvio_momento": 2.0016896921230061e-16,
+        "limite_momento": 1.800880802846725e-10
+      }
+    ],
+    "reproducao": [
+      {
+        "linguagem": "python",
+        "n": 16,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 16,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 16,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 32,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 32,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 32,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 64,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 64,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 64,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 128,
+        "passos": 160,
+        "identicos": 3,
+        "campos": 4,
+        "dif_rel_max": 1.3123126056066978e-16
+      },
+      {
+        "linguagem": "python",
+        "n": 128,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "python",
+        "n": 128,
+        "passos": 640,
+        "identicos": 3,
+        "campos": 4,
+        "dif_rel_max": 1.2268265583350594e-16
+      },
+      {
+        "linguagem": "fortran",
+        "n": 16,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 16,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 16,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 32,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 32,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 32,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 64,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 64,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 64,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 128,
+        "passos": 160,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 128,
+        "passos": 320,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      },
+      {
+        "linguagem": "fortran",
+        "n": 128,
+        "passos": 640,
+        "identicos": 4,
+        "campos": 4,
+        "dif_rel_max": 0.0
+      }
+    ],
+    "python_fortran_rel_max": 8.531073118906236e-14,
+    "python_fortran_bits_iguais": 0,
+    "python_fortran_total": 60
+  },
+  "casos": {
+    "diagnosticos": [
+      {
+        "caso": "caso1",
+        "linguagem": "fortran",
+        "n": 16,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.021995500752916425,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 5.329070518200751e-15,
+        "deriva_u_mean": 2.220446049250313e-16,
+        "deriva_v_mean": 3.429232816722579e-17,
+        "deriva_massa_chi": 4.440892098500626e-16,
+        "finitos": true,
+        "kinetic_energy": 0.22946747812959167,
+        "enstrophy": 7.290654271526803,
+        "chi_variance": 0.23270974145059814,
+        "chi_minimum": -0.061963768307480044,
+        "chi_maximum": 1.7430220782611345,
+        "u_max": 1.3647226956440812,
+        "v_max": 0.4174136898237806
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "fortran",
+        "n": 32,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.05069907776217813,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 3.197442310920451e-14,
+        "deriva_u_mean": 1.1102230246251565e-16,
+        "deriva_v_mean": 1.345088320239829e-17,
+        "deriva_massa_chi": 3.3306690738754696e-16,
+        "finitos": true,
+        "kinetic_energy": 0.2269915734562643,
+        "enstrophy": 6.575799522558734,
+        "chi_variance": 0.2256606886201365,
+        "chi_minimum": -0.2011266351951193,
+        "chi_maximum": 1.5682959122780913,
+        "u_max": 1.442562285797662,
+        "v_max": 0.528804830972501
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "fortran",
+        "n": 64,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.0981820522924026,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 1.7763568394002505e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 7.642778283075552e-18,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "finitos": true,
+        "kinetic_energy": 0.22667027417892557,
+        "enstrophy": 6.533128116116867,
+        "chi_variance": 0.22308050796208045,
+        "chi_minimum": -0.06367317859134008,
+        "chi_maximum": 1.4461149939346218,
+        "u_max": 1.3652920835887437,
+        "v_max": 0.4984091301305305
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "fortran",
+        "n": 128,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.19483306613286466,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 8.597567102697212e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 2.3338570110938655e-18,
+        "deriva_massa_chi": 1.1102230246251565e-16,
+        "finitos": true,
+        "kinetic_energy": 0.22658619055148696,
+        "enstrophy": 6.5308411089511775,
+        "chi_variance": 0.2222553713401494,
+        "chi_minimum": 2.921064819814107e-07,
+        "chi_maximum": 1.4550062303090778,
+        "u_max": 1.354099818114077,
+        "v_max": 0.49214004582136
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "python",
+        "n": 16,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.021995500752916453,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 1.0658141036401503e-14,
+        "deriva_u_mean": 1.1102230246251565e-16,
+        "deriva_v_mean": 1.683448695009435e-17,
+        "deriva_massa_chi": 4.440892098500626e-16,
+        "finitos": true,
+        "kinetic_energy": 0.2294674781295919,
+        "enstrophy": 7.290654271526807,
+        "chi_variance": 0.2327097414505982,
+        "chi_minimum": -0.061963768307480106,
+        "chi_maximum": 1.7430220782611356,
+        "u_max": 1.3647226956440826,
+        "v_max": 0.41741368982378124
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "python",
+        "n": 32,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.05069907776217811,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 3.552713678800501e-14,
+        "deriva_u_mean": 1.1102230246251565e-16,
+        "deriva_v_mean": 7.831666630313261e-18,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "finitos": true,
+        "kinetic_energy": 0.22699157345626428,
+        "enstrophy": 6.575799522558732,
+        "chi_variance": 0.22566068862013655,
+        "chi_minimum": -0.2011266351951186,
+        "chi_maximum": 1.5682959122780913,
+        "u_max": 1.4425622857976619,
+        "v_max": 0.528804830972501
+      },
+      {
+        "caso": "caso1",
+        "linguagem": "python",
+        "n": 64,
+        "tempo_final": 1.0499999999999832,
+        "cfl_max": 0.09818205229240262,
+        "cfl_alvo": 0.2,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 1.4921397450962104e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 7.584333009715005e-18,
+        "deriva_massa_chi": 1.1102230246251565e-16,
+        "finitos": true,
+        "kinetic_energy": 0.22667027417892552,
+        "enstrophy": 6.533128116116865,
+        "chi_variance": 0.22308050796208045,
+        "chi_minimum": -0.06367317859133995,
+        "chi_maximum": 1.4461149939346216,
+        "u_max": 1.3652920835887432,
+        "v_max": 0.4984091301305308
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "fortran",
+        "n": 32,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.048568469629631524,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 3.552713678800501e-15,
+        "deriva_u_mean": 1.5919348968934134e-17,
+        "deriva_v_mean": 1.0085833061193768e-17,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "finitos": true,
+        "kinetic_energy": 0.005143637027111428,
+        "enstrophy": 0.9092059277813442,
+        "chi_variance": 0.1314678891241431,
+        "chi_minimum": 0.004873729526974136,
+        "chi_maximum": 0.9999826040138062,
+        "u_max": 0.4358743253957558,
+        "v_max": 0.15054069298905168,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.461174191695793,
+            "omega_min": -16.46117419169579
+          },
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 15.773897742155139,
+            "omega_min": -15.773897421868341
+          },
+          {
+            "x_dipole": 0.40625,
+            "y_dipole": 0.5,
+            "omega_max": 10.991003518843346,
+            "omega_min": -10.991006550717938
+          },
+          {
+            "x_dipole": 0.5625,
+            "y_dipole": 0.5,
+            "omega_max": 6.8666349751193625,
+            "omega_min": -6.866639827251282
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "fortran",
+        "n": 64,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.09933756590295229,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 7.993605777301127e-15,
+        "deriva_u_mean": 5.254145371818425e-18,
+        "deriva_v_mean": 5.6130362921383385e-18,
+        "deriva_massa_chi": 1.1102230246251565e-16,
+        "finitos": true,
+        "kinetic_energy": 0.0050791352129776115,
+        "enstrophy": 0.9150643882824936,
+        "chi_variance": 0.1137013531462631,
+        "chi_minimum": 1.579868786873562e-07,
+        "chi_maximum": 0.985415458982448,
+        "u_max": 0.44972571261498145,
+        "v_max": 0.16002758176767054,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.827676867188835,
+            "omega_min": -16.82767686718885
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.263770357330266,
+            "omega_min": -16.263770341729234
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.094962728778617,
+            "omega_min": -11.094964139908603
+          },
+          {
+            "x_dipole": 0.546875,
+            "y_dipole": 0.5,
+            "omega_max": 7.06085411812529,
+            "omega_min": -7.060857187276817
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "fortran",
+        "n": 128,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.1996200842238216,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 2.19824158875781e-14,
+        "deriva_u_mean": 3.042542346537447e-18,
+        "deriva_v_mean": 1.3629345351605074e-18,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "finitos": true,
+        "kinetic_energy": 0.005059813796321486,
+        "enstrophy": 0.9160627242818944,
+        "chi_variance": 0.05392648665860219,
+        "chi_minimum": 4.137342942135424e-11,
+        "chi_maximum": 0.7911872178418707,
+        "u_max": 0.4522355757016467,
+        "v_max": 0.16194086877444924,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.92063525466865,
+            "omega_min": -16.92063525466865
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.383323511657064,
+            "omega_min": -16.383323514854673
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.126206906172868,
+            "omega_min": -11.126207544062222
+          },
+          {
+            "x_dipole": 0.546875,
+            "y_dipole": 0.5,
+            "omega_max": 7.115425651731789,
+            "omega_min": -7.115427028256815
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "fortran",
+        "n": 256,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.39984554638258946,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 1.0302869668521453e-13,
+        "deriva_u_mean": 1.0875903042745216e-18,
+        "deriva_v_mean": 1.0287281318852482e-18,
+        "deriva_massa_chi": 4.163336342344337e-17,
+        "finitos": true,
+        "kinetic_energy": 0.0050546088131366825,
+        "enstrophy": 0.9162780681718429,
+        "chi_variance": 0.01758999589084513,
+        "chi_minimum": 2.5764060995710023e-13,
+        "chi_maximum": 0.493270581865924,
+        "u_max": 0.45299731292518153,
+        "v_max": 0.16241668071438553,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.947512305574588,
+            "omega_min": -16.947512305574584
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.392171084960975,
+            "omega_min": -16.39217108646742
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.134036160765989,
+            "omega_min": -11.134036470585984
+          },
+          {
+            "x_dipole": 0.55078125,
+            "y_dipole": 0.5,
+            "omega_max": 7.130878662754836,
+            "omega_min": -7.130879272628606
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "python",
+        "n": 32,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.048568469629631524,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 3.9968028886505635e-15,
+        "deriva_u_mean": 7.580097844978734e-18,
+        "deriva_v_mean": 1.1156694464760017e-17,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "finitos": true,
+        "kinetic_energy": 0.00514363702711143,
+        "enstrophy": 0.9092059277813448,
+        "chi_variance": 0.13146788912414312,
+        "chi_minimum": 0.004873729526974141,
+        "chi_maximum": 0.9999826040138062,
+        "u_max": 0.43587432539575577,
+        "v_max": 0.15054069298905168,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.461174191695793,
+            "omega_min": -16.46117419169579
+          },
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 15.773897742155143,
+            "omega_min": -15.773897421868337
+          },
+          {
+            "x_dipole": 0.40625,
+            "y_dipole": 0.5,
+            "omega_max": 10.99100351884335,
+            "omega_min": -10.99100655071794
+          },
+          {
+            "x_dipole": 0.5625,
+            "y_dipole": 0.5,
+            "omega_max": 6.866634975119371,
+            "omega_min": -6.8666398272512925
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "python",
+        "n": 64,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.09933756590295229,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 7.993605777301127e-15,
+        "deriva_u_mean": 2.529663896974968e-18,
+        "deriva_v_mean": 1.5939170697952742e-18,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "finitos": true,
+        "kinetic_energy": 0.0050791352129776115,
+        "enstrophy": 0.915064388282494,
+        "chi_variance": 0.11370135314626312,
+        "chi_minimum": 1.5798687868735628e-07,
+        "chi_maximum": 0.985415458982448,
+        "u_max": 0.44972571261498145,
+        "v_max": 0.1600275817676706,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.827676867188835,
+            "omega_min": -16.82767686718885
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.263770357330237,
+            "omega_min": -16.26377034172924
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.094962728778619,
+            "omega_min": -11.094964139908612
+          },
+          {
+            "x_dipole": 0.546875,
+            "y_dipole": 0.5,
+            "omega_max": 7.060854118125292,
+            "omega_min": -7.060857187276822
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "python",
+        "n": 128,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.1996200842238216,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 2.5979218776228663e-14,
+        "deriva_u_mean": 2.169251377918263e-18,
+        "deriva_v_mean": 1.706198359348069e-18,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "finitos": true,
+        "kinetic_energy": 0.005059813796321488,
+        "enstrophy": 0.9160627242818946,
+        "chi_variance": 0.053926486658602196,
+        "chi_minimum": 4.137342942135423e-11,
+        "chi_maximum": 0.7911872178418707,
+        "u_max": 0.4522355757016467,
+        "v_max": 0.1619408687744493,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.920635254668653,
+            "omega_min": -16.920635254668646
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.383323511657075,
+            "omega_min": -16.383323514854666
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.12620690617287,
+            "omega_min": -11.126207544062218
+          },
+          {
+            "x_dipole": 0.546875,
+            "y_dipole": 0.5,
+            "omega_max": 7.115425651731783,
+            "omega_min": -7.115427028256819
+          }
+        ]
+      },
+      {
+        "caso": "caso3_01",
+        "linguagem": "python",
+        "n": 256,
+        "tempo_final": 2.0538000000000145,
+        "cfl_max": 0.39984554638258946,
+        "cfl_alvo": 0.4,
+        "cfl_dentro_do_alvo": true,
+        "div_max": 1.1013412404281553e-13,
+        "deriva_u_mean": 1.334076891925523e-18,
+        "deriva_v_mean": 9.899499047687622e-19,
+        "deriva_massa_chi": 2.7755575615628914e-17,
+        "finitos": true,
+        "kinetic_energy": 0.0050546088131366825,
+        "enstrophy": 0.9162780681718429,
+        "chi_variance": 0.01758999589084513,
+        "chi_minimum": 2.576406099571002e-13,
+        "chi_maximum": 0.49327058186592404,
+        "u_max": 0.4529973129251814,
+        "v_max": 0.16241668071438556,
+        "nucleos": [
+          {
+            "x_dipole": 0.25,
+            "y_dipole": 0.5,
+            "omega_max": 16.94751230557459,
+            "omega_min": -16.94751230557459
+          },
+          {
+            "x_dipole": 0.265625,
+            "y_dipole": 0.5,
+            "omega_max": 16.39217108496098,
+            "omega_min": -16.392171086467417
+          },
+          {
+            "x_dipole": 0.390625,
+            "y_dipole": 0.5,
+            "omega_max": 11.134036160765978,
+            "omega_min": -11.134036470585988
+          },
+          {
+            "x_dipole": 0.55078125,
+            "y_dipole": 0.5,
+            "omega_max": 7.130878662754835,
+            "omega_min": -7.130879272628607
+          }
+        ]
+      }
+    ],
+    "python_fortran": [
+      {
+        "caso": "caso1",
+        "n": 16,
+        "n_passos": 840,
+        "G_calibrado_64": 46.411265429891216,
+        "limite": 5.540167501452035e-10,
+        "limite_extrapolado": true,
+        "dif_rel_max": 3.433611724198933e-14,
+        "condicao_inicial_rel_max": 1.1385500012453143e-15,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 2.659766681571602e-15,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso1",
+        "n": 32,
+        "n_passos": 840,
+        "G_calibrado_64": 46.411265429891216,
+        "limite": 5.540167501452035e-10,
+        "limite_extrapolado": true,
+        "dif_rel_max": 2.4793001988050294e-14,
+        "condicao_inicial_rel_max": 3.296108934456182e-15,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 4.554016400797342e-15,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso1",
+        "n": 64,
+        "n_passos": 840,
+        "G_calibrado_64": 46.411265429891216,
+        "limite": 5.540167501452035e-10,
+        "limite_extrapolado": false,
+        "dif_rel_max": 1.566665136882796e-14,
+        "condicao_inicial_rel_max": 8.724061561738872e-15,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 3.961276401292685e-15,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso3_01",
+        "n": 32,
+        "n_passos": 1607,
+        "G_calibrado_64": 17.026923045665004,
+        "limite": 3.888411773457344e-10,
+        "limite_extrapolado": true,
+        "dif_rel_max": 1.3239299207448425e-14,
+        "condicao_inicial_rel_max": 2.697797889011425e-16,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 1.2419989343756293e-15,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso3_01",
+        "n": 64,
+        "n_passos": 1607,
+        "G_calibrado_64": 17.026923045665004,
+        "limite": 3.888411773457344e-10,
+        "limite_extrapolado": false,
+        "dif_rel_max": 7.627161574788789e-15,
+        "condicao_inicial_rel_max": 6.333697230176253e-16,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 8.970760021905844e-16,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso3_01",
+        "n": 128,
+        "n_passos": 1607,
+        "G_calibrado_64": 17.026923045665004,
+        "limite": 3.888411773457344e-10,
+        "limite_extrapolado": true,
+        "dif_rel_max": 8.113581525218956e-15,
+        "condicao_inicial_rel_max": 1.4697436223466719e-15,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 3.394218388795249e-15,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      },
+      {
+        "caso": "caso3_01",
+        "n": 256,
+        "n_passos": 1607,
+        "G_calibrado_64": 17.026923045665004,
+        "limite": 3.888411773457344e-10,
+        "limite_extrapolado": true,
+        "dif_rel_max": 1.03702906727536e-14,
+        "condicao_inicial_rel_max": 4.716683860835297e-15,
+        "campos_dentro": 20,
+        "campos_total": 20,
+        "step_time_dt_identicos": true,
+        "diagnosticos_rel_max": 5.075305255429286e-16,
+        "diagnosticos_dentro": true,
+        "equivalente": true
+      }
+    ],
+    "verificacao_temporal": [
+      {
+        "caso": "caso1",
+        "n": 128,
+        "dt": 0.00125,
+        "dt_verificacao": 0.000625,
+        "campo": "u",
+        "l2": 2.6267999833727754e-05,
+        "linf": 0.00012201587608950959,
+        "l2_rel": 2.8656971900660142e-05,
+        "linf_rel": 9.010655254961882e-05,
+        "dif_espacial_l2_n_meio": 0.01591815980719391,
+        "fracao": 0.0016501907351034652
+      },
+      {
+        "caso": "caso1",
+        "n": 128,
+        "dt": 0.00125,
+        "dt_verificacao": 0.000625,
+        "campo": "v",
+        "l2": 3.056024964028243e-05,
+        "linf": 0.00016455048760538604,
+        "l2_rel": 0.00011884617815554279,
+        "linf_rel": 0.00033434638943987213,
+        "dif_espacial_l2_n_meio": 0.015307829586995244,
+        "fracao": 0.001996380314178887
+      },
+      {
+        "caso": "caso1",
+        "n": 128,
+        "dt": 0.00125,
+        "dt_verificacao": 0.000625,
+        "campo": "p",
+        "l2": 0.00024731026879032056,
+        "linf": 0.0004981901924843442,
+        "l2_rel": 0.0011746603100615991,
+        "linf_rel": 0.0010467333428240606,
+        "dif_espacial_l2_n_meio": 0.007843059321180297,
+        "fracao": 0.03153237259374738
+      },
+      {
+        "caso": "caso1",
+        "n": 128,
+        "dt": 0.00125,
+        "dt_verificacao": 0.000625,
+        "campo": "omega",
+        "l2": 0.0014561122522718643,
+        "linf": 0.007502167716332053,
+        "l2_rel": 0.0002848933296264526,
+        "linf_rel": 0.0005066358002324409,
+        "dif_espacial_l2_n_meio": 0.600817445749197,
+        "fracao": 0.002423551883477928
+      },
+      {
+        "caso": "caso1",
+        "n": 128,
+        "dt": 0.00125,
+        "dt_verificacao": 0.000625,
+        "campo": "chi",
+        "l2": 8.635479971734964e-05,
+        "linf": 0.0004536551678294698,
+        "l2_rel": 8.885553889029387e-05,
+        "linf_rel": 0.00031180105340158795,
+        "dif_espacial_l2_n_meio": 0.04539064088187521,
+        "fracao": 0.0019024802919632646
+      },
+      {
+        "caso": "caso3_01",
+        "n": 256,
+        "dt": 0.0012780336029869321,
+        "dt_verificacao": 0.0006390168014934661,
+        "campo": "u",
+        "l2": 1.124919310034165e-07,
+        "linf": 6.794446214541949e-07,
+        "l2_rel": 1.3600613584218695e-06,
+        "linf_rel": 1.4998852775726918e-06,
+        "dif_espacial_l2_n_meio": 0.0003624350497381924,
+        "fracao": 0.00031037817971709926
+      },
+      {
+        "caso": "caso3_01",
+        "n": 256,
+        "dt": 0.0012780336029869321,
+        "dt_verificacao": 0.0006390168014934661,
+        "campo": "v",
+        "l2": 1.152381187529223e-07,
+        "linf": 6.824102212615868e-07,
+        "l2_rel": 2.0157968206404058e-06,
+        "linf_rel": 4.201605151378872e-06,
+        "dif_espacial_l2_n_meio": 0.0003088618119650346,
+        "fracao": 0.0003731057524391137
+      },
+      {
+        "caso": "caso3_01",
+        "n": 256,
+        "dt": 0.0012780336029869321,
+        "dt_verificacao": 0.0006390168014934661,
+        "campo": "p",
+        "l2": 5.19439741433699e-06,
+        "linf": 2.566280206262703e-05,
+        "l2_rel": 0.00041205552940672883,
+        "linf_rel": 0.0004249654813204936,
+        "dif_espacial_l2_n_meio": 8.582768211785779e-05,
+        "fracao": 0.06052123611125943
+      },
+      {
+        "caso": "caso3_01",
+        "n": 256,
+        "dt": 0.0012780336029869321,
+        "dt_verificacao": 0.0006390168014934661,
+        "campo": "omega",
+        "l2": 3.6835832943550503e-06,
+        "linf": 2.2858395992031433e-05,
+        "l2_rel": 2.7210820216799146e-06,
+        "linf_rel": 3.2055465164995582e-06,
+        "dif_espacial_l2_n_meio": 0.008880366545408976,
+        "fracao": 0.00041480081655631784
+      }
+    ],
+    "reaproveitamento_64": [
+      {
+        "caso": "caso1",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso1_kelvin_helmholtz/campos.npz",
+        "dt_etapa9": 0.0025,
+        "dt_refinamento": 0.00125,
+        "campo": "u",
+        "l2": 0.00013800095697776948,
+        "linf": 0.0005726718980936241,
+        "l2_rel": 0.0001506247111556967,
+        "linf_rel": 0.0004194500978781957,
+        "dif_espacial_l2_ref": 0.01591815980719391
+      },
+      {
+        "caso": "caso1",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso1_kelvin_helmholtz/campos.npz",
+        "dt_etapa9": 0.0025,
+        "dt_refinamento": 0.00125,
+        "campo": "v",
+        "l2": 0.00017717696478272108,
+        "linf": 0.0007368684168875816,
+        "l2_rel": 0.0006830901932611019,
+        "linf_rel": 0.0014784408477721898,
+        "dif_espacial_l2_ref": 0.015307829586995244
+      },
+      {
+        "caso": "caso1",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso1_kelvin_helmholtz/campos.npz",
+        "dt_etapa9": 0.0025,
+        "dt_refinamento": 0.00125,
+        "campo": "p",
+        "l2": 0.0004771984643400461,
+        "linf": 0.0009432115278012502,
+        "l2_rel": 0.002267210577987197,
+        "linf_rel": 0.0019962893650097477,
+        "dif_espacial_l2_ref": 0.007843059321180297
+      },
+      {
+        "caso": "caso1",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso1_kelvin_helmholtz/campos.npz",
+        "dt_etapa9": 0.0025,
+        "dt_refinamento": 0.00125,
+        "campo": "omega",
+        "l2": 0.007121320030258188,
+        "linf": 0.03455354445236836,
+        "l2_rel": 0.0013930603143779618,
+        "linf_rel": 0.0023249458130076414,
+        "dif_espacial_l2_ref": 0.600817445749197
+      },
+      {
+        "caso": "caso1",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso1_kelvin_helmholtz/campos.npz",
+        "dt_etapa9": 0.0025,
+        "dt_refinamento": 0.00125,
+        "campo": "chi",
+        "l2": 0.0004159187616743699,
+        "linf": 0.0018142724468162633,
+        "l2_rel": 0.0004275884704585917,
+        "linf_rel": 0.0012545838017210171,
+        "dif_espacial_l2_ref": 0.04539064088187521
+      },
+      {
+        "caso": "caso3_01",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso3_dipolo/campos_psi01.npz",
+        "dt_etapa9": 0.005134499999999999,
+        "dt_refinamento": 0.0012780336029869321,
+        "campo": "u",
+        "l2": 2.2402287650486707e-06,
+        "linf": 1.3126927098872088e-05,
+        "l2_rel": 2.6970457309211483e-05,
+        "linf_rel": 2.918874044924866e-05,
+        "dif_espacial_l2_ref": 0.0017747434198798924
+      },
+      {
+        "caso": "caso3_01",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso3_dipolo/campos_psi01.npz",
+        "dt_etapa9": 0.005134499999999999,
+        "dt_refinamento": 0.0012780336029869321,
+        "campo": "v",
+        "l2": 2.227873503608839e-06,
+        "linf": 1.3177961827003093e-05,
+        "l2_rel": 3.9025959342938355e-05,
+        "linf_rel": 8.234806576115716e-05,
+        "dif_espacial_l2_ref": 0.0015201960964422933
+      },
+      {
+        "caso": "caso3_01",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso3_dipolo/campos_psi01.npz",
+        "dt_etapa9": 0.005134499999999999,
+        "dt_refinamento": 0.0012780336029869321,
+        "campo": "p",
+        "l2": 3.058311054143607e-05,
+        "linf": 0.00014822926233241945,
+        "l2_rel": 0.002443993096460548,
+        "linf_rel": 0.0025260790216850605,
+        "dif_espacial_l2_ref": 0.0004215783505392547
+      },
+      {
+        "caso": "caso3_01",
+        "n": 64,
+        "origem": "experiments/solver/resultados/caso3_dipolo/campos_psi01.npz",
+        "dt_etapa9": 0.005134499999999999,
+        "dt_refinamento": 0.0012780336029869321,
+        "campo": "omega",
+        "l2": 7.144282273963225e-05,
+        "linf": 0.00043381649862617166,
+        "l2_rel": 5.28101961398294e-05,
+        "linf_rel": 6.143963645205557e-05,
+        "dif_espacial_l2_ref": 0.04377480255056635
+      }
+    ]
+  },
+  "arquivos": [
+    "execucoes_refinamento.csv",
+    "taylor_green_erros.csv",
+    "taylor_green_python_fortran.csv",
+    "casos_diferencas_malhas.csv",
+    "casos_python_fortran.csv",
+    "execucoes/",
+    "figuras/"
+  ],
+  "observacoes": [
+    "Razões log2 entre malhas sucessivas são preliminares; ordens definitivas: etapa 12.",
+    "Tempos de parede preliminares, sem repetição nem isolamento; não são benchmarks.",
+    "Memória não medida."
+  ]
+}
