@@ -9,6 +9,7 @@ Uma pasta por caso físico do capítulo 12 de Danaila et al.
 | [caso3_dipolo](caso3_dipolo/) | [Fig. 12.7](caso3_dipolo/figuras/figura_12_7.png) | `_psi001` ($\psi_0=\pm0{,}01$, publicado) e `_psi01` ($\pm0{,}1$, hipótese) |
 | [caso4_colisao](caso4_colisao/) | [Fig. 12.8](caso4_colisao/figuras/figura_12_8.png) | `_psi001` e `_psi01` |
 | [consolidacao_etapa09](consolidacao_etapa09/) | — | tabelas de validação, convergência e inventário |
+| [taylor_green](taylor_green/) | — | GIFs da vorticidade e do escalar passivo (64², $Re=10$, $Pe=1000/(2\pi)$, mesmo Péclet de malha dos casos físicos, $\Delta t=0{,}01$, $t\le10$; faixa central inicial, escolha de visualização), gerado por `experiments.solver.simulacao.anima_taylor_green` para o aplicativo desktop |
 
 A pasta [figuras da consolidação](consolidacao_etapa09/figuras/) reúne cópias das quatro figuras de comparação com o livro e os seis painéis de quatro instantes. Os painéis incluem $t=0$ e mostram vorticidade à esquerda e escalar à direita:
 
