@@ -120,7 +120,7 @@ Textuais/
 ├── 01-introducao/
 │   ├── 1.1-contextualizacao-de-cfd-e-navier-stokes.tex
 │   └── ...
-├── 02-Fundamentacao.tex     seções 2.1 a 2.9
+├── 02-Fundamentacao.tex     seções 2.1 a 2.10
 ├── 02-fundamentacao/
 ├── 03-Metodologia.tex       seções 3.1 a 3.9
 ├── 03-metodologia/
@@ -359,7 +359,8 @@ manual da sua instituição ou com o orientador:
    (SOBRENOME, 2020). Muitas instituições aceitam os dois.
 2. **"Citado na página..." nas referências.** O pacote `backref` acrescenta
    essa nota a cada referência. Ela ajuda na revisão, mas não faz parte da
-   NBR 6023. Para retirá-la, em `PacotesBasicos.tex`, comente:
+   NBR 6023. **Nesta monografia ela está desativada.** Para retirá-la, em
+   `PacotesBasicos.tex`, foram comentados:
    - a linha `\usepackage[brazilian,hyperpageref]{backref}`;
    - o bloco "Configurações do pacote backref" (`\backrefpagesname`,
      `\backref` e `\backrefalt`).

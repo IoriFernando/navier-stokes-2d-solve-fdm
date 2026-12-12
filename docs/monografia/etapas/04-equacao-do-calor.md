@@ -293,3 +293,17 @@ $$
 - **DECISÕES:** manter o núcleo `heat_explicit.py` como rotina de um passo, usar `figures/` para o PNG e informar $L_2$ integral e normalizado.
 - **PENDÊNCIAS:** nenhuma para esta atividade visual.
 - **PRÓXIMO PASSO:** somente mediante nova solicitação; não iniciar a etapa 5 nesta atividade.
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Síntese dos registros da etapa 4; a restrição do checkpoint visual acima dizia respeito àquela atividade, não ao estado atual do projeto.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA para o problema analítico e as malhas ensaiadas.
+- **IMPLEMENTADO:** avanço explícito, condição de estabilidade do ensaio, solução de referência e visualização separada.
+- **VALIDADO:** parada em 404 passos no caso de referência; ordens $L_2$ `2,0048` e `2,0012` nos dois refinamentos; 31 testes no complemento visual.
+- **EVIDÊNCIAS:** [registro do calor explícito](../../../experiments/calor/resultado-calor-explicito.md), [isocontornos](../../../figures/heat_contours.png) e [convergência](../../../figures/heat_convergence.png).
+- **METODOLOGIA:** 3.3, 3.4, 3.6 e 3.8; resultados em 4.1, 4.4 e 4.5.
+- **DECISÕES:** separar erro transiente, erro estacionário e critério de parada.
+- **PENDÊNCIAS:** a condição de estabilidade analisada vale para o calor explícito; não estabelece o limite de estabilidade do solver de Navier–Stokes.
+- **PRÓXIMO PASSO:** etapa 5 — ADI/Helmholtz, já registrada separadamente.

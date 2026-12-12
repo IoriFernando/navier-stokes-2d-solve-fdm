@@ -1,0 +1,25 @@
+debug    conveccao caso_adi 8x6 com historico       rel=0.00e+00 bits=True aprovado
+debug    preditor caso_adi 8x6 com historico        rel=0.00e+00 bits=True aprovado
+debug    preditor caso_adi 8x6 sem historico        rel=0.00e+00 bits=True aprovado
+debug    conveccao KH 64x64                         rel=0.00e+00 bits=True aprovado
+debug    preditor KH 64x64                          rel=0.00e+00 bits=True aprovado
+debug    conveccao dipolo 64x64                     rel=0.00e+00 bits=True aprovado
+debug    preditor dipolo 64x64                      rel=0.00e+00 bits=True aprovado
+debug    conveccao irregular 17x23                  rel=0.00e+00 bits=True aprovado
+debug    preditor irregular 17x23                   rel=0.00e+00 bits=True aprovado
+debug    AB2 sem historico                          rel=0.00e+00 bits=True aprovado
+debug    AB2 com historico                          rel=0.00e+00 bits=True aprovado
+debug    invalido dt negativo                       rel=nan bits=None aprovado
+release  conveccao caso_adi 8x6 com historico       rel=0.00e+00 bits=True aprovado
+release  preditor caso_adi 8x6 com historico        rel=0.00e+00 bits=True aprovado
+release  preditor caso_adi 8x6 sem historico        rel=0.00e+00 bits=True aprovado
+release  conveccao KH 64x64                         rel=0.00e+00 bits=True aprovado
+release  preditor KH 64x64                          rel=0.00e+00 bits=True aprovado
+release  conveccao dipolo 64x64                     rel=0.00e+00 bits=True aprovado
+release  preditor dipolo 64x64                      rel=0.00e+00 bits=True aprovado
+release  conveccao irregular 17x23                  rel=0.00e+00 bits=True aprovado
+release  preditor irregular 17x23                   rel=0.00e+00 bits=True aprovado
+release  AB2 sem historico                          rel=0.00e+00 bits=True aprovado
+release  AB2 com historico                          rel=0.00e+00 bits=True aprovado
+release  invalido dt negativo                       rel=nan bits=None aprovado
+aprovados 24/24; bit a bit 22

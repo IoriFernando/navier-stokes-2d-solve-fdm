@@ -17,7 +17,7 @@ testes e experimentos.
 
 O código usa Python com a biblioteca NumPy \cite{harris2020}, em dupla
 precisão; a biblioteca Matplotlib é usada apenas na geração de figuras.
-Seguindo a estratégia de \citeonline[p.~268]{danaila2007}, o
+Seguindo a estratégia de \citeonline{danaila2007}, o
 \textit{solver} é dividido em módulos especializados, cada um com uma
 responsabilidade numérica, validados isoladamente antes da integração.
 Os módulos são formados por funções que recebem os dados por parâmetro e
@@ -93,7 +93,7 @@ Os vizinhos periódicos são obtidos por deslocamento circular do array
 inteiro (\autoref{subsec:condicoes-periodicas}), de modo que cada
 operador da \autoref{sec:formulacao-discretizada} é escrito como uma
 única expressão vetorizada, sem laços sobre os pontos da malha. Essa
-escolha segue a recomendação de \citeonline[p.~273]{danaila2007} de
+escolha segue a recomendação de \citeonline{danaila2007} de
 usar programação vetorial, mais compacta e mais fácil de comparar com as
 relações matemáticas, e mantém a correspondência com os vetores de
 índices $i_p$ e $i_m$ do livro, que serão usados na tradução para
@@ -110,7 +110,7 @@ não são modificados: cada função retorna novos arrays.
 Os cálculos que dependem apenas da malha, de $\delta t$ e de $Re$ são
 separados em uma etapa de preparação, executada uma vez, e uma etapa de
 solução, executada a cada passo ou para cada lado direito. Essa
-separação segue a sugestão de \citeonline[p.~274]{danaila2007} de
+separação segue a sugestão de \citeonline{danaila2007} de
 calcular antes do laço temporal todas as quantidades que não dependem do
 lado direito, e aplica-se ao algoritmo de Thomas, ao ADI e aos dois
 \textit{solvers} de Poisson.
@@ -245,3 +245,27 @@ os gráficos, como interpolar as velocidades aos centros das células ou
 repetir a primeira linha para fechar o período, são aplicadas a cópias,
 sem alterar os dados exportados. Os resultados desses
 experimentos são apresentados no \autoref{cap:resultados}.
+
+\subsection{Execução dos casos físicos e do escalar}
+\label{subsec:casos-fisicos-python}
+
+Os scripts de Kelvin--Helmholtz reutilizam preparação ADI e Poisson
+FFT2 durante cada trajetória a passo constante e preservam o estado
+convectivo ao reter os quatro instantes de comparação. Os dados de
+diagnóstico por passo são exportados em CSV e os campos em NPZ;
+as animações são derivadas desses campos. A comparação dos dois jatos
+usa os mesmos instantes e uma escala cromática comum. O experimento
+do dipolo emprega o mesmo avanço, acrescentando a posição dos núcleos
+e o desenrolamento periódico da trajetória.
+
+O módulo \texttt{passive\_scalar.py} calcula a divergência dos fluxos
+de face da \autoref{eq:fluxo-escalar-discreto} e reutiliza as rotinas
+ADI com difusividade $Pe^{-1}$. Um estado separado guarda o escalar e
+seu histórico convectivo. O script de casos completos avança primeiro
+o estado hidrodinâmico e, com a nova velocidade projetada, atualiza o
+escalar; não modifica o núcleo de Navier--Stokes. Cada uma das seis
+configurações tem campos e diagnósticos próprios. Para consolidar a
+etapa 9, um script lê os arquivos já salvos, verifica formas,
+finitude, instantes e diagnósticos, calcula métricas e produz figuras
+sem repetir a simulação. O inventário registra tamanho e SHA-256 dos
+artefatos usados.

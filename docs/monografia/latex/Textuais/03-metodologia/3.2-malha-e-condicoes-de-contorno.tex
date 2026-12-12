@@ -9,7 +9,7 @@ malha escalonada e seus operadores foram apresentados na
 concretas da implementação: o número de células e os espaçamentos, a
 posição de cada variável e a sua indexação nos arrays, e a forma
 discreta das condições de contorno periódicas. Essas convenções seguem a
-configuração de \citeonline[seções~12.4 e 12.5]{danaila2007}, com duas
+configuração de \citeonline{danaila2007}, com duas
 adaptações: os pontos finais duplicados não são armazenados, e os
 índices começam em zero, como em Python.
 
@@ -39,14 +39,14 @@ mesmo local periódico que $x = 0$, e analogamente em $y$: o nó de
 $i = 0$. Por isso, cada direção tem exatamente $N_x$ ou $N_y$ posições
 distintas, e nenhuma cópia dos pontos finais é armazenada.
 
-\citeonline[p.~255--256]{danaila2007} descrevem a malha primária
+\citeonline{danaila2007} descrevem a malha primária
 incluindo os dois extremos: $n_x$ nós $x^c(i) = (i - 1)\Delta x$, com
 $i = 1, \ldots, n_x$ e $\Delta x = L_x/(n_x - 1)$, e centros
 $x^m(i) = (i - 1/2)\Delta x$, com $i = 1, \ldots, n_{xm}$ e
 $n_{xm} = n_x - 1$, e analogamente em $y$. Como a periodicidade
 identifica o último nó com o primeiro, as incógnitas do problema são
 apenas os $n_{xm} \times n_{ym}$ valores de cada variável
-\cite[p.~257]{danaila2007}. As duas descrições definem a mesma malha:
+\cite{danaila2007}. As duas descrições definem a mesma malha:
 $N_x = n_{xm} = n_x - 1$, e o índice $i$ deste trabalho corresponde ao
 índice $i + 1$ do livro. O denominador de $\Delta x$ depende, portanto,
 de o extremo duplicado ser ou não contado, e não de a indexação começar
@@ -61,8 +61,8 @@ Dentro da célula $[x_i^c, x_{i+1}^c] \times [y_j^c, y_{j+1}^c]$, as
 variáveis ocupam posições distintas, conforme a
 \autoref{tab:posicao-variaveis} e a \autoref{fig:malha-escalonada}: a
 componente $u$ fica na face oeste, normal a $x$; a componente $v$, na
-face sul, normal a $y$; e a pressão, no centro
-\cite[p.~256]{danaila2007}. A vorticidade, calculada a partir das
+face sul, normal a $y$; a pressão e o escalar passivo, no centro
+\cite{danaila2007}. A vorticidade, calculada a partir das
 diferenças de $v$ em $x$ e de $u$ em $y$, fica no vértice inferior
 esquerdo da célula (\autoref{subsec:malha-escalonada}).
 
@@ -75,12 +75,13 @@ esquerdo da célula (\autoref{subsec:malha-escalonada}).
 		\textbf{Variável} & \textbf{Posição} & \textbf{Localização na célula
 		$(i, j)$} \\ \hline
 		$p_{i,j}$ & $(x_i^m, y_j^m)$ & Centro \\ \hline
+	$\chi_{i,j}$ & $(x_i^m, y_j^m)$ & Centro, quando presente \\ \hline
 		$u_{i,j}$ & $(x_i^c, y_j^m)$ & Face oeste, normal a $x$ \\ \hline
 		$v_{i,j}$ & $(x_i^m, y_j^c)$ & Face sul, normal a $y$ \\ \hline
 		$\omega_{i,j}$ & $(x_i^c, y_j^c)$ & Vértice inferior esquerdo \\ \hline
 	\end{tabular}
 	\fonte{Elaborado pelo autor (2026), a partir de
-	\citeonline[p.~256]{danaila2007}.}
+	\citeonline{danaila2007}.}
 \end{table}
 
 \begin{figure}[htb]
@@ -134,7 +135,7 @@ esquerdo da célula (\autoref{subsec:malha-escalonada}).
 	face oeste, $v$ na face sul, $p$ no centro e $\omega$ no vértice
 	inferior esquerdo.}
 	\fonte{Elaborada pelo autor (2026), com base na configuração de
-	\citeonline[p.~256]{danaila2007}.}
+	\citeonline{danaila2007}.}
 \end{figure}
 
 Cada campo é armazenado em um array de forma $(N_x, N_y)$, com o
@@ -148,8 +149,9 @@ armazenado na face correspondente.
 \subsection{Condições de contorno periódicas}
 \label{subsec:condicoes-periodicas}
 
-Não há paredes, entradas ou saídas: as variáveis $u$, $v$ e $p$ são
-periódicas nas duas direções. Para qualquer campo $q \in \{u, v, p\}$,
+Não há paredes, entradas ou saídas: as variáveis $u$, $v$, $p$ e,
+quando presente, $\chi$ são periódicas nas duas direções. Para
+qualquer campo $q \in \{u, v, p, \chi\}$,
 a condição contínua $q(x + L_x, y) = q(x, y)$,
 $q(x, y + L_y) = q(x, y)$ (\autoref{eq:problema-valor-inicial}) toma a
 forma discreta
@@ -157,17 +159,15 @@ forma discreta
 	q_{i + N_x, j} = q_{i,j}, \qquad q_{i, j + N_y} = q_{i,j}.
 	\label{eq:periodicidade-discreta}
 \end{equation}
-No livro, essa condição aparece como a igualdade entre o primeiro e o
-último nó, $u(1, j) = u(n_x, j)$ e $u(i, 1) = u(i, n_y)$, equação
-(12.27) de \citeonline[p.~257]{danaila2007}; como o último nó não é
+Em \citeonline{danaila2007}, essa condição aparece como a igualdade entre o primeiro e o
+último nó, $u(1, j) = u(n_x, j)$ e $u(i, 1) = u(i, n_y)$; como o último nó não é
 armazenado neste trabalho, a condição se reduz à regra de vizinhança da
 \autoref{eq:periodicidade-discreta}.
 
 Os vizinhos de um ponto são, portanto, tomados módulo $N_x$ ou $N_y$: o
 vizinho à direita de $i = N_x - 1$ é $i = 0$, e o vizinho à esquerda de
-$i = 0$ é $i = N_x - 1$. \citeonline[p.~257]{danaila2007} implementam
-essa regra pelos vetores de índices $i_p$ e $i_m$, equações (12.28) e
-(12.29), e recomendam substituir, em qualquer esquema de diferenças
+$i = 0$ é $i = N_x - 1$. \citeonline{danaila2007} implementam
+essa regra pelos vetores de índices $i_p$ e $i_m$ e recomendam substituir, em qualquer esquema de diferenças
 finitas com condições periódicas, os índices $i + 1$ por $i_p(i)$ e
 $i - 1$ por $i_m(i)$ (\autoref{sec:metodo-das-diferencas-finitas}). Na
 implementação em Python, a mesma regra é aplicada ao array inteiro, por
@@ -180,7 +180,7 @@ $i_p$ e $i_m$.
 A periodicidade vale também para as grandezas auxiliares do algoritmo.
 Os incrementos de velocidade resolvidos pelo ADI são periódicos, o que
 gera os coeficientes de canto das matrizes tridiagonais periódicas
-(\autoref{subsec:helmholtz-adi}); \citeonline[p.~259]{danaila2007}
+(\autoref{subsec:helmholtz-adi}); \citeonline{danaila2007}
 observam que essa condição, imposta ao incremento, não tem significado
 físico, embora seja natural no problema periódico. O potencial $\phi$
 da projeção e o lado direito da equação de Poisson também são

@@ -62,6 +62,7 @@ add_library(ns_fortran STATIC
     navier_stokes.f90
     passive_scalar.f90
     case_diagnostics.f90
+    initial_conditions.f90
 )
 target_link_libraries(ns_fortran PUBLIC fftpack_third_party)
 
@@ -72,7 +73,7 @@ target_link_libraries(test_precision PRIVATE ns_fortran)
 add_test(NAME test_precision COMMAND test_precision)
 
 # Cada programa de teste nativo termina com error stop 1 se algum caso falhar.
-foreach(teste IN ITEMS test_thomas test_cyclic_thomas test_grid test_operators test_heat_explicit test_adi test_poisson_fft test_projection test_predictor test_navier_stokes test_passive_scalar)
+foreach(teste IN ITEMS test_thomas test_cyclic_thomas test_grid test_operators test_heat_explicit test_adi test_poisson_fft test_projection test_predictor test_navier_stokes test_passive_scalar test_taylor_green test_initial_conditions)
     add_executable(${teste} ${TESTS_DIR}/${teste}.f90)
     target_link_libraries(${teste} PRIVATE ns_fortran)
     add_test(NAME ${teste} COMMAND ${teste})
@@ -85,3 +86,7 @@ target_link_libraries(run_thomas PRIVATE ns_fortran)
 # Validação cruzada dos componentes da etapa 10 (um ramo por rotina).
 add_executable(run_component app/run_component.f90)
 target_link_libraries(run_component PRIVATE ns_fortran)
+
+# Casos físicos 1-4 com escalar passivo (microetapa 10.14).
+add_executable(run_case app/run_case.f90)
+target_link_libraries(run_case PRIVATE ns_fortran)

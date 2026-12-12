@@ -3,4 +3,102 @@
 \section{Casos de validação}
 \label{sec:casos-de-validacao}
 
-% Texto a transcrever do rascunho em Markdown.
+\subsection{Componentes numéricos e integração}
+
+Cada componente foi verificado antes da integração, conforme o roteiro
+experimental. Os algoritmos de Thomas convencional e periódico foram
+aplicados a sistemas com solução conhecida $x_{\mathrm{ref}}$, cujo lado
+direito foi construído por $d=Ax_{\mathrm{ref}}$. Foram comparados o
+erro em relação a $x_{\mathrm{ref}}$, a solução de
+\texttt{numpy.linalg.solve} e o resíduo $Ax-d$. O critério absoluto de
+$10^{-12}$ foi usado nos ensaios de quatro incógnitas. Entradas
+incompatíveis, pivôs nulos e o caso mínimo foram examinados
+separadamente.
+
+Na malha periódica, senos amostrados na posição de cada variável
+forneceram derivadas analíticas para confrontar gradiente, divergência,
+Laplaciano e vorticidade. Verificaram-se também campos constantes,
+vizinhos periódicos e a identidade
+$\operatorname{div}_h G_hp=\Delta_hp$. Para a equação do calor, foram
+comparados o avanço explícito e a solução transiente; o laço parou
+quando a norma espacial do incremento caiu abaixo de $10^{-6}$ ou
+atingiu mil passos. O estado final foi confrontado com os equilíbrios
+contínuo e discreto. O ADI foi verificado contra solução conhecida e
+resíduo do sistema, inclusive na comparação com Euler explícito até um
+mesmo limiar residual. Poisson periódico foi verificado por solução
+prescrita e resíduo; o método híbrido FFT--Thomas foi avaliado
+separadamente da FFT bidimensional utilizada pelo \textit{solver}
+integrado.
+
+O método de projeção foi verificado pela redução da divergência e pelo
+resíduo de Poisson. A integração do escoamento usou três ensaios
+funcionais: preservação de velocidade uniforme, difusão de um modo
+em $y$ comparada às soluções contínua, semidiscreta e temporal, e
+campo com função de corrente e pressão não constante. Os registros
+experimentais conservam as entradas e os limites específicos de cada
+ensaio.
+
+\subsection{Solução analítica e casos físicos}
+
+O vórtice de Taylor--Green foi usado no domínio periódico
+$[0,2\pi)^2$, com pressão de média nula, como referência analítica para
+campos e taxas de erro. Em $Re=10$, compararam-se malhas de $16^2$ a
+$128^2$ no instante $t=1$ e reduziram-se os passos para verificar a
+parcela temporal. Na malha $64^2$, os passos variaram de $1/20$ a
+$1/320$, com referências mais finas de $1/5120$ e $1/10240$.
+O acompanhamento físico também incluiu $Re=10$, $100$ e $1000$ até
+$t=10$, com registros nos cinco instantes definidos no protocolo. A
+solução analítica complementar foi conferida em
+\citeonline{fambri2016}.
+
+Para Kelvin--Helmholtz 1, adotaram-se $Re=1000$, domínio
+$[0,2)\times[0,1)$, malha $64^2$, CFL de referência $0,2$ e
+$\lambda_x=1$; para o caso 2, CFL de referência $0,1$ e
+$\lambda_x/L_x=0,25$. Os campos foram retidos nos instantes das
+figuras correspondentes de \citeonline{danaila2007}. Em cada passo,
+registraram-se CFL, divergência, médias das velocidades, energia e
+enstrofia. A comparação com a vorticidade impressa é qualitativa e
+não define erro de reprodução física.
+
+Para o dipolo, as velocidades iniciais nas faces foram comparadas com
+as expressões de \citeonline{danaila2007}; a
+vorticidade foi confrontada, no interior do domínio, com a expressão
+analítica obtida da \autoref{eq:vortice},
+$\omega = -\Delta\psi = 4\psi\,(1 - r^2/l_v^2)/l_v^2$, com
+$r^2 = (x - x_v)^2 + (y - y_v)^2$. A projeção inicial e o avanço até o último instante da figura publicada
+foram acompanhados por divergência, CFL, médias, extremos de
+vorticidade e posições dos núcleos. A intensidade $\psi_0=0,01$ foi
+preservada como parâmetro publicado; $\psi_0=0,1$ é uma hipótese
+experimental alternativa, sustentada pela investigação do
+deslocamento, sem atribuição aos autores e sem reivindicação de
+reprodução quantitativa integral.
+
+O transporte passivo foi verificado isoladamente por advecção e
+difusão periódicas com referência analítica, difusão pura, conservação
+de massa, malha retangular e refinamento. Depois foi integrado aos
+seis casos completos com $Pe=1000$. A ausência de retroação foi
+verificada comparando, elemento a elemento e sob o mesmo passo, os
+campos hidrodinâmicos com e sem escalar. Massa, variância, extremos e
+saída da faixa inicial foram registrados. Um consolidador conferiu
+formas, finitude, tempos e diagnósticos nos arquivos salvos, sem nova
+simulação.
+
+\subsection{Validação cruzada e limites}
+
+Após a migração modular, os componentes e os casos Python e Fortran
+foram confrontados nas mesmas malhas, condições iniciais, parâmetros,
+passos e instantes, com o limite definido na
+\autoref{eq:criterio-equivalencia-fortran}. Taylor--Green permaneceu a
+referência analítica de convergência. Kelvin--Helmholtz 1 e o dipolo
+foram submetidos a comparações entre malhas; as ordens daí calculadas
+são aparentes. As restrições de malha e de escalar constam da
+\autoref{sec:refinamento-de-malha}. O cumprimento dos critérios
+numéricos não determina um limite geral de estabilidade nem comprova
+reprodução física quantitativa dos casos do livro.
+
+Na auditoria final da etapa 14, o ambiente e os comandos de reprodução
+foram registrados, os resumos de convergência e desempenho foram
+reconstruídos em diretório temporário somente a partir dos dados
+gravados, e foram conferidos o inventário, a integridade dos artefatos
+e as regressões de referência. A reconstrução dos resumos não
+reexecutou os casos físicos.

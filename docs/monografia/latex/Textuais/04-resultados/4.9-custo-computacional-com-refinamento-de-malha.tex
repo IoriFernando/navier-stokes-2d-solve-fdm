@@ -3,4 +3,55 @@
 \section{Custo computacional com refinamento de malha}
 \label{sec:custo-computacional-com-refinamento-de-malha}
 
-% Texto a transcrever do rascunho em Markdown.
+No refinamento do calor explícito, as malhas de 1000, 4000 e 16000
+células exigiram 103, 410 e 1640 passos até o tempo alvo. O indicador
+$N_cn$ foi 103000, 1640000 e 26240000 atualizações de célula,
+aproximadamente 16 vezes mais a cada refinamento. Trata-se de uma
+contagem de trabalho, sem tempo de parede ou memória medidos nessa
+etapa; não permite comparar linguagens.
+
+Nos benchmarks do solver, a regressão empírica
+$T_{\mathrm{passo}}\propto N_c^\alpha$ produziu os expoentes da
+\autoref{tab:escalabilidade-r5} no cenário de tempo físico.
+
+\begin{table}[htbp]
+\centering
+\caption{Expoente empírico do tempo por passo no intervalo de malhas medido}
+\label{tab:escalabilidade-r5}
+\small
+\begin{tabular}{lccc}
+\hline
+Implementação & Taylor--Green 16--256 & KH 16--64 & Dipolo 32--256 \\
+\hline
+Python & 0,539 & 0,308 & 0,587 \\
+Fortran & 1,120 & 1,037 & 1,077 \\
+\hline
+\end{tabular}
+\fonte{Regressões log--log da etapa 13; números de células por direção nos títulos.}
+\end{table}
+
+O custo por célula e passo de Taylor--Green variou de 6468 ns em
+$16^2$ para 506 ns em $256^2$ no Python e de 220 para 379 ns no
+Fortran. Os expoentes locais Python cresceram de 0,22--0,38 nas
+malhas menores para 0,71--0,88 entre $128^2$ e $256^2$.
+As vazões registradas variaram de 0,11 a 1,98 milhão de
+células--passo por segundo no Python e de 2,05 a 5,04 milhões no
+Fortran, conforme a configuração.
+No intervalo estudado, os expoentes Fortran são compatíveis com a
+combinação de operações locais $O(N_c)$ e FFT2
+$O(N_c\log N_c)$, sem identificar a parcela de cada rotina.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../../../experiments/desempenho/resultados/figuras/escalabilidade.png}
+\caption{Tempo por passo em função do número de células}
+\label{fig:escalabilidade-r5}
+\fonte{Dados da etapa 13; inclinações empíricas, não prova de complexidade assintótica.}
+\end{figure}
+
+O custo fixo de cada operação Python pesa mais nas malhas pequenas,
+enquanto alocações, cópias, cache e FFT influenciam o comportamento
+observado nas maiores. Os perfis não isolam tais efeitos nem medem
+largura de banda. A queda do speedup com o refinamento é específica
+das configurações executadas, e os tempos preliminares da etapa 11
+não foram usados como benchmark.

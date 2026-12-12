@@ -1,0 +1,142 @@
+[1/1] Cleaning all built files...
+Cleaning... 279 files.
+[1/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zffti.f90-pp.f90
+[2/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/rk.f90-pp.f90
+[3/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zfftb.f90-pp.f90
+[4/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zfftf.f90-pp.f90
+[5/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cffti1.f90-pp.f90
+[6/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cfftf1.f90-pp.f90
+[7/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cfftb1.f90-pp.f90
+[8/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf.f90-pp.f90
+[9/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf2.f90-pp.f90
+[10/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf3.f90-pp.f90
+[11/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf5.f90-pp.f90
+[12/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf4.f90-pp.f90
+[13/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb2.f90-pp.f90
+[14/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb3.f90-pp.f90
+[15/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb.f90-pp.f90
+[16/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb5.f90-pp.f90
+[17/140] Building Fortran preprocessed CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb4.f90-pp.f90
+[18/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/precision.f90-pp.f90
+[19/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/linear_solvers.f90-pp.f90
+[20/140] Generating Fortran dyndep file CMakeFiles/fftpack_third_party.dir/Fortran.dd
+[21/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/operators.f90-pp.f90
+[22/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/grid.f90-pp.f90
+[23/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/heat_explicit.f90-pp.f90
+[24/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/adi.f90-pp.f90
+[25/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/reductions.f90-pp.f90
+[26/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/projection.f90-pp.f90
+[27/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/heat_implicit.f90-pp.f90
+[28/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/poisson_fft.f90-pp.f90
+[29/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/time_integration.f90-pp.f90
+[30/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/convection.f90-pp.f90
+[31/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/predictor.f90-pp.f90
+[32/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/navier_stokes.f90-pp.f90
+[33/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/passive_scalar.f90-pp.f90
+[34/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/case_diagnostics.f90-pp.f90
+[35/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/rk.f90.obj
+[36/140] Building Fortran preprocessed CMakeFiles/ns_fortran.dir/initial_conditions.f90-pp.f90
+[37/140] Building Fortran preprocessed CMakeFiles/test_precision.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_precision.f90-pp.f90
+[38/140] Building Fortran preprocessed CMakeFiles/test_thomas.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_thomas.f90-pp.f90
+[39/140] Building Fortran preprocessed CMakeFiles/test_cyclic_thomas.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_cyclic_thomas.f90-pp.f90
+[40/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zfftf.f90.obj
+[41/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zffti.f90.obj
+[42/140] Building Fortran preprocessed CMakeFiles/test_grid.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_grid.f90-pp.f90
+[43/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/zfftb.f90.obj
+[44/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cffti1.f90.obj
+[45/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cfftf1.f90.obj
+[46/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/cfftb1.f90.obj
+[47/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf2.f90.obj
+[48/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf4.f90.obj
+[49/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf3.f90.obj
+[50/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf.f90.obj
+[51/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passf5.f90.obj
+[52/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb2.f90.obj
+[53/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb.f90.obj
+[54/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb3.f90.obj
+[55/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb5.f90.obj
+[56/140] Building Fortran object CMakeFiles/fftpack_third_party.dir/third_party/fftpack/passb4.f90.obj
+[57/140] Generating Fortran dyndep file CMakeFiles/ns_fortran.dir/Fortran.dd
+[58/140] Building Fortran preprocessed CMakeFiles/test_operators.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_operators.f90-pp.f90
+[59/140] Building Fortran preprocessed CMakeFiles/test_projection.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_projection.f90-pp.f90
+[60/140] Building Fortran preprocessed CMakeFiles/test_heat_explicit.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_heat_explicit.f90-pp.f90
+[61/140] Building Fortran preprocessed CMakeFiles/test_adi.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_adi.f90-pp.f90
+[62/140] Building Fortran preprocessed CMakeFiles/test_poisson_fft.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_poisson_fft.f90-pp.f90
+[63/140] Building Fortran preprocessed CMakeFiles/test_predictor.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_predictor.f90-pp.f90
+[64/140] Building Fortran preprocessed CMakeFiles/test_navier_stokes.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_navier_stokes.f90-pp.f90
+[65/140] Building Fortran preprocessed CMakeFiles/test_passive_scalar.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_passive_scalar.f90-pp.f90
+[66/140] Building Fortran preprocessed CMakeFiles/test_taylor_green.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_taylor_green.f90-pp.f90
+[67/140] Building Fortran preprocessed CMakeFiles/test_initial_conditions.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_initial_conditions.f90-pp.f90
+[68/140] Building Fortran preprocessed CMakeFiles/run_thomas.dir/app/run_thomas.f90-pp.f90
+[69/140] Building Fortran preprocessed CMakeFiles/run_component.dir/app/run_component.f90-pp.f90
+[70/140] Generating Fortran dyndep file CMakeFiles/test_precision.dir/Fortran.dd
+[71/140] Generating Fortran dyndep file CMakeFiles/test_thomas.dir/Fortran.dd
+[72/140] Generating Fortran dyndep file CMakeFiles/test_cyclic_thomas.dir/Fortran.dd
+[73/140] Building Fortran object CMakeFiles/ns_fortran.dir/precision.f90.obj
+[74/140] Building Fortran preprocessed CMakeFiles/run_case.dir/app/run_case.f90-pp.f90
+[75/140] Generating Fortran dyndep file CMakeFiles/test_grid.dir/Fortran.dd
+[76/140] Generating Fortran dyndep file CMakeFiles/test_operators.dir/Fortran.dd
+[77/140] Generating Fortran dyndep file CMakeFiles/test_heat_explicit.dir/Fortran.dd
+[78/140] Generating Fortran dyndep file CMakeFiles/test_adi.dir/Fortran.dd
+[79/140] Building Fortran object CMakeFiles/ns_fortran.dir/reductions.f90.obj
+[80/140] Building Fortran object CMakeFiles/ns_fortran.dir/grid.f90.obj
+[81/140] Building Fortran object CMakeFiles/ns_fortran.dir/time_integration.f90.obj
+[82/140] Generating Fortran dyndep file CMakeFiles/test_poisson_fft.dir/Fortran.dd
+[83/140] Linking Fortran static library libfftpack_third_party.a
+[84/140] Generating Fortran dyndep file CMakeFiles/test_navier_stokes.dir/Fortran.dd
+[85/140] Generating Fortran dyndep file CMakeFiles/test_projection.dir/Fortran.dd
+[86/140] Generating Fortran dyndep file CMakeFiles/test_predictor.dir/Fortran.dd
+[87/140] Generating Fortran dyndep file CMakeFiles/test_passive_scalar.dir/Fortran.dd
+[88/140] Generating Fortran dyndep file CMakeFiles/test_taylor_green.dir/Fortran.dd
+[89/140] Generating Fortran dyndep file CMakeFiles/test_initial_conditions.dir/Fortran.dd
+[90/140] Generating Fortran dyndep file CMakeFiles/run_component.dir/Fortran.dd
+[91/140] Generating Fortran dyndep file CMakeFiles/run_thomas.dir/Fortran.dd
+[92/140] Building Fortran object CMakeFiles/ns_fortran.dir/linear_solvers.f90.obj
+[93/140] Generating Fortran dyndep file CMakeFiles/run_case.dir/Fortran.dd
+[94/140] Building Fortran object CMakeFiles/ns_fortran.dir/poisson_fft.f90.obj
+[95/140] Building Fortran object CMakeFiles/ns_fortran.dir/operators.f90.obj
+[96/140] Building Fortran object CMakeFiles/test_precision.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_precision.f90.obj
+[97/140] Building Fortran object CMakeFiles/test_grid.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_grid.f90.obj
+[98/140] Building Fortran object CMakeFiles/ns_fortran.dir/adi.f90.obj
+[99/140] Building Fortran object CMakeFiles/ns_fortran.dir/heat_explicit.f90.obj
+[100/140] Building Fortran object CMakeFiles/test_thomas.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_thomas.f90.obj
+[101/140] Building Fortran object CMakeFiles/ns_fortran.dir/convection.f90.obj
+[102/140] Building Fortran object CMakeFiles/ns_fortran.dir/projection.f90.obj
+[103/140] Building Fortran object CMakeFiles/ns_fortran.dir/heat_implicit.f90.obj
+[104/140] Building Fortran object CMakeFiles/test_cyclic_thomas.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_cyclic_thomas.f90.obj
+[105/140] Building Fortran object CMakeFiles/test_heat_explicit.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_heat_explicit.f90.obj
+[106/140] Building Fortran object CMakeFiles/ns_fortran.dir/predictor.f90.obj
+[107/140] Building Fortran object CMakeFiles/test_operators.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_operators.f90.obj
+[108/140] Building Fortran object CMakeFiles/run_thomas.dir/app/run_thomas.f90.obj
+[109/140] Building Fortran object CMakeFiles/test_poisson_fft.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_poisson_fft.f90.obj
+[110/140] Building Fortran object CMakeFiles/test_adi.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_adi.f90.obj
+[111/140] Building Fortran object CMakeFiles/test_projection.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_projection.f90.obj
+[112/140] Building Fortran object CMakeFiles/ns_fortran.dir/navier_stokes.f90.obj
+[113/140] Building Fortran object CMakeFiles/ns_fortran.dir/case_diagnostics.f90.obj
+[114/140] Building Fortran object CMakeFiles/test_predictor.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_predictor.f90.obj
+[115/140] Building Fortran object CMakeFiles/ns_fortran.dir/initial_conditions.f90.obj
+[116/140] Building Fortran object CMakeFiles/ns_fortran.dir/passive_scalar.f90.obj
+[117/140] Building Fortran object CMakeFiles/test_taylor_green.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_taylor_green.f90.obj
+[118/140] Linking Fortran static library libns_fortran.a
+[119/140] Building Fortran object CMakeFiles/test_navier_stokes.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_navier_stokes.f90.obj
+[120/140] Building Fortran object CMakeFiles/test_passive_scalar.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_passive_scalar.f90.obj
+[121/140] Building Fortran object CMakeFiles/test_initial_conditions.dir/C_/Users/Simula/Desktop/outra_pasta/navier-stokes-fdm/tests/fortran/test_initial_conditions.f90.obj
+[122/140] Building Fortran object CMakeFiles/run_case.dir/app/run_case.f90.obj
+[123/140] Building Fortran object CMakeFiles/run_component.dir/app/run_component.f90.obj
+[124/140] Linking Fortran executable test_precision.exe
+[125/140] Linking Fortran executable test_thomas.exe
+[126/140] Linking Fortran executable test_grid.exe
+[127/140] Linking Fortran executable test_cyclic_thomas.exe
+[128/140] Linking Fortran executable test_operators.exe
+[129/140] Linking Fortran executable test_adi.exe
+[130/140] Linking Fortran executable test_heat_explicit.exe
+[131/140] Linking Fortran executable test_projection.exe
+[132/140] Linking Fortran executable test_poisson_fft.exe
+[133/140] Linking Fortran executable test_predictor.exe
+[134/140] Linking Fortran executable test_navier_stokes.exe
+[135/140] Linking Fortran executable test_taylor_green.exe
+[136/140] Linking Fortran executable test_initial_conditions.exe
+[137/140] Linking Fortran executable test_passive_scalar.exe
+[138/140] Linking Fortran executable run_thomas.exe
+[139/140] Linking Fortran executable run_component.exe
+[140/140] Linking Fortran executable run_case.exe

@@ -6,7 +6,11 @@
 ! A entrada e a saída são streams float64 sem cabeçalho, em ordem Fortran; o
 ! script Python conhece a forma de cada bloco. A saída padrão traz "stat N".
 ! Este programa só lê, chama a rotina e grava: não há cálculo próprio aqui.
+! No ramo solve_navier_stokes, a saída padrão traz também "tempo_solver_s T"
+! (etapa 13): tempo de parede da chamada, por system_clock, sem leitura e
+! escrita dos binários. O cronômetro não altera o cálculo.
 program run_component
+    use, intrinsic :: iso_fortran_env, only: int64
     use precision_mod, only: dp
     use grid_mod
     use operators_mod
@@ -30,13 +34,16 @@ program run_component
     real(dp) :: dt, cfl, kappa, tol, residual_tol, re
     integer :: indice_periodico, step, max_iter, historico
     real(dp) :: pe, lower, upper, tempo
-    integer :: faixa, iteracao
+    integer :: faixa, iteracao, snapshot_stride
+    character(len=512) :: snapshot_dir
     namelist /componente/ nome, lx, ly, nx, ny, indice, periodo, dt, cfl, n_steps, kappa, &
                           tol, max_iter, residual_tol, re, historico, pe, faixa, lower, upper, &
-                          tempo, iteracao
+                          tempo, iteracao, snapshot_dir, snapshot_stride
 
     character(len=512) :: path_nml, path_in, path_out
     integer :: unit_nml, unit_in, unit_out, ios, stat
+    integer(int64) :: relogio_inicio, relogio_fim, relogio_taxa
+    real(dp) :: tempo_solver
     type(grid_type) :: grid
     type(adi_type) :: adi
     type(heat_result) :: heat
@@ -75,6 +82,9 @@ program run_component
     upper = 0.0_dp
     tempo = 0.0_dp
     iteracao = 0
+    snapshot_dir = ''
+    snapshot_stride = 0
+    tempo_solver = -1.0_dp
     open(newunit=unit_nml, file=trim(path_nml), status='old', action='read', iostat=ios)
     if (ios /= 0) error stop 2
     read(unit_nml, nml=componente, iostat=ios)
@@ -110,6 +120,8 @@ program run_component
     close(unit_in)
     close(unit_out)
     write(*, '(a, 1x, i0)') 'stat', stat
+    if (stat == 0 .and. tempo_solver >= 0.0_dp) &
+        write(*, '(a, 1x, es24.16)') 'tempo_solver_s', tempo_solver
 
 contains
 
@@ -256,8 +268,20 @@ contains
             ! passos) e diagnosticos(13, 0:n_steps) na ordem DIAG_* (NaN em t = 0
             ! onde o Python registra None).
             call read_fields(3)
-            call solve_navier_stokes(f(:, :, 1), f(:, :, 2), f(:, :, 3), grid, dt, re, n_steps, &
-                                     estado, diagnosticos, stat)
+            if (snapshot_stride < 0 .or. ((snapshot_stride == 0) .neqv. (len_trim(snapshot_dir) == 0))) then
+                stat = NS_ERR_PARAMETER
+                return
+            end if
+            call system_clock(relogio_inicio, relogio_taxa)
+            if (snapshot_stride > 0) then
+                call solve_navier_stokes(f(:, :, 1), f(:, :, 2), f(:, :, 3), grid, dt, re, n_steps, &
+                                         estado, diagnosticos, stat, snapshot_writer=write_snapshot)
+            else
+                call solve_navier_stokes(f(:, :, 1), f(:, :, 2), f(:, :, 3), grid, dt, re, n_steps, &
+                                         estado, diagnosticos, stat)
+            end if
+            call system_clock(relogio_fim)
+            tempo_solver = real(relogio_fim - relogio_inicio, dp) / real(relogio_taxa, dp)
             if (stat == NS_OK) then
                 if (.not. estado%has_history) then
                     allocate(estado%hu(nx, ny), estado%hv(nx, ny))
@@ -322,4 +346,37 @@ contains
         end select
         call write_results()
     end subroutine run_field_component
+
+    !> Um marcador .ready só aparece depois de fechar o binário do frame.
+    subroutine write_snapshot(current, current_grid, diag, snapshot_stat)
+        type(ns_state), intent(in) :: current
+        type(grid_type), intent(in) :: current_grid
+        real(dp), intent(in) :: diag(:)
+        integer, intent(out) :: snapshot_stat
+        real(dp) :: omega(current_grid%nx, current_grid%ny)
+        character(len=8) :: step_label
+        character(len=1024) :: frame_path, ready_path
+        integer :: frame_unit, ready_unit, io, close_io
+
+        snapshot_stat = NS_OK
+        if (current%iteracao /= 0 .and. mod(current%iteracao, snapshot_stride) /= 0 &
+            .and. current%iteracao /= n_steps) return
+        snapshot_stat = NS_ERR_SNAPSHOT
+        call vorticity(current%u, current%v, current_grid, omega, io)
+        if (io /= OPERATORS_OK) return
+        write(step_label, '(i8.8)') current%iteracao
+        frame_path = trim(snapshot_dir) // '/frame_' // step_label // '.bin'
+        ready_path = trim(snapshot_dir) // '/frame_' // step_label // '.ready'
+        open(newunit=frame_unit, file=trim(frame_path), status='replace', action='write', &
+             access='stream', form='unformatted', iostat=io)
+        if (io /= 0) return
+        write(frame_unit, iostat=io) current%u, current%v, current%p, omega, diag
+        close(frame_unit, iostat=close_io)
+        if (io /= 0 .or. close_io /= 0) return
+        open(newunit=ready_unit, file=trim(ready_path), status='replace', action='write', iostat=io)
+        if (io /= 0) return
+        close(ready_unit, iostat=io)
+        if (io /= 0) return
+        snapshot_stat = NS_OK
+    end subroutine write_snapshot
 end program run_component

@@ -1,0 +1,35 @@
+debug    caso_fatorado 4x3                      rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    calor 20x50 dt=2/41                    rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    KH 64x64 dt=0,0025 kappa=1/Re          rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    dipolo 64x64 dt=0,0051345 kappa=1/Pe   rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    produto extremo 4x3                    rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    kappa nulo 17x23                       rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    passo de zero                          rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    passo de 0,25 modo                     rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    5 passos                               rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    50 passos                              rel=0.00e+00 bits=True hist_bits=- aprovado
+debug    solve_heat tolerancia                  rel=0.00e+00 bits=True hist_bits=True aprovado
+debug    solve_heat limite                      rel=0.00e+00 bits=True hist_bits=True aprovado
+debug    solve_heat residuo requerido           rel=0.00e+00 bits=True hist_bits=True aprovado
+debug    solve_heat kappa 0,25                  rel=0.00e+00 bits=True hist_bits=True aprovado
+debug    invalido dt 3,5e307                    rel=nan bits=None hist_bits=- aprovado
+debug    invalido kappa -0,5                    rel=nan bits=None hist_bits=- aprovado
+debug    invalido dt max float                  rel=nan bits=None hist_bits=- aprovado
+release  caso_fatorado 4x3                      rel=0.00e+00 bits=True hist_bits=- aprovado
+release  calor 20x50 dt=2/41                    rel=0.00e+00 bits=True hist_bits=- aprovado
+release  KH 64x64 dt=0,0025 kappa=1/Re          rel=0.00e+00 bits=True hist_bits=- aprovado
+release  dipolo 64x64 dt=0,0051345 kappa=1/Pe   rel=0.00e+00 bits=True hist_bits=- aprovado
+release  produto extremo 4x3                    rel=0.00e+00 bits=True hist_bits=- aprovado
+release  kappa nulo 17x23                       rel=0.00e+00 bits=True hist_bits=- aprovado
+release  passo de zero                          rel=0.00e+00 bits=True hist_bits=- aprovado
+release  passo de 0,25 modo                     rel=0.00e+00 bits=True hist_bits=- aprovado
+release  5 passos                               rel=0.00e+00 bits=True hist_bits=- aprovado
+release  50 passos                              rel=0.00e+00 bits=True hist_bits=- aprovado
+release  solve_heat tolerancia                  rel=0.00e+00 bits=True hist_bits=True aprovado
+release  solve_heat limite                      rel=0.00e+00 bits=True hist_bits=True aprovado
+release  solve_heat residuo requerido           rel=0.00e+00 bits=True hist_bits=True aprovado
+release  solve_heat kappa 0,25                  rel=0.00e+00 bits=True hist_bits=True aprovado
+release  invalido dt 3,5e307                    rel=nan bits=None hist_bits=- aprovado
+release  invalido kappa -0,5                    rel=nan bits=None hist_bits=- aprovado
+release  invalido dt max float                  rel=nan bits=None hist_bits=- aprovado
+aprovados 34/34

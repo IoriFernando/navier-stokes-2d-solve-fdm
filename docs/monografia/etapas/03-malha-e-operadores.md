@@ -155,3 +155,17 @@ Esses limites verificam os casos escolhidos; não constituem uma afirmação de 
 **Decisões:** malha uniforme periódica sem extremos duplicados, campos de forma $(N_x,N_y)$ e normas RMS e máxima.  
 **Pendências:** fundamentar e validar o avanço temporal da equação do calor na etapa 4.  
 **Próximo passo:** etapa 4 — problema analítico da equação do calor, começando pela fundamentação teórica e pelo critério de validação.
+
+## Checkpoint retrospectivo para a redação (R1)
+
+Consolidação documental dos ensaios anteriores, sem repetir testes ou modificar operadores.
+
+**🟢 CHECKPOINT — RETROSPECTIVO**
+- **STATUS:** CONCLUÍDA nos campos periódicos e malhas testados.
+- **IMPLEMENTADO:** malha escalonada e operadores escalares e vetoriais em Python.
+- **VALIDADO:** 26 testes no encerramento da etapa; menor ordem observada `1,987464` e maior desvio de $D_hG_h=\Delta_h$ de `9,09e-13`.
+- **EVIDÊNCIAS:** [síntese da etapa 3](../../../experiments/operadores/resultado-validacao-etapa-3.md) e registros de operadores escalares e escalonados na mesma pasta.
+- **METODOLOGIA:** 3.2–3.4 e 3.6–3.8; resultados em 4.1.
+- **DECISÕES:** domínio periódico sem pontos extremos duplicados e normas RMS e máxima.
+- **PENDÊNCIAS:** essas ordens não demonstram convergência do solver acoplado; conferir as fontes ao redigir.
+- **PRÓXIMO PASSO:** etapa 4 — equação do calor, já registrada separadamente.

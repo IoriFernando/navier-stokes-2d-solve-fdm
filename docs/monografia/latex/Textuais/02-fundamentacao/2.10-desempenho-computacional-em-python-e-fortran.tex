@@ -1,0 +1,161 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.10-desempenho-computacional-em-python-e-fortran.md
+\section{Desempenho computacional em Python e Fortran}
+\label{sec:desempenho-computacional-em-python-e-fortran}
+
+A comparação de desempenho entre as implementações em Python e Fortran pressupõe 
+que ambas resolvam corretamente o mesmo problema discreto sob condições equivalentes. 
+Esta seção apresenta as métricas de custo computacional adotadas, as características
+das duas linguagens que impactam o desempenho, os critérios de avaliação e as limitações
+metodológicas da análise. Os resultados experimentais de tempo de execução e consumo de
+memória são apresentados e discutidos no \autoref{cap:resultados}.
+
+\subsection{Custo computacional}
+\label{subsec:custo-computacional}
+
+O esforço computacional de um algoritmo depende de vários fatores: o
+número de operações aritméticas em ponto flutuante, a memória
+necessária, o custo de indexação dos arrays e o controle dos laços,
+entre outros. Como as operações em ponto flutuante são caras em relação
+às demais, sua contagem permite comparar algoritmos; o algoritmo é dito
+$O(n^k)$ quando o termo dominante dessa contagem é $Cn^k$
+\cite{ford2015}.
+
+Com $N = N_x N_y$ células, as etapas de um passo de tempo do
+\textit{solver} têm custos conhecidos. Os operadores de diferenças
+finitas e as atualizações dos campos percorrem a malha um número fixo
+de vezes, com custo $O(N)$. A fatoração ADI resolve $N_y$ sistemas
+tridiagonais periódicos de ordem $N_x$ e $N_x$ sistemas de ordem $N_y$,
+cada um em tempo linear pelo algoritmo de Thomas
+(\autoref{subsec:thomas-periodico}), também com custo $O(N)$. A equação
+de Poisson, resolvida por FFT bidimensional
+(\autoref{subsec:poisson-fft}), custa $O(N\log N)$. O custo de um
+passo é, portanto, dominado por um termo proporcional a $N$, com o fator
+logarítmico da FFT.
+
+O custo de uma simulação até um tempo físico fixo depende também do
+número de passos. Na equação do calor com Euler explícito, a restrição
+da \autoref{eq:passo-calor} impõe $\delta t \propto h^2$; no
+\textit{solver} de \mbox{Navier--Stokes}, a condição da
+\autoref{eq:passo-cfl} impõe $\delta t \propto h$ para um campo de
+velocidade de magnitude fixa. Como $N \propto h^{-2}$, dividir os
+espaçamentos por $2$ multiplica o número de células por $4$ e o número
+de passos por $4$ no primeiro caso e por $2$ no segundo. Essas
+estimativas descrevem o crescimento assintótico do trabalho, não o
+tempo de execução.
+
+Uma contagem de operações menor não garante um tempo menor. Um algoritmo
+pode exigir menos operações e muito mais memória, e uma implementação
+mais bem escrita de um algoritmo pode ser mais rápida que a de outro com
+contagem menor \cite{ford2015}. A contagem de
+operações é a mesma nas duas linguagens; o tempo de execução, não.
+
+\subsection{Python e NumPy}
+\label{subsec:python-numpy}
+
+Na implementação de referência, os campos são arrays da biblioteca
+NumPy. Um array NumPy consiste em um ponteiro para a memória e em
+metadados que interpretam os dados armazenados, em especial o tipo de
+dado, a forma e os passos (\textit{strides}) entre elementos
+consecutivos de cada dimensão \cite{harris2020}.
+A programação vetorizada, que opera sobre arrays inteiros em vez de
+elementos individuais, é essencial a esse estilo de programação: a
+biblioteca percorre os elementos de forma quase ótima, levando em conta
+os \textit{strides} para aproveitar a memória \textit{cache}, e uma
+operação que exigiria muitas linhas em linguagens como C pode ser
+escrita como uma única expressão em Python \cite{harris2020}. Os arrays
+podem ser armazenados na ordem de C, por linhas, ou na de Fortran, por
+colunas.
+
+\citeonline{danaila2007} também recomendam evitar laços e usar
+a programação vetorial, mais compacta e mais fácil de comparar com as
+relações matemáticas. Os operadores de diferenças finitas com índices
+periódicos se escrevem naturalmente dessa forma. As recorrências do
+algoritmo de Thomas, porém, são sequenciais: cada coeficiente da
+eliminação depende do anterior, e a vetorização só é possível entre
+sistemas independentes, como as linhas de uma varredura ADI, e não ao
+longo de um mesmo sistema.
+
+\subsection{Fortran}
+\label{subsec:fortran}
+
+Fortran foi criado com o objetivo de ser simples de entender e quase
+tão eficiente na execução quanto a linguagem de montagem; desde o
+início, houve grande cuidado na geração de código-objeto rápido
+\cite{metcalf2023}. A partir do Fortran 90, a
+linguagem passou a incluir operações sobre arrays inteiros, seções de
+arrays, procedimentos intrínsecos para arrays e alocação dinâmica, uma
+linguagem de arrays projetada com vista à otimização
+\cite{metcalf2023}. Esses recursos oferecem
+conveniência de notação e, ao mesmo tempo, oportunidade para otimização
+\cite{metcalf2023}, e os procedimentos intrínsecos
+que atuam sobre arrays podem explorar as características do
+\textit{hardware} durante a execução \cite{metcalf2023}.
+
+Em Fortran, a ordem dos elementos de um array é obtida variando mais
+rapidamente os primeiros índices, e a maioria das implementações
+armazena os arrays em memória contígua nessa ordem, embora o padrão não
+o exija \cite{metcalf2023}. Em um array
+bidimensional, portanto, os elementos consecutivos de uma coluna ficam
+adjacentes na memória. Como o NumPy admite as duas ordens, a ordem dos
+arrays da referência em Python deve ser considerada na tradução. Nela, a ordem dos índices e dos laços precisa ser
+escolhida de modo que o laço interno percorra a dimensão contígua.
+
+Diferentemente do Python, em que os laços explícitos são executados pelo
+interpretador, os laços em Fortran são compilados. As recorrências
+sequenciais do algoritmo de Thomas, que não se vetorizam ao longo de um
+sistema, são o caso em que essa diferença deve aparecer com maior
+clareza. Essa é uma expectativa a ser verificada pelos experimentos, e
+não um resultado.
+
+\subsection{Critérios de comparação}
+\label{subsec:criterios-comparacao}
+
+Para que a diferença de tempo reflita a implementação, e não o
+problema, as duas versões devem:
+\begin{enumerate}[label=(\alph*)]
+	\item resolver o mesmo problema discreto, com a mesma malha, os mesmos
+	parâmetros físicos, o mesmo passo de tempo e o mesmo número de passos;
+	\item usar a mesma precisão, ponto flutuante de dupla precisão;
+	\item concordar nos resultados, dentro de tolerâncias definidas, antes
+	de qualquer medida de tempo;
+	\item ser executadas na mesma máquina, com as versões do interpretador,
+	do compilador, das bibliotecas e as opções de compilação registradas;
+	\item ter os tempos medidos em execuções repetidas, separando a
+	preparação, o laço temporal e a entrada e saída de dados.
+\end{enumerate}
+Além do tempo de execução, comparam-se a memória utilizada e o
+crescimento do custo com o refinamento da malha, confrontado com as
+estimativas da \autoref{subsec:custo-computacional}. Em dupla precisão,
+cada campo de $N$ células ocupa $8N$ bytes, e a memória mínima do
+\textit{solver} é proporcional ao número de campos mantidos
+simultaneamente. O ambiente computacional e o protocolo de medição estão
+na \autoref{sec:ambiente-computacional-dos-testes} e na
+\autoref{sec:metricas-de-erro-convergencia-e-desempenho}.
+
+Para explicitar a base da comparação, define-se a razão de desempenho
+$S=T_{\mathrm{py}}/T_{\mathrm{f}}$ para tempos medidos sob o mesmo
+protocolo; a redução relativa do tempo de Fortran em relação ao de
+Python é $1-1/S$. A mediana de execuções repetidas pode representar o
+tempo típico quando a distribuição é assimétrica, acompanhada de uma
+medida de dispersão. Um modelo de custo por passo é
+$T_{\mathrm{passo}}\approx c_0+c_1N+c_2N\log N$, com constantes
+dependentes da máquina e da implementação. O expoente local entre duas
+malhas, $\alpha=\log(T_2/T_1)/\log(N_2/N_1)$, descreve apenas o
+intervalo medido; isoladamente, ele não identifica se uma mudança
+decorreu da FFT, da memória ou dos custos fixos.
+
+\subsection{Limites das conclusões}
+\label{subsec:limites-desempenho}
+
+Os tempos medidos dependem da máquina, do compilador e de suas opções,
+das versões das bibliotecas e da forma como cada algoritmo foi
+programado. A razão entre os tempos das duas implementações caracteriza,
+portanto, as implementações e o ambiente ensaiados, e não as linguagens
+em geral. As estimativas assintóticas também não preveem os tempos
+absolutos: as constantes, o uso da memória \textit{cache} e o custo
+fixo de cada chamada de função podem dominar em malhas pequenas. Por
+fim, uma implementação mais rápida só é útil se continuar correta, e
+por isso a concordância com a referência em Python precede qualquer
+comparação de desempenho.
+

@@ -80,6 +80,32 @@
 \renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
 
 % --------------------------------------------------------
+% Caixa para pseudocódigos e trechos de código
+% Fonte reduzida, monoespaçada e espaçamento simples, conforme a
+% apresentação adotada para códigos na monografia.
+% --------------------------------------------------------
+\newsavebox{\pseudocodobox}
+\newenvironment{pseudocodigo}{%
+  \par\medskip
+  \begin{lrbox}{\pseudocodobox}%
+    \begin{minipage}{0.94\textwidth}%
+      \SingleSpacing
+      \small
+      \ttfamily
+      \setlength{\parindent}{0pt}%
+      \setlength{\parskip}{2pt}%
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \noindent\makebox[\textwidth][c]{%
+    \setlength{\fboxsep}{8pt}%
+    \setlength{\fboxrule}{0.4pt}%
+    \fbox{\usebox{\pseudocodobox}}%
+  }%
+  \par\medskip
+}
+
+% --------------------------------------------------------
 % Fontes das entradas do sumário
 % --------------------------------------------------------
 \renewcommand{\cftpartfont}{\ABNTEXpartfont\selectfont}

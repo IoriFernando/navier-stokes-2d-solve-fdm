@@ -37,8 +37,8 @@ sul.
 Os operadores que ligam variáveis de posições diferentes usam a
 diferença a meio passo (\autoref{subsec:malha-escalonada}). O gradiente
 da pressão é calculado nas faces das velocidades, a divergência no
-centro da célula e a vorticidade no vértice inferior esquerdo, equação
-(12.60) de \citeonline[p.~265]{danaila2007}:
+centro da célula e a vorticidade no vértice inferior esquerdo
+\cite{danaila2007}:
 \begin{equation}
 	\begin{aligned}
 		(G_x p)_{i,j} &= \frac{p_{i,j} - p_{i-1,j}}{\Delta x}, \qquad
@@ -65,15 +65,14 @@ No problema do calor, o campo escalar $u^n_{i,j}$ é armazenado nas
 posições $(x_i^c, y_j^m)$, as mesmas da componente $u$ da velocidade, no
 instante $t_n = n\,\delta t$, e a fonte é amostrada nessas posições,
 $f_{i,j} = 5\pi^2\sin(2\pi x_i^c)\cos(\pi y_j^m)$. A malha de referência
-é a do Exercício~12.2 de \citeonline[p.~272]{danaila2007}, cujos
+é a de \citeonline{danaila2007}, cujos
 $n_x = 21$ e $n_y = 51$ nós incluem os extremos duplicados: neste
 trabalho, $N_x = 20$, $N_y = 50$, $\Delta x = 0{,}05$ e
 $\Delta y = 0{,}04$.
 
 \subsubsection{Esquema explícito}
 
-O avanço explícito é o da \autoref{eq:euler-explicito}, equações
-(12.76)--(12.77) de \citeonline[p.~272]{danaila2007}, com o laplaciano
+O avanço explícito é o da \autoref{eq:euler-explicito} \cite{danaila2007}, com o laplaciano
 da \autoref{eq:operadores-centrais}:
 \begin{equation}
 	u^{n+1}_{i,j} = u^n_{i,j}
@@ -90,7 +89,7 @@ no limite de estabilidade (\autoref{subsec:estabilidade-euler}).
 \subsubsection{Esquema semi-implícito}
 
 O esquema semi-implícito resolve, a cada passo, a equação de Helmholtz
-incremental (12.81) de \citeonline[p.~273]{danaila2007}
+incremental de \citeonline{danaila2007}
 (\autoref{eq:helmholtz-calor}), cujo lado direito é montado a partir do
 campo atual,
 \begin{equation}
@@ -123,14 +122,14 @@ $N_x = 20$ incógnitas, e a varredura em $y$, $N_x = 20$ sistemas de
 $N_y = 50$ incógnitas, todos pelo algoritmo de Thomas periódico. Os
 coeficientes dessas matrizes dependem apenas da malha e de
 $\delta t$ e são preparados uma única vez, antes do laço temporal
-\cite[p.~274]{danaila2007}. Os casos térmicos de referência usam
+\cite{danaila2007}. Os casos térmicos de referência usam
 $\delta t = 2/41$.
 
 \subsection{Termos convectivos}
 \label{subsec:formulacao-conveccao}
 
-Os termos convectivos seguem a forma conservativa das equações (12.31) e
-(12.32) de \citeonline[p.~258]{danaila2007}, reescrita com os índices de
+Os termos convectivos seguem a forma conservativa de
+\citeonline{danaila2007}, reescrita com os índices de
 base zero. Os fluxos normais são formados nos centros das células, a
 partir da média das duas velocidades das faces opostas, e o fluxo misto
 é formado uma única vez, no vértice inferior esquerdo, a partir das
@@ -166,8 +165,8 @@ que $H_u$ e $H_v$ usem o mesmo fluxo misto.
 \subsection{Avanço das equações de Navier--Stokes}
 \label{subsec:avanco-navier-stokes}
 
-Cada passo de tempo aplica os passos (A)--(E) do Algoritmo~12.1 de
-\citeonline[p.~254--255]{danaila2007}
+Cada passo de tempo aplica os passos (A)--(E) do algoritmo de
+\citeonline{danaila2007}
 (\autoref{subsec:algoritmo-projecao}), com $\alpha = \delta t/(2Re)$:
 \begin{enumerate}[label=(\Alph*)]
 	\item \textbf{Termos explícitos.} Calcular $H_u^n$ e $H_v^n$ pela
@@ -178,8 +177,8 @@ Cada passo de tempo aplica os passos (A)--(E) do Algoritmo~12.1 de
 	$\mathbf{H}^0$ existe, usa-se $\mathbf{H}_{\mathrm{AB2}} = \mathbf{H}^0$,
 	o que corresponde a um avanço de Euler da parcela convectiva.
 	\item \textbf{Velocidade provisória.} Montar, nas faces de cada
-	componente, o lado direito da equação (12.33)
-	\cite[p.~258]{danaila2007},
+	componente, o lado direito da equação incremental
+	\cite{danaila2007},
 	\begin{equation}
 		\mathbf{b} = \delta t\left[ -G_h p^n + \mathbf{H}_{\mathrm{AB2}}
 		+ \frac{1}{Re}\Delta_h \mathbf{q}^n \right],
@@ -199,8 +198,8 @@ Cada passo de tempo aplica os passos (A)--(E) do Algoritmo~12.1 de
 	$\mathbf{q}^{n+1} = \mathbf{q}^* - \delta t\,G_h\phi$
 	(\autoref{eq:correcao-discreta}).
 	\item \textbf{Pressão.} Atualizar
-	$\tilde{p}^{n+1} = p^n + \phi - \alpha\,\Delta_h\phi$, equação (12.55)
-	de \citeonline[p.~263]{danaila2007}, com o laplaciano aplicado
+	$\tilde{p}^{n+1} = p^n + \phi - \alpha\,\Delta_h\phi$
+	\cite{danaila2007}, com o laplaciano aplicado
 	diretamente a $\phi$, e subtrair a média,
 	$p^{n+1} = \tilde{p}^{n+1} - \overline{\tilde{p}^{n+1}}$, o que fixa
 	a constante da pressão (\autoref{eq:problema-valor-inicial}) sem
@@ -232,7 +231,7 @@ Courant definido a seguir.
 
 O passo de tempo é constante em cada simulação. Essa é uma exigência da
 forma de \mbox{Adams--Bashforth} usada (\autoref{subsec:adams-bashforth})
-e a prática recomendada por \citeonline[p.~264]{danaila2007}. O número
+e a prática recomendada por \citeonline{danaila2007}. O número
 de Courant do
 passo $n$ é calculado como
 \begin{equation}
@@ -284,7 +283,7 @@ analítica. No jato, o perfil da \autoref{eq:condicao-inicial-kh} é
 amostrado nas faces de $u$, com $v = 0$.
 
 No dipolo, as velocidades de cada vórtice são as derivadas analíticas da
-função de corrente, equação (12.66) de \citeonline[p.~267]{danaila2007},
+função de corrente \cite{danaila2007},
 avaliadas diretamente nas faces:
 \begin{equation}
 	u^*_{i,j} = -\frac{2(y_j^m - y_v)}{l_v^2}\,\psi(x_i^c, y_j^m),
@@ -311,3 +310,33 @@ direção. Entre passos sucessivos, a posição é desenrolada para que a
 trajetória não salte $L_x$ ou $L_y$ quando o dipolo atravessa o
 contorno. Essa estimativa tem resolução limitada pelos espaçamentos da
 malha.
+
+\subsection{Transporte discreto do escalar passivo}
+\label{subsec:escalar-discreto}
+
+O escalar $\chi$ ocupa o centro das células e é transportado pelas
+velocidades nas faces, sem retroagir sobre o escoamento. Com médias
+aritméticas dos valores vizinhos do escalar nas faces, o fluxo
+conservativo usado no código é
+\begin{equation}
+ H_{\chi,i,j}=\frac{u_{i+1,j}\chi_{i+1/2,j}-u_{i,j}\chi_{i-1/2,j}}{\Delta x}
+ +\frac{v_{i,j+1}\chi_{i,j+1/2}-v_{i,j}\chi_{i,j-1/2}}{\Delta y},
+ \quad \chi_{i+1/2,j}=\frac{\chi_{i,j}+\chi_{i+1,j}}{2}.
+ \label{eq:fluxo-escalar-discreto}
+\end{equation}
+As demais médias de face são análogas. As diferenças de fluxos
+telescopam no domínio periódico, o que fornece o critério de controle
+da massa discreta. Para $\kappa=Pe^{-1}$, o incremento é calculado por
+\begin{equation}
+ (I-\tfrac{\delta t\kappa}{2}D_{xx})
+ (I-\tfrac{\delta t\kappa}{2}D_{yy})\,\delta\chi
+ =\delta t\left[-\left(\tfrac32H_\chi^n-
+ \tfrac12H_\chi^{n-1}\right)+\kappa\Delta_h\chi^n\right],
+ \qquad \chi^{n+1}=\chi^n+\delta\chi.
+ \label{eq:passive-scalar-adi-discreto}
+\end{equation}
+No primeiro passo, $H_\chi^{n-1}$ é tomado igual a $H_\chi^n$.
+O novo histórico convectivo é avaliado com $\chi^{n+1}$ e as velocidades
+projetadas em $n+1$. A fatoração ADI acrescenta um termo de ordem
+superior ao produto implícito; a fórmula não impõe positividade ponto a
+ponto, motivo pelo qual os extremos são monitorados.

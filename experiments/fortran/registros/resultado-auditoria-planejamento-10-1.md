@@ -84,6 +84,9 @@ projeto. Ferramentas: CMake 3.29.2 com o gerador Ninja 1.12.0 e gfortran
 13.2.0. Flags do perfil de validação:
 `-std=f2018 -O0 -g -fcheck=all -ffpe-trap=invalid,zero,overflow -Wall -Wextra`.
 
+> Nota da 10.15: o padrão foi revisto na 10.2 para Fortran 2008 (`-std=f2008`), e os
+> perfis adotados estão no registro da 10.2.
+
 O programa:
 
 - leu `nx`, `ny` e `lx` de um `namelist`;
@@ -247,7 +250,7 @@ Esses scripts passarão a ler também as saídas Fortran.
 | Preparações | Tipos derivados `tridiagonal_factors`, `cyclic_factors`, `adi_type` e `poisson_fft_type`, com componentes `allocatable` | Substituem `dataclass` e tuplas. Ibid., seção 6.11 (p. 114). Sem orientação a objetos |
 | Erros | Argumento opcional `integer, intent(out) :: stat` (e `errmsg`) nas rotinas com precondição matemática (pivô, compatibilidade do Poisson, dimensões). O programa principal encerra com `error stop` | Não há exceções em Fortran. `stat` permite testar entradas inválidas, como fazem os testes Python |
 | Valores não finitos | `ieee_is_finite` (`ieee_arithmetic`) onde o Python levanta `FloatingPointError`; compilação de validação com `-ffpe-trap=invalid,zero,overflow` | Ibid., cap. 19 (seções 19.6–19.7, pp. 377–379) |
-| Compilação | CMake + Ninja (ambos disponíveis), com o perfil de validação `-std=f2018 -O0 -g -fcheck=all -ffpe-trap=invalid,zero,overflow -Wall -Wextra` e um perfil `-O2` posterior, **sem** `-ffast-math` | O CMake resolve a ordem dos `.mod`. `-ffast-math` viola o IEEE e invalidaria a equivalência. Alternativa: `gmake` com regras explícitas |
+| Compilação | CMake + Ninja (ambos disponíveis), com o perfil de validação (**revisto na 10.2: `-std=f2008`**) `-std=f2018 -O0 -g -fcheck=all -ffpe-trap=invalid,zero,overflow -Wall -Wextra` e um perfil `-O2` posterior, **sem** `-ffast-math` | O CMake resolve a ordem dos `.mod`. `-ffast-math` viola o IEEE e invalidaria a equivalência. Alternativa: `gmake` com regras explícitas |
 | Interoperabilidade | Processos separados: Python gera entradas, executa o programa Fortran por `subprocess` e compara as saídas. Sem f2py nem `bind(c)` nesta fase | Preserva a separação `src/python`/`src/fortran` e não exige SciPy/Meson. `bind(c)` (ibid., cap. 20) fica como opção para a etapa 13 |
 | Intercâmbio de campos | Binário `access='stream'`, `float64` little-endian, ordem Fortran. No Python: `np.ndarray.tofile` de `f.ravel(order='F')` e `np.fromfile(...).reshape((nx, ny), order='F')`. Parâmetros em `namelist` | O stream preserva os bits (texto exigiria 17 dígitos e conversões). `namelist` é nativo. Ibid., seções 10.10 (p. 242) e 10.16 (p. 250) |
 | FFT | fftpack (fortran-lang), v4.0.0, MIT. Ver seção 5.4. **Revisto na 10.8: a tag v4.0.0 é o FORTRAN 77 de domínio público; adotado o commit `0fffe7c`, MIT** | — |

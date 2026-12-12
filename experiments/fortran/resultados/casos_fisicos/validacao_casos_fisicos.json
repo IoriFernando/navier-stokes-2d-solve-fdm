@@ -1,0 +1,1587 @@
+{
+  "aprovados": 12,
+  "total": 12,
+  "debug_release_identicos": {
+    "caso1": true,
+    "caso2": true,
+    "caso3_001": true,
+    "caso3_01": true,
+    "caso4_001": true,
+    "caso4_01": true
+  },
+  "calibracao": "experiments/fortran/resultados/calibracao_trajetoria/calibracao_trajetoria.json",
+  "resumos": [
+    {
+      "perfil": "debug",
+      "configuracao": "caso1",
+      "n_passos": 420,
+      "dt": 0.0025,
+      "passos_armazenados": [
+        0,
+        60,
+        180,
+        420
+      ],
+      "G": 46.411265429891216,
+      "limite": 2.7700837507260175e-10,
+      "dif_rel_final_max": 9.96932638678408e-15,
+      "dif_rel_max": 9.96932638678408e-15,
+      "condicao_inicial_rel_max": 8.724061561738872e-15,
+      "campos_bit_a_bit": 1,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 5.653999469515943e-16
+        },
+        "u_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 7.964566603148183e-16
+        },
+        "v_max": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 8.369176438614953e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 7.99830683345905e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.2636229760073007e-16
+        },
+        "enstrophy": {
+          "dif_max": 3.552713678800501e-15,
+          "rel_escala": 2.429310595162832e-16
+        },
+        "chi_mass": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 2.2204460492503126e-16
+        },
+        "chi_mean": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.2204460492503126e-16
+        },
+        "chi_variance": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.904077582829711e-16
+        },
+        "chi_minimum": {
+          "dif_max": 4.2327252813834093e-16,
+          "rel_escala": 6.627163911025644e-15
+        },
+        "chi_maximum": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 5.921992074433987e-16
+        },
+        "div_max": {
+          "dif_max": 2.842170943040401e-14,
+          "rel_escala": 0.19047619047619047
+        },
+        "div_l2": {
+          "dif_max": 4.95591087479684e-15,
+          "rel_escala": 0.13724595730122766
+        },
+        "u_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "v_mean": {
+          "dif_max": 3.896986832080222e-18,
+          "rel_escala": 1.6821755027422303
+        },
+        "chi_mass_drift": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 4.510281037539698e-16,
+          "rel_escala": 7.061731822434509e-15
+        },
+        "chi_above_initial": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 2.0146067490606913e-13
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 421,
+      "cfl_total": 421,
+      "absolutos": {
+        "div_max": 1.7763568394002505e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 3.692216617081495e-18,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "cfl_max": 0.19636065242153375,
+        "cfl_alvo": 0.2,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 60,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 180,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 420,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "configuracao": "caso2",
+      "n_passos": 595,
+      "dt": 0.0014705882352941176,
+      "passos_armazenados": [
+        0,
+        102,
+        306,
+        595
+      ],
+      "G": 75.39006181975425,
+      "limite": 6.37457543216922e-10,
+      "dif_rel_final_max": 1.3785646907211856e-14,
+      "dif_rel_max": 1.578312623044411e-14,
+      "condicao_inicial_rel_max": 6.6539168291372146e-15,
+      "campos_bit_a_bit": 1,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 6.938893903907228e-17,
+          "rel_escala": 7.791235759351326e-16
+        },
+        "u_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 9.524039001569785e-16
+        },
+        "v_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 9.163702043822037e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 9.572038039338594e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 4.602088026600162e-16
+        },
+        "enstrophy": {
+          "dif_max": 3.552713678800501e-15,
+          "rel_escala": 2.429310595162832e-16
+        },
+        "chi_mass": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "chi_variance": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.904077582829711e-16
+        },
+        "chi_minimum": {
+          "dif_max": 3.6412929962925666e-16,
+          "rel_escala": 8.653944031407766e-13
+        },
+        "chi_maximum": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 5.925431969176603e-16
+        },
+        "div_max": {
+          "dif_max": 3.907985046680551e-14,
+          "rel_escala": 0.22916666666666666
+        },
+        "div_l2": {
+          "dif_max": 3.4782147259632182e-15,
+          "rel_escala": 0.13546405314673246
+        },
+        "u_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "v_mean": {
+          "dif_max": 3.477705523189344e-18,
+          "rel_escala": 1.5669306363896576
+        },
+        "chi_mass_drift": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 3.35831622927385e-16,
+          "rel_escala": 7.981380563448024e-13
+        },
+        "chi_above_initial": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 7.806201917210753e-14
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 596,
+      "cfl_total": 596,
+      "absolutos": {
+        "div_max": 1.3145040611561853e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 1.852461055645155e-18,
+        "deriva_massa_chi": 1.1102230246251565e-16,
+        "cfl_max": 0.0890602481843643,
+        "cfl_alvo": 0.1,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 102,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 306,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 595,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "configuracao": "caso3_001",
+      "n_passos": 40,
+      "dt": 0.051344999999999995,
+      "passos_armazenados": [
+        0,
+        1,
+        18,
+        40
+      ],
+      "G": 14.880851303708024,
+      "limite": 8.458784636620763e-12,
+      "dif_rel_final_max": 2.19663185509882e-15,
+      "dif_rel_max": 2.19663185509882e-15,
+      "condicao_inicial_rel_max": 6.597601281433597e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.7818956168342845e-16
+        },
+        "u_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5875896803015745e-16
+        },
+        "v_max": {
+          "dif_max": 3.469446951953614e-18,
+          "rel_escala": 1.0194045479438462e-16
+        },
+        "velocity_max": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 3.1942964334135187e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 2.710505431213761e-20,
+          "rel_escala": 2.0769357265257043e-16
+        },
+        "enstrophy": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 3.7565769202431874e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 1.258990450959203e-16
+        },
+        "chi_minimum": {
+          "dif_max": 8.271806125530277e-25,
+          "rel_escala": 3.738315605225593e-18
+        },
+        "chi_maximum": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "div_max": {
+          "dif_max": 2.636779683484747e-16,
+          "rel_escala": 0.2638888888888889
+        },
+        "div_l2": {
+          "dif_max": 7.871425787041725e-18,
+          "rel_escala": 0.07632331829432917
+        },
+        "u_mean": {
+          "dif_max": 5.7809998650106e-20,
+          "rel_escala": 2.9693618635647386e-13
+        },
+        "v_mean": {
+          "dif_max": 1.1472581505804217e-19,
+          "rel_escala": 4.221854938564342e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_above_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 41,
+      "cfl_total": 41,
+      "absolutos": {
+        "div_max": 1.0547118733938987e-15,
+        "deriva_u_mean": 5.423657840387692e-20,
+        "deriva_v_mean": 4.969008356455577e-20,
+        "deriva_massa_chi": 0.0,
+        "cfl_max": 0.3990886710151108,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 1,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 18,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 40,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "configuracao": "caso3_01",
+      "n_passos": 400,
+      "dt": 0.005134499999999999,
+      "passos_armazenados": [
+        0,
+        14,
+        179,
+        400
+      ],
+      "G": 17.026923045665004,
+      "limite": 9.678685185954808e-11,
+      "dif_rel_final_max": 3.2706160853427985e-15,
+      "dif_rel_max": 3.760581348254659e-15,
+      "condicao_inicial_rel_max": 6.333697230176253e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.7818956168342845e-16
+        },
+        "u_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.810215232723779e-16
+        },
+        "v_max": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.2620945534203074e-16
+        },
+        "velocity_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.833155720096222e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 3.469446951953614e-18,
+          "rel_escala": 2.6584777299529014e-16
+        },
+        "enstrophy": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 2.4042092289556395e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.517980901918406e-16
+        },
+        "chi_minimum": {
+          "dif_max": 1.249000902703301e-16,
+          "rel_escala": 5.118495015097587e-16
+        },
+        "chi_maximum": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 5.788623225706277e-16
+        },
+        "div_max": {
+          "dif_max": 3.164135620181696e-15,
+          "rel_escala": 0.4453125
+        },
+        "div_l2": {
+          "dif_max": 8.238359012331919e-17,
+          "rel_escala": 0.08200413242400514
+        },
+        "u_mean": {
+          "dif_max": 2.8811825700855026e-18,
+          "rel_escala": 1.4798951470933207e-12
+        },
+        "v_mean": {
+          "dif_max": 2.7207757056992195e-18,
+          "rel_escala": 1.0012324020195013e-09
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 1.249000902703301e-16,
+          "rel_escala": 5.118495015097587e-16
+        },
+        "chi_above_initial": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 4.418393193737665e-15
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 401,
+      "cfl_total": 401,
+      "absolutos": {
+        "div_max": 7.216449660063518e-15,
+        "deriva_u_mean": 2.0409258864092367e-18,
+        "deriva_v_mean": 8.189092200178037e-19,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "cfl_max": 0.3990886710151108,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 14,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 179,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 400,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "configuracao": "caso4_001",
+      "n_passos": 40,
+      "dt": 0.051344999999999995,
+      "passos_armazenados": [
+        0,
+        1,
+        26,
+        40
+      ],
+      "G": 20.179910170823316,
+      "limite": 1.1470950864135896e-11,
+      "dif_rel_final_max": 4.5653843356672935e-15,
+      "dif_rel_max": 4.5653843356672935e-15,
+      "condicao_inicial_rel_max": 5.442881247772083e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.3887282155178486e-16
+        },
+        "u_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5894464579294112e-16
+        },
+        "v_max": {
+          "dif_max": 6.938893903907228e-18,
+          "rel_escala": 2.0212167903457022e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5989115725315796e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 5.421010862427522e-20,
+          "rel_escala": 2.0684342904809303e-16
+        },
+        "enstrophy": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 3.8050008589664298e-16
+        },
+        "chi_mass": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_variance": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 1.258990450959203e-16
+        },
+        "chi_minimum": {
+          "dif_max": 6.617444900424222e-24,
+          "rel_escala": 7.250391960084389e-17
+        },
+        "chi_maximum": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "div_max": {
+          "dif_max": 2.0122792321330962e-16,
+          "rel_escala": 0.18125
+        },
+        "div_l2": {
+          "dif_max": 5.664410947727529e-18,
+          "rel_escala": 0.037918475300991634
+        },
+        "u_mean": {
+          "dif_max": 2.1349821123208038e-19,
+          "rel_escala": 3.984267688601852e-10
+        },
+        "v_mean": {
+          "dif_max": 1.6659665691001743e-19,
+          "rel_escala": 3.0653385129380443e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_below_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_above_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 41,
+      "cfl_total": 41,
+      "absolutos": {
+        "div_max": 1.0824674490095276e-15,
+        "deriva_u_mean": 8.37049911236551e-20,
+        "deriva_v_mean": 1.1911235384641088e-19,
+        "deriva_massa_chi": 0.0,
+        "cfl_max": 0.3997265311597204,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 1,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 26,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 40,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "debug",
+      "configuracao": "caso4_01",
+      "n_passos": 400,
+      "dt": 0.005134499999999999,
+      "passos_armazenados": [
+        0,
+        14,
+        262,
+        400
+      ],
+      "G": 14.275239243075422,
+      "limite": 8.114534036323802e-11,
+      "dif_rel_final_max": 3.1732521270974013e-15,
+      "dif_rel_max": 3.1732521270974013e-15,
+      "condicao_inicial_rel_max": 7.389123633339073e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.6653345369377348e-16,
+          "rel_escala": 4.1661846465535464e-16
+        },
+        "u_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.8146714990305864e-16
+        },
+        "v_max": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 4.362537242787351e-16
+        },
+        "velocity_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.83738777407579e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 6.938893903907228e-18,
+          "rel_escala": 2.64759589181559e-16
+        },
+        "enstrophy": {
+          "dif_max": 1.7763568394002505e-15,
+          "rel_escala": 2.435200549738515e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.517980901918406e-16
+        },
+        "chi_minimum": {
+          "dif_max": 8.326672684688674e-17,
+          "rel_escala": 3.4156905655589656e-16
+        },
+        "chi_maximum": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 3.859002668588357e-16
+        },
+        "div_max": {
+          "dif_max": 2.4980018054066022e-15,
+          "rel_escala": 0.28125
+        },
+        "div_l2": {
+          "dif_max": 7.766941637580166e-17,
+          "rel_escala": 0.050413193775914585
+        },
+        "u_mean": {
+          "dif_max": 7.033020440170863e-18,
+          "rel_escala": 1.3124904389777747e-09
+        },
+        "v_mean": {
+          "dif_max": 1.790501919042483e-18,
+          "rel_escala": 3.294480568092537e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 8.326672684688674e-17,
+          "rel_escala": 3.4156905655589656e-16
+        },
+        "chi_above_initial": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 2.945132456111233e-15
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 401,
+      "cfl_total": 401,
+      "absolutos": {
+        "div_max": 9.325873406851315e-15,
+        "deriva_u_mean": 3.529540796274979e-18,
+        "deriva_v_mean": 1.770272389981886e-18,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "cfl_max": 0.3997265311597204,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 14,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 262,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 400,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso1",
+      "n_passos": 420,
+      "dt": 0.0025,
+      "passos_armazenados": [
+        0,
+        60,
+        180,
+        420
+      ],
+      "G": 46.411265429891216,
+      "limite": 2.7700837507260175e-10,
+      "dif_rel_final_max": 9.96932638678408e-15,
+      "dif_rel_max": 9.96932638678408e-15,
+      "condicao_inicial_rel_max": 8.724061561738872e-15,
+      "campos_bit_a_bit": 1,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 5.653999469515943e-16
+        },
+        "u_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 7.964566603148183e-16
+        },
+        "v_max": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 8.369176438614953e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 7.99830683345905e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.2636229760073007e-16
+        },
+        "enstrophy": {
+          "dif_max": 3.552713678800501e-15,
+          "rel_escala": 2.429310595162832e-16
+        },
+        "chi_mass": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 2.2204460492503126e-16
+        },
+        "chi_mean": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.2204460492503126e-16
+        },
+        "chi_variance": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.904077582829711e-16
+        },
+        "chi_minimum": {
+          "dif_max": 4.2327252813834093e-16,
+          "rel_escala": 6.627163911025644e-15
+        },
+        "chi_maximum": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 5.921992074433987e-16
+        },
+        "div_max": {
+          "dif_max": 2.842170943040401e-14,
+          "rel_escala": 0.19047619047619047
+        },
+        "div_l2": {
+          "dif_max": 4.95591087479684e-15,
+          "rel_escala": 0.13724595730122766
+        },
+        "u_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "v_mean": {
+          "dif_max": 3.896986832080222e-18,
+          "rel_escala": 1.6821755027422303
+        },
+        "chi_mass_drift": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 4.510281037539698e-16,
+          "rel_escala": 7.061731822434509e-15
+        },
+        "chi_above_initial": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 2.0146067490606913e-13
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 421,
+      "cfl_total": 421,
+      "absolutos": {
+        "div_max": 1.7763568394002505e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 3.692216617081495e-18,
+        "deriva_massa_chi": 2.220446049250313e-16,
+        "cfl_max": 0.19636065242153375,
+        "cfl_alvo": 0.2,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 60,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 180,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 420,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso2",
+      "n_passos": 595,
+      "dt": 0.0014705882352941176,
+      "passos_armazenados": [
+        0,
+        102,
+        306,
+        595
+      ],
+      "G": 75.39006181975425,
+      "limite": 6.37457543216922e-10,
+      "dif_rel_final_max": 1.3785646907211856e-14,
+      "dif_rel_max": 1.578312623044411e-14,
+      "condicao_inicial_rel_max": 6.6539168291372146e-15,
+      "campos_bit_a_bit": 1,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 6.938893903907228e-17,
+          "rel_escala": 7.791235759351326e-16
+        },
+        "u_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 9.524039001569785e-16
+        },
+        "v_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 9.163702043822037e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.1102230246251565e-15,
+          "rel_escala": 9.572038039338594e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 4.602088026600162e-16
+        },
+        "enstrophy": {
+          "dif_max": 3.552713678800501e-15,
+          "rel_escala": 2.429310595162832e-16
+        },
+        "chi_mass": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "chi_variance": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.904077582829711e-16
+        },
+        "chi_minimum": {
+          "dif_max": 3.6412929962925666e-16,
+          "rel_escala": 8.653944031407766e-13
+        },
+        "chi_maximum": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 5.925431969176603e-16
+        },
+        "div_max": {
+          "dif_max": 3.907985046680551e-14,
+          "rel_escala": 0.22916666666666666
+        },
+        "div_l2": {
+          "dif_max": 3.4782147259632182e-15,
+          "rel_escala": 0.13546405314673246
+        },
+        "u_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "v_mean": {
+          "dif_max": 3.477705523189344e-18,
+          "rel_escala": 1.5669306363896576
+        },
+        "chi_mass_drift": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 3.35831622927385e-16,
+          "rel_escala": 7.981380563448024e-13
+        },
+        "chi_above_initial": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 7.806201917210753e-14
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 596,
+      "cfl_total": 596,
+      "absolutos": {
+        "div_max": 1.3145040611561853e-13,
+        "deriva_u_mean": 0.0,
+        "deriva_v_mean": 1.852461055645155e-18,
+        "deriva_massa_chi": 1.1102230246251565e-16,
+        "cfl_max": 0.0890602481843643,
+        "cfl_alvo": 0.1,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 102,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 306,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        },
+        {
+          "passo": 595,
+          "posicoes_iguais": true,
+          "n_posicoes": 0
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso3_001",
+      "n_passos": 40,
+      "dt": 0.051344999999999995,
+      "passos_armazenados": [
+        0,
+        1,
+        18,
+        40
+      ],
+      "G": 14.880851303708024,
+      "limite": 8.458784636620763e-12,
+      "dif_rel_final_max": 2.19663185509882e-15,
+      "dif_rel_max": 2.19663185509882e-15,
+      "condicao_inicial_rel_max": 6.597601281433597e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.7818956168342845e-16
+        },
+        "u_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5875896803015745e-16
+        },
+        "v_max": {
+          "dif_max": 3.469446951953614e-18,
+          "rel_escala": 1.0194045479438462e-16
+        },
+        "velocity_max": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 3.1942964334135187e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 2.710505431213761e-20,
+          "rel_escala": 2.0769357265257043e-16
+        },
+        "enstrophy": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 3.7565769202431874e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 1.258990450959203e-16
+        },
+        "chi_minimum": {
+          "dif_max": 8.271806125530277e-25,
+          "rel_escala": 3.738315605225593e-18
+        },
+        "chi_maximum": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 1.1102230246251565e-16
+        },
+        "div_max": {
+          "dif_max": 2.636779683484747e-16,
+          "rel_escala": 0.2638888888888889
+        },
+        "div_l2": {
+          "dif_max": 7.871425787041725e-18,
+          "rel_escala": 0.07632331829432917
+        },
+        "u_mean": {
+          "dif_max": 5.7809998650106e-20,
+          "rel_escala": 2.9693618635647386e-13
+        },
+        "v_mean": {
+          "dif_max": 1.1472581505804217e-19,
+          "rel_escala": 4.221854938564342e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_above_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 41,
+      "cfl_total": 41,
+      "absolutos": {
+        "div_max": 1.0547118733938987e-15,
+        "deriva_u_mean": 5.423657840387692e-20,
+        "deriva_v_mean": 4.969008356455577e-20,
+        "deriva_massa_chi": 0.0,
+        "cfl_max": 0.3990886710151108,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 1,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 18,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 40,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso3_01",
+      "n_passos": 400,
+      "dt": 0.005134499999999999,
+      "passos_armazenados": [
+        0,
+        14,
+        179,
+        400
+      ],
+      "G": 17.026923045665004,
+      "limite": 9.678685185954808e-11,
+      "dif_rel_final_max": 3.2706160853427985e-15,
+      "dif_rel_max": 3.760581348254659e-15,
+      "condicao_inicial_rel_max": 6.333697230176253e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 2.7818956168342845e-16
+        },
+        "u_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.810215232723779e-16
+        },
+        "v_max": {
+          "dif_max": 1.1102230246251565e-16,
+          "rel_escala": 3.2620945534203074e-16
+        },
+        "velocity_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.833155720096222e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 3.469446951953614e-18,
+          "rel_escala": 2.6584777299529014e-16
+        },
+        "enstrophy": {
+          "dif_max": 8.881784197001252e-16,
+          "rel_escala": 2.4042092289556395e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.517980901918406e-16
+        },
+        "chi_minimum": {
+          "dif_max": 1.249000902703301e-16,
+          "rel_escala": 5.118495015097587e-16
+        },
+        "chi_maximum": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 5.788623225706277e-16
+        },
+        "div_max": {
+          "dif_max": 3.164135620181696e-15,
+          "rel_escala": 0.4453125
+        },
+        "div_l2": {
+          "dif_max": 8.238359012331919e-17,
+          "rel_escala": 0.08200413242400514
+        },
+        "u_mean": {
+          "dif_max": 2.8811825700855026e-18,
+          "rel_escala": 1.4798951470933207e-12
+        },
+        "v_mean": {
+          "dif_max": 2.7207757056992195e-18,
+          "rel_escala": 1.0012324020195013e-09
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 1.249000902703301e-16,
+          "rel_escala": 5.118495015097587e-16
+        },
+        "chi_above_initial": {
+          "dif_max": 6.661338147750939e-16,
+          "rel_escala": 4.418393193737665e-15
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 401,
+      "cfl_total": 401,
+      "absolutos": {
+        "div_max": 7.216449660063518e-15,
+        "deriva_u_mean": 2.0409258864092367e-18,
+        "deriva_v_mean": 8.189092200178037e-19,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "cfl_max": 0.3990886710151108,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 14,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 179,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 400,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso4_001",
+      "n_passos": 40,
+      "dt": 0.051344999999999995,
+      "passos_armazenados": [
+        0,
+        1,
+        26,
+        40
+      ],
+      "G": 20.179910170823316,
+      "limite": 1.1470950864135896e-11,
+      "dif_rel_final_max": 4.5653843356672935e-15,
+      "dif_rel_max": 4.5653843356672935e-15,
+      "condicao_inicial_rel_max": 5.442881247772083e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.3887282155178486e-16
+        },
+        "u_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5894464579294112e-16
+        },
+        "v_max": {
+          "dif_max": 6.938893903907228e-18,
+          "rel_escala": 2.0212167903457022e-16
+        },
+        "velocity_max": {
+          "dif_max": 1.3877787807814457e-17,
+          "rel_escala": 1.5989115725315796e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 5.421010862427522e-20,
+          "rel_escala": 2.0684342904809303e-16
+        },
+        "enstrophy": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 3.8050008589664298e-16
+        },
+        "chi_mass": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_mean": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_variance": {
+          "dif_max": 2.7755575615628914e-17,
+          "rel_escala": 1.258990450959203e-16
+        },
+        "chi_minimum": {
+          "dif_max": 6.617444900424222e-24,
+          "rel_escala": 7.250391960084389e-17
+        },
+        "chi_maximum": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "div_max": {
+          "dif_max": 2.0122792321330962e-16,
+          "rel_escala": 0.18125
+        },
+        "div_l2": {
+          "dif_max": 5.664410947727529e-18,
+          "rel_escala": 0.037918475300991634
+        },
+        "u_mean": {
+          "dif_max": 2.1349821123208038e-19,
+          "rel_escala": 3.984267688601852e-10
+        },
+        "v_mean": {
+          "dif_max": 1.6659665691001743e-19,
+          "rel_escala": 3.0653385129380443e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_below_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        },
+        "chi_above_initial": {
+          "dif_max": 0.0,
+          "rel_escala": 0.0
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 41,
+      "cfl_total": 41,
+      "absolutos": {
+        "div_max": 1.0824674490095276e-15,
+        "deriva_u_mean": 8.37049911236551e-20,
+        "deriva_v_mean": 1.1911235384641088e-19,
+        "deriva_massa_chi": 0.0,
+        "cfl_max": 0.3997265311597204,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 1,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 26,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 40,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    },
+    {
+      "perfil": "release",
+      "configuracao": "caso4_01",
+      "n_passos": 400,
+      "dt": 0.005134499999999999,
+      "passos_armazenados": [
+        0,
+        14,
+        262,
+        400
+      ],
+      "G": 14.275239243075422,
+      "limite": 8.114534036323802e-11,
+      "dif_rel_final_max": 3.1732521270974013e-15,
+      "dif_rel_max": 3.1732521270974013e-15,
+      "condicao_inicial_rel_max": 7.389123633339073e-16,
+      "campos_bit_a_bit": 2,
+      "campos_total": 20,
+      "step_time_dt_identicos": true,
+      "diagnosticos": {
+        "cfl": {
+          "dif_max": 1.6653345369377348e-16,
+          "rel_escala": 4.1661846465535464e-16
+        },
+        "u_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.8146714990305864e-16
+        },
+        "v_max": {
+          "dif_max": 2.220446049250313e-16,
+          "rel_escala": 4.362537242787351e-16
+        },
+        "velocity_max": {
+          "dif_max": 3.3306690738754696e-16,
+          "rel_escala": 3.83738777407579e-16
+        },
+        "kinetic_energy": {
+          "dif_max": 6.938893903907228e-18,
+          "rel_escala": 2.64759589181559e-16
+        },
+        "enstrophy": {
+          "dif_max": 1.7763568394002505e-15,
+          "rel_escala": 2.435200549738515e-16
+        },
+        "chi_mass": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_mean": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.6917684184764287e-16
+        },
+        "chi_variance": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 2.517980901918406e-16
+        },
+        "chi_minimum": {
+          "dif_max": 8.326672684688674e-17,
+          "rel_escala": 3.4156905655589656e-16
+        },
+        "chi_maximum": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 3.859002668588357e-16
+        },
+        "div_max": {
+          "dif_max": 2.4980018054066022e-15,
+          "rel_escala": 0.28125
+        },
+        "div_l2": {
+          "dif_max": 7.766941637580166e-17,
+          "rel_escala": 0.050413193775914585
+        },
+        "u_mean": {
+          "dif_max": 7.033020440170863e-18,
+          "rel_escala": 1.3124904389777747e-09
+        },
+        "v_mean": {
+          "dif_max": 1.790501919042483e-18,
+          "rel_escala": 3.294480568092537e-10
+        },
+        "chi_mass_drift": {
+          "dif_max": 5.551115123125783e-17,
+          "rel_escala": 1.0
+        },
+        "chi_below_initial": {
+          "dif_max": 8.326672684688674e-17,
+          "rel_escala": 3.4156905655589656e-16
+        },
+        "chi_above_initial": {
+          "dif_max": 4.440892098500626e-16,
+          "rel_escala": 2.945132456111233e-15
+        }
+      },
+      "diagnosticos_fisicos_ok": true,
+      "cfl_64eps_passos": 401,
+      "cfl_total": 401,
+      "absolutos": {
+        "div_max": 9.325873406851315e-15,
+        "deriva_u_mean": 3.529540796274979e-18,
+        "deriva_v_mean": 1.770272389981886e-18,
+        "deriva_massa_chi": 5.551115123125783e-17,
+        "cfl_max": 0.3997265311597204,
+        "cfl_alvo": 0.4,
+        "finitos": true
+      },
+      "absolutos_ok": true,
+      "nucleos": [
+        {
+          "passo": 0,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 14,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 262,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        },
+        {
+          "passo": 400,
+          "posicoes_iguais": true,
+          "n_posicoes": 8
+        }
+      ],
+      "nucleos_iguais": true,
+      "aprovado": true
+    }
+  ]
+}

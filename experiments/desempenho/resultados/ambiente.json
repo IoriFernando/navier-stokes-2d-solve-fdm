@@ -1,0 +1,59 @@
+{
+  "20261210T112006": {
+    "processador": {
+      "Name": "Intel(R) Xeon(R) CPU E3-1225 v5 @ 3.30GHz",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 4,
+      "MaxClockSpeed": 3301,
+      "L2CacheSize": 1024,
+      "L3CacheSize": 8192
+    },
+    "memoria_fisica_bytes": {
+      "TotalPhysicalMemory": 34282127360
+    },
+    "sistema": {
+      "Caption": "Microsoft Windows 11 Pro",
+      "Version": "10.0.26200",
+      "BuildNumber": "26200"
+    },
+    "plano_energia": "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "executavel_python": "C:\\Users\\Simula\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "venv": "C:\\Users\\Simula\\Desktop\\outra pasta\\navier-stokes-fdm\\.venv",
+    "numpy": "2.2.6",
+    "numpy_fft": "numpy.fft (pocketfft, embutido no NumPy)",
+    "gfortran": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+    "cmake": "cmake version 3.29.2",
+    "ninja": "1.12.0",
+    "fft_fortran": "fftpack (fortran-lang, commit 0fffe7c), src/fortran/third_party/fftpack",
+    "perfil_fortran": "release",
+    "flags_fortran": [
+      "FLAGS = -std=f2008 -O3",
+      "FLAGS = -std=f2008 -O3 -Jmod",
+      "FLAGS = -std=f2008 -O3 -Jmod -fpreprocessed",
+      "FLAGS = -std=f2008 -O3 -Jmod -std=f2018 -w",
+      "FLAGS = -std=f2008 -O3 -Jmod -std=f2018 -w -fpreprocessed"
+    ],
+    "dlls_fortran": "libgfortran-5.dll (dinâmica) e UCRT do Windows",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "plataforma": "Windows-10-10.0.26100-SP0",
+    "commit": "b0270f9",
+    "src_alterados": [
+      "M src/fortran/CMakeLists.txt",
+      " M src/fortran/app/run_component.f90",
+      "?? src/fortran/app/run_case.f90",
+      "?? src/fortran/initial_conditions.f90"
+    ],
+    "variaveis_definidas": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "PYTHONHASHSEED": null
+    }
+  }
+}

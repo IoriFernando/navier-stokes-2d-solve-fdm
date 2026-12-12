@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-10",
+  "head": "b0270f92eac03a3de0a1cb7c7f82f26132f0c0f5",
+  "baseline": "b2ed867",
+  "compilacao_limpa": {
+    "debug": {
+      "comando": "cmake --build build/debug --clean-first",
+      "objetos_fortran": 51,
+      "passos_ninja": "140/140",
+      "avisos": 0,
+      "erros": 0
+    },
+    "release": {
+      "comando": "cmake --build build/release --clean-first",
+      "objetos_fortran": 51,
+      "passos_ninja": "140/140",
+      "avisos": 0,
+      "erros": 0
+    }
+  },
+  "ctest": {
+    "debug": {
+      "aprovados": 14,
+      "reprovados": 0,
+      "total": 14,
+      "verificacoes_nativas": {
+        "test_precision": "31 propriedades",
+        "test_thomas": 32,
+        "test_cyclic_thomas": 31,
+        "test_grid": 30,
+        "test_operators": 25,
+        "test_heat_explicit": 14,
+        "test_adi": 34,
+        "test_poisson_fft": 23,
+        "test_projection": 26,
+        "test_predictor": 17,
+        "test_navier_stokes": 32,
+        "test_passive_scalar": 47,
+        "test_taylor_green": 23,
+        "test_initial_conditions": 26
+      }
+    },
+    "release": {
+      "aprovados": 14,
+      "reprovados": 0,
+      "total": 14,
+      "verificacoes_nativas": {
+        "test_precision": "31 propriedades",
+        "test_thomas": 32,
+        "test_cyclic_thomas": 31,
+        "test_grid": 30,
+        "test_operators": 25,
+        "test_heat_explicit": 14,
+        "test_adi": 34,
+        "test_poisson_fft": 23,
+        "test_projection": 26,
+        "test_predictor": 17,
+        "test_navier_stokes": 32,
+        "test_passive_scalar": 47,
+        "test_taylor_green": 23,
+        "test_initial_conditions": 26
+      }
+    }
+  },
+  "validacoes_cruzadas": {
+    "valida_precisao": "31/31 propriedades nos dois perfis",
+    "valida_thomas": "32 casos por perfil, aprovado; 54 soluções idênticas bit a bit",
+    "valida_grid": "36/36",
+    "valida_operadores": "124/124; bit a bit 120/120",
+    "valida_calor_explicito": "34/34",
+    "valida_adi": "34/34",
+    "valida_poisson": "84/84",
+    "valida_projecao": "34/34",
+    "valida_preditor": "24/24; bit a bit 22",
+    "valida_navier_stokes": "16/16; bit a bit 2",
+    "valida_passive_scalar": "46/46; bit a bit 40",
+    "valida_taylor_green": "critérios da etapa 9 atendidos nos dois perfis; 24 388 linhas",
+    "valida_casos_fisicos": "12/12; Debug = Release byte a byte",
+    "calibra_tolerancias_trajetoria": "não repetido: evidência da 10.1 reutilizada (código Python, entradas e critérios inalterados)"
+  },
+  "evidencias_regeneradas": "só metadados diferentes (data, commit, duração, ordem de duas colunas do CSV do Thomas); originais restaurados; ver logs/diferencas_evidencias_regeneradas.diff",
+  "regressao_python": {
+    "comando": ".venv\\Scripts\\python.exe -B -X utf8 -W error -m unittest discover -s tests -v",
+    "executados": 315,
+    "aprovados": 315,
+    "reprovados": 0,
+    "erros": 0,
+    "ignorados": 0,
+    "tempo_s": 83.434,
+    "baseline_258_preservada": true,
+    "novos_10_4_a_10_14": 57
+  },
+  "integridade": {
+    "modulos_python_iguais_10_1_e_b2ed867": true,
+    "testes_python_base_alterados": [],
+    "etapa9_arquivos": 100,
+    "etapa9_divergentes_explicados": {
+      "README.md": "nota da 10.1 sobre o zip apagado, posterior ao inventário; igual ao b2ed867"
+    },
+    "etapa9_divergentes_nao_explicados": [],
+    "registros_10_1_a_10_14": true
+  }
+}

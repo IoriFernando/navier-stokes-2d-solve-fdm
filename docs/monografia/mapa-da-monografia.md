@@ -1,24 +1,28 @@
-# Mapa da monografia
+# Mapa da monografia — organização R1
 
-O mapa reúne o sumário de trabalho da monografia. Cada pasta de capítulo, de `cap1` a `cap5`, contém um índice com links para as notas das subseções numeradas. As notas de implementação e experimento seguem [[docs/roteiro-de-desenvolvimento|o roteiro de desenvolvimento]] e alimentam os capítulos.
+As 14 etapas experimentais estão registradas. Este mapa orienta a redação, sem transformar registros em texto definitivo. Em R2, o Capítulo 1 foi redigido e seus objetivos foram restaurados conforme o pré-TCC. A [matriz de evidências](matriz-de-evidencias.md) liga cada objetivo, etapa e subseção às fontes, equações, algoritmos, tabelas e figuras. A [auditoria documental](auditoria-documental-r1.md) registra as lacunas e os limites das afirmações; o [roteiro sequencial](roteiro-de-redacao-r1.md) ordena o trabalho restante.
 
-| Capítulo | Índice de subseções | Situação |
+| Capítulo | Índice real de subseções | Situação editorial |
 | --- | --- | --- |
-| 1. Introdução | [[docs/monografia/capitulos/cap1/01-introducao\|1.1–1.6]] | Estrutura de escrita; texto a desenvolver. |
-| 2. Fundamentação teórica | [[docs/monografia/capitulos/cap2/02-fundamentacao\|2.1–2.9]] | Thomas, diferenças finitas, malha escalonada, métricas da etapa 3 e estabilidade do Euler explícito fundamentados; demais tópicos avançam por etapa. |
-| 3. Metodologia | [[docs/monografia/capitulos/cap3/03-metodologia\|3.1–3.9]] | Implementação Python e validação isolada de Thomas, malha, operadores e passo explícito do calor documentadas. |
-| 4. Resultados e discussão | [[docs/monografia/capitulos/cap4/04-resultados\|4.1–4.9]] | Validações de Thomas, operadores espaciais e calor explícito registradas; solver e casos físicos pendentes. |
-| 5. Conclusão | [[docs/monografia/capitulos/cap5/05-conclusao\|5.1–5.4]] | Depende dos resultados. |
+| 1. Introdução | [1.1–1.6](capitulos/1-introdução/01-introducao.md) | Objetivo geral e seis objetivos específicos do pré-TCC preservados em R2; alinhar a pergunta à resposta e aos limites. |
+| 2. Fundamentação teórica | [2.1–2.9](capitulos/2-fundamentação/02-fundamentacao.md) | R3 redigiu 2.1, 2.2 e 2.5, completou Poisson/FFT em Markdown, alinhou escalar passivo e revisou estabilidade, erro e desempenho. [Pendências bibliográficas](capitulos/2-fundamentação/pendencias-bibliograficas-r3.md) permanecem registradas. |
+| 3. Metodologia | [3.1–3.9](capitulos/3-metodologia/03-metodologia.md) | R4 redigiu e alinhou Markdown e LaTeX, incorporando procedimentos das etapas 1–14, escalar, Fortran, refinamento e desempenho. Conferir as [pendências bibliográficas R4](capitulos/3-metodologia/pendencias-bibliograficas-r4.md) antes da versão final. |
+| 4. Resultados e discussão | [4.1–4.9](capitulos/4-Resultados/04-resultados.md) | R5 redigiu e alinhou Markdown e LaTeX, com dados das etapas 1–14. [Pendências R5](capitulos/4-Resultados/pendencias-bibliograficas-r5.md) e limites de KH, pressão, dipolos e desempenho permanecem explícitos. |
+| 5. Conclusão | [5.1–5.4](capitulos/5-conclusão/05-conclusao.md) | R6 redigiu e alinhou Markdown e LaTeX: síntese de E1–E14, resposta individual aos seis objetivos originais, limites e propostas futuras. O objetivo de estabilidade e convergência é parcialmente atendido; permanecem as [pendências R5](capitulos/4-Resultados/pendencias-bibliograficas-r5.md). |
+| Elementos complementares | [pré-textuais](elementos-complementares/pre-textuais.md) e [pós-textuais](elementos-complementares/pos-textuais.md) | R7 redigiu resumo, *abstract*, palavras-chave, siglas, símbolos e apêndices A–C, revisou o BibTeX e concluiu que não há anexos. Ford, Danaila e Ferziger–Perić foram conferidos; a edição de Metcalf e a ordem dos símbolos seguem nas [pendências R7](elementos-complementares/pendencias-bibliograficas-r7.md). |
 
-## Material detalhado existente
+## Registros por etapa
 
-- Fundamentação: [[docs/monografia/capitulos/cap2/2.3-metodo-das-diferencas-finitas|diferenças finitas]], [[docs/monografia/capitulos/cap2/2.4-discretizacao-espacial-e-temporal|equação do calor e Euler explícito]], [[docs/monografia/capitulos/cap2/2.6-solucao-de-helmholtz-poisson-adi-fft-e-thomas|Thomas]], [[docs/monografia/capitulos/cap2/2.7-estabilidade-e-condicao-cfl|estabilidade]] e [[docs/monografia/capitulos/cap2/2.8-erro-e-convergencia-numerica|métricas de erro]].
-- Metodologia: [[docs/monografia/capitulos/cap3/3.4-implementacao-de-referencia-em-python|descrição da implementação Python]].
-- Desenvolvimento: [[docs/monografia/etapas/01-algoritmo-de-thomas|registro da etapa 1]], [[docs/monografia/etapas/02-thomas-periodico|registro da etapa 2]], [[docs/monografia/etapas/03-malha-e-operadores|checkpoint da etapa 3]], [[docs/monografia/etapas/04-equacao-do-calor|etapa 4 validada]] e [[docs/monografia/etapas/05-adi-helmholtz|plano e checkpoint da etapa 5]].
-- Referências: [[docs/referencias/zz-referencias|lista bibliográfica atual]] e PDFs em `docs/referencias/`.
+| Etapas | Notas |
+| --- | --- |
+| 1–3 | [Thomas](etapas/01-algoritmo-de-thomas.md), [Thomas periódico](etapas/02-thomas-periodico.md), [malha e operadores](etapas/03-malha-e-operadores.md) |
+| 4–6 | [calor](etapas/04-equacao-do-calor.md), [ADI/Helmholtz](etapas/05-adi-helmholtz.md), [Poisson](etapas/06-poisson-periodico.md) |
+| 7–8 | [projeção](etapas/07-metodo-de-projecao.md) e [solver Python](etapas/08-solver-navier-stokes.md), notas retrospectivas R1 |
+| 9 | [KH](etapas/09-kelvin-helmholtz.md), [dipolos](etapas/09-dipolo-vortices.md), [escalar](etapas/09-escalar-passivo.md), [consolidação](etapas/09-consolidacao-final.md) |
+| 10–14 | [Fortran](etapas/10-implementacao-fortran.md), [refinamento](etapas/11-refinamento-malha.md), [erro/convergência](etapas/12-erro-convergencia.md), [desempenho](etapas/13-desempenho-computacional.md), [ambiente](etapas/14-ambiente-computacional.md) |
 
-A figura `figures/ComplexidadeThomas.png` ilustra crescimento assintótico; não representa medição de desempenho.
+Os checkpoints retrospectivos das etapas 1–6 foram acrescentados ao fim das respectivas notas. As frases antigas que descrevem etapas posteriores como pendentes permanecem como histórico do momento em que foram escritas. A etapa 14 registrou a ausência dessas notas e checkpoints antes de R1; isso não constitui contradição experimental.
 
-## Regra de crescimento
+## Regra de redação
 
-Escreva na nota da subseção numerada. Se ela precisar de uma divisão adicional, mantenha as novas notas na pasta do capítulo e inclua os links na subseção correspondente. Os registros em `experiments/` sustentam os resultados discutidos no Capítulo 4.
+Use as notas de `etapas/` e os arquivos de `experiments/` como fonte de dados. Atribua cada afirmação à fonte bibliográfica, derivação, decisão, resultado ou interpretação. Redija primeiro no arquivo Markdown da subseção e só depois transponha a versão revisada para `latex/Textuais/`. Não trate aproximação visual, ordem aparente ou monitoramento de CFL como demonstração quantitativa integral.

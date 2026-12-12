@@ -1,44 +1,63 @@
 % ---
 % Folha de aprovação
-% Elemento obrigatório (NBR 14724). Use este modelo até a defesa; depois,
-% substitua todo o conteúdo pela página assinada pela banca:
+% Elemento obrigatório (ABNT NBR 14724).
+% Use este modelo até a defesa; depois, substitua o conteúdo pela página
+% assinada usando:
 % \includepdf{FolhadeAprovacaoAssinada.pdf}
 % ---
 \begin{folhadeaprovacao}
 
+	% Autor
 	\begin{center}
 		{\MakeTextUppercase{\large\imprimirautor}}
-
-		\vspace*{\fill}
-		{\MakeTextUppercase{\bfseries\large\imprimirtitulo}}
-		\vspace*{\fill}
-
-		\hspace{.45\textwidth}
-		{\begin{minipage}{.5\textwidth}
-			\SingleSpacing
-			\imprimirpreambulo
-		\end{minipage}}%
-		\vspace*{\fill}
 	\end{center}
 
-	\begin{flushleft}
-		Aprovado em: \underline{\hspace{0.6cm}} de \underline{\hspace{3cm}} de \underline{\hspace{1.2cm}}.\\[1.5cm]
-	\end{flushleft}
+	\vfill
 
+	% Título (e subtítulo, se definido com \imprimirsubtitulo no preâmbulo)
 	\begin{center}
-		\textbf{BANCA EXAMINADORA}\\[1.5cm]
-
-		\underline{\hspace{10cm}}\\
-		\textbf{Prof. Dr. Nome do Orientador} (Orientador)\\
-		Nome da Instituição\\[1cm]
-
-		\underline{\hspace{10cm}}\\
-		\textbf{Prof. Dr. Nome do Examinador} (1º Membro)\\
-		Nome da Instituição\\[1cm]
-
-		\underline{\hspace{10cm}}\\
-		\textbf{Prof. Dr. Nome do Examinador} (2º Membro)\\
-		Nome da Instituição
+		{\MakeTextUppercase{\bfseries\large\imprimirtitulo}}
+		\ifdefined\imprimirsubtitulo
+			\ifx\imprimirsubtitulo\@empty\else
+				{\large: \imprimirsubtitulo}
+			\fi
+		\fi
 	\end{center}
+
+	\vfill
+
+	% Preâmbulo recuado à direita (padrão ABNT)
+	\noindent\hfill
+	\begin{minipage}{.5\textwidth}
+		\SingleSpacing
+		\imprimirpreambulo
+	\end{minipage}
+
+	\vfill
+
+	% Data de aprovação
+	\noindent
+	Aprovado em: \underline{\hspace{0.8cm}} de \underline{\hspace{3.2cm}} de \underline{\hspace{1.4cm}}.
+
+	\vspace{1.5cm}
+
+	% Banca Examinadora
+	\begin{center}
+			\textbf{BANCA EXAMINADORA}
+
+			\vspace{1.2cm}
+
+			\assinatura{\textbf{Me. Henrique Mariano Costa do Amaral} \\ Orientador}
+
+			\vspace{0.6cm}
+
+			\assinatura{\textbf{Dr. Carlos Magno Sousa Junior} \\ 1\textsuperscript{o} Membro}
+
+			\vspace{0.6cm}
+
+			\assinatura{\textbf{Dra. Claudia Rosa do Espirito Santo Nobrega} \\ 2\textsuperscript{o} Membro}
+		\end{center}
+
+	\vfill
 
 \end{folhadeaprovacao}

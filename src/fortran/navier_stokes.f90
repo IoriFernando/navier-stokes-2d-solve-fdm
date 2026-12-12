@@ -36,6 +36,7 @@ module navier_stokes_mod
     integer, parameter, public :: NS_ERR_PREDICTOR = 6    ! falha do preditor
     integer, parameter, public :: NS_ERR_PROJECTION = 7   ! falha da projeção
     integer, parameter, public :: NS_ERR_OVERFLOW = 8     ! exceção IEEE ou valor não finito
+    integer, parameter, public :: NS_ERR_SNAPSHOT = 9     ! falha na saída opcional de snapshots
 
     !> Diagnósticos por instante, na ordem do dicionário de _diagnostics.
     integer, parameter, public :: NS_N_DIAGNOSTICS = 13
@@ -64,6 +65,16 @@ module navier_stokes_mod
         type(adi_type) :: adi
         type(poisson_fft_type) :: poisson
     end type ns_prepared
+
+    abstract interface
+        subroutine ns_snapshot_writer(estado, grid, diag, stat)
+            import :: ns_state, grid_type, dp
+            type(ns_state), intent(in) :: estado
+            type(grid_type), intent(in) :: grid
+            real(dp), intent(in) :: diag(:)
+            integer, intent(out) :: stat
+        end subroutine ns_snapshot_writer
+    end interface
 
     public :: prepare_navier_stokes, zero_mean, advance_step, ns_diagnostics, &
               solve_navier_stokes
@@ -234,7 +245,7 @@ contains
     !> Estado final e diagnosticos(:, 0:n_steps) após n_steps a passo constante.
     !> A divergência inicial normalizada deve ser de até 1e-12 e a pressão é
     !> centrada desde o estado inicial. Com zero passos, retorna o estado inicial.
-    subroutine solve_navier_stokes(u0, v0, p0, grid, dt, re, n_steps, estado, diagnosticos, stat)
+    subroutine solve_navier_stokes(u0, v0, p0, grid, dt, re, n_steps, estado, diagnosticos, stat, snapshot_writer)
         real(dp), intent(in) :: u0(:, :), v0(:, :), p0(:, :)
         type(grid_type), intent(in) :: grid
         real(dp), intent(in) :: dt, re
@@ -242,6 +253,7 @@ contains
         type(ns_state), intent(out) :: estado
         real(dp), allocatable, intent(out) :: diagnosticos(:, :)
         integer, intent(out) :: stat
+        procedure(ns_snapshot_writer), optional :: snapshot_writer
         type(ns_prepared) :: prepared
         type(ns_state) :: novo
         type(ieee_status_type) :: saved
@@ -279,6 +291,10 @@ contains
         stat = NS_ERR_DIVERGENCE
         if (diagnosticos(DIAG_DIVERGENCIA_NORMALIZADA, 0) > DIVERGENCIA_INICIAL_MAX) return
         stat = NS_OK
+        if (present(snapshot_writer)) then
+            call snapshot_writer(estado, grid, diagnosticos(:, 0), stat)
+            if (stat /= NS_OK) return
+        end if
         if (n_steps == 0) return
 
         call prepare_navier_stokes(grid, dt, re, prepared, stat)
@@ -289,6 +305,10 @@ contains
             call ns_diagnostics(novo, grid, dt, diagnosticos(:, n), stat)
             if (stat /= NS_OK) return
             estado = novo
+            if (present(snapshot_writer)) then
+                call snapshot_writer(estado, grid, diagnosticos(:, n), stat)
+                if (stat /= NS_OK) return
+            end if
         end do
     end subroutine solve_navier_stokes
 
