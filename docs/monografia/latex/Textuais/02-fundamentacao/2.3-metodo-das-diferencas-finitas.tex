@@ -1,5 +1,5 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.3-metodo-das-diferencas-finitas.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentacao/2.3-metodo-das-diferencas-finitas.md
 \section{Método das diferenças finitas}
 \label{sec:metodo-das-diferencas-finitas}
 
@@ -9,26 +9,26 @@ função em pontos discretos. O resultado é um sistema algébrico finito,
 que pode ser resolvido em computador no lugar da equação diferencial
 \cite{leveque2007}. Esta seção apresenta as aproximações usadas
 neste trabalho e o seu erro de truncamento, obtido por expansão em série
-de Taylor \cite{leveque2007}. A aplicação dessas
-aproximações à malha do problema bidimensional, com índices periódicos,
-segue \citeonline{danaila2007}.
+de Taylor. A aplicação dessas aproximações à malha do problema
+bidimensional, com índices periódicos, segue \citeonline{danaila2007}.
 
 \subsection{Expansões de Taylor}
 
-Considere uma seção unidimensional $f(x)$ de um campo periódico, com
-derivadas contínuas e limitadas até a sexta ordem, e um espaçamento
-$\Delta x > 0$. A periodicidade permite estender $f$ suavemente além dos
-extremos do intervalo. Em torno de $x$,
+Considere uma seção unidimensional $f(x)$ de um campo periódico com
+período $L_x$, tal que $f(x + L_x) = f(x)$, com derivadas contínuas e
+limitadas até a sexta ordem e espaçamento de malha $\Delta x > 0$. A
+periodicidade permite estender $f$ suavemente além dos extremos do
+intervalo. Em torno de $x$, as expansões em série de Taylor são dadas por
 \begin{equation}
 	\begin{aligned}
-		f(x+\Delta x) &= f(x) + \Delta x\, f'(x) + \frac{\Delta x^2}{2} f''(x)
-		+ \frac{\Delta x^3}{6} f^{(3)}(x) \\
-		&\quad + \frac{\Delta x^4}{24} f^{(4)}(x)
-		+ \frac{\Delta x^5}{120} f^{(5)}(x) + O(\Delta x^6), \\
-		f(x-\Delta x) &= f(x) - \Delta x\, f'(x) + \frac{\Delta x^2}{2} f''(x)
-		- \frac{\Delta x^3}{6} f^{(3)}(x) \\
-		&\quad + \frac{\Delta x^4}{24} f^{(4)}(x)
-		- \frac{\Delta x^5}{120} f^{(5)}(x) + O(\Delta x^6).
+		f(x+\Delta x) &= f(x) + \Delta x\, f'(x) + \frac{\Delta x^2}{2}\, f''(x)
+		+ \frac{\Delta x^3}{6}\, f^{(3)}(x) \\
+		&\quad + \frac{\Delta x^4}{24}\, f^{(4)}(x)
+		+ \frac{\Delta x^5}{120}\, f^{(5)}(x) + O(\Delta x^6), \\
+		f(x-\Delta x) &= f(x) - \Delta x\, f'(x) + \frac{\Delta x^2}{2}\, f''(x)
+		- \frac{\Delta x^3}{6}\, f^{(3)}(x) \\
+		&\quad + \frac{\Delta x^4}{24}\, f^{(4)}(x)
+		- \frac{\Delta x^5}{120}\, f^{(5)}(x) + O(\Delta x^6).
 	\end{aligned}
 	\label{eq:taylor}
 \end{equation}
@@ -42,9 +42,9 @@ com $f(x) - f(x - \Delta x)$, obtém-se a regressiva
 \begin{equation}
 	\begin{aligned}
 		D_x^{+} f(x) &= \frac{f(x+\Delta x) - f(x)}{\Delta x}
-		= f'(x) + \frac{\Delta x}{2} f''(x) + O(\Delta x^2), \\
+		= f'(x) + \frac{\Delta x}{2}\, f''(x) + O(\Delta x^2), \\
 		D_x^{-} f(x) &= \frac{f(x) - f(x-\Delta x)}{\Delta x}
-		= f'(x) - \frac{\Delta x}{2} f''(x) + O(\Delta x^2).
+		= f'(x) - \frac{\Delta x}{2}\, f''(x) + O(\Delta x^2).
 	\end{aligned}
 	\label{eq:diferencas-unilaterais}
 \end{equation}
@@ -60,30 +60,32 @@ Subtraindo as expansões da \autoref{eq:taylor}, os termos de ordem par
 se cancelam, e obtém-se a diferença central
 \begin{equation}
 	D_x^{0} f(x) = \frac{f(x+\Delta x) - f(x-\Delta x)}{2\Delta x}
-	= f'(x) + \frac{\Delta x^2}{6} f^{(3)}(x) + O(\Delta x^4).
+	= f'(x) + \frac{\Delta x^2}{6}\, f^{(3)}(x) + O(\Delta x^4).
 	\label{eq:diferenca-central}
 \end{equation}
 Somando as mesmas expansões e subtraindo $2f(x)$, cancelam-se os termos
 de ordem ímpar, e a segunda derivada é aproximada por
 \begin{equation}
 	D_{xx} f(x) = \frac{f(x+\Delta x) - 2f(x) + f(x-\Delta x)}{\Delta x^2}
-	= f''(x) + \frac{\Delta x^2}{12} f^{(4)}(x) + O(\Delta x^4).
+	= f''(x) + \frac{\Delta x^2}{12}\, f^{(4)}(x) + O(\Delta x^4).
 	\label{eq:segunda-derivada}
 \end{equation}
 O cancelamento dos termos de ordem ímpar é típico das aproximações
 centradas e costuma levar a uma ordem de precisão mais alta
 \cite{leveque2007}. As duas diferenças centrais têm erro de
-truncamento $O(\Delta x^2)$ para os campos suaves considerados.
+truncamento de segunda ordem, $O(\Delta x^2)$, para campos suaves.
 
-Em duas dimensões, aplicar a \autoref{eq:segunda-derivada}
-separadamente em $x$ e em $y$ fornece o laplaciano discreto $\Delta_h f$,
-que aproxima $\partial^2 f/\partial x^2 + \partial^2 f/\partial y^2$ por
-um estêncil de cinco pontos, com erro
+Em duas dimensões, com espaçamentos $\Delta x$ e $\Delta y$, aplicar a
+\autoref{eq:segunda-derivada} separadamente em $x$ e em $y$ fornece o
+laplaciano discreto $\Delta_h f$, que aproxima
+$\partial^2 f/\partial x^2 + \partial^2 f/\partial y^2$ por um
+estêncil de cinco pontos, com erro de truncamento de ordem
+$O(\Delta x^2 + \Delta y^2)$:
 \begin{equation}
 	\Delta_h f = \Delta f
 	+ \frac{\Delta x^2}{12} \frac{\partial^4 f}{\partial x^4}
 	+ \frac{\Delta y^2}{12} \frac{\partial^4 f}{\partial y^4}
-	+ O(\Delta x^4 + \Delta y^4).
+	+ O(\Delta x^2 + \Delta y^2).
 	\label{eq:laplaciano-discreto-erro}
 \end{equation}
 
@@ -91,13 +93,15 @@ um estêncil de cinco pontos, com erro
 
 Na malha escalonada, o gradiente de pressão, a divergência e a
 vorticidade usam valores situados a meio passo de cada lado do ponto em
-que a derivada é avaliada. Trata-se de uma diferença central com passo
-$\Delta x/2$ \cite{leveque2007}. Substituindo $\Delta x$ por
-$\Delta x/2$ na \autoref{eq:taylor} e dividindo a diferença pela
-separação total $\Delta x$, obtém-se
+que a derivada é avaliada, evitando o desacoplamento entre pressão e
+velocidade típico de malhas colocalizadas. Trata-se de uma diferença
+central com passo $\Delta x/2$ \cite{leveque2007}. Substituindo
+$\Delta x$ por $\Delta x/2$ na \autoref{eq:taylor} e dividindo a
+diferença pela separação total $\Delta x$, obtém-se
 \begin{equation}
-	\frac{f(x+\Delta x/2) - f(x-\Delta x/2)}{\Delta x}
-	= f'(x) + \frac{\Delta x^2}{24} f^{(3)}(x) + O(\Delta x^4),
+	D_{x,\Delta x/2}^{0} f(x)
+	= \frac{f(x+\Delta x/2) - f(x-\Delta x/2)}{\Delta x}
+	= f'(x) + \frac{\Delta x^2}{24}\, f^{(3)}(x) + O(\Delta x^4),
 	\label{eq:diferenca-meio-passo}
 \end{equation}
 também de segunda ordem, com constante de erro quatro vezes menor que a
@@ -111,13 +115,13 @@ representa a continuação suave do mesmo campo. \citeonline{danaila2007}
 implementa essa condição substituindo os índices $i+1$ e $i-1$ por
 vetores de índices periódicos, e o mesmo para $j$; assim, o estêncil
 centrado é preservado em todos os pontos, sem fórmulas especiais nas
-bordas.
+bordas. Na formulação discreta do algoritmo, esses espaçamentos e
+índices aparecem na notação própria da malha escalonada.
 
 A ordem de truncamento caracteriza a aproximação local das derivadas.
 Ela não demonstra, por si só, a estabilidade ou a convergência de um
 \textit{solver} completo: a convergência depende também da estabilidade
 do método \cite{leveque2007}, discutida na
-\autoref{sec:estabilidade-e-condicao-cfl}. As posições das variáveis e
-os operadores escolhidos neste trabalho estão na
-\autoref{sec:malha-e-condicoes-de-contorno} e na
+\autoref{sec:estabilidade-e-condicao-cfl}. A construção da malha
+escalonada e a discretização completa do modelo são detalhadas na
 \autoref{sec:formulacao-discretizada}.

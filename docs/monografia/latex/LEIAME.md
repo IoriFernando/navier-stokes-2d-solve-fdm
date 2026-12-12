@@ -120,7 +120,7 @@ Textuais/
 ├── 01-introducao/
 │   ├── 1.1-contextualizacao-de-cfd-e-navier-stokes.tex
 │   └── ...
-├── 02-Fundamentacao.tex     seções 2.1 a 2.9
+├── 02-Fundamentacao.tex     seções 2.1 a 2.10
 ├── 02-fundamentacao/
 ├── 03-Metodologia.tex       seções 3.1 a 3.9
 ├── 03-metodologia/

@@ -17,43 +17,42 @@ centrais da implementação, com a notação da
 \autoref{subsec:helmholtz-adi} e da \autoref{subsec:avanco-navier-stokes}.
 
 \section{Algoritmo de Thomas}
+\label{ap:pseudocodigo-thomas}
 
-\noindent\textbf{Entrada:} diagonais $a_i$ ($i = 2, \ldots, n$),
+\begin{pseudocodigo}
+\noindent Entrada: diagonais $a_i$ ($i = 2, \ldots, n$),
 $b_i$ ($i = 1, \ldots, n$) e $c_i$ ($i = 1, \ldots, n-1$) e lado direito
-$d_i$. \textbf{Saída:} $\phi_1, \ldots, \phi_n$. O procedimento requer as
-condições de validade da \autoref{eq:dominancia-diagonal}.
+$d_i$. Saída: $\phi_1, \ldots, \phi_n$.
 \begin{enumerate}
 	\item $b'_1 \leftarrow b_1$ e $d'_1 \leftarrow d_1$.
 	\item Para $i = 2, \ldots, n$: $m_i \leftarrow a_i/b'_{i-1}$;
 	$b'_i \leftarrow b_i - m_i c_{i-1}$;
-	$d'_i \leftarrow d_i - m_i d'_{i-1}$
-	(\autoref{eq:thomas-eliminacao}).
+	$d'_i \leftarrow d_i - m_i d'_{i-1}$.
 	\item $\phi_n \leftarrow d'_n/b'_n$.
 	\item Para $i = n-1, \ldots, 1$:
-	$\phi_i \leftarrow (d'_i - c_i\phi_{i+1})/b'_i$
-	(\autoref{eq:thomas-substituicao}).
+$\phi_i \leftarrow (d'_i - c_i\phi_{i+1})/b'_i$.
 \end{enumerate}
+\end{pseudocodigo}
 
 \section{Algoritmo de Thomas periódico}
+\label{ap:pseudocodigo-thomas-periodico}
 
-\noindent\textbf{Entrada:} as diagonais do sistema periódico, com os
+\begin{pseudocodigo}
+\noindent Entrada: as diagonais do sistema periódico, com os
 cantos $a_1$ e $c_n$, e o lado direito $\mathbf{d}$.
-\textbf{Saída:} $\boldsymbol{\phi}$.
+Saída: $\boldsymbol{\phi}$.
 \begin{enumerate}
 	\item Formar $T$ a partir das diagonais internas, com
-	$b_1^* = b_1 - a_1$ e $b_n^* = b_n - c_n$
-	(\autoref{eq:diagonal-modificada}).
-	\item Formar $\mathbf{v} = (a_1, 0, \ldots, 0, c_n)^{\mathsf{T}}$
-	(\autoref{eq:posto-um}).
-	\item Resolver pelo algoritmo de Thomas
-	$T\boldsymbol{\phi}^{(1)} = \mathbf{d}$ e
-	$T\boldsymbol{\phi}^{(2)} = \mathbf{v}$
-	(\autoref{eq:sistemas-auxiliares}).
+	$b_1^* = b_1 - a_1$ e $b_n^* = b_n - c_n$.
+	\item Formar $\mathbf{v} = (a_1, 0, \ldots, 0, c_n)^{\mathsf{T}}$.
+	\item Resolver por Thomas $T\boldsymbol{\phi}^{(1)} = \mathbf{d}$ e
+	$T\boldsymbol{\phi}^{(2)} = \mathbf{v}$.
 	\item $\phi^* \leftarrow (\phi_1^{(1)} + \phi_n^{(1)})
 	/ (1 + \phi_1^{(2)} + \phi_n^{(2)})$.
 	\item $\boldsymbol{\phi} \leftarrow \boldsymbol{\phi}^{(1)}
-	- \phi^*\boldsymbol{\phi}^{(2)}$ (\autoref{eq:thomas-periodico}).
+	- \phi^*\boldsymbol{\phi}^{(2)}$.
 \end{enumerate}
+\end{pseudocodigo}
 
 \section{Avanço do \textit{solver} de Navier--Stokes}
 

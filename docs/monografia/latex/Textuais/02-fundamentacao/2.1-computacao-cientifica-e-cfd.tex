@@ -4,18 +4,16 @@
 \label{sec:computacao-cientifica-e-cfd}
 
 \subsection{Computação científica como base metodológica}
-
-
+\label{subsec:computacao-cientifica-base}
 
 A simulação de um fenômeno físico percorre uma sequência de etapas. A
 primeira é a modelagem matemática: escolher o nível em que os balanços
 de conservação são realizados e obter um sistema de equações que possa
 ser resolvido em tempo de computação aceitável e que represente o
-fenômeno dentro das exigências do analista
-\cite{maliska2004}. Métodos analíticos e numéricos têm o
-mesmo objetivo, resolver as equações diferenciais do modelo; a
-diferença está na complexidade das equações que cada um consegue tratar
-\cite{maliska2004}.
+fenômeno dentro das exigências do analista. Métodos analíticos e
+numéricos têm o mesmo objetivo, resolver as equações diferenciais do
+modelo; a diferença está na complexidade das equações que cada um
+consegue tratar \cite{maliska2004}.
 
 A segunda etapa é a discretização. Quando a solução analítica não está
 disponível, as derivadas da equação diferencial são substituídas por
@@ -24,27 +22,18 @@ finito de pontos, e o problema contínuo se transforma em um sistema de
 equações algébricas. Aceita-se, com isso, uma solução aproximada,
 conhecida apenas nesses pontos, com a expectativa de que ela se
 aproxime da solução exata à medida que o número de pontos aumenta
-\cite{maliska2004}. Para uma aproximação de diferenças
-finitas com espaçamento $h$, a ordem de precisão indica como o erro
-diminui com $h$: em uma aproximação de primeira ordem, o erro é
-aproximadamente proporcional a $h$; em uma de segunda ordem, a $h^2$
-\cite{leveque2007}.
+\cite{maliska2004}. A ordem de precisão de uma aproximação indica com
+que potência do espaçamento o erro diminui.
 
-A análise numérica fornece os critérios que garantem que essa
-expectativa se cumpra. Uma aproximação é consistente quando suas
-equações tendem às equações diferenciais com o refinamento da malha
-espacial e temporal \cite{maliska2004}, e convergente quando o erro
-global tende a zero com o refinamento. A relação entre esses conceitos é
-resumida pelo chamado teorema fundamental dos métodos de diferenças
-finitas: consistência e estabilidade implicam convergência. Verificar a
-consistência costuma ser a parte simples; a estabilidade é a parte
-difícil, e sua definição adequada varia com o tipo de problema
-\cite{leveque2007}. Para
-sistemas não lineares e acoplados, como as equações de
-\mbox{Navier--Stokes}, raramente é possível provar matematicamente essas
-propriedades, e as condições de malha e de passo de tempo que levam a
-uma solução estável e convergente costumam ser determinadas por
-experimentação numérica \cite{maliska2004}.
+A análise numérica fornece os critérios que garantem essa expectativa.
+Para problemas lineares, o teorema de equivalência de Lax estabelece
+que um método consistente é convergente se, e somente se, for estável
+\cite{leveque2007}. Para sistemas
+não lineares e acoplados, como as equações de \mbox{Navier--Stokes},
+raramente é possível provar essas propriedades, e as condições de malha
+e de passo de tempo que levam a uma solução estável e convergente
+costumam ser determinadas por experimentação numérica
+\cite{maliska2004}.
 
 O desempenho computacional completa o quadro. Aumentar o número de
 pontos para reduzir o erro aumenta também o número de equações do
@@ -57,29 +46,6 @@ científico, e não apenas de sua execução.
 
 \subsection{Fundamentos de CFD}
 
-A dinâmica dos fluidos computacional (CFD, do inglês
-\textit{computational fluid dynamics}) é a aplicação dessa metodologia à mecânica dos fluidos: as
-equações diferenciais que governam o escoamento são substituídas por
-equações algébricas aproximadas e resolvidas em computador
-\cite{maliska2004}. As equações governantes expressam a
-conservação da massa (equação da continuidade), a conservação da
-quantidade de movimento (equações de \mbox{Navier--Stokes}, para
-fluidos newtonianos) e, quando há transferência de calor, a conservação
-da energia \cite{maliska2004}. Em um escoamento
-tridimensional compressível, o sistema é fechado por uma equação de
-estado que relaciona a massa específica à pressão e à temperatura,
-totalizando seis equações para seis incógnitas: a massa específica, as
-três componentes da velocidade, a pressão e a temperatura
-\cite{maliska2004}.
-
-Todas essas equações podem ser escritas em uma forma geral de
-conservação para uma variável genérica $\phi$, composta por um termo
-temporal, termos advectivos, termos difusivos e um termo fonte. Os
-termos advectivos, por serem não lineares, são os mais delicados para o
-tratamento numérico \cite{maliska2004}. As equações
-específicas resolvidas neste trabalho, com suas hipóteses, são
-apresentadas na \autoref{sec:equacoes-de-navier-stokes-incompressiveis-2d}.
-
 A ideia de calcular a evolução de um escoamento numericamente é
 anterior ao computador eletrônico: \citeonline{richardson1922} propôs
 prever o tempo pela integração numérica das equações da atmosfera, com
@@ -91,46 +57,73 @@ barotrópica. Para escoamentos viscosos incompressíveis,
 velocidade e pressão, e \citeonline{chorin1968} propôs o método de
 diferenças finitas que deu origem aos métodos de projeção.
 
+A dinâmica dos fluidos computacional (CFD, do inglês
+\textit{computational fluid dynamics}) é a aplicação dessa metodologia
+à mecânica dos fluidos: as equações diferenciais que governam o
+escoamento são substituídas por equações algébricas aproximadas e
+resolvidas em computador. As equações governantes expressam a
+conservação da massa, da quantidade de movimento e, quando há
+transferência de calor ou transporte de espécies, da energia ou de um
+escalar, todas reunindo variação temporal, transporte advectivo,
+difusão e eventuais termos fonte \cite{maliska2004}.
+
+Em particular, na formulação adimensional e compacta adotada por
+\citeonline{danaila2007}, a conservação da quantidade de movimento para
+o campo de velocidades $\mathbf{q}$ escreve-se como
+\begin{equation}
+	\frac{\partial \mathbf{q}}{\partial t}
+	+ \operatorname{div}(\mathbf{q} \otimes \mathbf{q})
+	= -\mathcal{G}p + \frac{1}{Re}\Delta\mathbf{q},
+	\label{eq:quantidade-movimento-compacta}
+\end{equation}
+em que $\mathbf{q} \otimes \mathbf{q}$ representa o produto tensorial do
+fluxo convectivo, $\mathcal{G}p$ denota o gradiente de pressão e
+$Re$ é o número de Reynolds. Os termos advectivos, por
+serem não lineares, são os mais delicados para o tratamento numérico
+\cite{maliska2004}. As equações resolvidas neste trabalho são deduzidas
+na \autoref{sec:equacoes-de-navier-stokes-incompressiveis-2d}.
+
+
 \subsection{Etapas e limitações da simulação em CFD}
+\label{subsec:etapas-e-limitacoes-cfd}
 
 Um programa de CFD se organiza, em geral, em três módulos: um gerador de
 malhas, o algoritmo numérico que resolve as equações governantes e um
-visualizador dos resultados \cite{maliska2004}. Essa divisão
-corresponde às etapas de pré-processamento, resolução numérica e
-pós-processamento.
+visualizador dos resultados, que correspondem às etapas de
+pré-processamento, resolução numérica e pós-processamento. No
+pré-processamento, define-se a geometria e gera-se a malha: estruturada,
+com ordenação simples e matrizes em bandas, ou não estruturada, muitas
+vezes necessária em geometrias complexas \cite{maliska2004}.
 
-No pré-processamento, define-se a geometria do domínio e gera-se a
-malha. Uma malha é estruturada quando cada elemento interno tem sempre
-o mesmo número de vizinhos. Esse tipo de malha permite ordenação simples
-e produz matrizes de coeficientes com estrutura de bandas, o que
-facilita a construção de \textit{solvers} eficientes. Em geometrias
-complexas, porém, muitas vezes só malhas não estruturadas conseguem
-discretizar o domínio adequadamente \cite{maliska2004}.
-
-Na resolução numérica, as equações são discretizadas por um dos métodos
-tradicionais: diferenças finitas (MDF), volumes finitos (MVF) ou
-elementos finitos (MEF). O MDF substitui cada operador diferencial pelo
-seu correspondente numérico; o MVF obtém as equações aproximadas por
-balanços de conservação em cada volume elementar e, por isso, é
-conservativo em nível discreto, o que o MDF e o MEF não são
-\cite{maliska2004}. Duas questões dominam essa etapa em
-escoamentos incompressíveis:
+Na resolução numérica, as equações são discretizadas por diferenças
+finitas (MDF), volumes finitos (MVF) ou elementos finitos (MEF). O MDF
+substitui cada operador diferencial pelo seu correspondente numérico; o
+MVF obtém as equações aproximadas por balanços em cada volume elementar
+e, por isso, é conservativo em nível discreto, propriedade que o MDF e
+o MEF não garantem, em geral \cite{maliska2004}. Diferenças finitas
+aplicadas à forma conservativa em malha escalonada, como no esquema
+deste trabalho, também conservam as grandezas no discreto. Duas questões dominam essa etapa
+em escoamentos incompressíveis \cite{maliska2004}:
 \begin{enumerate}[label=(\alph*)]
 	\item \textbf{Esquemas para os termos advectivos.} Diferenças centrais
 	têm segunda ordem de precisão, mas não dissipam perturbações e podem
 	gerar oscilações numéricas, que são eliminadas pelo refinamento da
 	malha. Esquemas \textit{upwind} são estáveis, mas introduzem
 	dissipação artificial nas regiões de grandes gradientes, chamada
-	difusão numérica ou falsa difusão \cite{maliska2004}.
-	\item \textbf{Acoplamento pressão--velocidade.} Em escoamento
-	incompressível, a pressão não tem equação evolutiva própria, e a
-	conservação da massa passa a ser uma restrição sobre o campo de
-	velocidade \cite{maliska2004}. A formulação em função
-	de corrente e vorticidade elimina a pressão, mas exige condições de
-	contorno para a vorticidade e não se estende diretamente a três
-	dimensões; por isso, a maioria dos métodos usa as variáveis
-	primitivas e constrói uma equação para a pressão que garanta a
-	conservação da massa \cite{maliska2004}.
+	difusão numérica ou falsa difusão. Este trabalho usa diferenças
+	centradas; sem dissipação numérica, a malha precisa resolver as
+	escalas do escoamento.
+	\item \textbf{Acoplamento pressão--velocidade.} Em um escoamento
+	compressível, a continuidade é a equação evolutiva da massa
+	específica, e a pressão vem da equação de estado. No incompressível,
+	a pressão não tem equação evolutiva própria e aparece apenas pelo
+	gradiente, e a conservação da massa passa a ser uma restrição sobre a
+	velocidade. A formulação em função de corrente e vorticidade elimina a
+	pressão, mas exige condições de contorno para a vorticidade e não se
+	estende diretamente a três dimensões; por isso, a maioria dos métodos
+	usa as variáveis primitivas e constrói uma equação para a pressão que
+	garanta a conservação da massa. A dedução dessa equação está na
+	\autoref{subsec:papel-da-pressao}.
 \end{enumerate}
 
 No pós-processamento, os campos calculados são visualizados e
@@ -141,37 +134,29 @@ escoamento.
 Cada etapa introduz suas próprias fontes de erro e limitações:
 \begin{enumerate}[label=(\alph*)]
 	\item \textbf{Modelagem da turbulência.} Resolver todas as escalas de
-	um escoamento turbulento exige malhas espaciais e temporais da ordem
-	das flutuações turbulentas, o que é impraticável para os números de
-	Reynolds de problemas usuais de engenharia. A simulação numérica
-	direta (DNS) desse nível permanece restrita à pesquisa; na prática, a
-	turbulência é representada por modelos de fechamento das equações
-	médias de Reynolds (RANS), como os modelos $k$--$\varepsilon$ e
-	$k$--$\omega$ \cite{maliska2004}. O modelo de turbulência
-	é, nesse caso, uma fonte de erro de modelagem, independente da
-	qualidade do método numérico.
-	\item \textbf{Refinamento de malha.} O erro de truncamento depende do
-	espaçamento da malha, e só o refinamento sucessivo mostra se a
-	solução se aproxima de um limite. No MDF e no MEF, que não garantem a
-	conservação em nível discreto, a solução só pode ser conferida pelo
-	refinamento \cite{maliska2004}.
-	\item \textbf{Convergência.} Quando o método é consistente e estável,
-	o erro global tende a zero com o refinamento
-	\cite{leveque2007}. Em problemas não lineares e
-	acoplados, a convergência também depende da escolha de parâmetros
-	como o tamanho da malha e do passo de tempo
-	\cite{maliska2004}.
+	um escoamento turbulento (DNS) é impraticável nos números de Reynolds
+	usuais de engenharia. Os modelos de fechamento das equações médias de
+	Reynolds (RANS) tornam o problema tratável, mas introduzem um erro de
+	modelagem independente do método numérico \cite{maliska2004}.
+	\item \textbf{Refinamento e convergência.} O erro de truncamento
+	depende do espaçamento da malha e do passo de tempo, e só o
+	refinamento sucessivo mostra se a solução se aproxima de um limite.
+	Em problemas não lineares e acoplados, a convergência depende da
+	escolha desses parâmetros \cite{maliska2004}.
+	\item \textbf{Erro de arredondamento.} A aritmética de ponto
+	flutuante tem precisão finita, e cada operação introduz um erro de
+	arredondamento \cite{press2007}. Implementações do mesmo esquema
+	podem, por isso, diferir na ordem das operações e nas bibliotecas
+	usadas, como a da FFT, sem que nenhuma esteja errada.
 	\item \textbf{Verificação e validação.}
-	\citeonline{maliska2004} distingue dois níveis de erro: os
-	erros numéricos, que resultam da solução inadequada das equações e
-	são detectados pela comparação com soluções analíticas ou numéricas
-	(validação numérica), e os erros de usar equações que não
-	representam o fenômeno, detectados pela comparação com experimentos
-	(validação física). Na terminologia de
-	\citeonline{roache1998}, verificar é resolver corretamente as
-	equações, e validar é resolver as equações corretas; a verificação
-	de um código dispensa experimentos físicos
-	\cite{roache1998}.
+	\citeonline{maliska2004} distingue os erros numéricos, que resultam
+	da solução inadequada das equações e são detectados pela comparação
+	com soluções analíticas ou numéricas, dos erros de usar equações que
+	não representam o fenômeno, detectados pela comparação com
+	experimentos. Na terminologia de \citeonline{roache1998}, verificar é
+	resolver corretamente as equações, e validar é resolver as equações
+	corretas; a verificação de um código dispensa experimentos físicos.
+	Este trabalho adota essa terminologia daqui em diante.
 \end{enumerate}
 
 \subsection{Conexão com o trabalho}
@@ -180,9 +165,12 @@ O recorte deste trabalho decorre desses conceitos. O modelo é o das
 equações de \mbox{Navier--Stokes} incompressíveis bidimensionais em
 domínio periódico, com as hipóteses de \citeonline{danaila2007}.
 Como não há transferência de calor e as propriedades do fluido são
-constantes, a equação da energia não é resolvida, e o sistema se reduz
-à continuidade e à quantidade de movimento
-(\autoref{sec:equacoes-de-navier-stokes-incompressiveis-2d}).
+constantes, a equação da energia se desacopla do problema dinâmico e
+não é resolvida; o sistema se reduz à continuidade e à quantidade de
+movimento.
+Acrescenta-se a equação de transporte de um escalar
+passivo, acoplada em um só sentido: o escalar é transportado pelo
+escoamento, mas não o afeta.
 
 O escoamento é tratado como laminar, sem modelo de turbulência. Todas as
 escalas do escoamento devem, portanto, ser representadas pela própria
@@ -192,40 +180,45 @@ turbulência a separar do erro numérico.
 
 O pré-processamento é simples: o domínio é retangular, e a malha é
 cartesiana, uniforme e estruturada, gerada pelo próprio código, com as
-variáveis dispostas em malha escalonada \cite{danaila2007}.
-Nessa geometria, a
-substituição direta dos operadores diferenciais é natural, e adota-se o
-MDF (\autoref{sec:metodo-das-diferencas-finitas}). O acoplamento
-pressão--velocidade é tratado pelo método de projeção
-(\autoref{sec:metodo-de-projecao}), e as condições periódicas eliminam
-a necessidade de condições de contorno para a pressão.
+variáveis dispostas em malha escalonada \cite{danaila2007}. Nessa
+geometria, a substituição direta dos operadores diferenciais é natural,
+e adota-se o MDF. O
+acoplamento pressão--velocidade é tratado pelo método de projeção.
 
 Em vez de um pacote comercial, o trabalho desenvolve o próprio código,
 primeiro em Python, com a biblioteca NumPy, como implementação de
-referência, e depois em Fortran. Os componentes são os algoritmos
-reunidos por \citeonline{danaila2007}: operadores de diferenças
-finitas na malha escalonada, integração temporal por
-\mbox{Adams--Bashforth} e \mbox{Crank--Nicolson}, método ADI para a
-equação de Helmholtz, \textit{solver} da equação de Poisson periódica
-baseado em transformadas rápidas de Fourier e algoritmo de Thomas, além
-do método de projeção. Seguindo a estratégia de
-\citeonline{danaila2007}, cada componente é construído como um
-módulo especializado e validado primeiro em problemas mais simples, com
-solução exata conhecida, antes da integração. Essa abordagem segue a
-linha proposta por \citeonline{pozrikidis2017} de unir teoria,
-computação e programação para ir além do uso de programas como
-caixa-preta.
+referência, e depois em Fortran. A versão em Python, legível e fácil de
+inspecionar, serve de referência verificável; a versão em Fortran busca
+o desempenho discutido na \autoref{subsec:computacao-cientifica-base}.
+A equivalência numérica entre as duas é requisito: a implementação em
+Fortran só é aceita se reproduzir a de referência dentro de uma
+tolerância definida. Os componentes são os algoritmos reunidos por
+\citeonline{danaila2007}: operadores de diferenças finitas na malha
+escalonada, integração temporal por \mbox{Adams--Bashforth} e
+\mbox{Crank--Nicolson}, método ADI para a equação de Helmholtz,
+\textit{solver} da equação de Poisson periódica baseado em
+transformadas rápidas de Fourier e algoritmo de Thomas, além do método
+de projeção. Seguindo a estratégia dos mesmos autores, cada componente
+é construído como um módulo especializado e validado primeiro em
+problemas mais simples, com solução exata conhecida, antes da
+integração. Essa abordagem segue a linha proposta por
+\citeonline{pozrikidis2017} de unir teoria, computação e programação
+para ir além do uso de programas como caixa-preta.
 
 O trabalho se limita à verificação. As métricas avaliadas são o erro em
-relação a soluções analíticas, a ordem de convergência observada com o
-refinamento de malha e a estabilidade das soluções
-(\autoref{sec:erro-e-convergencia-numerica} e
-\autoref{sec:casos-de-validacao}), a concordância entre as
-implementações em Python e em Fortran e o desempenho computacional de
-ambas, em tempo de execução e uso de memória
-(\autoref{sec:desempenho-computacional-em-python-e-fortran}). O
-\textit{solver} é aplicado ainda a casos físicos de referência, como a
-instabilidade de \mbox{Kelvin--Helmholtz} e o dipolo de vórtices
-\cite{danaila2007}, comparados qualitativamente com os
-resultados numéricos apresentados por \citeonline{danaila2007}. A validação física, que exigiria
-dados experimentais, está fora do escopo.
+relação à solução analítica de \mbox{Taylor--Green}
+(\autoref{subsec:taylor-green}), a ordem de convergência observada com
+o refinamento de malha, a concordância entre as implementações em
+Python e em Fortran e o desempenho computacional de ambas em tempo de
+execução e uso de memória, detalhados nas
+\autoref{sec:erro-e-convergencia-numerica},
+\autoref{sec:casos-de-validacao} e
+\autoref{sec:desempenho-computacional-em-python-e-fortran}. Durante a
+integração, monitoram-se o número de Courant, a divergência discreta e a
+conservação, sem determinar o limite de estabilidade do
+\textit{solver} completo. O \textit{solver} é aplicado ainda a casos
+físicos de referência, como a instabilidade de
+\mbox{Kelvin--Helmholtz} e o dipolo de vórtices, comparados
+qualitativamente com os resultados numéricos apresentados por
+\citeonline{danaila2007}. A validação física, que exigiria dados
+experimentais, está fora do escopo.
