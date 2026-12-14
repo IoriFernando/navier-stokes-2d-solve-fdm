@@ -39,7 +39,7 @@ $2p(\delta t/2)-p(\delta t)$.
 
 | Microetapa | Conteúdo | Evidência |
 | --- | --- | --- |
-| 11.1 — Auditoria | experimentos das etapas 9 e 10 reaproveitáveis; nenhum campo fora de $64^2$ salvo | [Registro, seção 11.1](../../../experiments/refinamento/registros/resultado-refinamento-etapa11.md) |
+| 11.1 — Auditoria | experimentos das etapas 9 e 10 reaproveitáveis; nenhum campo fora de $64^2$ salvo | [Registro, seção 11.1](../../../experiments/refinamento/registros/resultado-refinamento.md) |
 | 11.2 — Protocolo | malhas, $\delta t$, casos, perfil Release; restrições do KH e do dipolo | seção 11.2 do registro; `experiments/refinamento/comum/protocolo.py` |
 | 11.3 — Infraestrutura | execução retomável, transferência escalonada, métricas e figuras | `experiments/refinamento/`; `tests/test_refinamento.py` (14 testes) |
 | 11.4 — Taylor–Green | $16^2$–$256^2$, erros contra a solução analítica, pressão bruta e alinhada | seção 11.4; `resultados/taylor_green_erros.csv` |
@@ -132,7 +132,7 @@ estimará as ordens.
   - reprodução dos erros das etapas 9 e 10.13;
   - frações temporais medidas;
   - equivalência Python × Fortran em todas as malhas comuns.
-- **EVIDÊNCIAS:** `experiments/refinamento/registros/resultado-refinamento-etapa11.md`;
+- **EVIDÊNCIAS:** `experiments/refinamento/registros/resultado-refinamento.md`;
   `experiments/refinamento/resultados/` (JSON, 5 CSVs, 47 execuções e 10
   figuras).
 - **METODOLOGIA:** 3.6, 3.7, 3.8 e 3.9.

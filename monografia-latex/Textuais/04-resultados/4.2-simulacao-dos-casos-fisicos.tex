@@ -1,0 +1,146 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho anterior: docs/monografia/capitulos/4-Resultados/4.3-resultados-de-cfd.md
+\section{Simulação dos casos físicos}
+\label{sec:resultados-de-cfd}
+
+As seis configurações da \autoref{sec:casos-fisicos-metodologia}
+foram simuladas em Python e Fortran na malha $64\times64$. Elas
+compreendem dois jatos de Kelvin--Helmholtz (KH 1 e KH 2), a
+propagação de um dipolo (3A e 3B) e a colisão entre dipolos (4A e 4B).
+Os painéis usam os campos de Python para representar as duas
+implementações. Nos instantes armazenados de $t>0$, a maior diferença
+entre os campos das duas linguagens, medida na norma máxima e
+normalizada pelo máximo absoluto do campo em Python, foi
+$1{,}58\times10^{-14}$, e as posições discretas dos núcleos
+coincidiram. Os diagnósticos de divergência, CFL, conservação e
+extremos do escalar dessas trajetórias são discutidos na
+\autoref{subsec:comportamento-numerico}.
+
+\subsection{Instabilidade de Kelvin--Helmholtz}
+\label{subsec:resultados-kelvin-helmholtz}
+
+Nas Figuras~\ref{fig:kh1-r5} e~\ref{fig:kh2-r5}, as duas camadas de
+vorticidade, de sinais opostos, já exibem ondulações em $t=0{,}15$.
+Em $t=0{,}45$, as camadas estão mais deformadas e as regiões de
+vorticidade intensa se distinguem ao longo do jato. No último
+instante de cada caso, essas regiões aparecem como núcleos
+conectados por faixas de menor intensidade. O máximo de
+$|\omega|$ nos estados mostrados cai de cerca de $21{,}6$ em ambos
+os jatos para $14{,}9$ em KH~1 e $14{,}0$ em KH~2.
+Em KH~1, há duas estruturas por camada nos três instantes.
+Com metade do comprimento de onda em KH~2, formam-se quatro
+estruturas por camada, com menor espaçamento longitudinal.
+
+\begin{figure}[!htbp]
+    \caption{Evolução da vorticidade e do escalar no jato KH 1}
+    \label{fig:kh1-r5}
+    \centering
+    \includegraphics[width=0.95\linewidth]{../experiments/solver/resultados/caso1_kelvin_helmholtz/figuras/figura_12_5.png}
+    \fonte{Elaborado pelo autor com os campos registrados em Python.
+    Vorticidade à esquerda e escalar à direita. Cada painel tem sua própria escala cromática.}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \caption{Evolução da vorticidade e do escalar no jato KH 2}
+    \label{fig:kh2-r5}
+    \centering
+    \includegraphics[width=0.95\linewidth]{../experiments/solver/resultados/caso2_kelvin_helmholtz/figuras/figura_12_6.png}
+    \fonte{Elaborado pelo autor com os campos registrados em Python.
+    Vorticidade à esquerda e escalar à direita. Cada painel tem sua própria escala cromática.}
+\end{figure}
+\FloatBarrier
+
+O escalar acompanha a deformação das bordas do jato. No último
+instante, cada borda se enrola junto a dois núcleos em KH~1 e a
+quatro em KH~2. A contagem e a forma geral das estruturas de
+vorticidade concordam qualitativamente com as Figuras 12.5 e 12.6
+de \citeonline{danaila2007}. No interior do jato, porém, o escalar
+simulado exibe variações longitudinais mais acentuadas que as
+visíveis nas figuras publicadas.
+
+\subsection{Propagação e colisão dos dipolos}
+\label{subsec:resultados-dipolos}
+\label{subsec:resultados-propagacao-dipolos}
+\label{subsec:resultados-colisao-dipolos}
+
+O par de núcleos de sinais opostos deslocou-se no sentido positivo
+de $x$, com centro transversal em $y=0{,}5$ nas duas configurações.
+De $t=0$ a $t=2{,}0538$, o centro avançou de $0{,}250$ para $0{,}281$ em 3A,
+com a intensidade publicada $|\psi_0|=0{,}01$, e para $0{,}547$
+em 3B, com $|\psi_0|=0{,}1$ como hipótese experimental deste
+trabalho. No estado final, os núcleos de ambos os pares situavam-se
+em $y\simeq0{,}594$ e $y\simeq0{,}406$. O máximo de $|\omega|$
+caiu de $1{,}68$ para $0{,}74$ em 3A e de $16{,}83$ para $7{,}06$
+em 3B, com preservação do par durante o intervalo observado.
+
+As posições horizontais estimadas em pixels na Figura 12.7 de
+\citeonline{danaila2007} foram $0{,}276$, $0{,}400$ e $0{,}561$.
+Nos estados salvos mais próximos dos três
+tempos publicados, o caso 3B ficou a menos de um espaçamento
+$\Delta x=1/64$ dessas estimativas, enquanto a diferença final em 3A
+foi de $0{,}280$. Os tempos dos dois primeiros estados comparados
+foram $0{,}0513$ e $0{,}9242$ em 3A, e $0{,}0719$ e $0{,}9191$
+em 3B, diante de $0{,}070822$ e $0{,}92068$ na referência.
+
+Na \autoref{fig:dipolo3-r5}, a faixa de escalar em 3A se alarga
+e sofre pouca deformação. Em 3B, o dipolo penetra na faixa,
+transporta parte do escalar no sentido de propagação e produz
+um padrão em forma de cogumelo semelhante ao publicado.
+A proximidade das posições e da forma do escalar caracteriza
+o resultado obtido com a intensidade alternativa. O valor de
+$|\psi_0|$ usado para gerar a figura publicada, contudo, permanece
+indeterminado a partir dessa comparação.
+
+\begin{figure}[!htbp]
+    \caption{Propagação do dipolo e transporte do escalar nos casos 3A e 3B}
+    \label{fig:dipolo3-r5}
+    \centering
+    \includegraphics[width=0.48\linewidth]{../experiments/solver/resultados/consolidacao_etapa09/figuras/painel_4_instantes_caso3_001.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{../experiments/solver/resultados/consolidacao_etapa09/figuras/painel_4_instantes_caso3_01.png}
+    \fonte{Campos registrados em Python para 3A à esquerda e 3B à direita.
+    Cada caso mostra a vorticidade e o escalar passivo em quatro instantes.}
+\end{figure}
+
+Na colisão, a \autoref{fig:dipolo4-r5} mostra a aproximação dos
+dipolos e a deformação da faixa de escalar. Em 4A
+($|\psi_0|=0{,}01$), os pares mantiveram a configuração inicial até
+$t=2{,}0538$: os núcleos do par à esquerda avançaram de $x=0{,}250$
+para $x=0{,}281$, e os do par à direita passaram de $x=0{,}750$ para
+$x=0{,}719$. Os dois dipolos permaneceram separados no intervalo
+simulado, e a faixa de escalar sofreu pouca deformação.
+
+Em 4B, com a intensidade alternativa $|\psi_0|=0{,}1$, a
+aproximação levou a uma troca de parceiros. Em $t\simeq1{,}3452$,
+os núcleos de sinais opostos já se organizavam lado a lado em
+dois pares, um em $y\simeq0{,}359$ e outro em $y\simeq0{,}641$,
+que se afastaram em sentidos opostos ao longo de $y$.
+A separação vertical entre seus centros passou de $0{,}281$
+nesse instante para $0{,}438$ ao final. O escalar foi
+transportado nas duas direções e formou duas estruturas em
+forma de cogumelo, orientadas em sentidos opostos.
+
+\begin{figure}[!htbp]
+    \caption{Interação dos dipolos e transporte do escalar nos casos 4A e 4B}
+    \label{fig:dipolo4-r5}
+    \centering
+    \includegraphics[width=0.48\linewidth]{../experiments/solver/resultados/consolidacao_etapa09/figuras/painel_4_instantes_caso4_001.png}
+    \hfill
+    \includegraphics[width=0.48\linewidth]{../experiments/solver/resultados/consolidacao_etapa09/figuras/painel_4_instantes_caso4_01.png}
+    \fonte{Campos registrados em Python para 4A à esquerda e 4B à direita.
+    Cada caso mostra a vorticidade e o escalar passivo em quatro instantes.}
+\end{figure}
+
+A reorganização e a mudança de direção em 4B são
+qualitativamente semelhantes às da Figura 12.8 de
+\citeonline{danaila2007}. O maior desvio de posição por coordenada
+foi de cerca de três células no instante intermediário e de quatro
+no final, e a separação vertical final simulada foi cerca de
+$17\,\%$ menor que a estimativa de $0{,}527$ obtida da referência.
+A comparação quantitativa dos dipolos restringe-se a posições
+obtidas pelos centroides de regiões coloridas nas figuras impressas
+e pelos extremos discretos de vorticidade nas simulações. Para os
+campos de vorticidade e de escalar, as figuras publicadas
+possibilitam apenas um cotejo qualitativo.
+
+\FloatBarrier

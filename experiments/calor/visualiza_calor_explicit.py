@@ -13,9 +13,15 @@ from experiments.calor.valida_calor_explicit import run_simulation
 from src.python.heat_explicit import stable_time_step
 
 
-FIGURES = Path(__file__).resolve().parents[1] / "figures"
+FIGURES = Path(__file__).resolve().parents[2] / "figures"
 OUTPUT_SPATIAL = FIGURES / "heat_contours.png"
 OUTPUT_CONVERGENCE = FIGURES / "heat_convergence.png"
+
+# Largura útil da monografia: A4 com margens de 3 cm e 2 cm (PacotesBasicos.tex).
+# As frações devem coincidir com o \includegraphics para que a escala seja 1.
+TEXT_WIDTH = 16.0 / 2.54
+SPATIAL_FIGSIZE = (0.50 * TEXT_WIDTH, 0.58 * TEXT_WIDTH)
+CONVERGENCE_FIGSIZE = (0.80 * TEXT_WIDTH, 0.48 * TEXT_WIDTH)
 
 TOLERANCE = 1e-6
 LEVELS_DISCRETE = np.linspace(-1.0, 1.0, 11)  # Faixas de 0.2 de -1.0 a 1.0
@@ -103,15 +109,8 @@ def plot_spatial(result):
     cmap = plt.get_cmap("coolwarm")
     norm = BoundaryNorm(LEVELS_DISCRETE, ncolors=cmap.N, clip=True)
 
-    style = {
-        **PLOT_STYLE,
-        "axes.labelsize": 13,
-        "xtick.labelsize": 12,
-        "ytick.labelsize": 12,
-    }
-
-    with plt.rc_context(style):
-        fig, ax = plt.subplots(figsize=(6.2, 7.5))
+    with plt.rc_context(PLOT_STYLE):
+        fig, ax = plt.subplots(figsize=SPATIAL_FIGSIZE, layout="constrained")
         try:
             fill = ax.contourf(
                 x_plot,
@@ -128,20 +127,19 @@ def plot_spatial(result):
                 ylabel="$y$",
             )
             ax.set_aspect("equal", adjustable="box")
-            ax.tick_params(direction="out", length=6, width=0.9, top=False, right=False)
+            ax.tick_params(direction="out", length=4, width=0.8, top=False, right=False)
 
             cbar = fig.colorbar(
                 fill,
                 ax=ax,
                 orientation="vertical",
                 ticks=LEVELS_DISCRETE,
-                pad=0.04,
-                aspect=22,
+                pad=0.07,
+                aspect=25,
             )
-            cbar.set_label("Solução analítica $u(x,y)$", size=13)
-            cbar.ax.tick_params(labelsize=11, length=5, width=0.9)
+            cbar.set_label("Solução analítica $u(x,y)$")
+            cbar.ax.tick_params(length=3, width=0.8)
 
-            fig.tight_layout()
             FIGURES.mkdir(parents=True, exist_ok=True)
             fig.savefig(OUTPUT_SPATIAL, dpi=300)
         finally:
@@ -151,7 +149,7 @@ def plot_spatial(result):
 def plot_convergence(result):
     """Salva o histórico da mudança entre passos em escala semilogarítmica."""
     with plt.rc_context(PLOT_STYLE):
-        fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+        fig, ax = plt.subplots(figsize=CONVERGENCE_FIGSIZE, layout="constrained")
         try:
             iterations = np.arange(1, result["iterations"] + 1)
             ax.semilogy(
@@ -162,8 +160,8 @@ def plot_convergence(result):
                 TOLERANCE, color=ANALYTIC_COLOR, linestyle=":",
                 label=r"Tolerância $10^{-6}$",
             )
+            # O título fica na legenda da figura no texto.
             ax.set(xlabel="Iteração $n$", ylabel=r"$\varepsilon_n$",
-                   title="Convergência de Euler explícito",
                    xlim=(1, result["iterations"]))
             ax.grid(True, which="major", alpha=0.25)
             ax.legend()

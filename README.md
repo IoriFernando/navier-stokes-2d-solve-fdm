@@ -123,7 +123,7 @@ Para gerar os [isocontornos](figures/heat_contours.png) e a curva de
 [convergência](figures/heat_convergence.png), execute:
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m scripts.plot_heat_validation
+.\.venv\Scripts\python.exe -B -m experiments.calor.visualiza_calor_explicit
 ```
 
 ## Validação de Poisson

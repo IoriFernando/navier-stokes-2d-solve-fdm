@@ -141,7 +141,7 @@ Esses limites verificam os casos escolhidos; não constituem uma afirmação de 
 
 ## Checkpoint da microetapa 3.4 — consolidação da etapa 3
 
-[DECISÃO DE IMPLEMENTAÇÃO] A [[experiments/operadores/resultado-validacao-etapa-3|síntese experimental]] reúne os critérios definidos antes da implementação e aponta para os dois registros com erros por operador e malha. A fundamentação de erro e ordem observada foi completada na seção 2.8; o procedimento de refinamento espacial está na metodologia 3.7. Os resultados verificados alimentam as seções 4.1, 4.4 e 4.5, sem repetir todas as tabelas dos experimentos.
+[DECISÃO DE IMPLEMENTAÇÃO] A [[experiments/operadores/resultado-validacao|síntese experimental]] reúne os critérios definidos antes da implementação e aponta para os dois registros com erros por operador e malha. A fundamentação de erro e ordem observada foi completada na seção 2.8; o procedimento de refinamento espacial está na metodologia 3.7. Os resultados verificados alimentam as seções 4.1, 4.4 e 4.5, sem repetir todas as tabelas dos experimentos.
 
 [RESULTADO EXPERIMENTAL] Em 2026-11-17, os comandos `.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v`, `.\.venv\Scripts\python.exe -B -m experiments.operadores.valida_operadores_escalares` e `.\.venv\Scripts\python.exe -B -m experiments.operadores.valida_operadores_escalonados` foram repetidos. Os 26 testes terminaram com `OK`, e ambos os scripts reproduziram os valores registrados. Todos os erros RMS e máximos foram finitos e decrescentes nas malhas $16\times16$, $32\times32$ e $64\times64$. A menor ordem observada entre todos os operadores foi $1{,}987464$, acima do limite $1{,}8$; o maior desvio de $\operatorname{div}_h(G_xp,G_yp)=\Delta_h p$ foi $9{,}094947018\times10^{-13}$, abaixo do limite $10^{-10}$.
 
@@ -164,7 +164,7 @@ Consolidação documental dos ensaios anteriores, sem repetir testes ou modifica
 - **STATUS:** CONCLUÍDA nos campos periódicos e malhas testados.
 - **IMPLEMENTADO:** malha escalonada e operadores escalares e vetoriais em Python.
 - **VALIDADO:** 26 testes no encerramento da etapa; menor ordem observada `1,987464` e maior desvio de $D_hG_h=\Delta_h$ de `9,09e-13`.
-- **EVIDÊNCIAS:** [síntese da etapa 3](../../../experiments/operadores/resultado-validacao-etapa-3.md) e registros de operadores escalares e escalonados na mesma pasta.
+- **EVIDÊNCIAS:** [síntese da etapa 3](../../../experiments/operadores/resultado-validacao.md) e registros de operadores escalares e escalonados na mesma pasta.
 - **METODOLOGIA:** 3.2–3.4 e 3.6–3.8; resultados em 4.1.
 - **DECISÕES:** domínio periódico sem pontos extremos duplicados e normas RMS e máxima.
 - **PENDÊNCIAS:** essas ordens não demonstram convergência do solver acoplado; conferir as fontes ao redigir.

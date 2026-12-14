@@ -114,7 +114,7 @@ Executada conforme o plano. Detalhes em `resultado-taylor-green-10-13.md`.
   `resultado-casos-fisicos-10-14.md`.
 - 10.15: `audita_integridade.py` e os logs em
   `resultados/auditoria_final/`. Detalhes em
-  `resultado-auditoria-final-10-15.md`.
+  `resultado-auditoria-final.md`.
 - Ao rodar de novo as validações, os arquivos de resultado já salvos são
   regravados. Eles diferem só em metadados (data, commit, duração). Restaure
   os originais se não houver intenção de atualizá-los.

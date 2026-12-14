@@ -1,0 +1,294 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunhos anteriores: docs/monografia/capitulos/4-Resultados/4.4-analise-de-erro.md,
+% 4.5-analise-de-convergencia.md e 4.6-estabilidade-numerica.md
+\section{Precisão, convergência e estabilidade numérica}
+\label{sec:precisao-convergencia-estabilidade}
+
+Os erros desta seção usam as normas e as ordens locais da
+\autoref{sec:metricas-de-erro-convergencia-e-desempenho}. Três tipos de
+comparação são distinguidos: o erro frente a uma solução analítica, a
+diferença frente a uma referência numérica com passo menor e a diferença
+entre malhas sucessivas. Apenas o primeiro mede o erro verdadeiro da
+solução discreta.
+
+\subsection{Convergência espacial e temporal}
+\label{subsec:convergencia-espacial-temporal}
+\label{sec:analise-de-erro}
+\label{sec:analise-de-convergencia}
+
+Nos componentes isolados, os operadores periódicos apresentaram ordens
+entre $1{,}987$ e $1{,}999$ entre $32^2$ e $64^2$
+(\autoref{subsec:resultados-sistemas-tridiagonais}). No calor explícito,
+o refinamento $20\times50$, $40\times100$ e $80\times200$ produziu erros
+transientes $L_2$ normalizados de $3{,}69\times10^{-3}$,
+$9{,}20\times10^{-4}$ e $2{,}30\times10^{-4}$, com ordens $2{,}005$ e
+$2{,}001$. Como $\delta t$ diminui com $h^2$ nessa série, a ordem
+observada combina os erros espacial e temporal do problema.
+
+No solver completo, a convergência foi medida com o vórtice de
+Taylor--Green da \autoref{subsec:vortice-taylor-green}, com $\mathrm{Re}=10$
+e $t_f=1$. A \autoref{tab:tg-convergencia} reúne as ordens locais em
+$L_2$ frente à solução analítica no refinamento espacial e as inclinações
+das séries temporais na malha $64^2$.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Ordens $L_2$ observadas no vórtice de Taylor--Green}
+    \label{tab:tg-convergencia}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        \textbf{Série} & \textbf{Campo} & \multicolumn{4}{c}{\textbf{Ordens locais}} & \textbf{Inclinação} \\
+        \midrule
+        \multicolumn{7}{@{}l}{\emph{Espacial, $16^2$ a $256^2$, frente à solução analítica}} \\
+        & $u$, $v$ & $1{,}996$ & $1{,}999$ & $2{,}000$ & $2{,}000$ & $1{,}999$ \\
+        & $\omega$ & $2{,}004$ & $2{,}001$ & $2{,}000$ & $2{,}000$ & $2{,}001$ \\
+        & $p$ alinhada & $1{,}991$ & $1{,}998$ & $2{,}001$ & $2{,}000$ & $1{,}998$ \\
+        & $p$ bruta & $2{,}169$ & $3{,}076$ & $0{,}216$ & $0{,}555$ & $1{,}532$ \\
+        \midrule
+        \multicolumn{7}{@{}l}{\emph{Temporal, $\delta t=1/20$ a $1/320$, frente à referência com $1/5120$}} \\
+        & $u$, $v$ & $2{,}000$ & $2{,}000$ & $2{,}001$ & $2{,}004$ & $2{,}001$ \\
+        & $p$ bruta & $0{,}992$ & $0{,}996$ & $0{,}998$ & $0{,}999$ & $0{,}997$ \\
+        \midrule
+        \multicolumn{7}{@{}l}{\emph{Temporal, autoconvergência entre passos sucessivos}} \\
+        & $u$, $v$, $\omega$ & $2{,}000$ & $2{,}000$ & $2{,}000$ & $2{,}000$ & $2{,}000$ \\
+        & $p$ bruta & $0{,}988$ & $0{,}994$ & $0{,}997$ & $0{,}999$ & $0{,}995$ \\
+        & $p$ alinhada & $2{,}041$ & $2{,}021$ & $2{,}010$ & -- & $2{,}024$ \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelo autor com as séries registradas em Python e
+    Fortran. No refinamento espacial, $\delta t=1/160$ até $128^2$ e
+    $1/320$ em $256^2$. A pressão alinhada é
+    $2p_{\delta t/2}(t_f)-p_{\delta t}(t_f)$.}
+\end{table}
+
+No espaço, velocidades, vorticidade e pressão alinhada mantiveram
+ordens entre $1{,}991$ e $2{,}004$ em todas as transições, com
+coeficientes de determinação das regressões de pelo menos $0{,}99999$.
+O erro de $u$ caiu de $6{,}59\times10^{-3}$ em $16^2$ para
+$2{,}58\times10^{-5}$ em $256^2$. Nas normas $L_1$ e $L_\infty$, as
+inclinações dessas grandezas ficaram entre $1{,}9725$ e $2{,}0011$. A
+pressão bruta não apresentou ordem espacial definida: nas malhas finas,
+o atraso temporal de meio passo
+(\autoref{subsec:ordem-temporal-projecao}) passa a dominar o erro
+espacial, que se torna menor. A \autoref{fig:tg-convergencia-espacial}
+mostra esse desacoplamento.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Erro $L_2$ frente à solução analítica no refinamento espacial de Taylor--Green}
+    \label{fig:tg-convergencia-espacial}
+    \includegraphics[width=0.8\textwidth]{../experiments/solver/figures/pdf/taylor_green_convergencia_espacial.pdf}
+    \fonte{Elaborado pelo autor com as séries registradas em Python.
+    A legenda \emph{p extrapolada} corresponde à pressão alinhada no tempo.}
+\end{figure}
+
+No tempo, as velocidades convergiram com segunda ordem tanto frente à
+referência com passo $1/5120$ quanto na autoconvergência, e a pressão
+bruta convergiu com primeira ordem nas duas comparações. A
+combinação $2p_{\delta t/2}-p_{\delta t}$ remove o termo de primeira
+ordem e recuperou inclinação $2{,}024$, com ordens locais decrescendo
+de $2{,}041$ para $2{,}010$
+(\autoref{fig:tg-convergencia-temporal}). Na comparação em três níveis
+de passo realizada em cada malha de $16^2$ a $256^2$, as ordens
+temporais foram $2{,}00000$ para $u$, $v$ e $\omega$ e entre $0{,}9986$
+e $0{,}9993$ para a pressão bruta, o que indica que o comportamento
+temporal independe da malha nesse ensaio.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Refinamento temporal de Taylor--Green na malha $64\times64$}
+    \label{fig:tg-convergencia-temporal}
+    \includegraphics[width=0.8\textwidth]{../experiments/solver/figures/pdf/taylor_green_convergencia_temporal.pdf}
+    \fonte{Elaborado pelo autor com as séries registradas em Python.}
+\end{figure}
+
+As séries de Taylor--Green em Fortran reproduziram as de Python: as
+ordens diferiram em até $1{,}2\times10^{-7}$ e os campos, entre
+$8{,}5\times10^{-14}$ em $16^2$ e $1{,}7\times10^{-14}$ em $256^2$. Os
+resultados de Debug e Release foram idênticos. O modo de Taylor--Green é
+autofunção dos operadores discretos e tem a convecção equilibrada pelo
+gradiente de pressão. As ordens obtidas verificam, portanto, a
+discretização difusiva, a projeção e a defasagem da pressão, sem
+exercitar a convecção não linear em regime de interação entre escalas.
+
+\subsection{Influência do refinamento nos casos físicos}
+\label{subsec:refinamento-casos-fisicos}
+
+Nos casos físicos não há solução exata. As diferenças entre três
+malhas fornecem apenas \emph{ordens aparentes}, apresentadas na
+\autoref{tab:ordens-r5}. Python e Fortran produziram os mesmos valores
+nas tríades comuns.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Ordens aparentes $L_2$ no refinamento espacial dos casos físicos}
+    \label{tab:ordens-r5}
+    \small
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \textbf{Caso e malhas} & $u$ & $v$ & $p$ & $\omega$ & $\chi$ \\
+        \midrule
+        Dipolo 3B, $32$--$64$--$128$ & $1{,}955$ & $1{,}963$ & $1{,}969$ & $1{,}968$ & -- \\
+        Dipolo 3B, $64$--$128$--$256$ & $1{,}963$ & $1{,}972$ & $1{,}969$ & $1{,}975$ & -- \\
+        KH 1, $16$--$32$--$64$ & $1{,}286$ & $1{,}030$ & $1{,}153$ & $0{,}924$ & $1{,}307$ \\
+        KH 1, $32$--$64$--$128$ & $1{,}855$ & $2{,}182$ & $2{,}119$ & $1{,}710$ & $1{,}577$ \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelo autor com as séries de refinamento registradas.
+    A tríade fina de KH~1 usa somente Fortran. O escalar do dipolo não
+    recebeu ordem espacial, pois a largura física da faixa inicial muda
+    com a malha.}
+\end{table}
+
+No dipolo 3B, as ordens ficaram entre $1{,}955$ e $1{,}975$ em $L_2$ e
+entre $1{,}884$ e $2{,}023$ em $L_1$ e $L_\infty$, compatíveis com
+comportamento próximo de segunda ordem nessa série. Em
+Kelvin--Helmholtz, as ordens variaram de $0{,}92$ a $1{,}31$ na tríade
+grossa e de $1{,}58$ a $2{,}18$ na tríade fina. A espessura inicial da
+camada correspondeu a $0{,}4$, $0{,}8$, $1{,}6$ e $3{,}2$ espaçamentos
+verticais de $16^2$ a $128^2$, e o máximo inicial de $|\omega|$
+representado atingiu apenas $68\,\%$ e $89\,\%$ do valor contínuo
+nas malhas $16^2$ e $32^2$. A \autoref{fig:kh-omega-malhas} permite
+comparar a forma das estruturas finais entre as malhas. Os
+dados não demonstram regime assintótico para o jato, e não se
+calcularam estimativas de incerteza do tipo GCI para os casos físicos.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Vorticidade final de Kelvin--Helmholtz 1 nas malhas do refinamento}
+    \label{fig:kh-omega-malhas}
+    \includegraphics[width=0.95\textwidth]{../experiments/refinamento/resultados/figuras/caso1_omega_malhas.png}
+    \fonte{Elaborado pelo autor com os campos registrados em Fortran Release.}
+\end{figure}
+
+A série Python do jato restringiu-se a $64^2$ porque, a partir de
+$128^2$, a condição inicial projetada não satisfez o critério absoluto
+de divergência de $10^{-12}$. Em Fortran, a malha $256^2$ foi excluída
+pelo mesmo critério. Entre as grandezas integrais, as ordens do dipolo
+foram $1{,}739$ e $1{,}892$ para a energia e $2{,}553$ e $2{,}213$ para a
+enstrofia. A posição do centro do dipolo variou em múltiplos do
+espaçamento e não permitiu calcular ordem.
+
+A repetição com metade do passo estimou a parcela temporal da
+diferença entre malhas. Em Kelvin--Helmholtz $128^2$, ela correspondeu a
+$0{,}17\,\%$ para $u$, $0{,}24\,\%$ para $\omega$ e $0{,}19\,\%$ para
+$\chi$. No dipolo $256^2$, correspondeu a $0{,}031\,\%$ e $0{,}041\,\%$
+para $u$ e $\omega$. A pressão apresentou parcelas maiores, de
+$3{,}2\,\%$ e $6{,}1\,\%$, coerentes com a defasagem de primeira ordem
+observada em Taylor--Green. Nas velocidades, portanto, as diferenças
+entre malhas são dominadas pelo erro espacial.
+
+\subsection{Comportamento e limitações numéricas}
+\label{subsec:comportamento-numerico}
+\label{sec:estabilidade-numerica}
+\label{subsec:comportamento-numerico-casos-fisicos}
+
+A estabilidade foi avaliada experimentalmente pelo monitoramento
+das trajetórias executadas, sem busca do maior passo admissível. No
+calor explícito, a norma do incremento decresceu até a parada, e no
+ensaio de amplificação do ADI nenhum modo cresceu
+(\autoref{subsec:resultados-calor-adi}). Em Taylor--Green, com
+$\mathrm{Re}=10$, $100$ e $1000$, $\delta t=0{,}01$ e evolução até
+$t=10$, a energia decaiu monotonicamente, com erro relativo máximo
+frente à solução analítica de $0{,}322\,\%$, $0{,}0321\,\%$ e
+$0{,}00321\,\%$, respectivamente. O CFL máximo foi $0{,}2035$
+(\autoref{fig:tg-vorticidade}). Na série temporal, o passo
+$\delta t=1/20$ atingiu CFL de $1{,}017$ e a integração foi
+concluída.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Evolução da vorticidade de Taylor--Green para três números de Reynolds}
+    \label{fig:tg-vorticidade}
+    \includegraphics[width=0.95\textwidth]{../experiments/solver/figures/pdf/taylor_green_vorticidade.pdf}
+    \fonte{Elaborado pelo autor com os campos registrados em Python, na
+    malha $64\times64$.}
+\end{figure}
+
+A \autoref{tab:casos-fisicos-r5} apresenta os extremos dos diagnósticos
+das seis configurações físicas, considerando todos os passos registrados
+nas duas linguagens, incluindo $t=0$. A divergência normalizada $D_N$
+divide a norma máxima da divergência pela escala advectiva
+$\|u\|_\infty/\Delta x+\|v\|_\infty/\Delta y$. Os maiores valores
+absolutos dos jatos ocorreram no estado inicial projetado. A partir do
+primeiro avanço, a divergência máxima de todas as configurações foi
+inferior a $9\times10^{-15}$.
+
+\begin{table}[!htbp]
+    \caption{Diagnósticos das seis configurações em Python e Fortran}
+    \label{tab:casos-fisicos-r5}
+    \centering
+    \small
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        Caso & $D_{\max}$ & $D_{N,\max}$ & $\mathrm{CFL}_{\max}$
+        & $|\Delta M_\chi|_{\max}$ & $[\chi_{\min};\,\chi_{\max}]$
+        & $E_f$ & $Z_f$ \\
+        \midrule
+        KH 1 & $1{,}78\!\times\!10^{-13}$ & $3{,}52\!\times\!10^{-15}$ & $0{,}1964$
+        & $2{,}22\!\times\!10^{-16}$ & $[-0{,}06387;\,1{,}49980]$ & $0{,}2267$ & $6{,}533$ \\
+        KH 2 & $1{,}71\!\times\!10^{-13}$ & $3{,}52\!\times\!10^{-15}$ & $0{,}0891$
+        & $1{,}11\!\times\!10^{-16}$ & $[-0{,}00042;\,1{,}49893]$ & $0{,}2251$ & $6{,}939$ \\
+        3A & $1{,}05\!\times\!10^{-15}$ & $1{,}38\!\times\!10^{-16}$ & $0{,}3991$
+        & $5{,}55\!\times\!10^{-17}$ & $[0;\,1]$ & $0{,}000049$ & $0{,}00998$ \\
+        3B & $7{,}22\!\times\!10^{-15}$ & $1{,}51\!\times\!10^{-16}$ & $0{,}3991$
+        & $5{,}55\!\times\!10^{-17}$ & $[-0{,}24402;\,1{,}15076]$ & $0{,}005079$ & $0{,}9150$ \\
+        4A & $1{,}11\!\times\!10^{-15}$ & $1{,}51\!\times\!10^{-16}$ & $0{,}3997$
+        & $0$ & $[0;\,1]$ & $0{,}000100$ & $0{,}01998$ \\
+        4B & $9{,}33\!\times\!10^{-15}$ & $1{,}20\!\times\!10^{-16}$ & $0{,}3997$
+        & $5{,}55\!\times\!10^{-17}$ & $[-0{,}24378;\,1{,}15079]$ & $0{,}009795$ & $2{,}050$ \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelo autor com os diagnósticos registrados em Python
+    e Fortran. $D_{\max}$ é o máximo temporal da norma máxima da
+    divergência discreta. $|\Delta M_\chi|_{\max}$ é a maior deriva
+    absoluta de massa em relação ao estado inicial. $E_f$ e $Z_f$ são a
+    energia cinética média e a enstrofia média no instante final, com os
+    mesmos valores arredondados nas duas linguagens.}
+\end{table}
+
+Energia e enstrofia diminuíram nos seis ensaios, os números de Courant
+ficaram abaixo dos alvos de cada configuração e os campos permaneceram
+finitos. A maior deriva da massa do escalar foi $2{,}22\times10^{-16}$.
+No refinamento, a divergência permaneceu abaixo de
+$8{,}6\times10^{-13}$ e a deriva de massa abaixo de
+$4{,}4\times10^{-16}$ em todas as resoluções. Esses indicadores
+verificam as trajetórias executadas, mas não determinam um limite
+geral de estabilidade do solver de Navier--Stokes.
+
+A conservação da massa é uma propriedade global e não garante os
+limites do escalar em cada célula. Nos dois jatos, o escalar
+ultrapassou o máximo inicial em até $0{,}00220$ em KH~1 e
+$0{,}00853$ em KH~2, e o mínimo de KH~1 chegou a $-0{,}0639$. Nos
+dipolos, 3A e 4A permaneceram em $[0,1]$, enquanto 3B e 4B atingiram
+cerca de $-0{,}244$ e $1{,}151$. O fluxo advectivo centrado é
+conservativo, mas admite coeficientes de sinais opostos e não garante
+positividade. O número de Péclet de célula $U_0\Delta y\,\mathrm{Re}$
+variou de $62{,}5$ a $7{,}8$ nas malhas do refinamento do jato, acima
+de $2$ em todas elas, e os extremos são oscilações numéricas
+compatíveis com essa discretização. Não se
+aplicou recorte dos valores negativos.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Mínimo do escalar passivo no refinamento de Kelvin--Helmholtz 1}
+    \label{fig:kh-minimo-r5}
+    \includegraphics[width=0.84\textwidth]{../experiments/convergencia/resultados/figuras/kh_minimo_escalar.png}
+    \fonte{Elaborado pelo autor com as séries de refinamento registradas.
+    Valores negativos indicam oscilações do esquema centrado.}
+\end{figure}
+
+No refinamento de KH~1, o mínimo do escalar foi $-0{,}166$, $-0{,}201$,
+$-0{,}0639$ e $1{,}4\times10^{-9}$ em $16^2$, $32^2$, $64^2$ e
+$128^2$, e o máximo caiu de $1{,}771$ e $1{,}645$ para $1{,}500$, valor
+máximo inicial (\autoref{fig:kh-minimo-r5}). As oscilações diminuíram
+nas malhas em que a camada inicial ocupa mais de uma célula. A camada
+sub-resolvida e a sensibilidade da evolução do jato impedem, contudo,
+inferir convergência de Kelvin--Helmholtz a partir dessas séries. Os
+ensaios disponíveis avaliam o esquema completo e não isolam a
+contribuição de cada componente para a amplitude das oscilações.
+
+\FloatBarrier

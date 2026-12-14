@@ -53,7 +53,7 @@ Antes de implementar cada microetapa numérica, concluir sua **fundamentação t
 *   **ETAPA 2 — Thomas Periódico:** Sistemas tridiagonais com elementos nos cantos. Validação: Comparação com `numpy`, erro absoluto/relativo e resíduo.
 *   **ETAPA 3 — Malha e Operadores:** Primeiro, fundamentar diferenças finitas, malha escalonada, periodicidade e os operadores na microetapa 3.0; depois, definir domínio, malha cartesiana uniforme e escalonada, índices periódicos, derivadas 1ª/2ª, Laplaciano, gradiente, divergência e vorticidade. Testes independentes.
 
-    **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao-etapa-3|experiments/operadores/]].
+    **Registro de planejamento:** [[docs/monografia/etapas/03-malha-e-operadores|etapa 3 — malha e operadores]]. As microetapas 3.0–3.4 estão concluídas nos casos testados, com critérios, comandos e resultados consolidados em [[experiments/operadores/resultado-validacao|experiments/operadores/]].
 *   **ETAPA 4 — Problema Analítico:** Equação do calor. Registro de erros L2/máximo, tempo e passos.
 
     **Estado atual:** a [[docs/monografia/etapas/04-equacao-do-calor|nota da etapa 4]] registra as microetapas 4.1–4.6 concluídas nos casos testados, incluindo a [[experiments/calor/resultado-calor-explicito#Solução de referência|validação da solução transiente e estacionária]] e o [[experiments/calor/resultado-calor-explicito#Refinamento|refinamento de malha]] com erros, ordens e contagem de atualizações. A próxima etapa é a 5, ADI/Helmholtz.

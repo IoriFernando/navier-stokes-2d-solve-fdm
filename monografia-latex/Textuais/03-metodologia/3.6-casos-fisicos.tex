@@ -193,34 +193,10 @@ Python, preservando a agenda temporal da referência.
 As duas versões inicializam o estado com uma chamada de zero
 passos a \texttt{solve\_navier\_stokes}. A preparação do avanço
 hidrodinâmico e a preparação do escalar são então feitas antes
-do laço e reutilizadas em todos os passos.
-
-\noindent\begin{minipage}{\linewidth}
-\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/solver/comum/passive_scalar_common.py#L122-L127}{\texttt{passive\_scalar\_common.py}})
-\begin{lstlisting}[style=metodologia,language=Python]
-grid, u0, v0, p0, chi0, re, cfl, times = prepare_case(label, nx, ny)
-dt, count, targets, per_interval = time_schedule(label, u0, v0, grid, n_steps)
-hydro, _ = solve_navier_stokes(u0, v0, p0, grid, dt, re, 0)
-hydro_prepared = prepare_navier_stokes(grid, dt, re)
-scalar_prepared = prepare_passive_scalar(grid, dt, PE)
-scalar = initial_scalar_state(chi0, u0, v0, grid)
-\end{lstlisting}
-\end{minipage}
-
-\noindent\begin{minipage}{\linewidth}
-\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/app/run_case.f90#L146-L154}{\texttt{run\_case.f90}})
-\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
-call solve_navier_stokes(u, v, p, grid, dt, re, 0, hydro, dados, stat_inner)
-if (stat_inner /= NS_OK) return
-call prepare_navier_stokes(grid, dt, re, hydro_prepared, stat_inner)
-if (stat_inner /= NS_OK) return
-stat = 5
-call prepare_passive_scalar(grid, dt, pe, scalar_prepared, stat_inner)
-if (stat_inner /= SCALAR_OK) return
-call initial_scalar_state(chi, u, v, grid, scalar, stat_inner)
-if (stat_inner /= SCALAR_OK) return
-\end{lstlisting}
-\end{minipage}
+do laço e reutilizadas em todos os passos, no mesmo padrão do laço
+da \autoref{subsec:solver-navier-stokes-python}. Os recortes dessa
+preparação estão no \autoref{ap:codigo-execucao-casos}, no
+Apêndice~\ref{apen:codigo}.
 
 A cada passo, o laço avança o estado hidrodinâmico, usa as
 velocidades projetadas no módulo do escalar e registra os

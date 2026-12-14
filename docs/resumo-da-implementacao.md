@@ -76,7 +76,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   derivadas, Laplaciano, gradiente, divergência e vorticidade.
 - **Validado:** menor ordem observada `1,987`; identidade $D_hG_h=\Delta_h$
   com desvio máximo `9,09e-13`; 26 testes.
-- **Evidência:** `experiments/operadores/resultado-validacao-etapa-3.md`.
+- **Evidência:** `experiments/operadores/resultado-validacao.md`.
 
 ### 4. Equação do calor (explícito)
 

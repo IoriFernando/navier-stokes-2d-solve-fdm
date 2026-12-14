@@ -17,4 +17,4 @@ Execute os scripts a partir da raiz do repositório, com `python -m experiments.
 .\.venv\Scripts\python.exe -B -X utf8 -W error -m experiments.solver.analise.consolida_etapa09 [p283-200dpi.png]
 ```
 
-O registro final está em [`registros/resultado-consolidacao-etapa09.md`](registros/resultado-consolidacao-etapa09.md).
+O registro final está em [`registros/resultado-consolidacao.md`](registros/resultado-consolidacao.md).

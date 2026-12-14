@@ -45,9 +45,10 @@ hv = -(
 
 Em Python, as operações de NumPy \cite{harris2020} atuam sobre os
 campos inteiros e \texttt{np.roll} fornece os vizinhos periódicos.
-Em Fortran, o primeiro par de laços preenche as três matrizes de
-fluxos. O segundo lê esses valores pelas tabelas de vizinhos da
-malha e calcula as diferenças de fluxos em cada face.
+Em Fortran, o primeiro par de laços, reproduzido abaixo, preenche as
+três matrizes de fluxos. O segundo lê esses valores pelas tabelas de
+vizinhos da malha e calcula as diferenças de fluxos em cada face
+(\autoref{ap:codigo-conveccao}, no Apêndice~\ref{apen:codigo}).
 
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/convection.f90#L63-L71}{\texttt{convection.f90}})
@@ -59,20 +60,6 @@ do j = 1, grid%ny
         u_vertex = 0.5_dp * (u(i, j) + u(i, grid%im_y(j)))
         v_vertex = 0.5_dp * (v(i, j) + v(grid%im_x(i), j))
         fxy(i, j) = u_vertex * v_vertex
-    end do
-end do
-\end{lstlisting}
-\end{minipage}
-
-\noindent\begin{minipage}{\linewidth}
-\noindent\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/convection.f90#L72-L79}{\texttt{convection.f90}})
-\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
-do j = 1, grid%ny
-    do i = 1, grid%nx
-        hu(i, j) = -((fxx(i, j) - fxx(grid%im_x(i), j)) / grid%dx &
-                     + (fxy(i, grid%ip_y(j)) - fxy(i, j)) / grid%dy)
-        hv(i, j) = -((fxy(grid%ip_x(i), j) - fxy(i, j)) / grid%dx &
-                     + (fyy(i, j) - fyy(i, grid%im_y(j))) / grid%dy)
     end do
 end do
 \end{lstlisting}
@@ -244,8 +231,11 @@ ao preditor, e a preparação FFT2, à projeção. A divergência
 provisória e o resíduo de Poisson são obtidos a partir dos campos
 intermediários. Esse resíduo usa o lado direito original
 $Q_{\mathrm{orig}}=\operatorname{div}_h\mathbf q^*/\delta t$,
-antes do eventual ajuste da média. Os recortes abaixo mostram a
-composição dessas chamadas nos módulos que integram o avanço.
+antes do eventual ajuste da média. O recorte abaixo mostra a
+composição dessas chamadas em Python. A versão em Fortran segue a
+mesma ordem, intercalada com a verificação dos códigos de estado
+(\autoref{ap:codigo-avanco}, no Apêndice~\ref{apen:codigo}), e o
+algoritmo completo de um passo está no \autoref{ap:pseudocodigo-avanco}.
 
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/navier_stokes.py#L42-L53}{\texttt{navier\_stokes.py}})
@@ -262,28 +252,6 @@ with np.errstate(over="raise", invalid="raise", divide="raise"):
     residuo = np.max(np.abs(div_star / dt - laplacian(phi, grid)))
     p = _zero_mean(p_corrigida)
     tempo = estado["tempo"] + dt
-\end{lstlisting}
-\end{minipage}
-
-\noindent\begin{minipage}{\linewidth}
-\noindent\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/navier_stokes.f90#L159-L174}{\texttt{navier\_stokes.f90}})
-\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
-if (estado%has_history) then
-    call predictor(estado%u, estado%v, estado%p, grid, dt, re, u_star, v_star, &
-                   novo%hu, novo%hv, stat_inner, hu_anterior=estado%hu, &
-                   hv_anterior=estado%hv, prepared=prepared%adi)
-else
-    call predictor(estado%u, estado%v, estado%p, grid, dt, re, u_star, v_star, &
-                   novo%hu, novo%hv, stat_inner, prepared=prepared%adi)
-end if
-if (stat_inner == PREDICTOR_OK) then
-    stat = NS_ERR_OVERFLOW
-    call divergence(u_star, v_star, grid, div_star, stat_inner)
-    if (stat_inner == OPERATORS_OK) then
-        call project_velocity(u_star, v_star, estado%p, grid, dt, re, prepared%poisson, &
-                              novo%u, novo%v, p_corrigida, phi, stat_inner)
-        if (stat_inner /= PROJECTION_OK) stat = NS_ERR_PROJECTION
-    end if
 \end{lstlisting}
 \end{minipage}
 

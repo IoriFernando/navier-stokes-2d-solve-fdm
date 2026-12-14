@@ -213,39 +213,46 @@ foi estabelecida.
 \subsection{Vórtice periódico de Taylor--Green}
 \label{subsec:vortice-taylor-green}
 
-A verificação de um \textit{solver} completo de Navier--Stokes em geometrias
-periódicas pode aproveitar soluções analíticas bidimensionais cujo comportamento
-no tempo é conhecido. O vórtice de Taylor--Green, ou vórtice periódico, é um
-escoamento laminar incompressível no domínio quadrado periódico
-$\Omega=[0,2\pi]^2$ com velocidade e pressão descritas analiticamente
-\cite{fambri2016}.
-
-Sejam $a(t)=\exp(-2t/\text{Re})$ um fator de amortecimento e $\mathbf q_e =
-(u_e, v_e)$ as componentes de velocidade. Então:
+A verificação de um \textit{solver} completo de \mbox{Navier--Stokes} em
+domínio periódico pode usar soluções analíticas cuja evolução temporal é
+conhecida. O vórtice de \mbox{Taylor--Green} é um escoamento laminar
+incompressível no domínio quadrado periódico $\Omega=[0,2\pi]^2$, com
+velocidade e pressão descritas analiticamente \cite{fambri2016}. Com o
+fator de amortecimento $a(t)=\exp(-2t/Re)$, as componentes da velocidade
+são:
 \begin{equation}
-  u_e(x,y,t) = a(t)\sin(x)\cos(y), \quad
-  v_e(x,y,t) = -a(t)\cos(x)\sin(y),
-  \label{eq:taylor-green-velocidade}
+    u_e(x,y,t) = a(t)\sin x\cos y, \qquad
+    v_e(x,y,t) = -a(t)\cos x\sin y,
+    \label{eq:taylor-green-velocidade}
 \end{equation}
-e a pressão cinemática de média nula é
+e a pressão de média nula é:
 \begin{equation}
-  p_e(x,y,t) = \frac{a(t)^2}{4}[\cos(2x) + \cos(2y)].
-  \label{eq:taylor-green-pressao}
+    p_e(x,y,t) = \frac{a(t)^2}{4}\left(\cos 2x + \cos 2y\right).
+    \label{eq:taylor-green-pressao}
 \end{equation}
 
-Nesse escoamento, a divergência é identicamente nula
-($\nabla\cdot\mathbf q_e = 0$), o termo convectivo se anula
-($(\mathbf q_e\cdot\nabla)\mathbf q_e = 0$) e o Laplaciano da velocidade é proporcional
-à velocidade ($\Delta\mathbf q_e = -2\mathbf q_e$). Assim, a equação de
-Navier--Stokes reduz-se a uma equação linear:
-$\frac{\partial\mathbf q_e}{\partial t} + \nabla p_e = \frac{2}{\text{Re}}\mathbf q_e$.
-A solução apresenta, portanto, decaimento viscoso puro, com a energia cinética
-exata decaindo exponencialmente: $E(t) = \pi^2 a(t)^2 = \pi^2\exp(-4t/\text{Re})$.
+O campo $\mathbf q_e=(u_e,v_e)$ tem divergência nula, e cada componente é
+autofunção do laplaciano, com $\Delta\mathbf q_e=-2\mathbf q_e$. O termo
+convectivo não se anula: vale
+$(\mathbf q_e\cdot\nabla)\mathbf q_e=\tfrac{a^2}{2}(\sin 2x,\,\sin 2y)$,
+que é um gradiente e é equilibrado exatamente pelo gradiente de pressão,
+$(\mathbf q_e\cdot\nabla)\mathbf q_e=-\nabla p_e$. As equações de
+\mbox{Navier--Stokes} reduzem-se então a
+\begin{equation}
+    \frac{\partial\mathbf q_e}{\partial t}
+    = \frac{1}{Re}\,\Delta\mathbf q_e
+    = -\frac{2}{Re}\,\mathbf q_e,
+    \label{eq:taylor-green-reduzida}
+\end{equation}
+cuja solução é o decaimento exponencial dado por $a(t)$. A energia
+cinética total, $E(t)=\tfrac12\int_\Omega(u_e^2+v_e^2)\,d\Omega$, decai
+como $E(t)=\pi^2a(t)^2=\pi^2\exp(-4t/Re)$.
 
-O caso não oferece verificação de ordem temporal em presença de convecção não
-nula nem de estabilidade com respeito a perturbações; suas propriedades algébricas
-eliminam os efeitos físicos relevantes ao método de projeção. A sua utilidade está em
-fornecer uma referência analítica contínua para validar a convergência espacial dos
-operadores periódicos discretos e a convergência temporal da integração em um regime
-de difusão pura. O monitoramento da energia cinética e da divergência numérica complementa
-o diagnóstico de ordem.
+Por isso, o caso verifica em conjunto a discretização da difusão, o
+equilíbrio entre convecção e pressão estabelecido pela projeção e a
+defasagem temporal da pressão discutida na
+\autoref{subsec:ordem-temporal-projecao}. Como a velocidade contém um único
+modo de Fourier, o caso não exercita a interação não linear entre escalas
+nem a resposta do método a perturbações, aspectos que dependem dos
+escoamentos dos casos físicos. O monitoramento da energia cinética e da
+divergência discreta complementa a análise de ordem.

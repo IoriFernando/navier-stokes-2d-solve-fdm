@@ -151,7 +151,7 @@
   "evidencias_etapa10": {
     "arquivos_em_commit": 91,
     "modificados_desde_head": [
-      "experiments/fortran/registros/checkpoint-continuacao-etapa10.md",
+      "experiments/fortran/registros/checkpoint-continuacao.md",
       "src/fortran/CMakeLists.txt"
     ],
     "registros_presentes": {

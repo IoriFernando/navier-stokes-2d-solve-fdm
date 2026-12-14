@@ -71,18 +71,18 @@ Os resultados complementares não reproduzidos no texto estão nos registros aba
 | --- | --- | --- |
 | E1 | Thomas | `experiments/tomas/resultado-validacao.md` |
 | E2 | Thomas periódico | `experiments/tomas/resultado-validacao-periodico.md` |
-| E3 | Malha e operadores | `experiments/operadores/resultado-validacao-etapa-3.md` |
+| E3 | Malha e operadores | `experiments/operadores/resultado-validacao.md` |
 | E4 | Equação do calor | `experiments/calor/resultado-calor-explicito.md` |
 | E5 | ADI/Helmholtz | `experiments/calor/resultado-calor-implicito.md` |
 | E6 | Poisson | `experiments/poisson/resultado-validacao-poisson.md` |
 | E7 | Projeção | `experiments/projection/resultado-validacao.md` |
 | E8 | *Solver* e Taylor–Green | `experiments/solver/registros/resultado-validacao-taylor-green.md` |
-| E9 | Casos físicos | `experiments/solver/registros/resultado-consolidacao-etapa09.md` |
-| E10 | Fortran | `experiments/fortran/registros/resultado-auditoria-final-10-15.md` |
-| E11 | Refinamento | `experiments/refinamento/registros/resultado-refinamento-etapa11.md` |
-| E12 | Erro e convergência | `experiments/convergencia/registros/resultado-erro-convergencia-etapa12.md` |
-| E13 | Desempenho | `experiments/desempenho/registros/resultado-desempenho-etapa13.md` |
-| E14 | Ambiente e consolidação | `experiments/consolidacao/registros/resultado-auditoria-final-etapa14.md` |
+| E9 | Casos físicos | `experiments/solver/registros/resultado-consolidacao.md` |
+| E10 | Fortran | `experiments/fortran/registros/resultado-auditoria-final.md` |
+| E11 | Refinamento | `experiments/refinamento/registros/resultado-refinamento.md` |
+| E12 | Erro e convergência | `experiments/convergencia/registros/resultado-erro-convergencia.md` |
+| E13 | Desempenho | `experiments/desempenho/registros/resultado-desempenho.md` |
+| E14 | Ambiente e consolidação | `experiments/consolidacao/registros/resultado-auditoria-final.md` |
 
 ## Anexos
 

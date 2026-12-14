@@ -4,7 +4,7 @@ Esta síntese foi montada a partir de registros experimentais concluídos. Não 
 
 ## Formulação e dependências
 
-[FONTE] Danaila et al., *An Introduction to Scientific Computing*, capítulo 12, Algoritmo 12.1 e equações 12.9, 12.31–12.36, 12.44–12.55 e 12.58–12.60, conforme a [auditoria da etapa 9](../../../experiments/solver/registros/resultado-consolidacao-etapa09.md). Conferir a paginação no exemplar usado antes da redação definitiva.
+[FONTE] Danaila et al., *An Introduction to Scientific Computing*, capítulo 12, Algoritmo 12.1 e equações 12.9, 12.31–12.36, 12.44–12.55 e 12.58–12.60, conforme a [auditoria da etapa 9](../../../experiments/solver/registros/resultado-consolidacao.md). Conferir a paginação no exemplar usado antes da redação definitiva.
 
 [DERIVAÇÃO] O passo combina convecção conservativa $H^n$, extrapolação Adams–Bashforth de segunda ordem, parte difusiva de Crank–Nicolson resolvida por ADI, Poisson e correção de projeção. Com $D_hG_h=\Delta_h$, a projeção leva a divergência corrigida ao nível do resíduo discreto de Poisson. Em $H$, o primeiro avanço usa partida de Euler porque não há histórico $H^{n-1}$.
 

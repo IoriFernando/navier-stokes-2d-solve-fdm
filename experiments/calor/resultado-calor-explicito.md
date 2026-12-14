@@ -7,7 +7,7 @@
 ```powershell
 python -B -m experiments.calor.valida_calor_explicit
 python -B -m experiments.calor.refina_calor
-python -B -m scripts.plot_heat_validation
+python -B -m experiments.calor.visualiza_calor_explicit
 ```
 
 ## Solução de referência
@@ -41,3 +41,7 @@ python -B -m scripts.plot_heat_validation
 [RESULTADO EXPERIMENTAL] As execuções de 2026-11-19 e 2026-11-23 usaram Python 3.12.8, NumPy 2.4.4 e Matplotlib 3.10.8. A suíte passou com 31 testes. O histórico contém 404 valores, de $1{,}702161999912\times10^{-2}$ a $9{,}903155100330\times10^{-7}$. O erro estacionário ponderado pela área foi $E_{L_2}=4{,}815996790829\times10^{-3}$.
 
 [RESULTADO EXPERIMENTAL] Os PNGs de 2026-11-23 foram inspecionados a aproximadamente 300 dpi. Os [[figures/heat_contours.png|isocontornos]] têm $1950\times2400$ pixels, e a [[figures/heat_convergence.png|convergência]] tem $2400\times1500$ pixels. No registro de 2026-11-19, os nomes tinham prefixo `figure_12_4_` e a imagem espacial media $2400\times2400$ pixels.
+
+[DECISÃO DE IMPLEMENTAÇÃO] Em 2026-12-14, o script passou de `scripts/` para `experiments/calor/visualiza_calor_explicit.py`. As figuras passaram a ser geradas na largura de impressão, como frações da largura útil de 16 cm da monografia: $0{,}50$ para os isocontornos e $0{,}80$ para a convergência. O `\includegraphics` usa as mesmas frações, sem redução das fontes de 9 e 10 pt. O título interno da convergência foi retirado, pois a legenda da figura já o informa.
+
+[RESULTADO EXPERIMENTAL] A regeneração de 2026-12-14, com Python 3.12.0, NumPy 2.5.5 e Matplotlib 3.11.2, manteve 404 iterações, $E_{L_2}=4{,}815996790829\times10^{-3}$, $L_2$ normalizado $3{,}405423988968\times10^{-3}$ e $L_\infty=6{,}797408325241\times10^{-3}$. O $\varepsilon$ final foi $9{,}903155100339\times10^{-7}$, diferente do registro anterior só na 13.ª casa significativa. Os PNGs têm $944\times1096$ e $1511\times907$ pixels a 300 dpi.

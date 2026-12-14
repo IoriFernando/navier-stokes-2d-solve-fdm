@@ -108,7 +108,7 @@
       "parameters": {"source": "auditoria_final"},
       "criteria": ["O status depende do campo aprovado do artefato."],
       "metrics": [{"id": "approved", "label": "Auditoria aprovada", "path": "aprovado", "unit": "booleano"}, {"id": "modules", "label": "Módulos Python verificados", "path": "modulos_python.total", "unit": "módulos"}],
-      "artifacts": ["experiments/fortran/resultados/auditoria_final/integridade.json", "experiments/consolidacao/resultados/inventario_evidencias.csv", "experiments/consolidacao/registros/resultado-auditoria-final-etapa14.md"],
+      "artifacts": ["experiments/fortran/resultados/auditoria_final/integridade.json", "experiments/consolidacao/resultados/inventario_evidencias.csv", "experiments/consolidacao/registros/resultado-auditoria-final.md"],
       "limitations": "A auditoria não é um benchmark da aplicação desktop.",
       "source": "experiments/fortran/resultados/auditoria_final/integridade.json",
       "reproduction_config": null

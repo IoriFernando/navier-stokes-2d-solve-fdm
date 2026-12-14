@@ -81,7 +81,7 @@ ficou bloqueada.
 | 6 Poisson | concluída | `experiments/poisson/resultado-validacao-poisson.md`; nota 06 | idem |
 | 7 Projeção | concluída | `experiments/projection/resultado-validacao.md`; commit 964e3c6 | sem nota em `docs/monografia/etapas/` |
 | 8 Solver NS | concluída | `experiments/solver/registros/resultado-validacao-integracao.md`, `resultado-validacao-taylor-green.md`; commit 3af9082 | sem nota em `docs/monografia/etapas/` |
-| 9 Casos físicos | concluída | notas 09 (4); `experiments/solver/registros/resultado-consolidacao-etapa09.md` | checkpoints presentes |
+| 9 Casos físicos | concluída | notas 09 (4); `experiments/solver/registros/resultado-consolidacao.md` | checkpoints presentes |
 | 10 Fortran | concluída (10.1–10.15) | nota 10; `experiments/fortran/registros/` | 16 checkpoints |
 | 11 Refinamento | concluída | nota 11; `experiments/refinamento/` | KH Python até $64^2$ |
 | 12 Erro e convergência | concluída | nota 12; `experiments/convergencia/` | KH sem regime assintótico |

@@ -3,20 +3,23 @@
 \section{Objetivos específicos}
 \label{sec:objetivos-especificos}
 
-Os objetivos específicos são:
+Para atingir o objetivo geral, o trabalho percorre as seguintes etapas:
 
 \begin{enumerate}
-  \item Estudar os fundamentos matemáticos das equações de Navier--Stokes e
-    sua formulação para escoamentos incompressíveis bidimensionais;
+  \item Estudar os fundamentos matemáticos das equações de
+    \mbox{Navier--Stokes} e sua formulação para escoamentos
+    incompressíveis bidimensionais;
   \item Aplicar o método das diferenças finitas para a discretização
     espacial e temporal das equações governantes;
   \item Implementar o algoritmo numérico em linguagem Fortran, adotando uma
-    estrutura modular e organizada;
-  \item Analisar a estabilidade e a convergência do método numérico
-    empregado, considerando diferentes parâmetros de malha e passo de
-    tempo;
-  \item Validar a implementação computacional por meio da simulação de um
-    problema clássico da literatura;
-  \item Avaliar o desempenho computacional do código desenvolvido,
-    considerando custo computacional e comportamento numérico da solução.
+    estrutura modular e organizada, e verificar sua equivalência numérica
+    com uma implementação de referência em Python;
+  \item Analisar a convergência do método sob refinamento de malha e de
+    passo de tempo e monitorar indicadores de estabilidade nas
+    configurações ensaiadas;
+  \item Verificar a implementação com uma solução analítica e compará-la
+    com problemas clássicos da literatura;
+  \item Avaliar o desempenho computacional do código desenvolvido quanto ao
+    tempo de execução, ao consumo de memória e ao custo com o refinamento
+    de malha, em comparação com a referência em Python.
 \end{enumerate}

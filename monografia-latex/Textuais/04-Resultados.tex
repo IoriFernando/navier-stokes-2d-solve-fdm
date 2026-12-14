@@ -1,26 +1,33 @@
 % !TEX root = ../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/4-Resultados/
+
 \chapter{Resultados e Discussão}
 \label{cap:resultados}
 
-Este capítulo interpreta as evidências experimentais das etapas 1--14,
-distinguindo erro frente a solução analítica, diferença entre malhas,
-equivalência Python--Fortran e medidas de desempenho. As seções
-4.1--4.5 verificam a discretização e o solver; 4.2--4.3 tratam dos
-problemas clássicos; 4.7 avalia a implementação modular em Fortran;
-4.8--4.9 analisam custo e desempenho. Os indicadores de estabilidade
-e as ordens de convergência são discutidos em 4.5--4.6 dentro do
-alcance efetivamente ensaiado. O limite geral de estabilidade não foi
-determinado, e o objetivo de estudá-lo permanece apenas parcialmente
-atendido. As equações e os critérios usados na interpretação estão nos
-Capítulos~2 e~3.
+Este capítulo apresenta e discute os resultados obtidos com as
+implementações em Python e Fortran, conforme os procedimentos do
+\autoref{cap:metodologia}. A \autoref{sec:verificacao-numerica} reúne a
+verificação dos componentes e do \textit{solver} integrado, e a
+\autoref{sec:resultados-de-cfd} apresenta os escoamentos de
+Kelvin--Helmholtz e dos dipolos de vórtices. A
+\autoref{sec:precisao-convergencia-estabilidade} trata da precisão, da
+convergência e do comportamento numérico, e as
+Seções~\ref{sec:comparacao-python-fortran}
+e~\ref{sec:desempenho-computacional} comparam as duas implementações
+quanto à equivalência numérica e ao desempenho. As conclusões
+restringem-se às configurações efetivamente avaliadas.
 
-\input{Textuais/04-resultados/4.1-validacao-dos-algoritmos-basicos}
-\input{Textuais/04-resultados/4.2-validacao-do-solver-de-navier-stokes}
-\input{Textuais/04-resultados/4.3-resultados-de-cfd}
-\input{Textuais/04-resultados/4.4-analise-de-erro}
-\input{Textuais/04-resultados/4.5-analise-de-convergencia}
-\input{Textuais/04-resultados/4.6-estabilidade-numerica}
-\input{Textuais/04-resultados/4.7-comparacao-python-fortran}
-\input{Textuais/04-resultados/4.8-tempo-de-execucao-e-memoria}
-\input{Textuais/04-resultados/4.9-custo-computacional-com-refinamento-de-malha}
+Os valores citados provêm dos registros experimentais do repositório,
+identificados pelos códigos da \autoref{tab:apendice-evidencias}, no
+Apêndice~\ref{apen:rastreabilidade}. A
+\autoref{sec:verificacao-numerica} usa os registros E1 a E8 e E10; a
+\autoref{sec:resultados-de-cfd}, E9 e E10; a
+\autoref{sec:precisao-convergencia-estabilidade}, E4, E5, E9, E11, E12
+e E15; a \autoref{sec:comparacao-python-fortran}, E10 a E13; e a
+\autoref{sec:desempenho-computacional}, E13 e E14.
+
+\input{Textuais/04-resultados/4.1-verificacao-numerica}
+\input{Textuais/04-resultados/4.2-simulacao-dos-casos-fisicos}
+\input{Textuais/04-resultados/4.3-precisao-convergencia-e-estabilidade}
+\input{Textuais/04-resultados/4.4-equivalencia-python-fortran}
+\input{Textuais/04-resultados/4.5-desempenho-computacional}

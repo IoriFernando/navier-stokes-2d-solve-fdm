@@ -1,0 +1,21 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/5-conclusão/5.1-consideracoes-finais.md
+
+\section{Considerações finais}
+\label{sec:consideracoes-finais}
+
+Os resultados do \autoref{cap:resultados} permitem avaliar cada um dos objetivos específicos da \autoref{sec:objetivos-especificos}.
+
+O primeiro objetivo, o estudo dos fundamentos matemáticos, foi atendido com a formulação das equações de \mbox{Navier--Stokes} incompressíveis bidimensionais, do método de projeção e da solução analítica de \mbox{Taylor--Green} no \autoref{cap:fundamentacao}. Essa formulação orientou a implementação e foi confirmada nos ensaios: a identidade discreta $\operatorname{div}_h G_h=\Delta_h$, da qual depende a projeção, foi satisfeita com desvio de $9{,}09\times10^{-13}$.
+
+O segundo objetivo, a discretização por diferenças finitas, foi atendido com a malha escalonada, os operadores de segunda ordem e o avanço temporal por Adams--Bashforth, Crank--Nicolson e fatoração ADI. Os operadores apresentaram ordens entre $1{,}987$ e $1{,}999$, a equação do calor convergiu com ordens $2{,}005$ e $2{,}001$, e a projeção manteve a divergência discreta na escala de arredondamento (\autoref{sec:verificacao-numerica}).
+
+O terceiro objetivo foi atendido com a implementação modular em Fortran, organizada nos mesmos componentes da referência em Python. As diferenças relativas entre os campos das duas linguagens não passaram de $8{,}5\times10^{-14}$ e, nos casos físicos e nos benchmarks, ficaram pelo menos quatro ordens de grandeza abaixo dos limites de aceitação, sem identidade bit a bit (\autoref{sec:comparacao-python-fortran}).
+
+O quarto objetivo foi atendido quanto à convergência e parcialmente quanto à estabilidade. No vórtice de \mbox{Taylor--Green}, velocidade, vorticidade e pressão alinhada no tempo convergiram com segunda ordem no espaço, e a velocidade convergiu com segunda ordem no tempo, enquanto a pressão bruta apresentou a defasagem de primeira ordem prevista para a projeção. O dipolo apresentou ordens aparentes entre $1{,}955$ e $1{,}975$, mas as malhas de \mbox{Kelvin--Helmholtz} não alcançaram regime assintótico. A estabilidade foi monitorada pelo número de Courant, pela divergência e pela conservação do escalar nas trajetórias executadas, sem determinação de um limite geral (\autoref{sec:precisao-convergencia-estabilidade}).
+
+O quinto objetivo foi atendido com verificação analítica e comparação qualitativa com a literatura. O \textit{solver} reproduziu a solução de \mbox{Taylor--Green} com erro relativo máximo de energia de $0{,}322\,\%$ até $t=10$ com $Re=10$. Nos casos de \citeonline{danaila2007}, as estruturas de \mbox{Kelvin--Helmholtz} e a dinâmica dos dipolos concordaram qualitativamente com as figuras publicadas. Com a intensidade alternativa, a posição do dipolo 3B ficou a menos de um espaçamento da referência, enquanto a variante com a intensidade publicada se afastou dela (\autoref{sec:resultados-de-cfd}).
+
+O sexto objetivo foi atendido nas implementações e no ambiente medidos. O \textit{speedup} do Fortran em relação ao Python diminuiu com o refinamento, de $30{,}0$ para $3{,}97$ em \mbox{Kelvin--Helmholtz} e de $10{,}9$ para $1{,}43$ no dipolo. No dipolo em $256^2$, o pico de memória foi $49\,\%$ menor em Fortran. O tempo por passo em Fortran cresceu aproximadamente em proporção ao número de células, enquanto o custo fixo das operações em Python dominou as malhas pequenas (\autoref{sec:desempenho-computacional}).
+
+Em resposta ao problema formulado na \autoref{sec:problema-de-pesquisa}, o trabalho mostrou que é possível desenvolver em Fortran uma implementação modular das equações de \mbox{Navier--Stokes} bidimensionais, verificada componente a componente e confrontada com uma referência em Python. A caracterização do erro, da convergência e do desempenho vale para as configurações ensaiadas. O código, os testes e os registros experimentais formam uma base reprodutível para trabalhos futuros em CFD.

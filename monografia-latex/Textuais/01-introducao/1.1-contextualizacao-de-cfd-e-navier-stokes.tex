@@ -9,33 +9,35 @@ Ela complementa a análise teórica e a experimentação ao permitir que um
 modelo matemático seja resolvido sob condições especificadas.
 \citeonline{maliska2004} distingue métodos analíticos, métodos
 numéricos e experimentos de laboratório e situa a dinâmica dos fluidos
-computacional entre as ferramentas usadas na engenharia. Os resultados de
-uma simulação, contudo, dependem das hipóteses físicas do modelo e das
-aproximações introduzidas em sua solução.
+computacional (CFD, do inglês \textit{Computational Fluid Dynamics}) entre
+as ferramentas usadas na engenharia. Os resultados de uma simulação,
+contudo, dependem das hipóteses físicas do modelo e das aproximações
+introduzidas em sua solução.
 
 As equações de \mbox{Navier--Stokes} expressam a conservação da massa e da
 quantidade de movimento. Para um fluido incompressível em duas dimensões,
 o campo de velocidades $\mathbf{q}=(u,v)$ deve satisfazer
-$\nabla\cdot\mathbf{q}=0$ e as equações de movimento são acopladas à pressão
-\cite{danaila2007}. Os termos de transporte tornam o
-sistema não linear. Em sua forma adimensional, o número de Reynolds
-relaciona as escalas convectiva e viscosa, de modo que sua escolha integra
-a definição do problema estudado \cite{danaila2007}.
+$\nabla\cdot\mathbf{q}=0$, e as equações de movimento são acopladas à
+pressão. Os termos de transporte tornam o sistema não linear. Em sua forma
+adimensional, o número de Reynolds relaciona as escalas convectiva e
+viscosa, de modo que sua escolha integra a definição do problema estudado
+\cite{danaila2007}.
 
-Na dinâmica dos fluidos computacional, as equações contínuas são aproximadas
-em pontos ou volumes de um domínio, e o avanço da solução exige operações
-algébricas sucessivas. O método das diferenças finitas aproxima derivadas
-por combinações de valores em uma malha; sua formulação em domínio retangular
-permite explicitar as aproximações espaciais e temporais empregadas
+Na CFD, as equações contínuas são aproximadas em pontos ou volumes de um
+domínio, e o avanço da solução exige operações algébricas sucessivas. O
+método das diferenças finitas aproxima derivadas por combinações de
+valores em uma malha; sua formulação em domínio retangular permite
+explicitar as aproximações espaciais e temporais empregadas
 \cite{leveque2007}. A conservação discreta, o acoplamento entre
 velocidade e pressão e a solução dos sistemas lineares resultantes exigem
 verificação independente das diferentes partes do algoritmo.
 
 O presente estudo considera escoamentos bidimensionais incompressíveis em
 domínio retangular periódico nas duas direções, como no projeto descrito por
-\citeonline{danaila2007}. A velocidade é representada
-em malha escalonada, e um método de projeção corrige o campo provisório por
-meio de uma equação de Poisson \cite{danaila2007}. O
-desenvolvimento parte de uma implementação de referência em Python e
-prossegue com uma implementação modular em Fortran, mantendo explícita a
-relação entre formulação matemática, verificação numérica e custo computacional.
+\citeonline{danaila2007}. A velocidade é representada em malha escalonada,
+e um método de projeção corrige o campo provisório por meio de uma equação
+de Poisson. Nos casos físicos, um escalar passivo transportado pelo
+escoamento permite visualizar a mistura. O desenvolvimento parte de uma
+implementação de referência em Python e prossegue com uma implementação
+modular em Fortran, mantendo explícita a relação entre formulação
+matemática, verificação numérica e custo computacional.

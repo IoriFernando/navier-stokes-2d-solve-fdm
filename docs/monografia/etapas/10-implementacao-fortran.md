@@ -59,7 +59,7 @@ posição física. Os vizinhos periódicos são `modulo(i, n) + 1` e
 | 10.12 — Escalar passivo e diagnósticos | [Transporte de χ e `measure`; 46/46, bit a bit com as mesmas velocidades](../../../experiments/fortran/registros/resultado-escalar-passivo-10-12.md) |
 | 10.13 — Taylor–Green | [Critérios da etapa 9 atendidos com o solver Fortran; ordens iguais às do Python até 1e-7](../../../experiments/fortran/registros/resultado-taylor-green-10-13.md) |
 | 10.14 — Casos físicos | [Seis configurações da etapa 9; 12/12 dentro de 64 N G ε, diferenças finais até 1,6e-14](../../../experiments/fortran/registros/resultado-casos-fisicos-10-14.md) |
-| 10.15 — Auditoria final | [Compilação limpa, CTest 14/14 nos dois perfis, validações cruzadas aprovadas e regressão 315/315](../../../experiments/fortran/registros/resultado-auditoria-final-10-15.md) |
+| 10.15 — Auditoria final | [Compilação limpa, CTest 14/14 nos dois perfis, validações cruzadas aprovadas e regressão 315/315](../../../experiments/fortran/registros/resultado-auditoria-final.md) |
 
 ## Rascunho metodológico (seção 3.5)
 
@@ -739,7 +739,7 @@ hipótese experimental.
 ## Microetapa 10.15 — auditoria final e regressão completa
 
 [RESULTADO EXPERIMENTAL] Resultados da auditoria (registro
-`resultado-auditoria-final-10-15.md`; evidências em
+`resultado-auditoria-final.md`; evidências em
 `experiments/fortran/resultados/auditoria_final/`):
 
 - **Integridade da referência:** os 15 módulos Python têm SHA-256 iguais à
@@ -774,7 +774,7 @@ hipótese experimental.
   revisão documental desta nota e do registro da 10.1.
 - **VALIDADO:** compilação limpa nos dois perfis; CTest 14/14 × 2; 13
   validações cruzadas; regressão 315/315; integridade da baseline.
-- **EVIDÊNCIAS:** `experiments/fortran/registros/resultado-auditoria-final-10-15.md`;
+- **EVIDÊNCIAS:** `experiments/fortran/registros/resultado-auditoria-final.md`;
   `experiments/fortran/resultados/auditoria_final/`.
 - **METODOLOGIA:** 3.5, 3.6, 3.8 e 3.9.
 - **PENDÊNCIAS:** nenhuma.

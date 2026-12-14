@@ -61,7 +61,7 @@ Os comandos usam a forma `.\.venv\Scripts\python.exe -B -X utf8 -m <módulo>`.
 | --- | --- | --- |
 | 1–2 Thomas | `experiments.tomas.valida_thomas`, `valida_thomas_periodico`, `valida_thomas_periodico_preparado` | `experiments/tomas/` |
 | 3 Operadores | `experiments.operadores.valida_operadores_escalares`, `valida_operadores_escalonados`, `valida_conveccao`, `valida_ab2`, `valida_preditor` | `experiments/operadores/` |
-| 4–5 Calor e ADI | `experiments.calor.valida_calor_explicit`, `valida_calor_implicit`, `refina_calor`, `compara_calor`; `scripts.plot_heat_validation` | `experiments/calor/` |
+| 4–5 Calor e ADI | `experiments.calor.valida_calor_explicit`, `valida_calor_implicit`, `refina_calor`, `compara_calor`, `visualiza_calor_explicit` | `experiments/calor/` |
 | 6 Poisson | `experiments.poisson.validation` | `experiments/poisson/` |
 | 7 Projeção | `experiments.projection.validation`, `experiments.projection.visualization` | `experiments/projection/` |
 | 8 Solver | `experiments.solver.validacao.valida_integracao`, `valida_taylor_green` | `experiments/solver/registros/` |

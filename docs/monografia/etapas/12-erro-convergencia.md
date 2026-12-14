@@ -41,7 +41,7 @@ $\delta t$ no lugar de $h$ e a malha fixa.
 
 | Microetapa | Conteúdo | Evidência |
 | --- | --- | --- |
-| 12.1 — Auditoria | 224/224 verificações; dados insuficientes listados; 6 execuções novas de Taylor–Green em $64^2$ (20, 40, 80 passos) | [Registro, 12.1](../../../experiments/convergencia/registros/resultado-erro-convergencia-etapa12.md); `resultados/auditoria.csv` |
+| 12.1 — Auditoria | 224/224 verificações; dados insuficientes listados; 6 execuções novas de Taylor–Green em $64^2$ (20, 40, 80 passos) | [Registro, 12.1](../../../experiments/convergencia/registros/resultado-erro-convergencia.md); `resultados/auditoria.csv` |
 | 12.2 — Métricas | $L_1$, $L_2$, $L_\infty$ absolutos e relativos; quatro tipos de comparação separados | `experiments/convergencia/comum/metricas.py`; `resultados/tg_erros.csv` |
 | 12.3 — Espacial | Taylor–Green, três séries de $\delta t$, ordens locais e regressões por campo e norma | `tg_ordens_espaciais.csv`; `tg_regressoes_espaciais.csv` |
 | 12.4 — Temporal | referência das etapas 9/10.13, autoconvergência em $64^2$ e três níveis por malha | `tg_ordens_temporais.csv`; `tg_temporal_tres_niveis.csv` |
@@ -141,7 +141,7 @@ diferença entre linguagens é desprezível frente ao erro de discretização.
   - ordens recalculadas dos erros nos testes;
   - equivalência Python × Fortran de erros e ordens.
 - **EVIDÊNCIAS:**
-  `experiments/convergencia/registros/resultado-erro-convergencia-etapa12.md`;
+  `experiments/convergencia/registros/resultado-erro-convergencia.md`;
   `experiments/convergencia/resultados/` (JSON, 15 CSVs, tabelas, 6 execuções
   e 7 figuras).
 - **METODOLOGIA:** 2.8, 3.6, 3.7 e 3.8; resultados em 4.2, 4.4, 4.5 e 4.7.

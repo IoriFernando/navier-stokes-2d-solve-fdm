@@ -35,7 +35,7 @@ fica abaixo de 1 quando $c_0$ domina, perto de 1 no regime linear e acima de
 
 | Microetapa | Conteúdo | Evidência |
 | --- | --- | --- |
-| 13.1 — Auditoria | infraestrutura das etapas 10–12; tempos da etapa 11 preliminares; Fortran sem medida interna | [Registro, 13.1](../../../experiments/desempenho/registros/resultado-desempenho-etapa13.md) |
+| 13.1 — Auditoria | infraestrutura das etapas 10–12; tempos da etapa 11 preliminares; Fortran sem medida interna | [Registro, 13.1](../../../experiments/desempenho/registros/resultado-desempenho.md) |
 | 13.2 — Protocolo | 3 casos, 12 configurações, 2 cenários; 3 aquecimentos + 10 repetições; serial; ambiente | `comum/protocolo.py`; `resultados/ambiente.json` |
 | 13.3 — Automação | processo Python medido, medição externa, orquestrador retomável; cronômetro nos drivers Fortran | `execucao/`, `comum/medicao.py`, `benchmarks/` |
 | 13.4 — Tempo | 650 execuções (150 aquecimentos, 500 medições), tempo total e do solver | `medicoes_brutas.csv`; `estatisticas.csv` |
@@ -163,7 +163,7 @@ contra pocketfft), não um limite das linguagens.
   - identidade bit a bit com a etapa 11 no tempo físico;
   - núcleo numérico sem alteração.
 - **EVIDÊNCIAS:**
-  `experiments/desempenho/registros/resultado-desempenho-etapa13.md`;
+  `experiments/desempenho/registros/resultado-desempenho.md`;
   `experiments/desempenho/resultados/` (CSV, JSON, tabelas, 7 figuras e
   perfis).
 - **METODOLOGIA:** 2.9, 3.8 e 3.9; resultados em 4.7, 4.8 e 4.9.

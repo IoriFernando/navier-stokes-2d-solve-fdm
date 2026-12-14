@@ -24,10 +24,13 @@ execução não equivale à determinação de um limite geral de estabilidade.
 
 O recorte bidimensional, incompressível e periódico reduz a complexidade
 das condições de contorno sem eliminar a interação entre convecção,
-difusão e pressão \cite{danaila2007}. Nesse domínio,
-é possível formular casos de verificação e estudar escoamentos de
-referência, incluindo \mbox{Kelvin--Helmholtz} e estruturas de vórtices,
-sem tomar semelhança visual como medida suficiente de concordância física.
+difusão e pressão \cite{danaila2007}. Nesse domínio, o vórtice de
+\mbox{Taylor--Green} fornece uma solução analítica das equações completas
+\cite{fambri2016}, que permite medir o erro e a ordem de convergência do
+\textit{solver}. A instabilidade de \mbox{Kelvin--Helmholtz} e a
+propagação e colisão de dipolos de vórtices complementam essa verificação
+com escoamentos de referência da literatura, sem tomar semelhança visual
+como medida suficiente de concordância física.
 
 Há também uma razão computacional para manter implementações
 correspondentes em Python e Fortran. Uma referência modular facilita a

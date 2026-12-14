@@ -3,7 +3,7 @@
 A etapa registra o ambiente das evidências, documenta a reprodução, verifica
 a reprodutibilidade a partir dos dados gravados, audita as 14 etapas e repete
 a compilação e a regressão completas. Os detalhes estão no
-[registro da auditoria final](../../../experiments/consolidacao/registros/resultado-auditoria-final-etapa14.md)
+[registro da auditoria final](../../../experiments/consolidacao/registros/resultado-auditoria-final.md)
 e no [guia de reprodução](../../guia-de-reproducao.md).
 
 ## Microetapas
@@ -76,7 +76,7 @@ byte a byte, e a auditoria da etapa 12 voltou a dar 224/224.
   - 22/22 consolidados reproduzidos;
   - núcleo numérico inalterado.
 - **EVIDÊNCIAS:**
-  `experiments/consolidacao/registros/resultado-auditoria-final-etapa14.md`;
+  `experiments/consolidacao/registros/resultado-auditoria-final.md`;
   `experiments/consolidacao/resultados/` (logs, reprodutibilidade, inventário).
 - **METODOLOGIA:** seção 3.9; guia de reprodução.
 - **DECISÕES:** reprodução sem simulação; inventário com hash; sem checkpoints

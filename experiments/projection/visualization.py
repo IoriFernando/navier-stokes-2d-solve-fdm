@@ -57,8 +57,8 @@ def _parametros(teste, malha, grid, dt, re):
             f"Δt = {_numero(dt)} · Re = {_numero(re)}")
 
 
-def _cabecalho(fig, numero, titulo, contexto):
-    fig.suptitle(f"{numero:02d}  {titulo}\n{contexto}", fontsize=12, linespacing=1.45)
+def _cabecalho(fig, titulo, contexto):
+    fig.suptitle(f"{titulo}\n{contexto}", fontsize=12, linespacing=1.45)
 
 
 def _salvar(fig, nome):
@@ -126,7 +126,7 @@ def _vetores(eixos, grid, paineis):
 
 def _velocidades(contexto, grid, entradas, hibrido, fft2, referencia):
     fig, eixos = plt.subplots(1, 4, figsize=(12, 3.4), layout="constrained")
-    _cabecalho(fig, 1, "Campos vetoriais de velocidades", contexto)
+    _cabecalho(fig, "Campos vetoriais de velocidades", contexto)
     _vetores(eixos, grid, [("Intermediário", entradas), ("Corrigido · híbrido", hibrido),
                           ("Corrigido · FFT2", fft2), ("Solenoidal de referência", referencia)])
     fig.supxlabel("Escala comum das setas nos quatro painéis", fontsize=9)
@@ -144,7 +144,7 @@ def _divergentes(contexto, grid, entradas, hibrido, fft2):
     residuais = [("Depois · híbrido", divergence(*hibrido[:2], grid)),
                  ("Depois · FFT2", divergence(*fft2[:2], grid))]
     fig = plt.figure(figsize=(10, 7.4), layout="constrained")
-    _cabecalho(fig, 2, "Divergência discreta antes e depois da projeção", contexto)
+    _cabecalho(fig, "Divergência discreta antes e depois da projeção", contexto)
     topo, base = _duas_fileiras(fig, 3, 2)
     _mapas(fig, topo, grid, [("Antes da projeção", div_antes), *residuais],
            "Divergência · escala comum", escala="simetrica")
@@ -154,7 +154,7 @@ def _divergentes(contexto, grid, entradas, hibrido, fft2):
 
 def _pressao(contexto, grid, p, numerica, esperada):
     fig, eixos = plt.subplots(1, 4, figsize=(12, 3.8), layout="constrained")
-    _cabecalho(fig, 3, "Atualização da pressão", contexto)
+    _cabecalho(fig, "Atualização da pressão", contexto)
     _mapas(fig, eixos[:3], grid, [("Pressão anterior", p), ("Atualizada · híbrido", numerica),
                                  ("Solução manufaturada", esperada)], "$p$ · escala comum")
     _mapas(fig, eixos[3:], grid, [("Erro absoluto", np.abs(numerica - esperada))],
@@ -164,7 +164,7 @@ def _pressao(contexto, grid, p, numerica, esperada):
 
 def _potencial(contexto, grid, exato, hibrido, fft2):
     fig = plt.figure(figsize=(10, 7.4), layout="constrained")
-    _cabecalho(fig, 4, "Função de correção de Poisson", contexto)
+    _cabecalho(fig, "Função de correção de Poisson", contexto)
     topo, base = _duas_fileiras(fig, 3, 2)
     _mapas(fig, topo, grid, [("Referência manufaturada", exato), ("Híbrido", hibrido),
                             ("FFT2", fft2)], r"$\phi$ · escala comum", escala="simetrica")
@@ -176,7 +176,7 @@ def _potencial(contexto, grid, exato, hibrido, fft2):
 
 def _linhas_corrente(contexto, grid, entradas, hibrido, referencia):
     fig, eixos = plt.subplots(1, 3, figsize=(10, 3.8), layout="constrained")
-    _cabecalho(fig, 5, "Linhas de corrente", contexto)
+    _cabecalho(fig, "Linhas de corrente", contexto)
     x = (np.arange(-1, grid["nx"] + 1) + 0.5) * grid["dx"]
     y = (np.arange(-1, grid["ny"] + 1) + 0.5) * grid["dy"]
     paineis = [("Intermediário", entradas), ("Corrigido · híbrido", hibrido),
@@ -233,7 +233,7 @@ def _reducao(projecoes):
     hibrido = [grupo["hibrido"] for grupo in grupos.values()]
     fft2 = [grupo["fft2"] for grupo in grupos.values()]
     fig = plt.figure(figsize=(12.8, 5.6), layout="constrained")
-    _cabecalho(fig, 6, "Redução da divergência máxima", "Primeiras projeções da campanha · dados do CSV")
+    _cabecalho(fig, "Redução da divergência máxima", "Primeiras projeções da campanha · dados do CSV")
     ax, zeros = _faixa_nulos(fig, len(grupos))
     _log(ax, r"$\|\mathrm{div}_h\,q\|_\infty$")
     pos = np.arange(len(grupos))
@@ -253,7 +253,7 @@ def _concordancia(contexto, linhas):
         for solver, teste in (("hibrido", "T04"), ("fft2", "T04"), ("hibrido-fft2", "T09"))
     )
     fig, ax = plt.subplots(figsize=(7.6, 4.6), layout="constrained")
-    _cabecalho(fig, 7, "Erros de referência e diferenças entre solvers", f"T09 · {contexto}")
+    _cabecalho(fig, "Erros de referência e diferenças entre solvers", f"T09 · {contexto}")
     _log(ax, r"Diferença em norma $L_\infty$", subdividir=True)
     pos = np.arange(len(CAMPOS))
     for linha, chave, deslocamento, legenda, marcador, cor in (
@@ -270,14 +270,14 @@ def _concordancia(contexto, linhas):
 
 def _identidade(projecoes):
     linhas = [linha for linha in projecoes if linha["teste"] == "T04"]
-    fig, (ax, razao) = plt.subplots(2, 1, sharex=True, figsize=(9.4, 7.7), layout="constrained")
-    _cabecalho(fig, 8, "Identidade residual e critérios de aceitação", "T08 · T04 nas malhas M01, M02 e M03 · dados do CSV")
-    _log(ax, "Norma máxima · escala da divergência", subdividir=True)
-    _log(razao, "Métrica / limite registrado")
+    fig, (ax, razao) = plt.subplots(2, 1, sharex=True, figsize=(9.4, 6), layout="constrained")
+    _cabecalho(fig, "Identidade residual e tolerâncias", "Campo manufaturado T04 · registros do ensaio")
+    _log(ax, "Norma máxima", subdividir=True)
+    _log(razao, "Métrica / tolerância")
     pos = np.arange(len(linhas))
     for chave, deslocamento, legenda, marcador, cor in (
-        ("div_depois", -0.20, r"$\|\mathrm{div}_h\,q^{n+1}\|_\infty$", "o", AZUL),
-        ("residuo_original", 0, r"$\Delta t\,\|r_{\mathrm{orig}}\|_\infty$", "s", VERMELHO),
+        ("div_depois", -0.20, r"$\|\mathrm{div}_h\,\mathbf{q}^{n+1}\|_\infty$", "o", AZUL),
+        ("residuo_original", 0, r"$\delta t\,\|r_{\mathrm{orig}}\|_\infty$", "s", VERMELHO),
         ("erro_identidade", 0.20, "Erro da identidade", "^", VERDE),
     ):
         valores = [float(r[chave]) * (float(r["dt"]) if chave == "residuo_original" else 1.0)
@@ -292,16 +292,18 @@ def _identidade(projecoes):
         valores = [float(r[chave]) / float(r[f"limite_{chave}"]) for r in linhas]
         _pontos(razao, pos + deslocamento, valores, legenda, marcador, cor)
     razao.axhline(1.0, color="#333333", linestyle="--", linewidth=1, label="Limite = 1")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=3)
-    razao.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=3)
-    razao.set_xticks(pos, [f"{SOLVERS[r['solver']]}\n{_rotulo_csv(r)}" for r in linhas])
-    razao.set_xlabel("Solver · caso e malha · dimensões · Δt / Re")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=3, fontsize=10)
+    razao.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=3, fontsize=10)
+    rotulos = [f"{SOLVERS[r['solver']]}\n{r['nx']} × {r['ny']}\n"
+               f"{_numero(r['dt'])} / {_numero(r['re'])}" for r in linhas]
+    razao.set_xticks(pos, rotulos, fontsize=10)
+    razao.set_xlabel(r"Solucionador, malha e valores de $\delta t$ / $Re$", fontsize=10)
     _salvar(fig, "08-identidade-residual")
 
 
 def _modo_y(contexto, grid, entradas, hibrido, fft2, referencia):
     fig, ((mapa, perfil), vetores) = plt.subplots(2, 2, figsize=(9.7, 7.9), layout="constrained")
-    _cabecalho(fig, 9, r"Modo $k_x = 0$ com variação em $y$", contexto)
+    _cabecalho(fig, r"Modo $k_x = 0$ com variação em $y$", contexto)
     _mapas(fig, [mapa], grid, [(r"$\phi$ recuperado · híbrido", hibrido[3])],
            r"$\phi$", escala="simetrica")
     x, y = grid["p"]
@@ -323,7 +325,7 @@ def _modo_y(contexto, grid, entradas, hibrido, fft2, referencia):
 def _idempotencia(contexto, grid, primeira, segunda):
     fig, eixos = plt.subplots(2, 3, figsize=(10.5, 6.9), layout="constrained",
                               gridspec_kw={"width_ratios": (1, 1, 1.12)})
-    _cabecalho(fig, 10, "Idempotência da projeção de velocidades", contexto)
+    _cabecalho(fig, "Idempotência da projeção de velocidades", contexto)
     for i, nome in enumerate(("u", "v")):
         _mapas(fig, eixos[i, :2], grid, [(f"{nome} · primeira projeção", primeira[i]),
                                         (f"{nome} · segunda projeção", segunda[i])],

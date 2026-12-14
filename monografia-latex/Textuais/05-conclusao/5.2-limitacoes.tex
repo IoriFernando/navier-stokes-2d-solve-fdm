@@ -1,0 +1,69 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/5-conclusão/5.2-limitacoes.md
+
+\section{Limitações do trabalho}
+\label{sec:limitacoes}
+
+As conclusões deste trabalho estão condicionadas às
+configurações numéricas e experimentais avaliadas.
+A verificação por soluções analíticas e os estudos
+de refinamento fornecem evidências da precisão dos
+métodos implementados, mas não asseguram o mesmo
+comportamento para diferentes regimes de escoamento,
+resoluções espaciais e passos temporais.
+
+A comparação do \textit{solver} completo com uma
+solução analítica de Navier--Stokes ficou restrita ao
+modo periódico de Taylor--Green, no qual a convecção
+é equilibrada pelo gradiente de pressão.
+
+Nos casos de Kelvin--Helmholtz, as resoluções espaciais
+avaliadas não permitiram caracterizar um regime
+assintótico de convergência, especialmente em razão
+da representação insuficiente da camada inicial de
+cisalhamento nas malhas mais grossas. Nos casos dos
+dipolos, as ordens obtidas representam estimativas
+aparentes de convergência, calculadas a partir das
+diferenças entre soluções numéricas.
+
+A comparação dos casos físicos com os resultados de
+\citeonline{danaila2007} foi limitada pela ausência
+de campos digitais de referência. Dessa forma, a
+avaliação concentrou-se na semelhança das estruturas
+vorticais e nas estimativas de deslocamento obtidas
+das figuras publicadas. A intensidade alternativa
+adotada nos dipolos permanece uma hipótese experimental,
+não sendo possível confirmar sua utilização pelos
+autores da referência.
+
+O transporte do escalar passivo apresentou oscilações
+e valores fora da faixa inicial, evidenciando a
+ausência de preservação da positividade pelo esquema
+centrado empregado. Além disso, a dependência da
+condição inicial do escalar em relação à resolução
+espacial, nos casos dos dipolos, impossibilitou
+uma análise consistente de convergência desse campo.
+
+A avaliação da estabilidade numérica foi restrita
+ao monitoramento dos indicadores de Courant,
+divergência e conservação durante as simulações.
+Não foi determinada uma fronteira geral de estabilidade
+para o método integrado, o que limita a extensão
+das conclusões para configurações distintas das
+avaliadas.
+
+A equivalência numérica entre Python e Fortran foi
+estabelecida dentro das tolerâncias adotadas.
+Entretanto, os parâmetros do critério relativo foram
+calibrados em uma resolução específica, sem
+recalibração individual para todas as malhas
+avaliadas.
+
+Por fim, os resultados de desempenho computacional
+estão condicionados ao ambiente de hardware e software
+utilizado. As medições não permitem isolar completamente
+a influência da linguagem de programação, das bibliotecas
+numéricas e das características do sistema computacional.
+Consequentemente, os ganhos de desempenho observados
+não devem ser generalizados para outras arquiteturas
+ou configurações de execução.
