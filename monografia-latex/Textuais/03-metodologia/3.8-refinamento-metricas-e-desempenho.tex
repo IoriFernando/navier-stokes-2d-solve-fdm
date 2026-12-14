@@ -42,10 +42,17 @@ Em Kelvin--Helmholtz, o domínio retangular implica $\Delta x=2\Delta y$.
         $0{,}00125$ & $1{,}05$ & Campos da malha mais fina e de malhas sucessivas \\
         Dipolo 3B, espacial & $32^2$ a $256^2$ &
         $2{,}0538/1607$ & $2{,}0538$ & Campos da malha mais fina e de malhas sucessivas \\
+        Vórtice Taylor--Green, espacial & $16^2$ a $128^2$ &
+        $1/160$ & $1$, $2{,}5$, $5$, $7{,}5$, $10$ &
+        Solução contínua com extrapolação temporal \\
+        Vórtice Taylor--Green, temporal & $64^2$ &
+        $1/20$ a $1/320$ & $1$ &
+        Referência em $1/5120$ com extrapolação \\
         \bottomrule
     \end{tabularx}
     \fonte{Elaborado pelo autor (2026) com base em
     \href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/calor/refina_calor.py}{\texttt{refina\_calor.py}},
+    \href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/solver/validacao/valida_taylor_green.py}{\texttt{valida\_taylor\_green.py}},
     no \href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/refinamento/comum/protocolo.py}{protocolo}
     e nos \href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/refinamento/resultados/execucoes_refinamento.csv}{registros de refinamento}.}
 \end{table}
@@ -84,6 +91,20 @@ das médias e da massa do escalar, com os critérios da
 \autoref{tab:diagnosticos-casos-fisicos}. Esse monitoramento
 descreve as trajetórias ensaiadas e não constitui análise de
 estabilidade do esquema completo.
+
+O vórtice periódico de Taylor--Green \cite{fambri2016} oferece uma solução
+analítica completa e suave para verificação de convergência em um regime de
+difusão pura sem convecção ativa. No domínio quadrado $[0,2\pi]^2$, com periodicidade
+em ambas as direções e números de Reynolds de 10, 100 e 1000, foram executados
+dois protocolos: refinamento espacial com dobramento de malhas de $16^2$ a $128^2$
+com passo $\delta t=1/160$ até $t=1$; e refinamento temporal em $64^2$ com passos de
+$1/20$ a $1/320$. Espera-se que as velocidades e a vorticidade apresentem ordem de
+convergência próxima a dois em ambas as direções, enquanto a pressão bruta sofre
+defasagem de primeira ordem no instante final, compensada por extrapolação
+temporal de Richardson. Os campos foram amostrados nas posições nativas da malha
+escalonada. A energia cinética foi monitorada frente à solução exata e comparada
+com precisão suficiente para validar a reutilização do \textit{solver} e a aplicação
+dos operadores em um caso sem convecção não linear.
 
 \subsection{Métricas de erro e convergência}
 

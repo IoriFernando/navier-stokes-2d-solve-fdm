@@ -209,3 +209,43 @@ analítica no instante final pode introduzir uma defasagem de primeira
 ordem. Uma extrapolação entre passos $\delta t$ e $\delta t/2$ pode
 remover o termo linear somente quando uma expansão assintótica comum
 foi estabelecida.
+
+\subsection{Vórtice periódico de Taylor--Green}
+\label{subsec:vortice-taylor-green}
+
+A verificação de um \textit{solver} completo de Navier--Stokes em geometrias
+periódicas pode aproveitar soluções analíticas bidimensionais cujo comportamento
+no tempo é conhecido. O vórtice de Taylor--Green, ou vórtice periódico, é um
+escoamento laminar incompressível no domínio quadrado periódico
+$\Omega=[0,2\pi]^2$ com velocidade e pressão descritas analiticamente
+\cite{fambri2016}.
+
+Sejam $a(t)=\exp(-2t/\text{Re})$ um fator de amortecimento e $\mathbf q_e =
+(u_e, v_e)$ as componentes de velocidade. Então:
+\begin{equation}
+  u_e(x,y,t) = a(t)\sin(x)\cos(y), \quad
+  v_e(x,y,t) = -a(t)\cos(x)\sin(y),
+  \label{eq:taylor-green-velocidade}
+\end{equation}
+e a pressão cinemática de média nula é
+\begin{equation}
+  p_e(x,y,t) = \frac{a(t)^2}{4}[\cos(2x) + \cos(2y)].
+  \label{eq:taylor-green-pressao}
+\end{equation}
+
+Nesse escoamento, a divergência é identicamente nula
+($\nabla\cdot\mathbf q_e = 0$), o termo convectivo se anula
+($(\mathbf q_e\cdot\nabla)\mathbf q_e = 0$) e o Laplaciano da velocidade é proporcional
+à velocidade ($\Delta\mathbf q_e = -2\mathbf q_e$). Assim, a equação de
+Navier--Stokes reduz-se a uma equação linear:
+$\frac{\partial\mathbf q_e}{\partial t} + \nabla p_e = \frac{2}{\text{Re}}\mathbf q_e$.
+A solução apresenta, portanto, decaimento viscoso puro, com a energia cinética
+exata decaindo exponencialmente: $E(t) = \pi^2 a(t)^2 = \pi^2\exp(-4t/\text{Re})$.
+
+O caso não oferece verificação de ordem temporal em presença de convecção não
+nula nem de estabilidade com respeito a perturbações; suas propriedades algébricas
+eliminam os efeitos físicos relevantes ao método de projeção. A sua utilidade está em
+fornecer uma referência analítica contínua para validar a convergência espacial dos
+operadores periódicos discretos e a convergência temporal da integração em um regime
+de difusão pura. O monitoramento da energia cinética e da divergência numérica complementa
+o diagnóstico de ordem.
