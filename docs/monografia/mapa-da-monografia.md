@@ -25,4 +25,4 @@ Os checkpoints retrospectivos das etapas 1–6 foram acrescentados ao fim das re
 
 ## Regra de redação
 
-Use as notas de `etapas/` e os arquivos de `experiments/` como fonte de dados. Atribua cada afirmação à fonte bibliográfica, derivação, decisão, resultado ou interpretação. Redija primeiro no arquivo Markdown da subseção e só depois transponha a versão revisada para `latex/Textuais/`. Não trate aproximação visual, ordem aparente ou monitoramento de CFL como demonstração quantitativa integral.
+Use as notas de `etapas/` e os arquivos de `experiments/` como fonte de dados. Atribua cada afirmação à fonte bibliográfica, derivação, decisão, resultado ou interpretação. Redija primeiro no arquivo Markdown da subseção e só depois transponha a versão revisada para `monografia-latex/Textuais/`. Não trate aproximação visual, ordem aparente ou monitoramento de CFL como demonstração quantitativa integral.

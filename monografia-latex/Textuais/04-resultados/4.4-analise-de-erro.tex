@@ -1,0 +1,71 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/4-Resultados/4.4-analise-de-erro.md
+\section{Análise de erro}
+\label{sec:analise-de-erro}
+
+Os erros desta seção usam as normas da
+\autoref{sec:metricas-de-erro-convergencia-e-desempenho}. É necessário
+separar erro frente à solução analítica, resíduo da equação discreta
+e diferença entre malhas; somente o primeiro mede erro verdadeiro
+quando a solução exata está disponível.
+
+No modo senoidal periódico da etapa 3, o erro RMS do Laplaciano
+escalar nos centros caiu de $5,04738\times10^{-1}$ em $16^2$ para
+$1,26672\times10^{-1}$ em $32^2$ e $3,16985\times10^{-2}$ em $64^2$.
+O desvio máximo da identidade
+$\operatorname{div}_hG_hp=\Delta_hp$ foi $9,09\times10^{-13}$,
+abaixo do critério $10^{-10}$.
+
+No calor explícito da etapa 4, o erro $L_2$ normalizado no passo 100
+foi $3,69350\times10^{-3}$ frente à solução transiente. Na parada,
+o erro contra o equilíbrio contínuo foi $3,40542\times10^{-3}$,
+enquanto contra o equilíbrio discreto foi $2,85895\times10^{-5}$.
+A diferença entre referências mostra o erro espacial que persiste
+mesmo quando o incremento por passo se torna pequeno. No refinamento
+$20\times50$, $40\times100$, $80\times200$, os erros transientes
+$L_2$ normalizados foram, respectivamente,
+$3,69119\times10^{-3}$, $9,19719\times10^{-4}$ e
+$2,29731\times10^{-4}$. No calor implícito, os erros máximos
+contra o equilíbrio discreto e contínuo foram
+$5,59\times10^{-10}$ e $6,85\times10^{-3}$; a diferença entre
+equilíbrios é novamente decisiva para a interpretação.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/heat_contours.png}
+\caption{Contornos estacionários numérico e analítico no problema do calor}
+\label{fig:calor-erro-r5}
+\fonte{Dados da verificação do esquema explícito na etapa 4; mesmos níveis para ambos os campos.}
+\end{figure}
+
+No Taylor--Green, a \autoref{tab:erro-tg-r5} seleciona o erro $L_2$
+integral em $t=1$. Para $u$, o erro decresce em toda a série. A
+pressão alinhada por extrapolação temporal acompanha esse padrão;
+a pressão bruta deixa de cair regularmente nas malhas finas.
+
+\begin{table}[htbp]
+\centering
+\caption{Erro $L_2$ frente à solução analítica de Taylor--Green, $Re=10$, $t=1$}
+\label{tab:erro-tg-r5}
+\small
+\begin{tabular}{rccc}
+\hline
+Malha & $u$ & $p$ alinhada & $p$ bruta \\
+\hline
+$16^2$ & $6,585\times10^{-3}$ & $3,488\times10^{-2}$ & $3,363\times10^{-2}$ \\
+$64^2$ & $4,131\times10^{-4}$ & $2,197\times10^{-3}$ & $8,870\times10^{-4}$ \\
+$256^2$ & $2,582\times10^{-5}$ & $1,372\times10^{-4}$ & $5,201\times10^{-4}$ \\
+\hline
+\end{tabular}
+\fonte{Tabelas auditadas da etapa 12; pressão bruta conservada sem correção no solver.}
+\end{table}
+
+A pressão bruta inclui a defasagem temporal de primeira ordem
+discutida na fundamentação e observada na verificação com
+Taylor--Green. Nas velocidades, a contribuição temporal estimada por
+metade do passo ficou abaixo de $1,22\times10^{-4}$ do erro espacial.
+Nos casos físicos, essa fração foi de 0,17--0,24\% em
+Kelvin--Helmholtz $128^2$ e 0,03--0,04\% no dipolo $256^2$ para
+velocidade e vorticidade, mas 3,2\% e 6,1\% para a pressão.
+A diferença entre malhas físicas é apenas referência numérica, não
+erro contra solução exata.

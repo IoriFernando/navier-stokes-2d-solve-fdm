@@ -4,7 +4,7 @@ Rascunho dos apêndices e decisão sobre os anexos. A versão LaTeX está em `la
 
 ## Referências
 
-A lista final é gerada de `latex/referencias.bib` e contém só as obras citadas. A conferência R7 está nas [pendências R7](pendencias-bibliograficas-r7.md).
+A lista final é gerada de `monografia-latex/referencias.bib` e contém só as obras citadas. A conferência R7 está nas [pendências R7](pendencias-bibliograficas-r7.md).
 
 ## Apêndice A — Algoritmos
 

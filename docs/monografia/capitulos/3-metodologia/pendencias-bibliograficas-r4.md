@@ -1,6 +1,6 @@
 # R4 — pendências bibliográficas e de rastreabilidade da metodologia
 
-Este registro acompanha as seções [3.1–3.9](03-metodologia.md), em Markdown e LaTeX. As chaves usadas no LaTeX foram confrontadas estaticamente com [referencias.bib](../../latex/referencias.bib); a existência de uma entrada não resolve edição, ano ou localizador. Os parâmetros e critérios descritos no capítulo provêm do [roteiro](../../../roteiro-de-desenvolvimento.md), das [notas das etapas](../../mapa-da-monografia.md) e dos registros experimentais indicados em cada seção.
+Este registro acompanha as seções [3.1–3.9](03-metodologia.md), em Markdown e LaTeX. As chaves usadas no LaTeX foram confrontadas estaticamente com [referencias.bib](../../../../monografia-latex/referencias.bib); a existência de uma entrada não resolve edição, ano ou localizador. Os parâmetros e critérios descritos no capítulo provêm do [roteiro](../../../roteiro-de-desenvolvimento.md), das [notas das etapas](../../mapa-da-monografia.md) e dos registros experimentais indicados em cada seção.
 
 | Fonte ou afirmação | Uso no Capítulo 3 | Pendência antes da versão final |
 | --- | --- | --- |

@@ -1,0 +1,28 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/1-introdução/1.2-problema-de-pesquisa.md
+\section{Problema de pesquisa}
+\label{sec:problema-de-pesquisa}
+
+A passagem das equações contínuas para uma implementação computacional
+envolve escolhas de malha, operadores de diferenças finitas, avanço temporal
+e solução dos sistemas associados à pressão e à difusão. Em escoamento
+incompressível, a velocidade numérica precisa atender à restrição de
+divergência, o que vincula a solução das equações de movimento ao método de
+projeção \cite{danaila2007}. A correspondência
+entre as equações, as rotinas e os resultados calculados deve ser examinada
+em cada etapa.
+
+Além da construção do algoritmo, é necessário caracterizar o erro, a
+convergência sob mudanças de malha e passo de tempo e o comportamento
+observado dos indicadores de estabilidade. O custo de execução e o uso de
+recursos também importam quando se compara uma implementação em Fortran com
+a referência usada para verificar a formulação. Tais análises dependem de
+casos de verificação, métricas e condições de execução definidos de maneira
+comparável.
+
+Diante disso, formula-se a seguinte questão: como desenvolver e verificar numericamente,
+pelo método das diferenças finitas, uma implementação modular em Fortran
+para as equações de \mbox{Navier--Stokes} incompressíveis bidimensionais, e
+como caracterizar seu erro, sua convergência, seu comportamento de
+estabilidade e seu desempenho computacional nas configurações estudadas? A
+comparação com a referência em Python integra o procedimento de verificação.

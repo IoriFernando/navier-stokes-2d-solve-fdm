@@ -1,6 +1,6 @@
 # Referências
 
-> **Nota R7:** o projeto ativo usa `docs/monografia/latex/referencias.bib` e `docs/monografia/latex/IoriFernando-TCC-v1.tex`, não `template/refs.bib` nem `template/modelo_monografia.tex`. Os dados conferidos e as pendências estão em `docs/monografia/elementos-complementares/pendencias-bibliograficas-r7.md`. As instruções abaixo valem quanto à sintaxe de citação.
+> **Nota R7:** o projeto ativo usa `monografia-latex/referencias.bib` e `monografia-latex/IoriFernando-TCC-v1.tex`, não `template/refs.bib` nem `template/modelo_monografia.tex`. Os dados conferidos e as pendências estão em `docs/monografia/elementos-complementares/pendencias-bibliograficas-r7.md`. As instruções abaixo valem quanto à sintaxe de citação.
 
 Lista de trabalho para a monografia. Conferir dados bibliográficos e páginas citadas antes da versão final. Os PDFs consultados estão em `docs/referencias/`.
 

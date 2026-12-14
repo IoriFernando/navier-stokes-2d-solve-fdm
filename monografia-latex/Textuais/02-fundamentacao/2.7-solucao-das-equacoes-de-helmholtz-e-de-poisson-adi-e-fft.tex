@@ -1,0 +1,184 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Versao Markdown: docs/monografia/capitulos/2-fundamentacao/2.7-solucao-de-helmholtz-e-poisson-adi-e-fft.md
+\section{Solução das equações de Helmholtz e de Poisson por ADI e FFT}
+\label{sec:solucao-das-equacoes-de-helmholtz-e-de-poisson}
+
+No método de projeção em malha periódica, cada passo temporal requer
+a solução de sistemas do tipo Helmholtz para o avanço difusivo da
+velocidade provisória e de uma equação de Poisson para o potencial de
+correção $\phi$. Esta seção apresenta a fatoração em direções
+alternadas (ADI) para Helmholtz e a combinação de transformada de
+Fourier em $x$ com sistemas tridiagonais periódicos em $y$ para
+Poisson, seguindo \citeonline{danaila2007}.
+
+\subsection{Solução da equação de Helmholtz por ADI}
+\label{subsec:helmholtz-adi}
+
+\subsubsection{Fatoração direcional}
+
+Na malha periódica uniforme, a formulação incremental de
+\mbox{Crank--Nicolson} conduz ao sistema linear
+\begin{equation}
+	\mathcal{H}_h\,\delta u = b^n, \qquad
+	\mathcal{H}_h = I - \frac{\delta t}{2}\Delta_h, \qquad
+	b^n = \delta t\left( f + \Delta_h u^n \right),
+	\label{eq:helmholtz-sistema}
+\end{equation}
+em que o operador discreto $\mathcal{H}_h$ atua sobre o incremento
+desconhecido $\delta u$. Com $\Delta_h = D_{xx,h} + D_{yy,h}$,
+definem-se os operadores unidimensionais
+\begin{equation}
+	A_x = I - \frac{\delta t}{2}D_{xx,h}, \qquad
+	A_y = I - \frac{\delta t}{2}D_{yy,h},
+	\label{eq:operadores-direcionais}
+\end{equation}
+cujo produto expandido é
+\begin{equation}
+	A_x A_y = \mathcal{H}_h + \frac{\delta t^2}{4}D_{xx,h}D_{yy,h}.
+	\label{eq:adi-produto}
+\end{equation}
+A fatoração ADI substitui $\mathcal{H}_h$ por $A_x A_y$, desprezando o
+termo cruzado $\frac{\delta t^2}{4}D_{xx,h}D_{yy,h}$, de ordem
+$\delta t^2$ no operador (e de ordem $\delta t^3$ quando aplicado ao
+incremento de um campo suave). Como $A_x$ e $A_y$ atuam em eixos
+distintos com coeficientes constantes na malha periódica uniforme, eles
+comutam, preservando a precisão de segunda ordem do avanço temporal
+\cite{leveque2007, danaila2007}.
+
+\subsubsection{Sistemas periódicos direcionais}
+
+O incremento é obtido em duas varreduras unidimensionais sucessivas,
+por meio de um campo intermediário $w$:
+\begin{equation}
+	A_x w = b^n, \qquad A_y\,\delta u = w.
+	\label{eq:adi-varreduras}
+\end{equation}
+Com os coeficientes $r_x = \delta t/(2\Delta x^2)$ e
+$r_y = \delta t/(2\Delta y^2)$ (ou com o fator $1/Re$ na parcela
+viscosa das equações de \mbox{Navier--Stokes}), as equações de cada
+varredura escrevem-se como
+\begin{equation}
+	\begin{aligned}
+		(1 + 2r_x)\,w_{i,j}
+		- r_x\left( w_{i-1,j} + w_{i+1,j} \right) &= b^n_{i,j}, \\
+		(1 + 2r_y)\,\delta u_{i,j}
+		- r_y\left( \delta u_{i,j-1} + \delta u_{i,j+1} \right) &= w_{i,j}.
+	\end{aligned}
+	\label{eq:adi-equacoes}
+\end{equation}
+
+Na formulação de \citeonline{danaila2007} — em que os coeficientes
+direcionais são denotados por $\beta_x$ e $\beta_y$ (com
+$\beta = \frac{\delta t}{2Re}\frac{1}{\delta y^2}$ na direção $y$ para
+o problema viscoso, e analogamente em $x$, correspondendo a $r_x$ e
+$r_y$ quando não há fator $1/Re$ ou incorporando-o no caso viscoso) e
+as dimensões da malha de células são indicadas por $n_{xm}$ e $n_{ym}$
+(equivalentes a $N_x$ e $N_y$ na notação deste trabalho) —, a
+primeira varredura gera $n_{ym}$ sistemas lineares independentes de
+dimensão $n_{xm} \times n_{xm}$, e a segunda gera $n_{xm}$ sistemas
+lineares de dimensão $n_{ym} \times n_{ym}$, com matrizes tridiagonais
+periódicas:
+\begin{equation}
+	M_x =
+	\begin{bmatrix}
+		1 + 2\beta_x & -\beta_x     & 0            & \cdots & 0            & 0            & -\beta_x     \\
+		-\beta_x     & 1 + 2\beta_x & -\beta_x     & \cdots & 0            & 0            & 0            \\
+		\vdots       & \vdots       & \vdots       & \ddots & \vdots       & \vdots       & \vdots       \\
+		0            & 0            & 0            & \cdots & -\beta_x     & 1 + 2\beta_x & -\beta_x     \\
+		-\beta_x     & 0            & 0            & \cdots & 0            & -\beta_x     & 1 + 2\beta_x
+	\end{bmatrix},
+	\label{eq:matriz-adi-x}
+\end{equation}
+\begin{equation}
+	M_y =
+	\begin{bmatrix}
+		1 + 2\beta_y & -\beta_y     & 0            & \cdots & 0            & 0            & -\beta_y     \\
+		-\beta_y     & 1 + 2\beta_y & -\beta_y     & \cdots & 0            & 0            & 0            \\
+		\vdots       & \vdots       & \vdots       & \ddots & \vdots       & \vdots       & \vdots       \\
+		0            & 0            & 0            & \cdots & -\beta_y     & 1 + 2\beta_y & -\beta_y     \\
+		-\beta_y     & 0            & 0            & \cdots & 0            & -\beta_y     & 1 + 2\beta_y
+	\end{bmatrix}.
+	\label{eq:matriz-adi-y}
+\end{equation}
+Em cada matriz, a diagonal principal contém $1 + 2\beta$, as
+diagonais adjacentes contêm $-\beta$, e os acoplamentos periódicos
+inserem $-\beta$ nos cantos superior direito e inferior esquerdo,
+garantindo dominância diagonal estrita ($1 + 2\beta > 2\beta$ para
+$\beta > 0$) e permitindo a resolução pelo algoritmo de Thomas
+periódico. Quando a malha e $\delta t$ são constantes, os
+coeficientes das matrizes não se alteram ao longo do tempo, permitindo
+reutilizar os fatores pré-calculados.
+
+\subsubsection{Atualização e critério de parada}
+
+Após as varreduras, a solução é atualizada por $u^{n+1} = u^n + \delta u$.
+Em problemas estacionários, a convergência entre passos sucessivos pode
+ser acompanhada pela norma discreta do incremento,
+\begin{equation}
+	\varepsilon_n = \left[ \Delta x\,\Delta y
+	\sum_{j=1}^{N_y} \sum_{i=1}^{N_x}
+	\left( \delta u_{i,j} \right)^2 \right]^{1/2},
+	\label{eq:criterio-parada}
+\end{equation}
+que mede a variação temporal entre $t_n$ e $t_{n+1}$ e difere do
+resíduo estacionário discreto $r_{\mathrm{est}} = f + \Delta_h u$ e do
+erro em relação à solução analítica. Para $\delta t > 0$, um
+incremento nulo no sistema fatorado implica $b^n = 0$ e, portanto,
+$r_{\mathrm{est}} = 0$.
+
+\subsection{Solução da equação de Poisson por FFT e Thomas periódico}
+\label{subsec:poisson-fft}
+
+\subsubsection{Diagonalização em $x$}
+
+Para resolver a equação de Poisson discreta $\Delta_h\phi = Q$ no
+domínio periódico, explora-se a periodicidade em $x$ expandindo $\phi$
+e $Q$ em séries discretas de Fourier nessa direção:
+\begin{equation}
+	\phi(i, j) = \sum_{l=1}^{N_x} \hat{\phi}_l(j)\,
+	e^{\mathrm{i}\frac{2\pi}{N_x}(i-1)(l-1)},
+	\qquad i = 1, \ldots, N_x,
+	\label{eq:fourier-x}
+\end{equation}
+em que $\mathrm{i}$ é a unidade imaginária. Cada modo espectral $l$ é
+autofunção da segunda diferença central em $x$, com autovalor
+\begin{equation}
+	k_l = -\frac{4}{\Delta x^2}\sin^2\left( \frac{\pi (l-1)}{N_x} \right),
+	\label{eq:autovalor-fourier}
+\end{equation}
+o que diagonaliza o operador em $x$ e reduz o problema bidimensional a
+$N_x$ problemas unidimensionais independentes na direção $y$:
+\begin{equation}
+	\frac{\hat{\phi}_l(j-1) - 2\hat{\phi}_l(j) + \hat{\phi}_l(j+1)}{\Delta y^2}
+	+ k_l\,\hat{\phi}_l(j) = \hat{Q}_l(j),
+	\qquad j = 1, \ldots, N_y.
+	\label{eq:poisson-modo}
+\end{equation}
+A discretização em $y$ por diferenças finitas periódicas gera, para
+cada modo $l$, um sistema tridiagonal periódico de ordem $N_y$,
+resolvido pelo algoritmo de Thomas periódico \cite{danaila2007}. Essa
+abordagem mantém a compatibilidade com contornos não periódicos em $y$
+em formulações futuras.
+
+\subsubsection{Modo singular e média nula}
+
+Para $l = 1$, tem-se $k_1 = 0$, e o operador periódico em $y$ torna-se
+singular em relação a constantes globais. Sob a condição de
+compatibilidade de média nula de $Q$, resolve-se o sistema do modo
+$l = 1$ preservando sua variação em $y$ e fixa-se a constante aditiva
+impondo média espacial nula a $\phi$. Como apenas $\mathcal{G}_h\phi$
+entra na correção da velocidade, a escolha dessa constante não altera
+o campo de velocidades.
+
+\subsubsection{Algoritmo e custo computacional}
+
+O procedimento do método híbrido consiste em: (a) avaliar $Q$ nos
+centros das células; (b) aplicar a transformada rápida de Fourier
+(FFT) na direção $x$ para obter $\hat{Q}_l(j)$; (c) resolver o modo
+$l = 1$ com imposição de média nula e os sistemas tridiagonais
+periódicos em $y$ para $l = 2, \ldots, N_x$; e (d) aplicar a
+transformada inversa (IFFT) em $x$ para recuperar $\phi(i, j)$. O
+custo computacional é dominado pelas transformadas de Fourier, de ordem
+$N_y N_x \log N_x$, e pelos $N_x$ sistemas tridiagonais de ordem
+$N_y$, de custo $O(N_x N_y)$, podendo as fatorações associadas à
+malha ser preparadas previamente \cite{danaila2007, press2007}.

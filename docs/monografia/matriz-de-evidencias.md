@@ -1,6 +1,6 @@
 # R1 — matriz de evidências para a redação
 
-Inventário editorial retrospectivo. Os códigos E1–E14 apontam para registros já produzidos; não representam novas medições. O mapeamento dos objetivos foi atualizado em R2 para refletir os seis objetivos originais do pré-TCC. A [auditoria documental](auditoria-documental-r1.md) delimita as afirmações. As seções Markdown são rascunhos de trabalho; os arquivos em `latex/Textuais/` são o destino do texto final. As figuras abaixo são candidatas à seleção, sem numeração definitiva na monografia.
+Inventário editorial retrospectivo. Os códigos E1–E14 apontam para registros já produzidos; não representam novas medições. O mapeamento dos objetivos foi atualizado em R2 para refletir os seis objetivos originais do pré-TCC. A [auditoria documental](auditoria-documental-r1.md) delimita as afirmações. As seções Markdown são rascunhos de trabalho; os arquivos em `monografia-latex/Textuais/` são o destino do texto final. As figuras abaixo são candidatas à seleção, sem numeração definitiva na monografia.
 
 ## Objetivos e etapas
 
@@ -45,7 +45,7 @@ Inventário editorial retrospectivo. Os códigos E1–E14 apontam para registros
 
 ## Capítulo 2 — Fundamentação teórica
 
-As chaves citadas são as entradas existentes em [referencias.bib](latex/referencias.bib); não substituem conferência no exemplar. Equações da fonte e derivações próprias devem ser distinguidas.
+As chaves citadas são as entradas existentes em [referencias.bib](../../monografia-latex/referencias.bib); não substituem conferência no exemplar. Equações da fonte e derivações próprias devem ser distinguidas.
 
 | Subseção | Referência, equações ou algoritmo a tratar | Evidência que delimita o uso |
 | --- | --- | --- |

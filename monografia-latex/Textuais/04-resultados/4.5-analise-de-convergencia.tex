@@ -1,0 +1,64 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/4-Resultados/4.5-analise-de-convergencia.md
+\section{Análise de convergência}
+\label{sec:analise-de-convergencia}
+
+No teste analítico dos operadores periódicos, as ordens RMS e máximas
+entre $32^2$ e $64^2$ ficaram entre 1,987464 e 1,999479. No calor
+explícito, as duas transições de malha deram ordens $L_2$ normalizadas
+2,004821 e 2,001248. Nessa série, $\delta t$ diminui com $h^2$;
+portanto, a ordem observada combina os erros espacial e temporal do
+problema ensaiado.
+
+Taylor--Green permite comparação analítica do solver completo. A
+\autoref{tab:ordens-r5} resume as ordens espaciais da etapa 12.
+Velocidades, vorticidade e pressão alinhada ficaram perto de dois,
+com regressões de 16 a 256 células por direção entre 1,998 e 2,001
+e $R^2\ge0,99999$. A pressão bruta não exibiu ordem espacial
+consistente: sua regressão em $64^2$--$256^2$ deu 0,385 com
+$R^2=0,939$, pois o erro temporal não foi removido.
+
+\begin{table}[htbp]
+\centering
+\caption{Ordens $L_2$ observadas no refinamento espacial}
+\label{tab:ordens-r5}
+\small
+\begin{tabular}{lcc}
+\hline
+Caso e campo & Malhas da ordem local & Ordem \\
+\hline
+Taylor--Green, $u,v$ & $16^2\to32^2$ / $128^2\to256^2$ & 1,9958 / 1,9999 \\
+Taylor--Green, $\omega$ & idem & 2,0039 / 2,0001 \\
+Taylor--Green, $p$ alinhada & idem & 1,9908 / 1,9999 \\
+Dipolo 3B, $u$ (aparente) & 32--64--128 / 64--128--256 & 1,955 / 1,963 \\
+KH 1, $u$ (aparente) & 16--32--64 / 32--64--128 & 1,286 / 1,855 \\
+KH 1, $\omega$ (aparente) & idem & 0,924 / 1,710 \\
+\hline
+\end{tabular}
+\fonte{Séries auditadas da etapa 12; a segunda tríade de KH usa somente Fortran.}
+\end{table}
+
+Em $64^2$, a autoconvergência temporal de velocidades e vorticidade
+foi 2,0000 nas transições ensaiadas. A pressão bruta ficou entre
+0,988 e 0,999; a alinhada, entre 2,010 e 2,041. Isso confirma, no
+intervalo testado, segunda ordem temporal para os primeiros campos e
+primeira ordem para a pressão bruta reportada no instante final.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../experiments/convergencia/resultados/figuras/tg_convergencia_temporal.png}
+\caption{Autoconvergência temporal de Taylor--Green na malha $64^2$}
+\label{fig:tg-temporal-r5}
+\fonte{Dados da etapa 12; pressão bruta e alinhada são séries distintas.}
+\end{figure}
+
+Nos casos físicos, as diferenças entre três malhas fornecem apenas
+\emph{ordens aparentes}. O dipolo 3B apresentou 1,955--1,975 em
+$L_2$ para velocidade, pressão e vorticidade, compatível com
+comportamento próximo de segunda ordem nessa série. Kelvin--Helmholtz
+apresentou 0,92--1,31 na tríade grossa e 1,58--2,18 na tríade fina,
+esta só em Fortran. A espessura da camada inicial variou de 0,4 a
+3,2 células nas malhas estudadas. Os dados não demonstram um regime
+assintótico para KH. O escalar do dipolo não recebeu ordem espacial
+porque sua condição inicial muda com a malha; não se calculou GCI
+para os casos físicos.

@@ -1,6 +1,6 @@
 # R3 — pendências bibliográficas da fundamentação
 
-Registro editorial do Capítulo 2, separado da fundamentação. A redação foi confrontada com o [pré-TCC](<../../../referencias/IoriFernando-PreTCC .pdf>), o [mapa](../../mapa-da-monografia.md), a [matriz de evidências](../../matriz-de-evidencias.md), os registros experimentais e os exemplares disponíveis. A chave principal `danaila2007` e todas as outras chaves usadas nos arquivos LaTeX 2.1–2.9 existem em [referencias.bib](../../latex/referencias.bib). A conferência de chaves não resolve divergências de metadados.
+Registro editorial do Capítulo 2, separado da fundamentação. A redação foi confrontada com o [pré-TCC](<../../../referencias/IoriFernando-PreTCC .pdf>), o [mapa](../../mapa-da-monografia.md), a [matriz de evidências](../../matriz-de-evidencias.md), os registros experimentais e os exemplares disponíveis. A chave principal `danaila2007` e todas as outras chaves usadas nos arquivos LaTeX 2.1–2.9 existem em [referencias.bib](../../../../monografia-latex/referencias.bib). A conferência de chaves não resolve divergências de metadados.
 
 | Fonte | Uso no Capítulo 2 | Pendência |
 | --- | --- | --- |

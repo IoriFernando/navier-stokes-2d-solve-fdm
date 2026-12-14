@@ -1,0 +1,52 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/4-Resultados/4.1-validacao-dos-algoritmos-basicos.md
+\section{Verificação dos algoritmos básicos}
+\label{sec:validacao-dos-algoritmos-basicos}
+
+Os algoritmos de Thomas foram confrontados com soluções conhecidas,
+\texttt{numpy.linalg.solve} e resíduos, conforme a
+\autoref{sec:casos-de-validacao}. No sistema de quatro incógnitas da
+etapa 1, a norma do erro foi $4,44\times10^{-16}$, o resíduo foi
+$1,78\times10^{-15}$ e a diferença da referência densa foi nula,
+abaixo do limite $10^{-12}$. No sistema periódico da etapa 2, erro e
+resíduo foram registrados como zero e a diferença da solução densa
+foi $6,38\times10^{-16}$. Os casos de dimensão mínima, incompatibilidade
+e pivôs nulos foram examinados separadamente. Essas verificações não
+constituem prova para todos os sistemas.
+
+Os operadores periódicos da etapa 3 atenderam aos limites de erro e
+ordem previamente definidos; a identidade
+$\operatorname{div}_hG_hp=\Delta_hp$ apresentou desvio máximo de
+$9,09\times10^{-13}$ nas malhas ensaiadas. No calor explícito, o
+critério $\varepsilon_n<10^{-6}$ foi alcançado após 404 passos, em
+$t=0,197073$. As normas contra a solução analítica e sua redução com
+o refinamento são apresentadas nas \autoref{sec:analise-de-erro} e
+\autoref{sec:analise-de-convergencia}.
+
+No ADI, os erros absolutos das varreduras de 20 e 50 incógnitas foram
+$1,76\times10^{-15}$ e $3,72\times10^{-15}$; a composição na malha
+$4\times3$ teve erro relativo $1,27\times10^{-16}$. O calor implícito
+parou em cinco passos, com resíduo estacionário máximo
+$2,74\times10^{-8}$. Assim, a parada por incremento foi acompanhada
+de um resíduo independente. No Poisson periódico, os seis casos de
+modos conhecidos deram erro máximo até $1,33\times10^{-15}$ para o
+método híbrido FFT--Thomas e $8,88\times10^{-16}$ para a FFT2; a
+diferença máxima entre ambos foi $1,33\times10^{-15}$. O avanço
+integrado utiliza FFT2, enquanto o híbrido constitui verificação
+independente do mesmo sistema discreto.
+
+A projeção foi verificada em malhas quadradas e retangulares, incluindo
+o modo $k_x=0$, conservação das médias, pressão e idempotência. No
+ensaio ilustrado, a maior diferença de velocidade após uma segunda
+projeção foi $2,22\times10^{-16}$. O tratamento de uma média espúria
+do lado direito por arredondamento foi limitado à escala prevista
+pela divergência; entradas incompatíveis permaneceram rejeitadas.
+O registro da etapa 7 conserva as medidas de cada caso.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{../experiments/projection/figures/png/02-divergentes.png}
+\caption{Divergência antes e depois da projeção no ensaio T04/M03}
+\label{fig:projecao-divergencia-r5}
+\fonte{Dados da etapa 7; os limites numéricos constam do registro experimental.}
+\end{figure}

@@ -1,0 +1,88 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.8-metricas-de-erro-convergencia-e-desempenho.md
+\section{Métricas de erro, convergência e desempenho}
+\label{sec:metricas-de-erro-convergencia-e-desempenho}
+
+\subsection{Erros, resíduos e conservação}
+
+Para um erro $e$ em $N_c=N_xN_y$ posições, a verificação inicial dos
+operadores usou a norma RMS e o máximo absoluto,
+\begin{equation}
+ E_{2,\mathrm{RMS}}=\left(\frac{1}{N_c}\sum_{i,j}e_{i,j}^2\right)^{1/2},
+ \qquad E_\infty=\max_{i,j}|e_{i,j}|.
+ \label{eq:normas-validacao-inicial}
+\end{equation}
+Nos estudos sobre o domínio físico, as normas integrais discretas
+foram $E_1=\Delta x\Delta y\sum|e|$ e
+$E_2=(\Delta x\Delta y\sum e^2)^{1/2}$, além de $E_\infty$;
+as versões relativas dividem pela mesma norma da referência. A média
+da diferença de pressão é removida quando se compara a pressão de
+calibre livre. Os campos são comparados nas suas posições nativas.
+
+Na equação do calor, a parada por incremento empregou
+$\varepsilon_n=[\Delta x\Delta y\sum(u^{n+1}-u^n)^2]^{1/2}$; o
+resíduo estacionário foi medido por
+$\|f+\kappa\Delta_hu^n\|_\infty$. Incremento pequeno, por si só,
+não atesta equilíbrio. Na projeção e no \textit{solver}, foram
+registrados resíduo de Poisson, divergência máxima e RMS, deriva das
+médias, energia, enstrofia, CFL advectivo e, quando aplicável, massa do
+escalar e posição do dipolo. A divergência corrigida também foi
+avaliada relativamente à escala
+$S_D=\|u\|_\infty/\Delta x+\|v\|_\infty/\Delta y$, com critério
+absoluto quando $S_D=0$.
+
+\subsection{Estimativas de ordem e comparação entre linguagens}
+
+Quando as duas dimensões são reduzidas à metade, a ordem local é
+$r=\log_2(E_h/E_{h/2})$. A análise da etapa 12 usou a expressão mais
+geral
+\begin{equation}
+ r=\frac{\ln(E_1/E_2)}{\ln(h_1/h_2)},
+ \label{eq:ordem-local-metodologia}
+\end{equation}
+e regressão log--log com pelo menos três pontos e coeficiente $R^2$.
+Erros nulos ou não finitos não receberam ordem. A solução analítica de
+Taylor--Green forneceu erro verdadeiro; nos casos físicos, as
+diferenças de três malhas forneceram apenas ordem aparente, exigindo
+comportamento monotônico para escalares. A ordem temporal foi estimada
+por autoconvergência na mesma malha. A pressão foi registrada tanto
+bruta como alinhada pela extrapolação $2p(\delta t/2)-p(\delta t)$.
+Não foram aplicados Richardson nem GCI aos casos físicos, pois suas
+hipóteses não foram verificadas. A equivalência Python--Fortran usa o
+limite específico da \autoref{eq:criterio-equivalencia-fortran}; ele
+não substitui a comparação com uma solução analítica.
+
+\subsection{Protocolo de desempenho}
+
+O tempo total foi medido externamente, do lançamento ao término do
+processo. O tempo do \textit{solver} foi medido dentro de cada
+processo, incluindo a preparação do ADI e do Poisson, o laço temporal
+e os diagnósticos por passo, sem a condição inicial nem a escrita dos
+resultados. Python usou \texttt{perf\_counter} e Fortran,
+\texttt{system\_clock}. O pico do conjunto residente e da memória
+privada foi obtido pela API do Windows após o término; a memória
+incremental subtrai a mediana do processo sem simulação da mesma
+linguagem.
+
+Para cada configuração e linguagem, foram feitos três aquecimentos e
+dez medições em processos novos, sequenciais, alternando a linguagem
+que abriu cada par. As bibliotecas foram limitadas a uma thread.
+A mediana é a estatística primária; média, desvio padrão amostral,
+mínimo, máximo e coeficiente de variação descrevem a dispersão.
+Das medianas foram calculados tempo por passo
+$T_s/n$, tempo por célula e passo $T_s/(nN_c)$, vazão $nN_c/T_s$,
+\textit{speedup} $S=T_{\mathrm{Python}}/T_{\mathrm{Fortran}}$ e
+reduções relativas de tempo e memória. O expoente de escala decorre
+de $T_{\mathrm{passo}}\propto N_c^\alpha$, estimado localmente e por
+regressão log--log. \textit{Profiling} com cProfile e gprof ocorreu em
+execuções separadas, pois a instrumentação altera os tempos.
+
+Foram medidos Taylor--Green ($Re=10$, $16^2$ a $256^2$, até $t=1$,
+$\delta t=1/160$ até $128^2$ e $1/320$ em $256^2$),
+Kelvin--Helmholtz 1 ($16^2$ a $64^2$, $\delta t=0,00125$,
+840 passos) e dipolo com $\psi_0=0,1$ como hipótese
+($32^2$ a $256^2$, $\delta t=0,001278$, 1607 passos). Além da trajetória
+física, cada caso teve um cenário de 100 passos fixos, que separa o
+custo por passo da duração de cada fenômeno. Os tempos preliminares
+da etapa 11 não foram tratados como \textit{benchmark}, pois as
+fronteiras de medição e a concorrência de processos eram diferentes.

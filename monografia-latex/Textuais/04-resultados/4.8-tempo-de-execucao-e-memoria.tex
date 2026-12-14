@@ -1,0 +1,85 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/4-Resultados/4.8-tempo-de-execucao-e-memoria.md
+\section{Tempo de execução e memória}
+\label{sec:tempo-de-execucao-e-memoria}
+
+\subsection{Comparação térmica preliminar}
+
+Na malha $20\times50$, Euler explícito e ADI atingiram o mesmo alvo
+de resíduo estacionário $10^{-5}$ em 637 e quatro passos. As medianas
+de sete execuções foram 0,1398584 e 0,0118369 s, razão 11,82.
+Essa razão descreve o tempo até o alvo para o problema térmico e a
+máquina daquela etapa; não é uma comparação Python--Fortran. Na
+revisão do ADI, as razões de tempo por sistema e em lote foram 6,19,
+10,74 e 18,74 nas três malhas estudadas, com campos iguais nos
+ensaios registrados.
+
+\subsection{Tempo das implementações do solver}
+
+Os benchmarks da etapa 13 utilizaram dez medições por linguagem e
+configuração após três aquecimentos, em processos sequenciais. A
+\autoref{tab:speedup-r5} seleciona as medianas do tempo do solver
+no cenário de tempo físico; o protocolo completo é descrito na
+\autoref{sec:metricas-de-erro-convergencia-e-desempenho}.
+
+\begin{table}[htbp]
+\centering
+\caption{Speedup $T_{\mathrm{Python}}/T_{\mathrm{Fortran}}$ por malha}
+\label{tab:speedup-r5}
+\small
+\begin{tabular}{lccccc}
+\hline
+Caso & $16^2$ & $32^2$ & $64^2$ & $128^2$ & $256^2$ \\
+\hline
+Taylor--Green & 29,4 & 11,0 & 2,25 & 1,70 & 1,34 \\
+KH 1 & 30,0 & 11,3 & 3,97 & --- & --- \\
+Dipolo 3B & --- & 10,9 & 4,27 & 2,10 & 1,43 \\
+\hline
+\end{tabular}
+\fonte{Medianas do tempo do solver, etapa 13.}
+\end{table}
+
+No dipolo $256^2$, 1607 passos levaram 72,60 s em Python e 50,79 s
+em Fortran, redução de aproximadamente 30\%. No cenário de 100
+passos, os speedups variaram de 33,5 a 1,34. O custo de processo sem
+simulação foi 0,370 s em Python e 0,028 s em Fortran, relevante
+sobre o tempo total nas malhas pequenas. O coeficiente de variação
+do tempo do solver teve mediana 0,062 e superou 0,10 em 12 dos 48
+grupos; no Taylor--Green $256^2$, um par teve razão 0,98.
+Por isso, as medianas devem ser lidas com a dispersão e os pares
+registrados, sem generalizar uma vantagem fixa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../experiments/desempenho/resultados/figuras/speedup.png}
+\caption{Speedup do tempo do solver por caso e malha}
+\label{fig:speedup-r5}
+\fonte{Dados da etapa 13; razão de medianas no cenário de tempo físico.}
+\end{figure}
+
+\subsection{Memória e perfis}
+
+O pico residente do processo sem simulação foi 26,4 MiB em Python e
+6,2 MiB em Fortran. No dipolo $256^2$, os picos foram 68,2 e 34,8
+MiB, redução de 49\%; em Taylor--Green $256^2$, 40,7 e 21,4 MiB,
+redução de 47\%. Nas malhas $16^2$--$64^2$, a redução de 71--77\%
+é fortemente influenciada pelo custo fixo do processo Python.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../experiments/desempenho/resultados/figuras/memoria.png}
+\caption{Pico de memória residente dos processos medidos}
+\label{fig:memoria-r5}
+\fonte{Dados da etapa 13, incluindo a memória de base de cada processo.}
+\end{figure}
+
+No perfil separado, ADI respondeu por 24--40\% do tempo atribuído
+às rotinas Python e a projeção por 17--29\%, com 8--18\% na FFT de
+Poisson. No Fortran, 58--74\% das amostras ficaram fora do
+executável, com atividade no UCRT e no núcleo do sistema.
+Alocações e cópias por passo, temporários e falhas de página indicam
+custos de gerenciamento de memória, mas não medem saturação da
+largura de banda. O speedup de 1,3--1,4 nas maiores malhas reflete
+as implementações concretas, bibliotecas, compilação e máquina
+ensaiadas; os dados não permitem atribuí-lo exclusivamente à
+linguagem, à FFT ou à memória.

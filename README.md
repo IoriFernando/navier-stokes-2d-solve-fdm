@@ -66,7 +66,8 @@ A próxima fase é a redação da monografia.
 
 Para executar a validação em Python, instale as dependências de
 `requirements.txt`. As versões de Python e NumPy estão nos registros de
-cada experimento. Para compilar o modelo da monografia em LaTeX, use uma
+cada experimento. Para compilar a monografia, entre em
+[monografia-latex/](monografia-latex/LEIAME.md) e use uma
 distribuição TeX, como o TeX Live no Windows.
 
 A compilação Fortran usa GNU Fortran, CMake e Ninja. As versões usadas e os

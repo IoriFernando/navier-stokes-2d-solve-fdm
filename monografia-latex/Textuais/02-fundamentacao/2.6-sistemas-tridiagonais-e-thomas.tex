@@ -1,0 +1,202 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Versao Markdown: docs/monografia/capitulos/2-fundamentacao/2.6-sistemas-tridiagonais-e-algoritmo-de-thomas.md
+\section{Sistemas tridiagonais e algoritmo de Thomas}
+\label{sec:sistemas-tridiagonais-e-algoritmo-de-thomas}
+
+A discretização espacial por diferenças finitas em malhas unidimensionais
+ou em varreduras direcionais produz sistemas lineares esparsos com
+acoplamento restrito aos pontos vizinhos. Neste trabalho, essa estrutura
+surge nas etapas unidimensionais da fatoração ADI e em cada modo
+espectral do problema de Poisson
+(\autoref{sec:solucao-das-equacoes-de-helmholtz-e-de-poisson}).
+Esta seção apresenta o algoritmo de Thomas para sistemas tridiagonais
+padrão e sua extensão para sistemas tridiagonais periódicos, seguindo
+\citeonline{danaila2007} e \citeonline{press2007}.
+
+\subsection{Algoritmo de Thomas}
+\label{subsec:thomas}
+
+\subsubsection{Matriz tridiagonal}
+
+Em um problema unidimensional discretizado por diferenças centrais,
+cada equação envolve três incógnitas adjacentes \cite{maliska2004}.
+Para um sistema com incógnitas $\phi_1, \ldots, \phi_n$, a linha $i$ tem
+a forma
+\begin{equation}
+	a_i\phi_{i-1} + b_i\phi_i + c_i\phi_{i+1} = d_i,
+	\label{eq:linha-tridiagonal}
+\end{equation}
+em que $a_i$, $b_i$ e $c_i$ pertencem, respectivamente, às diagonais
+inferior, principal e superior, e $d_i$ é o termo conhecido. Nas
+linhas extremas, com $a_1 = c_n = 0$, o sistema
+$A\boldsymbol{\phi} = \mathbf{d}$ escreve-se como
+\begin{equation}
+	\begin{bmatrix}
+		b_1    & c_1    & 0      & \cdots  & 0       \\
+		a_2    & b_2    & c_2    & \ddots  & \vdots  \\
+		0      & a_3    & b_3    & \ddots  & 0       \\
+		\vdots & \ddots & \ddots & \ddots  & c_{n-1} \\
+		0      & \cdots & 0      & a_n     & b_n
+	\end{bmatrix}
+	\begin{bmatrix}
+		\phi_1 \\ \phi_2 \\ \phi_3 \\ \vdots \\ \phi_n
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		d_1 \\ d_2 \\ d_3 \\ \vdots \\ d_n
+	\end{bmatrix}.
+	\label{eq:sistema-tridiagonal}
+\end{equation}
+
+\subsubsection{Eliminação direta e substituição regressiva}
+
+O algoritmo de Thomas, também denominado TDMA (\textit{TriDiagonal
+Matrix Algorithm}), é uma forma especializada da eliminação de Gauss
+que aproveita a estrutura esparsa da matriz \cite{maliska2004, ford2015}.
+Ele elimina sucessivamente os coeficientes da diagonal inferior,
+reduzindo o sistema à forma bidiagonal superior, e determina as
+incógnitas por substituição regressiva.
+
+Com $b'_1 = b_1$ e $d'_1 = d_1$, a eliminação direta percorre as linhas
+$i = 2, \ldots, n$ por meio da recorrência
+\begin{equation}
+	m_i = \frac{a_i}{b'_{i-1}}, \qquad
+	b'_i = b_i - m_i c_{i-1}, \qquad
+	d'_i = d_i - m_i d'_{i-1}, \qquad
+	i = 2, \ldots, n.
+	\label{eq:thomas-eliminacao}
+\end{equation}
+Em seguida, a substituição regressiva determina as incógnitas a partir
+da última equação:
+\begin{equation}
+	\phi_n = \frac{d'_n}{b'_n}, \qquad
+	\phi_i = \frac{d'_i - c_i\phi_{i+1}}{b'_i}, \quad
+	i = n-1, \ldots, 1.
+	\label{eq:thomas-substituicao}
+\end{equation}
+O pseudocódigo completo desse procedimento é apresentado no
+\autoref{ap:pseudocodigo-thomas}, no Apêndice~\ref{apen:algoritmos}.
+Ele é uma transcrição operacional das recorrências acima, baseada na
+formulação de \citeonline{danaila2007} e na descrição do método em
+\citeonline{ford2015}.
+
+\subsubsection{Condições de validade e custo computacional}
+
+A eliminação direta exige pivôs não nulos ($b'_i \neq 0$ para todo $i$).
+Quando a matriz é estritamente diagonal dominante,
+\begin{equation}
+	|b_i| > |a_i| + |c_i|, \qquad i = 1, \ldots, n,
+	\label{eq:dominancia-diagonal}
+\end{equation}
+garante-se que nenhum pivô se anula sem necessidade de pivotamento,
+embora essa seja apenas uma condição suficiente \cite{ford2015}.
+
+Como tanto a eliminação direta quanto a substituição regressiva
+executam $n - 1$ passos com um número fixo de operações aritméticas, o
+custo computacional do algoritmo é linear, $O(n)$, em contraste com o
+custo $O(n^3)$ da eliminação de Gauss aplicada a matrizes densas
+$n \times n$. A \autoref{fig:complexidade-thomas} ilustra essa diferença
+de crescimento assintótico.
+
+\begin{figure}[htb]
+	\caption{Crescimento assintótico ilustrativo do algoritmo de Thomas,
+	$O(n)$, e da eliminação de Gauss densa, $O(n^3)$}
+	\label{fig:complexidade-thomas}
+	\centering
+	\includegraphics[width=0.7\textwidth]{../figures/ComplexidadeThomas.png}
+	\legend{As curvas não representam tempos medidos.}
+	\fonte{Elaborada pelo autor (2026).}
+\end{figure}
+
+\subsection{Algoritmo de Thomas para sistemas periódicos}
+\label{subsec:thomas-periodico}
+
+\subsubsection{Matriz tridiagonal periódica}
+
+Com condições de contorno periódicas em uma direção com $n \geq 3$
+incógnitas, tem-se $\phi_0 = \phi_n$ e $\phi_{n+1} = \phi_1$. A
+primeira e a última equações recebem termos de acoplamento nos cantos
+superior direito e inferior esquerdo \cite{press2007}:
+\begin{equation}
+	\begin{aligned}
+		b_1\phi_1 + c_1\phi_2 + a_1\phi_n &= d_1, \\
+		c_n\phi_1 + a_n\phi_{n-1} + b_n\phi_n &= d_n,
+	\end{aligned}
+	\label{eq:extremos-periodicos}
+\end{equation}
+enquanto as linhas internas mantêm a estrutura tridiagonal. Para
+$n = 4$, o sistema assume a forma
+\begin{equation}
+	A =
+	\begin{bmatrix}
+		b_1 & c_1 & 0   & a_1 \\
+		a_2 & b_2 & c_2 & 0   \\
+		0   & a_3 & b_3 & c_3 \\
+		c_4 & 0   & a_4 & b_4
+	\end{bmatrix}.
+	\label{eq:matriz-periodica}
+\end{equation}
+
+\subsubsection{Decomposição em correção de posto um}
+
+Os coeficientes de canto impedem a aplicação direta do algoritmo
+padrão. Seguindo \citeonline{danaila2007}, a matriz periódica $A$ é
+decomposta em uma matriz tridiagonal $T$ e uma correção de posto um,
+análoga à fórmula de \mbox{Sherman--Morrison} \cite{press2007}:
+\begin{equation}
+	A = T + \mathbf{v}\mathbf{w}^{\mathsf{T}}, \qquad
+	\mathbf{v} = \begin{bmatrix} a_1 & 0 & \cdots & 0 & c_n
+	\end{bmatrix}^{\mathsf{T}}, \qquad
+	\mathbf{w} = \begin{bmatrix} 1 & 0 & \cdots & 0 & 1
+	\end{bmatrix}^{\mathsf{T}}.
+	\label{eq:posto-um}
+\end{equation}
+A matriz $T$ conserva as diagonais internas de $A$, anula os cantos e
+modifica apenas os extremos da diagonal principal:
+\begin{equation}
+	b_1^* = b_1 - a_1, \qquad b_n^* = b_n - c_n.
+	\label{eq:diagonal-modificada}
+\end{equation}
+
+Definindo o escalar
+$\phi^* = \mathbf{w}^{\mathsf{T}}\boldsymbol{\phi} = \phi_1 + \phi_n$,
+o sistema reescreve-se como
+$T\boldsymbol{\phi} = \mathbf{d} - \mathbf{v}\phi^*$. Se $T$ for não
+singular, resolvem-se dois sistemas tridiagonais padrão com a mesma
+matriz,
+\begin{equation}
+	T\boldsymbol{\phi}^{(1)} = \mathbf{d}, \qquad
+	T\boldsymbol{\phi}^{(2)} = \mathbf{v},
+	\label{eq:sistemas-auxiliares}
+\end{equation}
+e, pela linearidade de $T$, obtém-se
+$\boldsymbol{\phi} = \boldsymbol{\phi}^{(1)} - \phi^*\boldsymbol{\phi}^{(2)}$.
+Aplicando $\mathbf{w}^{\mathsf{T}}$ a essa relação, determina-se o fator
+de correção e a solução final:
+\begin{equation}
+	\phi^* = \frac{\phi_1^{(1)} + \phi_n^{(1)}}
+	{1 + \phi_1^{(2)} + \phi_n^{(2)}},
+	\qquad
+	\boldsymbol{\phi} = \boldsymbol{\phi}^{(1)} - \phi^*\boldsymbol{\phi}^{(2)}.
+	\label{eq:thomas-periodico}
+\end{equation}
+O pseudocódigo da extensão periódica é detalhado no
+\autoref{ap:pseudocodigo-thomas-periodico}, no Apêndice~\ref{apen:algoritmos}.
+A organização segue a decomposição apresentada por
+\citeonline{danaila2007}, relacionada à correção de posto um discutida por
+\citeonline{press2007}.
+
+\subsubsection{Custo e condições de validade}
+
+Como os dois sistemas auxiliares compartilham a matriz $T$, os
+coeficientes da fatoração podem ser reutilizados, mantendo a
+complexidade computacional em $O(n)$ e o consumo de memória em $O(n)$
+\cite{danaila2007}.
+
+A validade da decomposição requer que $T$ seja invertível (encontrando
+pivôs não nulos durante a eliminação) e que o denominador da
+correção satisfaça $\delta = 1 + \phi_1^{(2)} + \phi_n^{(2)} \neq 0$.
+Quando $T$ é invertível e $\delta = 0$, a própria matriz periódica $A$
+é singular; em aritmética de ponto flutuante, valores muito pequenos de
+$|\delta|$ ou dos pivôs comprometem a estabilidade numérica da
+resolução.
