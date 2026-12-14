@@ -1,0 +1,239 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.6-casos-fisicos.md
+\section{Casos físicos e transporte passivo}
+\label{sec:casos-fisicos-metodologia}
+
+O \textit{solver} integrado foi aplicado ao jato de
+Kelvin--Helmholtz e aos dipolos de vórtices descritos por
+\citeonline{danaila2007}. A evolução foi examinada por campos de
+vorticidade e diagnósticos do escoamento. Após a verificação isolada
+do transporte passivo, os mesmos casos foram executados com escalar,
+e a ausência de retroação foi conferida comparando as soluções
+hidrodinâmicas com e sem transporte.
+
+\subsection{Escoamentos físicos}
+\label{subsec:escoamentos-fisicos}
+
+\citeonline{danaila2007} propõem duas classes de escoamentos
+relativamente simples que ilustram mecanismos básicos encontrados em
+escoamentos reais mais complexos. Ambos partem de um campo de velocidade
+prescrito; a pressão inicial é nula, e o campo de pressão correto se
+estabelece pelo cálculo após o primeiro passo de tempo
+\cite{danaila2007}. A \autoref{tab:parametros-casos-fisicos}
+reúne os parâmetros dos casos simulados, definidos por
+\citeonline{danaila2007}.
+
+\subsubsection{Jato de Kelvin--Helmholtz}
+
+A instabilidade de \mbox{Kelvin--Helmholtz} ocorre em escoamentos com
+cisalhamento. Em um jato, ela se desenvolve nas camadas de
+cisalhamento entre o fluido injetado e o fluido em repouso e enrola
+essas camadas em vórtices, os chamados olhos de gato de Kelvin
+\cite{danaila2007}. A condição inicial é o perfil de um
+jato com uma perturbação senoidal:
+\begin{equation}
+	\begin{aligned}
+		v(x, y) &= 0, \qquad u(x, y) = u_1(y)\left[ 1 + u_2(x) \right], \\
+		u_1(y) &= \frac{U_0}{2}\left[ 1 + \tanh\left( \frac{P_j}{2}
+		\left( 1 - \frac{|L_y/2 - y|}{R_j} \right) \right) \right], \qquad
+		u_2(x) = A_x \sin\left( \frac{2\pi x}{\lambda_x} \right).
+	\end{aligned}
+	\label{eq:condicao-inicial-kh}
+\end{equation}
+O perfil médio $u_1$ vale aproximadamente $U_0$ na faixa central, de
+meia largura $R_j$, e se anula fora dela, com uma transição cuja
+espessura é controlada por $P_j$; a perturbação $u_2$, de amplitude
+$A_x$ e comprimento de onda $\lambda_x$, dispara a instabilidade. Os dois
+perfis respeitam a periodicidade nos contornos. Os casos 1 e 2 diferem
+apenas no comprimento de onda e no número de Courant de referência; os
+autores mostram a vorticidade do caso 1 em $t = 0{,}15$,
+$0{,}45$ e $1{,}05$ \cite{danaila2007}.
+
+\subsubsection{Dipolo de vórtices}
+
+Um dipolo é um par de vórtices de sinais opostos. Quando os dois têm a
+mesma intensidade, a estrutura é estável e se propaga ao longo de seu
+eixo de simetria com velocidade quase constante, por autoindução
+\cite{danaila2007}. Cada vórtice, de centro $(x_v, y_v)$,
+tamanho $l_v$ e intensidade $\psi_0$, é descrito pela função de
+corrente da qual derivam as velocidades:
+\begin{equation}
+	\psi(x, y) = \psi_0 \exp\left( -\frac{(x - x_v)^2 + (y - y_v)^2}{l_v^2}
+	\right), \qquad
+	u = \frac{\partial \psi}{\partial y}, \qquad
+	v = -\frac{\partial \psi}{\partial x}.
+	\label{eq:vortice}
+\end{equation}
+O dipolo é a superposição de dois vórtices de mesmo tamanho e
+intensidades $\pm\psi_0$, dispostos simetricamente em relação à direção
+de propagação. Essa construção não é compatível com as equações de
+\mbox{Navier--Stokes}, e os campos de velocidade e pressão se ajustam
+após o primeiro passo \cite{danaila2007}. No caso 3, os
+vórtices estão em $x_v = L_x/4$ e $y_v = L_y/2 \pm 0{,}05$, e o dipolo
+se propaga no sentido positivo de $x$; os autores mostram a
+vorticidade em $t = 0{,}070822$, $0{,}92068$ e $2{,}0538$
+\cite{danaila2007}. O caso 4 acrescenta um segundo dipolo que
+se propaga no sentido oposto, sem fixar suas coordenadas
+\cite{danaila2007}.
+
+\begin{table}[htb]
+	\caption{Parâmetros dos escoamentos físicos}
+	\label{tab:parametros-casos-fisicos}
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=1.2\hsize}X|>{\raggedright\arraybackslash\hsize=0.8\hsize}X|>{\raggedright\arraybackslash\hsize=0.8\hsize}X|>{\raggedright\arraybackslash\hsize=1.2\hsize}X|}
+		\hline
+		\textbf{Parâmetro} & \textbf{Jato, caso 1} & \textbf{Jato, caso 2} &
+		\textbf{Dipolo, caso 3} \\ \hline
+		Domínio $\Omega$ & $[0, 2) \times [0, 1)$ & $[0, 2) \times [0, 1)$ &
+		$[0, 1)^2$ \\ \hline
+		Pontos no livro; células neste trabalho &
+		$65^2$; $64^2$ & $65^2$; $64^2$ & $65^2$; $64^2$ \\ \hline
+		$Re$ & $1000$ & $1000$ & $1000$ \\ \hline
+		$c_{\mathrm{fl}}$ de referência & $0{,}2$ & $0{,}1$ & $0{,}4$ \\ \hline
+		Perfil do jato & $U_0 = 1$, $P_j = 20$, $R_j = L_y/4$, $A_x = 0{,}5$ &
+		$U_0 = 1$, $P_j = 20$, $R_j = L_y/4$, $A_x = 0{,}5$ & --- \\ \hline
+		$\lambda_x$ & $0{,}5L_x$ & $0{,}25L_x$ & --- \\ \hline
+		Vórtices & --- & --- & $\psi_0 = \pm 0{,}01$, centros
+		$(0{,}25;\, 0{,}5 \pm 0{,}05)$ \\ \hline
+		$l_v$ & --- & --- &
+		$0{,}4\sqrt{2}\min\{x_v, y_v,$ $L_x - x_v, L_y - y_v\}$ \\ \hline
+		Instantes de comparação & $0{,}15$; $0{,}45$; $1{,}05$ & $0{,}15$; $0{,}45$; $0{,}875$ &
+		$0{,}070822$; $0{,}92068$; $2{,}0538$ \\ \hline
+	\end{tabularx}
+	\fonte{Elaborado pelo autor (2026), a partir de
+	\citeonline{danaila2007}.}
+\end{table}
+
+\subsubsection{Adaptações adotadas}
+
+Os casos físicos foram executados com os parâmetros explicitados no
+livro e com as seguintes adaptações metodológicas:
+\begin{enumerate}[label=(\alph*)]
+	\item \textbf{Malha.} Os $65$ pontos por direção do livro incluem o
+	ponto final, que a periodicidade identifica com o primeiro; neste
+	trabalho, a mesma malha tem $64 \times 64$ células independentes
+	(\autoref{sec:malha-e-condicoes-de-contorno}).
+	\item \textbf{Projeção inicial.} As expressões das
+	\autoref{eq:condicao-inicial-kh} e \autoref{eq:vortice}, amostradas na
+	malha, não têm divergência discreta nula, e a gaussiana do vórtice não
+	é exatamente periódica. Em vez de deixar o ajuste para o primeiro
+	passo, o campo inicial é projetado antes da integração, pela solução
+	de uma equação de Poisson e pela correção da
+	\autoref{sec:metodo-de-projecao}, de modo que $\mathbf{q}_0$ satisfaça
+	a \autoref{eq:problema-valor-inicial} na forma discreta. O potencial
+	dessa projeção não é tratado como pressão, e a pressão inicial
+	permanece nula, como no livro.
+	\item \textbf{Escalar passivo.} Os primeiros ensaios físicos foram
+	hidrodinâmicos. A execução completa acrescentou o transporte de
+	$\chi$ com $Pe=1000$, sem realimentação da velocidade, para todos
+	os seis conjuntos de parâmetros (\autoref{subsec:escalar-discreto}).
+	\item \textbf{Caso 4.} As coordenadas do segundo dipolo são fixadas em
+	$(0{,}75;\, 0{,}55)$ e $(0{,}75;\, 0{,}45)$, com os sinais invertidos,
+	espelhando o primeiro em relação a $x = L_x/2$. Ambos os casos de
+	dipolo foram integrados até $t=2{,}0538$.
+	\item \textbf{Intensidade alternativa.} Além dos casos 3A e 4A,
+	com $\psi_0=\pm0{,}01$ do exercício, foram executados 3B e 4B com
+	$\psi_0=\pm0{,}1$. A segunda intensidade é hipótese experimental,
+	não um valor atribuído a \citeonline{danaila2007}.
+\end{enumerate}
+
+Os jatos 1 e 2 e os dipolos 3A, 3B, 4A e 4B constituem as seis
+configurações completas. A tabela resume os três conjuntos de parâmetros
+publicados que serviram de ponto de partida; os parâmetros do caso 4 e
+da hipótese alternativa foram explicitados acima.
+
+\subsection{Condições iniciais discretas}
+\label{subsec:condicoes-iniciais-discretas}
+
+As condições iniciais analíticas são amostradas nas posições de cada
+variável: $u$ nas faces oeste $(x_i^c, y_j^m)$, $v$ nas faces sul
+$(x_i^m, y_j^c)$ e, quando houver, $p$ nos centros $(x_i^m, y_j^m)$. No jato, o perfil da \autoref{eq:condicao-inicial-kh} é
+amostrado nas faces de $u$, com $v = 0$.
+
+No dipolo, as velocidades de cada vórtice são as derivadas analíticas da
+função de corrente \cite{danaila2007},
+avaliadas diretamente nas faces:
+\begin{equation}
+	u^*_{i,j} = -\frac{2(y_j^m - y_v)}{l_v^2}\,\psi(x_i^c, y_j^m),
+	\qquad
+	v^*_{i,j} = \frac{2(x_i^m - x_v)}{l_v^2}\,\psi(x_i^m, y_j^c),
+	\label{eq:dipolo-discreto}
+\end{equation}
+e as contribuições dos vórtices são somadas em cada face.
+
+Nos dois casos físicos, o campo amostrado $\mathbf{q}^*$ é projetado
+antes da integração (\autoref{subsec:escoamentos-fisicos}):
+resolve-se $\Delta_h\phi = \operatorname{div}_h(\mathbf{q}^*)$ pelo
+método FFT2 e adota-se $\mathbf{q}^0 = \mathbf{q}^* - G_h\phi$. Essa
+operação não envolve $\delta t$ nem altera a pressão, que começa nula, e
+o potencial $\phi$ não se confunde com a função de corrente $\psi$. O
+\textit{solver} só inicia a integração se a divergência inicial
+normalizada for no máximo $10^{-12}$, de modo que todos os casos partem
+de um campo discretamente solenoidal.
+
+Para acompanhar o dipolo, a posição de cada núcleo é o vértice de
+máximo ou de mínimo de $\omega_{i,j}$, e o centro do dipolo é o ponto
+médio entre eles, calculado com a menor distância periódica em cada
+direção. Entre passos sucessivos, a posição é desenrolada para que a
+trajetória não salte $L_x$ ou $L_y$ quando o dipolo atravessa o
+contorno. Essa estimativa tem resolução limitada pelos espaçamentos da
+malha.
+
+\subsection{Execução dos casos físicos e do escalar}
+\label{subsec:casos-fisicos-python}
+
+Os scripts de Kelvin--Helmholtz reutilizam preparação ADI e Poisson
+FFT2 durante cada trajetória a passo constante e preservam o estado
+convectivo ao reter os quatro instantes de comparação. Os dados de
+diagnóstico por passo são exportados em CSV e os campos em NPZ;
+as animações são derivadas desses campos. A comparação dos dois jatos
+usa os mesmos instantes e uma escala cromática comum. O experimento
+do dipolo emprega o mesmo avanço, acrescentando a posição dos núcleos
+e o desenrolamento periódico da trajetória.
+
+O módulo \texttt{passive\_scalar.py} calcula a divergência dos fluxos
+de face da \autoref{eq:fluxo-escalar-discreto} e reutiliza as rotinas
+ADI com difusividade $Pe^{-1}$. Um estado separado guarda o escalar e
+seu histórico convectivo. O script de casos completos avança primeiro
+o estado hidrodinâmico e, com a nova velocidade projetada, atualiza o
+escalar; não modifica o núcleo de Navier--Stokes. Cada uma das seis
+configurações tem campos e diagnósticos próprios. Para consolidar a
+etapa 9, um script lê os arquivos já salvos, verifica formas,
+finitude, instantes e diagnósticos, calcula métricas e produz figuras
+sem repetir a simulação. O inventário registra tamanho e SHA-256 dos
+artefatos usados.
+
+\subsection{Referências e diagnósticos}
+
+Para Kelvin--Helmholtz 1, adotaram-se $Re=1000$, domínio
+$[0,2)\times[0,1)$, malha $64^2$, CFL de referência $0,2$ e
+$\lambda_x=1$; para o caso 2, CFL de referência $0,1$ e
+$\lambda_x/L_x=0,25$. Os campos foram retidos nos instantes das
+figuras correspondentes de \citeonline{danaila2007}. Em cada passo,
+registraram-se CFL, divergência, médias das velocidades, energia e
+enstrofia. A comparação com a vorticidade impressa é qualitativa e
+não define erro de reprodução física.
+
+Para o dipolo, as velocidades iniciais nas faces foram comparadas com
+as expressões de \citeonline{danaila2007}; a
+vorticidade foi confrontada, no interior do domínio, com a expressão
+analítica obtida da \autoref{eq:vortice},
+$\omega = -\Delta\psi = 4\psi\,(1 - r^2/l_v^2)/l_v^2$, com
+$r^2 = (x - x_v)^2 + (y - y_v)^2$. A projeção inicial e o avanço até o último instante da figura publicada
+foram acompanhados por divergência, CFL, médias, extremos de
+vorticidade e posições dos núcleos. A intensidade $\psi_0=0,01$ foi
+preservada como parâmetro publicado; $\psi_0=0,1$ é uma hipótese
+experimental alternativa, sustentada pela investigação do
+deslocamento, sem atribuição aos autores e sem reivindicação de
+reprodução quantitativa integral.
+
+O transporte passivo foi verificado isoladamente por advecção e
+difusão periódicas com referência analítica, difusão pura, conservação
+de massa, malha retangular e refinamento. Depois foi integrado aos
+seis casos completos com $Pe=1000$. A ausência de retroação foi
+verificada comparando, elemento a elemento e sob o mesmo passo, os
+campos hidrodinâmicos com e sem escalar. Massa, variância, extremos e
+saída da faixa inicial foram registrados. Um consolidador conferiu
+formas, finitude, tempos e diagnósticos nos arquivos salvos, sem nova
+simulação.

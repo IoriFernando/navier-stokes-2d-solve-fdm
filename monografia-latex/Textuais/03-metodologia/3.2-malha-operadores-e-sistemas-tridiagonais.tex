@@ -1,0 +1,204 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.2-malha-operadores-e-sistemas-tridiagonais.md
+\section{Malha, operadores e sistemas tridiagonais}
+\label{sec:malha-e-condicoes-de-contorno}
+\label{sec:casos-de-validacao}
+
+Os algoritmos de Thomas convencional e periódico foram implementados
+e verificados em sistemas de solução conhecida. Na malha escalonada,
+os operadores de diferenças finitas foram testados com campos
+prescritos, comparando cada derivada em sua posição de avaliação.
+O laplaciano e o Thomas periódico foram reutilizados no problema do
+calor, e a compatibilidade entre gradiente e divergência permitiu
+empregar os mesmos operadores no método de projeção.
+
+\subsection{Solvers lineares}
+\label{subsec:solvers-lineares}
+
+\subsubsection{Algoritmo de Thomas}
+
+O algoritmo de Thomas recebe as diagonais inferior e superior, com
+$n - 1$ elementos, a diagonal principal e o lado direito, com $n$
+elementos, e aplica a eliminação direta e a substituição regressiva das
+equações \ref{eq:thomas-eliminacao} e \ref{eq:thomas-substituicao}. Os
+coeficientes modificados são guardados em cópias, preservando as
+entradas. Como o algoritmo não usa pivotamento
+(\autoref{subsec:thomas}), a eliminação é interrompida com erro quando o
+módulo de um pivô é menor ou igual a $10^{-12}$ vezes o maior módulo dos
+coeficientes da linha correspondente, antes da eliminação. O limiar é
+relativo para não depender da escala do sistema. A fatoração, isto é, os
+multiplicadores e os pivôs, pode ser calculada uma vez e reutilizada para
+vários lados direitos.
+
+\subsubsection{Thomas periódico}
+
+O Thomas periódico recebe quatro vetores de $n \geq 3$ elementos, com os
+coeficientes de canto no primeiro elemento da diagonal inferior e no
+último da superior, e segue a decomposição da
+\autoref{subsec:thomas-periodico}. A preparação monta a diagonal
+modificada da \autoref{eq:diagonal-modificada}, fatora a matriz
+tridiagonal $T$ e calcula, com essa mesma fatoração, a resposta
+$\mathbf{z} = T^{-1}\mathbf{v}$ ao vetor de correção e o denominador
+$\eta = 1 + z_1 + z_n$. Para cada lado direito, a solução resolve
+$T\mathbf{y} = \mathbf{d}$ e retorna
+$\mathbf{y} - [(y_1 + y_n)/\eta]\,\mathbf{z}$, o que equivale à
+\autoref{eq:thomas-periodico}. Além do critério de pivô, a solução é
+recusada quando $|\eta| < 10^{-12}$; como $\eta$ é adimensional, esse
+limiar é absoluto. Uma variante em lote aplica as mesmas recorrências a
+uma matriz cujas colunas são lados direitos independentes, todos com a
+mesma matriz: as recorrências continuam sequenciais ao longo de cada
+sistema, mas cada operação é vetorizada sobre os sistemas com NumPy.
+
+Os algoritmos de Thomas convencional e periódico foram
+aplicados a sistemas com solução conhecida $x_{\mathrm{ref}}$, cujo lado
+direito foi construído por $d=Ax_{\mathrm{ref}}$. Foram comparados o
+erro em relação a $x_{\mathrm{ref}}$, a solução de
+\texttt{numpy.linalg.solve} e o resíduo $Ax-d$. O critério absoluto de
+$10^{-12}$ foi usado nos ensaios de quatro incógnitas. Entradas
+incompatíveis, pivôs nulos e o caso mínimo foram examinados
+separadamente.
+
+\subsection{Malha uniforme}
+\label{subsec:malha-uniforme}
+
+O domínio $\Omega = [0, L_x) \times [0, L_y)$, com $L_x, L_y > 0$, é
+dividido em $N_x \times N_y$ células cartesianas uniformes, com
+$N_x, N_y \geq 3$, de espaçamentos:
+\begin{equation}
+	\Delta x = \frac{L_x}{N_x}, \qquad \Delta y = \frac{L_y}{N_y}.
+	\label{eq:espacamentos}
+\end{equation}
+Com índices $i = 0, \ldots, N_x - 1$ e $j = 0, \ldots, N_y - 1$, a malha
+primária é formada pelos nós e a secundária pelos centros das células,
+deslocados meio espaçamento em cada direção:
+\begin{equation}
+	x_i^c = i\,\Delta x, \qquad y_j^c = j\,\Delta y, \qquad
+	x_i^m = \left( i + \tfrac{1}{2} \right)\Delta x, \qquad
+	y_j^m = \left( j + \tfrac{1}{2} \right)\Delta y.
+	\label{eq:coordenadas-malha}
+\end{equation}
+
+Os intervalos são semiabertos porque o ponto $x = L_x$ representa o
+mesmo local periódico que $x = 0$, e analogamente em $y$: o nó de
+índice $i = N_x$ estaria em $x = L_x$ e coincidiria com o de índice
+$i = 0$. Por isso, cada direção tem exatamente $N_x$ ou $N_y$ posições
+distintas, e nenhuma cópia dos pontos finais é armazenada.
+
+\citeonline{danaila2007} descrevem a malha primária
+incluindo os dois extremos: $n_x$ nós $x^c(i) = (i - 1)\Delta x$, com
+$i = 1, \ldots, n_x$ e $\Delta x = L_x/(n_x - 1)$, e centros
+$x^m(i) = (i - 1/2)\Delta x$, com $i = 1, \ldots, n_{xm}$ e
+$n_{xm} = n_x - 1$, e analogamente em $y$. Como a periodicidade
+identifica o último nó com o primeiro, as incógnitas do problema são
+apenas os $n_{xm} \times n_{ym}$ valores de cada variável
+\cite{danaila2007}. As duas descrições definem a mesma malha:
+$N_x = n_{xm} = n_x - 1$, e o índice $i$ deste trabalho corresponde ao
+índice $i + 1$ do livro. O denominador de $\Delta x$ depende, portanto,
+de o extremo duplicado ser ou não contado, e não de a indexação começar
+em zero ou em um. Os $65$ pontos por direção dos casos do livro
+correspondem, assim, às $64$ células adotadas na
+\autoref{subsec:escoamentos-fisicos}.
+
+\subsection{Posição das variáveis}
+\label{subsec:posicao-das-variaveis}
+
+Cada campo é armazenado em um array de forma $(N_x, N_y)$, com o
+primeiro eixo associado a $x$ e o segundo a $y$, em dupla precisão. Os
+quatro campos têm a mesma forma, mas não as mesmas posições: o elemento
+$(i, j)$ de cada array representa o valor na posição indicada na
+\autoref{tab:posicao-variaveis}. Nas fórmulas dos operadores, as
+notações $u(i, j)$ e $u_{i,j}$ são equivalentes e designam o valor
+armazenado na face correspondente.
+
+\subsection{Condições de contorno periódicas}
+\label{subsec:condicoes-periodicas}
+
+Não há paredes, entradas ou saídas: as variáveis $u$, $v$, $p$ e,
+quando presente, $\chi$ são periódicas nas duas direções. Para
+qualquer campo $q \in \{u, v, p, \chi\}$,
+a condição contínua $q(x + L_x, y) = q(x, y)$,
+$q(x, y + L_y) = q(x, y)$ (\autoref{eq:problema-valor-inicial}) toma a
+forma discreta:
+\begin{equation}
+	q_{i + N_x, j} = q_{i,j}, \qquad q_{i, j + N_y} = q_{i,j}.
+	\label{eq:periodicidade-discreta}
+\end{equation}
+Em \citeonline{danaila2007}, essa condição aparece como a igualdade entre o primeiro e o
+último nó, $u(1, j) = u(n_x, j)$ e $u(i, 1) = u(i, n_y)$; como o último nó não é
+armazenado neste trabalho, a condição se reduz à regra de vizinhança da
+\autoref{eq:periodicidade-discreta}.
+
+Os vizinhos de um ponto são, portanto, tomados módulo $N_x$ ou $N_y$: o
+vizinho à direita de $i = N_x - 1$ é $i = 0$, e o vizinho à esquerda de
+$i = 0$ é $i = N_x - 1$. \citeonline{danaila2007} implementam
+essa regra pelos vetores de índices $i_p$ e $i_m$ e recomendam substituir, em qualquer esquema de diferenças
+finitas com condições periódicas, os índices $i + 1$ por $i_p(i)$ e
+$i - 1$ por $i_m(i)$ (\autoref{sec:metodo-das-diferencas-finitas}). Na
+implementação em Python, a mesma regra é aplicada ao array inteiro, por
+um deslocamento circular ao longo do eixo correspondente: deslocar o
+campo de uma posição no sentido negativo de $x$ coloca, na posição $i$,
+o valor de $i + 1$, e o último elemento recebe o primeiro. Essa forma
+evita laços explícitos e mantém a correspondência com os vetores
+$i_p$ e $i_m$.
+
+A periodicidade vale também para as grandezas auxiliares do algoritmo.
+Os incrementos de velocidade resolvidos pelo ADI são periódicos, o que
+gera os coeficientes de canto das matrizes tridiagonais periódicas
+(\autoref{subsec:helmholtz-adi}); \citeonline{danaila2007}
+observam que essa condição, imposta ao incremento, não tem significado
+físico, embora seja natural no problema periódico. O potencial $\phi$
+da projeção e o lado direito da equação de Poisson também são
+periódicos, e a compatibilidade desta exige lado direito de média nula
+(\autoref{sec:metodo-de-projecao}).
+
+Por fim, a periodicidade não introduz valores de contorno independentes
+nem impõe um gradiente médio de pressão: a pressão é periódica, e o
+escoamento não é forçado por uma diferença de pressão entre os lados do
+domínio.
+
+\subsection{Operadores discretos}
+\label{subsec:operadores-discretos}
+
+Para um campo escalar $f$ amostrado em uma única família de posições, as
+derivadas são aproximadas por diferenças centrais
+(\autoref{sec:metodo-das-diferencas-finitas}), e o resultado permanece
+na posição de $f_{i,j}$:
+\begin{equation}
+	\begin{aligned}
+		(D_x f)_{i,j} &= \frac{f_{i+1,j} - f_{i-1,j}}{2\Delta x}, \qquad
+		(D_y f)_{i,j} = \frac{f_{i,j+1} - f_{i,j-1}}{2\Delta y}, \\
+		(\Delta_h f)_{i,j} &= \frac{f_{i+1,j} - 2f_{i,j} + f_{i-1,j}}{\Delta x^2}
+		+ \frac{f_{i,j+1} - 2f_{i,j} + f_{i,j-1}}{\Delta y^2}.
+	\end{aligned}
+	\label{eq:operadores-centrais}
+\end{equation}
+O laplaciano $\Delta_h$ é aplicado a cada variável em suas próprias
+posições: à pressão nos centros, a $u$ nas faces oeste e a $v$ nas faces
+sul.
+
+Os operadores que ligam variáveis de posições diferentes usam a
+diferença a meio passo (\autoref{subsec:malha-escalonada}). O gradiente
+da pressão é calculado nas faces das velocidades, a divergência no
+centro da célula e a vorticidade no vértice inferior esquerdo
+\cite{danaila2007}:
+\begin{equation}
+	\begin{aligned}
+		(G_x p)_{i,j} &= \frac{p_{i,j} - p_{i-1,j}}{\Delta x}, \qquad
+		(G_y p)_{i,j} = \frac{p_{i,j} - p_{i,j-1}}{\Delta y}, \\
+		\operatorname{div}_h(u, v)_{i,j} &= \frac{u_{i+1,j} - u_{i,j}}{\Delta x}
+		+ \frac{v_{i,j+1} - v_{i,j}}{\Delta y}, \\
+		\omega_{i,j} &= \frac{v_{i,j} - v_{i-1,j}}{\Delta x}
+		- \frac{u_{i,j} - u_{i,j-1}}{\Delta y}.
+	\end{aligned}
+	\label{eq:operadores-escalonados}
+\end{equation}
+Com esses estênceis, $(G_x p)_{i,j}$ fica entre os centros $(i-1, j)$ e
+$(i, j)$, isto é, na face de $u_{i,j}$, e
+$\operatorname{div}_h(G_x p, G_y p) = \Delta_h p$ vale exatamente
+(\autoref{eq:div-grad-discreto}).
+
+Na verificação dos operadores, senos amostrados na posição de cada variável
+forneceram derivadas analíticas para confrontar gradiente, divergência,
+Laplaciano e vorticidade. Verificaram-se também campos constantes,
+vizinhos periódicos e a identidade
+$\operatorname{div}_h G_hp=\Delta_hp$.

@@ -3,6 +3,11 @@
 \section{Ambiente computacional dos testes}
 \label{sec:ambiente-computacional-dos-testes}
 
+Os registros dos ensaios identificam o hardware, as versões das
+bibliotecas e os perfis de compilação. Essas informações permitem
+reproduzir as condições dos testes e interpretar os tempos e o
+consumo de memória da comparação Python--Fortran.
+
 Os ensaios das primeiras etapas usaram Python 3.10.11 e NumPy 2.2.6.
 A comparação entre Euler explícito e ADI da etapa 5.7 foi executada
 em outro ambiente: Windows build 26100, Intel Xeon E5-2640 v3 a
@@ -38,3 +43,10 @@ tempos correspondentes servem apenas para rastrear os ensaios de
 refinamento. Os protocolos e os resultados da conferência final
 permanecem nos registros das etapas 13 e 14; aqui fica descrito o
 ambiente em que foram produzidos.
+
+Na auditoria final da etapa 14, o ambiente e os comandos de reprodução
+foram registrados, os resumos de convergência e desempenho foram
+reconstruídos em diretório temporário somente a partir dos dados
+gravados, e foram conferidos o inventário, a integridade dos artefatos
+e as regressões de referência. A reconstrução dos resumos não
+reexecutou os casos físicos.

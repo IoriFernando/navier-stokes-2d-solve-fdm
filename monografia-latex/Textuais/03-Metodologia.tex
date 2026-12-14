@@ -1,14 +1,26 @@
 % !TEX root = ../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/3-metodologia/
+% Rascunho: docs/monografia/capitulos/3-metodologia/03-metodologia.md
 \chapter{Metodologia}
 \label{cap:metodologia}
 
+A implementação de referência em Python foi desenvolvida por etapas.
+Primeiro, foram implementados e verificados isoladamente os
+solucionadores tridiagonais, a malha periódica e os operadores de
+diferenças finitas. A equação do calor serviu como primeiro problema
+de integração para verificar o avanço difusivo com o laplaciano
+discreto e, na formulação implícita, as varreduras ADI. Em seguida,
+foram verificados os solucionadores de Poisson e o método de projeção.
+Esses componentes foram integrados ao avanço de Navier--Stokes e
+aplicados aos casos físicos. A versão em Fortran foi desenvolvida a
+partir dos módulos de referência e comparada à implementação em
+Python.
+
 \input{Textuais/03-metodologia/3.1-problema-e-dominio-computacional}
-\input{Textuais/03-metodologia/3.2-malha-e-condicoes-de-contorno}
-\input{Textuais/03-metodologia/3.3-formulacao-discretizada}
-\input{Textuais/03-metodologia/3.4-implementacao-de-referencia-em-python}
-\input{Textuais/03-metodologia/3.5-implementacao-em-fortran}
-\input{Textuais/03-metodologia/3.6-casos-de-validacao}
-\input{Textuais/03-metodologia/3.7-refinamento-de-malha}
-\input{Textuais/03-metodologia/3.8-metricas-de-erro-convergencia-e-desempenho}
+\input{Textuais/03-metodologia/3.2-malha-operadores-e-sistemas-tridiagonais}
+\input{Textuais/03-metodologia/3.3-equacao-do-calor}
+\input{Textuais/03-metodologia/3.4-poisson-e-metodo-de-projecao}
+\input{Textuais/03-metodologia/3.5-integracao-do-solver-de-navier-stokes}
+\input{Textuais/03-metodologia/3.6-casos-fisicos}
+\input{Textuais/03-metodologia/3.7-implementacao-em-fortran}
+\input{Textuais/03-metodologia/3.8-refinamento-metricas-e-desempenho}
 \input{Textuais/03-metodologia/3.9-ambiente-computacional-dos-testes}

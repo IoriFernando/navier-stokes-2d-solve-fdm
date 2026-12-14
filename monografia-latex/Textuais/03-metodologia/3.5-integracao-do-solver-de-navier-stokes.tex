@@ -1,0 +1,353 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.5-integracao-do-solver-de-navier-stokes.md
+\section{Integração do solver de Navier--Stokes}
+\label{sec:integracao-solver-navier-stokes}
+\label{sec:formulacao-discretizada}
+\label{sec:implementacao-de-referencia-em-python}
+
+O avanço de Navier--Stokes foi integrado em Python a partir dos
+módulos já verificados. A convecção conservativa é extrapolada por
+Adams--Bashforth, a difusão é tratada no preditor por
+Crank--Nicolson com ADI e a projeção por FFT2 corrige a velocidade
+e atualiza a pressão. Antes dos ensaios físicos, o avanço completo
+foi verificado com velocidade uniforme, difusão de um modo e um
+campo com função de corrente e pressão não constante.
+
+\subsection{Termos convectivos}
+\label{subsec:formulacao-conveccao}
+
+Os termos convectivos seguem a forma conservativa de
+\citeonline{danaila2007}, reescrita com os índices de
+base zero. Os fluxos normais são formados nos centros das células, a
+partir da média das duas velocidades das faces opostas, e o fluxo misto
+é formado uma única vez, no vértice inferior esquerdo, a partir das
+médias das velocidades vizinhas a esse vértice:
+\begin{equation}
+	\begin{aligned}
+		(F_{xx})_{i,j} &= \left( \frac{u_{i,j} + u_{i+1,j}}{2} \right)^2,
+		\qquad
+		(F_{yy})_{i,j} = \left( \frac{v_{i,j} + v_{i,j+1}}{2} \right)^2, \\
+		(F_{xy})_{i,j} &= \frac{u_{i,j} + u_{i,j-1}}{2}\cdot
+		\frac{v_{i,j} + v_{i-1,j}}{2}.
+	\end{aligned}
+	\label{eq:fluxos-convectivos}
+\end{equation}
+As componentes de $\mathbf{H} = -\operatorname{div}(\mathbf{q}\otimes
+\mathbf{q})$ são as diferenças desses fluxos, com resultado nas faces das
+respectivas velocidades:
+\begin{equation}
+	\begin{aligned}
+		(H_u)_{i,j} &= -\left[ \frac{(F_{xx})_{i,j} - (F_{xx})_{i-1,j}}{\Delta x}
+		+ \frac{(F_{xy})_{i,j+1} - (F_{xy})_{i,j}}{\Delta y} \right], \\
+		(H_v)_{i,j} &= -\left[ \frac{(F_{xy})_{i+1,j} - (F_{xy})_{i,j}}{\Delta x}
+		+ \frac{(F_{yy})_{i,j} - (F_{yy})_{i,j-1}}{\Delta y} \right].
+	\end{aligned}
+	\label{eq:termos-convectivos-discretos}
+\end{equation}
+Em $H_u$, a face oeste da célula $(i, j)$ fica entre os centros
+$(i-1, j)$ e $(i, j)$ e entre os vértices $(i, j)$ e $(i, j+1)$; em
+$H_v$, a face sul fica entre os vértices $(i, j)$ e $(i+1, j)$ e entre
+os centros $(i, j-1)$ e $(i, j)$. Formar $F_{xy}$ uma única vez garante
+que $H_u$ e $H_v$ usem o mesmo fluxo misto.
+
+\subsection{Avanço das equações de Navier--Stokes}
+\label{subsec:avanco-navier-stokes}
+
+Cada passo de tempo aplica os passos (A)--(E) do algoritmo de
+\citeonline{danaila2007}
+(\autoref{subsec:algoritmo-projecao}), com $\alpha = \delta t/(2Re)$:
+\begin{enumerate}[label=(\Alph*)]
+	\item \textbf{Termos explícitos.} Calcular $H_u^n$ e $H_v^n$ pela
+	\autoref{eq:termos-convectivos-discretos} e extrapolá-los por
+	\mbox{Adams--Bashforth} (\autoref{eq:adams-bashforth}),
+	$\mathbf{H}_{\mathrm{AB2}} = \frac{3}{2}\mathbf{H}^n
+	- \frac{1}{2}\mathbf{H}^{n-1}$. No primeiro passo, em que só
+	$\mathbf{H}^0$ existe, usa-se $\mathbf{H}_{\mathrm{AB2}} = \mathbf{H}^0$,
+	o que corresponde a um avanço de Euler da parcela convectiva.
+	\item \textbf{Velocidade provisória.} Montar, nas faces de cada
+	componente, o lado direito da equação incremental \cite{danaila2007}:
+	\begin{equation}
+		\mathbf{b} = \delta t\left[ -G_h p^n + \mathbf{H}_{\mathrm{AB2}}
+		+ \frac{1}{Re}\Delta_h \mathbf{q}^n \right],
+		\label{eq:lado-direito-preditor}
+	\end{equation}
+	resolver $(I - \alpha D_{xx})(I - \alpha D_{yy})\,\delta\mathbf{q}
+	= \mathbf{b}$ para cada componente, pelas duas varreduras ADI, e
+	obter $\mathbf{q}^* = \mathbf{q}^n + \delta\mathbf{q}$.
+	\item \textbf{Lado direito do Poisson.} Calcular
+	$Q = \operatorname{div}_h(\mathbf{q}^*)/\delta t$ nos centros
+	(\autoref{eq:poisson-discreta}). Em aritmética exata, a soma das
+	diferenças periódicas anula a média de $Q$; se o arredondamento deixar
+	uma média não nula, ela é removida somente quando for compatível com o
+	erro de arredondamento esperado para a divergência.
+	\item \textbf{Correção.} Resolver $\Delta_h\phi = Q$ com $\phi$ de
+	média nula e corrigir as velocidades nas faces,
+	$\mathbf{q}^{n+1} = \mathbf{q}^* - \delta t\,G_h\phi$
+	(\autoref{eq:correcao-discreta}).
+	\item \textbf{Pressão.} Atualizar
+	$\tilde{p}^{n+1} = p^n + \phi - \alpha\,\Delta_h\phi$
+	\cite{danaila2007}, com o laplaciano aplicado
+	diretamente a $\phi$, e subtrair a média,
+	$p^{n+1} = \tilde{p}^{n+1} - \overline{\tilde{p}^{n+1}}$, o que fixa
+	a constante da pressão (\autoref{eq:problema-valor-inicial}) sem
+	alterar seu gradiente.
+\end{enumerate}
+
+Os coeficientes do ADI, que dependem de $\Delta x$, $\Delta y$,
+$\delta t$ e $Re$, e os autovalores do laplaciano usados pelo
+\textit{solver} de Poisson são preparados uma vez, antes do laço
+temporal. No \textit{solver} integrado, a equação de Poisson do passo
+(D) é resolvida pelo método FFT2. O \textit{solver} híbrido, com FFT em
+$x$ e Thomas periódico em $y$, foi verificado separadamente e resolve o
+mesmo sistema discreto (\autoref{subsec:poisson-fft}); as duas versões
+da projeção foram comparadas nos ensaios do método de projeção
+(\autoref{sec:poisson-e-projecao-metodologia}).
+
+A cada passo, registram-se diagnósticos que não dependem de uma solução
+exata: a divergência máxima da velocidade provisória e da corrigida, esta
+também normalizada por $\max|u|/\Delta x + \max|v|/\Delta y$; o resíduo
+$\max|Q - \Delta_h\phi|$, que pela \autoref{eq:divergencia-residual}
+controla a divergência final; a energia cinética
+$\frac{1}{2}\Delta x\,\Delta y\sum_{i,j}(u_{i,j}^2 + v_{i,j}^2)$; as
+quantidades de movimento $\Delta x\,\Delta y\sum u_{i,j}$ e
+$\Delta x\,\Delta y\sum v_{i,j}$; a média da pressão; e o número de
+Courant definido a seguir.
+
+\subsection{Passo de tempo}
+\label{subsec:passo-de-tempo}
+
+O passo de tempo é constante em cada simulação. Essa é uma exigência da
+forma de \mbox{Adams--Bashforth} usada (\autoref{subsec:adams-bashforth})
+e a prática recomendada por \citeonline{danaila2007}. O número
+de Courant do
+passo $n$ é calculado como
+\begin{equation}
+	C_n = \delta t\left( \frac{\max_{i,j}|u^n_{i,j}|}{\Delta x}
+	+ \frac{\max_{i,j}|v^n_{i,j}|}{\Delta y} \right).
+	\label{eq:courant-discreto}
+\end{equation}
+Como as componentes ocupam faces distintas, a soma dos máximos globais é
+uma cota superior para o máximo local da soma usado na
+\autoref{eq:passo-cfl}; a definição é, portanto, conservadora em relação
+à do livro, e é a mesma em todos os casos e durante toda a integração.
+
+O passo é escolhido a partir do campo inicial. Com o valor de referência
+$c_{\mathrm{fl}}$ do caso (\autoref{tab:parametros-casos-fisicos}),
+calcula-se
+\begin{equation}
+	\delta t_{\mathrm{CFL}} = c_{\mathrm{fl}} \left/ \left(
+	\frac{\max_{i,j}|u^0_{i,j}|}{\Delta x}
+	+ \frac{\max_{i,j}|v^0_{i,j}|}{\Delta y} \right) \right..
+	\label{eq:passo-cfl-inicial}
+\end{equation}
+Para que os
+instantes de comparação com as figuras do livro sejam atingidos
+exatamente, fixa-se um intervalo-base $T_b$ que divida esses instantes e
+adota-se
+\begin{equation}
+	m = \left\lceil \frac{T_b}{\delta t_{\mathrm{CFL}}} \right\rceil,
+	\qquad \delta t = \frac{T_b}{m},
+	\label{eq:passo-constante}
+\end{equation}
+de modo que $\delta t \leq \delta t_{\mathrm{CFL}}$. Como a velocidade
+muda durante a simulação, $C_n$ é monitorado em todos os passos; se
+ultrapassar $c_{\mathrm{fl}}$ além do arredondamento, a trajetória
+inteira é repetida com $m$ maior, sem alterar o passo no meio da
+integração. Os estados são armazenados no passo $n$ mais próximo do
+instante solicitado, cujo tempo $n\,\delta t$ coincide com ele dentro do
+arredondamento, sem interpolação.
+
+\subsection{Solver de Navier--Stokes}
+\label{subsec:solver-navier-stokes-python}
+
+O \textit{solver} é composto pelos módulos anteriores. O preditor
+calcula os termos convectivos, a extrapolação de
+\mbox{Adams--Bashforth} e a velocidade provisória pelo ADI, passos (A) e
+(B) da \autoref{subsec:avanco-navier-stokes}, e retorna também os
+termos convectivos atuais, que serão o histórico do passo seguinte. A
+projeção executa os passos (C) a (E) com qualquer um dos dois
+\textit{solvers} de Poisson, escolhido pela preparação recebida.
+
+O estado do escoamento é um conjunto formado por $u$, $v$, $p$, os
+termos convectivos do passo anterior, o tempo e o número do passo. A
+função de avanço recebe um estado e devolve um novo, sem modificar o
+anterior, depois de compor o preditor e a projeção e de subtrair a média
+da pressão. O laço temporal verifica a divergência inicial
+(\autoref{subsec:condicoes-iniciais-discretas}), prepara o ADI e o
+Poisson FFT2 uma única vez, executa o número de passos pedido com
+$\delta t$ constante e registra os diagnósticos da
+\autoref{subsec:avanco-navier-stokes} em todos os instantes, incluindo
+$t = 0$. Na partida, o histórico convectivo é vazio, e o primeiro passo
+usa o avanço de Euler da parcela convectiva.
+
+Quando um experimento precisa reter campos completos em instantes
+intermediários, ele chama o laço com zero passos, para obter o estado
+inicial verificado, prepara o ADI e o Poisson e aplica a função de avanço
+passo a passo, sempre com o estado completo, de modo que o histórico de
+\mbox{Adams--Bashforth} é preservado. A equivalência dessa sequência com
+o laço do \textit{solver} é verificada por testes próprios.
+
+\subsection{Transporte discreto do escalar passivo}
+\label{subsec:escalar-discreto}
+
+O escalar $\chi$ ocupa o centro das células e é transportado pelas
+velocidades nas faces, sem retroagir sobre o escoamento. Com médias
+aritméticas dos valores vizinhos do escalar nas faces, o fluxo
+conservativo usado no código é
+\begin{equation}
+ H_{\chi,i,j}=\frac{u_{i+1,j}\chi_{i+1/2,j}-u_{i,j}\chi_{i-1/2,j}}{\Delta x}
+ +\frac{v_{i,j+1}\chi_{i,j+1/2}-v_{i,j}\chi_{i,j-1/2}}{\Delta y},
+ \quad \chi_{i+1/2,j}=\frac{\chi_{i,j}+\chi_{i+1,j}}{2}.
+ \label{eq:fluxo-escalar-discreto}
+\end{equation}
+As demais médias de face são análogas. As diferenças de fluxos
+telescopam no domínio periódico, o que fornece o critério de controle
+da massa discreta. Para $\kappa=Pe^{-1}$, o incremento é calculado por
+\begin{equation}
+ (I-\tfrac{\delta t\kappa}{2}D_{xx})
+ (I-\tfrac{\delta t\kappa}{2}D_{yy})\,\delta\chi
+ =\delta t\left[-\left(\tfrac32H_\chi^n-
+ \tfrac12H_\chi^{n-1}\right)+\kappa\Delta_h\chi^n\right],
+ \qquad \chi^{n+1}=\chi^n+\delta\chi.
+ \label{eq:passive-scalar-adi-discreto}
+\end{equation}
+No primeiro passo, $H_\chi^{n-1}$ é tomado igual a $H_\chi^n$.
+O novo histórico convectivo é avaliado com $\chi^{n+1}$ e as velocidades
+projetadas em $n+1$. A fatoração ADI acrescenta um termo de ordem
+superior ao produto implícito; a fórmula não impõe positividade ponto a
+ponto, motivo pelo qual os extremos são monitorados.
+
+\subsection{Organização do código}
+\label{subsec:organizacao-codigo}
+
+O código usa Python com a biblioteca NumPy \cite{harris2020}, em dupla
+precisão; a biblioteca Matplotlib é usada apenas na geração de figuras.
+Seguindo a estratégia de \citeonline{danaila2007}, o
+\textit{solver} é dividido em módulos especializados, cada um com uma
+responsabilidade numérica, verificados isoladamente antes da integração.
+Os módulos são formados por funções que recebem os dados por parâmetro e
+retornam resultados, sem estado global, entrada interativa, leitura de
+arquivos ou impressão. O cálculo numérico, os testes, os experimentos e
+a visualização ficam em diretórios separados: \texttt{src/python} para
+os módulos, \texttt{tests} para os testes automatizados,
+\texttt{experiments} para os experimentos e seus registros e
+\texttt{figures} para as figuras derivadas. A
+\autoref{tab:modulos-python} relaciona cada módulo à parte da formulação
+que implementa.
+
+\begin{table}[htb]
+	\caption{Módulos da implementação de referência em Python}
+	\label{tab:modulos-python}
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.95\hsize}X|>{\raggedright\arraybackslash\hsize=1.3\hsize}X|>{\raggedright\arraybackslash\hsize=0.75\hsize}X|}
+		\hline
+		\textbf{Módulo} & \textbf{Responsabilidade} & \textbf{Formulação} \\ \hline
+		\texttt{thomas.py} & Algoritmo de Thomas e Thomas periódico, com
+		preparação e solução separadas e solução em lote &
+		\autoref{subsec:thomas}, \autoref{subsec:thomas-periodico} \\ \hline
+		\texttt{grid.py} & Malha escalonada e índices periódicos &
+		\autoref{sec:malha-e-condicoes-de-contorno} \\ \hline
+		\texttt{operators.py} & Diferenças centrais, laplaciano, gradiente,
+		divergência e vorticidade &
+		\autoref{subsec:operadores-discretos} \\ \hline
+		\texttt{heat\_explicit.py} & Passo estável e avanço explícito do
+		calor & \autoref{subsec:formulacao-calor} \\ \hline
+		\texttt{adi.py} & Preparação e solução dos sistemas direcionais do
+		ADI & \autoref{subsec:helmholtz-adi} \\ \hline
+		\texttt{heat\_implicit.py} & Passo e laço temporal do calor
+		semi-implícito & \autoref{subsec:formulacao-calor} \\ \hline
+		\texttt{poisson.py} & Poisson periódico híbrido, FFT em $x$ e Thomas
+		em $y$ & \autoref{subsec:poisson-fft} \\ \hline
+		\texttt{poisson\_fft.py} & Poisson periódico por FFT2 &
+		\autoref{subsec:poisson-fft} \\ \hline
+		\texttt{convection.py} & Termos convectivos conservativos &
+		\autoref{subsec:formulacao-conveccao} \\ \hline
+		\texttt{time\_integration.py} & Extrapolação de
+		\mbox{Adams--Bashforth} & \autoref{subsec:adams-bashforth} \\ \hline
+		\texttt{predictor.py} & Velocidade provisória por AB2,
+		\mbox{Crank--Nicolson} e ADI & \autoref{subsec:avanco-navier-stokes},
+		passos (A)--(B) \\ \hline
+		\texttt{projection.py} & Poisson, correção da velocidade e
+		atualização da pressão & \autoref{subsec:avanco-navier-stokes},
+		passos (C)--(E) \\ \hline
+		\texttt{navier\_stokes.py} & Avanço completo, laço temporal e
+		diagnósticos & \autoref{subsec:avanco-navier-stokes} \\ \hline
+		\texttt{initial\_conditions.py} & Jato, vórtices, dipolos e projeção
+		inicial & \autoref{subsec:condicoes-iniciais-discretas} \\ \hline
+		\texttt{passive\_scalar.py} & Transporte do escalar passivo &
+		\autoref{subsec:escalar-discreto} \\ \hline
+	\end{tabularx}
+	\fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+A ordem dos módulos na tabela acompanha, em linhas gerais, a sequência
+de verificação da
+\autoref{tab:problemas-de-teste}.
+
+\subsection{Convenções comuns}
+\label{subsec:convencoes-comuns}
+
+A malha é criada uma vez, a partir de $L_x$, $L_y$, $N_x$ e $N_y$, e
+passada a todas as funções. Ela contém os espaçamentos e os vetores de
+coordenadas primárias e secundárias, sem repetir os extremos periódicos,
+e associa a cada variável o par de vetores de suas posições
+(\autoref{tab:posicao-variaveis}). Todos os campos são arrays de forma
+$(N_x, N_y)$, com o primeiro eixo em $x$, convertidos para
+\texttt{float64} na entrada.
+
+Os vizinhos periódicos são obtidos por deslocamento circular do array
+inteiro (\autoref{subsec:condicoes-periodicas}), de modo que cada
+operador da \autoref{subsec:operadores-discretos} é escrito como uma
+única expressão vetorizada, sem laços sobre os pontos da malha. Essa
+escolha segue a recomendação de \citeonline{danaila2007} de
+usar programação vetorial, mais compacta e mais fácil de comparar com as
+relações matemáticas, e mantém a correspondência com os vetores de
+índices $i_p$ e $i_m$ do livro, usados na tradução para Fortran.
+
+As funções verificam apenas as condições necessárias à correção: forma
+dos arrays, valores reais e finitos, parâmetros positivos, como
+$\delta t$, $Re$ e os espaçamentos, e compatibilidade entre uma
+preparação e a malha em que é usada. Uma entrada inválida gera um erro
+explícito, e uma operação que produza valores não finitos interrompe o
+cálculo, em vez de propagar resultados inválidos. Os campos recebidos
+não são modificados: cada função retorna novos arrays.
+
+Os cálculos que dependem apenas da malha, de $\delta t$ e de $Re$ são
+separados em uma etapa de preparação, executada uma vez, e uma etapa de
+solução, executada a cada passo ou para cada lado direito. Essa
+separação segue a sugestão de \citeonline{danaila2007} de
+calcular antes do laço temporal todas as quantidades que não dependem do
+lado direito, e aplica-se ao algoritmo de Thomas, ao ADI e aos dois
+\textit{solvers} de Poisson.
+
+\subsection{Testes e experimentos}
+\label{subsec:testes-e-experimentos}
+
+Cada módulo tem testes automatizados correspondentes, escritos com o
+módulo \texttt{unittest} da biblioteca padrão de Python e executados em
+conjunto a cada nova etapa. Os testes verificam, conforme o componente:
+soluções conhecidas e casos analíticos; a comparação com uma solução de
+referência independente, como a solução direta densa dos sistemas
+tridiagonais ou o \textit{solver} FFT2 para o híbrido; resíduos; erros
+absolutos, relativos, $E_{\mathrm{RMS}}$ e $E_\infty$
+(\autoref{subsec:medidas-de-erro}); e a rejeição de entradas inválidas.
+A ausência de erros na execução não é tomada como evidência de correção.
+
+Os experimentos são scripts separados dos módulos, organizados por
+etapa, que executam os ensaios descritos neste capítulo,
+calculam as métricas e exportam os resultados em formatos abertos:
+tabelas em CSV e JSON, campos completos em NPZ e figuras em PNG e GIF.
+Os critérios de aceitação de cada experimento são fixados antes de sua
+execução, e cada um tem um registro com a formulação, os parâmetros, os
+critérios e os resultados obtidos. As transformações feitas apenas para
+os gráficos, como interpolar as velocidades aos centros das células ou
+repetir a primeira linha para fechar o período, são aplicadas a cópias,
+sem alterar os dados exportados. Os resultados desses
+experimentos são apresentados no \autoref{cap:resultados}.
+
+Na verificação do avanço completo, conferiu-se a preservação do
+campo uniforme. Para o modo difusivo em $y$, comparou-se a evolução
+com as soluções contínua, semidiscreta e temporal. O campo com função
+de corrente e pressão não constante verificou a integração dos termos
+convectivos, difusivos e de pressão.

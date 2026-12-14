@@ -1,7 +1,13 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Rascunho: docs/monografia/capitulos/3-metodologia/3.5-implementacao-em-fortran.md
-\section{Implementação em Fortran}
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.7-implementacao-em-fortran.md
+\section{Implementação em Fortran e verificação cruzada}
 \label{sec:implementacao-em-fortran}
+
+A implementação de referência em Python orientou a tradução modular
+para Fortran. Os componentes foram verificados com testes próprios e
+as trajetórias das duas versões foram comparadas com malha, condições
+iniciais, parâmetros e passos iguais. A concordância dos campos foi
+avaliada antes das comparações de refinamento e de desempenho.
 
 \subsection{Tradução modular e precisão}
 \label{subsec:traducao-modular-fortran}
@@ -80,7 +86,7 @@ da dupla precisão. Em $t=0$, usa-se $64\varepsilon$. A comparação
 mantém malha, parâmetros, passo e instantes iguais; ela verifica a
 equivalência com a referência Python, e não a reprodução quantitativa
 dos campos do livro. A definição dos casos de referência está na
-\autoref{sec:casos-de-validacao}.
+\autoref{sec:casos-fisicos-metodologia}.
 
 O projeto usa CMake e Ninja. O perfil Debug adota
 \texttt{-std=f2008 -O0 -g -Wall -Wextra -Wimplicit-interface

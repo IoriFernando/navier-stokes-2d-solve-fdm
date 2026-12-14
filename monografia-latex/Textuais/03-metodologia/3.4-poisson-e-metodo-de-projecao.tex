@@ -1,0 +1,52 @@
+% !TEX root = ../../IoriFernando-TCC-v1.tex
+% Rascunho: docs/monografia/capitulos/3-metodologia/3.4-poisson-e-metodo-de-projecao.md
+\section{Poisson e método de projeção}
+\label{sec:poisson-e-projecao-metodologia}
+
+A equação de Poisson periódica foi resolvida pela combinação de FFT em
+uma direção e Thomas periódico na outra, e também pela FFT
+bidimensional. As duas rotinas foram comparadas para o mesmo sistema
+discreto. Em seguida, campos com potencial conhecido permitiram
+verificar a projeção pela redução da divergência e pelo resíduo de
+Poisson. A versão FFT2 foi usada no avanço de Navier--Stokes.
+
+\subsection{Solucionadores da equação de Poisson}
+
+O \textit{solver} híbrido aplica a FFT ao longo do eixo $x$ e resolve,
+para cada modo, o sistema em $y$ da \autoref{eq:poisson-modo}. Dois
+casos exigem tratamento próprio. No modo $l = 1$, em que $k_l = 0$ e a
+matriz é singular (\autoref{subsec:poisson-fft}), a incógnita de índice
+$j = 0$ é fixada, o que elimina os cantos e deixa um sistema tridiagonal
+não periódico de $N_y - 1$ incógnitas; a média da solução é subtraída em
+seguida, impondo a média nula. Nos modos regulares, usa-se o Thomas
+periódico; quando o denominador $\eta$ desse modo fica abaixo do limiar,
+o que ocorre para $k_l$ pequeno, a solução separa a média em $y$ das flutuações, pois o vetor
+constante é autovetor da matriz do modo com autovalor $k_l$, e resolve as
+flutuações por um sistema tridiagonal não periódico. Após a transformada
+inversa, a parte imaginária residual é verificada contra uma tolerância
+de arredondamento.
+
+O \textit{solver} FFT2 calcula uma vez os autovalores
+$\lambda_h(k_x, k_y)$ do laplaciano discreto, aplica a FFT bidimensional
+ao lado direito, anula o coeficiente do modo $(0, 0)$, divide os demais
+pelos autovalores e aplica a transformada inversa. Os dois
+\textit{solvers} verificam a condição de compatibilidade: o lado direito
+é recusado quando sua média, relativa ao maior valor absoluto, excede
+$64\varepsilon$, em que $\varepsilon$ é o épsilon da máquina em dupla
+precisão. Ambos retornam a solução de média nula.
+
+As verificações usaram lados direitos obtidos de soluções prescritas
+e compararam a solução recuperada, o resíduo do sistema e a
+concordância entre os dois métodos.
+
+\subsection{Verificação da projeção}
+
+A rotina de projeção recebe a velocidade provisória nas faces e usa
+sua divergência no centro das células para montar o lado direito de
+Poisson. O gradiente do potencial corrige as velocidades nas faces, e
+a atualização incremental determina a pressão. Nos testes com campos
+construídos, compararam-se o potencial, a velocidade corrigida e a
+pressão com as referências prescritas. O resíduo de Poisson e a
+divergência após a correção foram medidos em ambas as variantes. Uma
+segunda projeção verificou, dentro da tolerância numérica, que a
+velocidade já projetada permanecia a mesma.
