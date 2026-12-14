@@ -30,10 +30,9 @@ surgem da discretização da equação do calor; para equações não
 lineares, a estabilidade precisa ser demonstrada por técnicas
 específicas, sem uma teoria geral equivalente. Neste trabalho, o
 teorema fundamenta a expectativa de convergência nos testes lineares
-da equação do calor, enquanto para o \textit{solver} de
-\mbox{Navier--Stokes}, cujo termo convectivo é não linear, a
-convergência é avaliada experimentalmente frente a soluções de
-referência, como a de \mbox{Taylor--Green}.
+da equação do calor, enquanto a convergência do \textit{solver} de
+\mbox{Navier--Stokes}, cujo termo convectivo é não linear, é
+investigada numericamente por estudos de refinamento.
 
 A ordem do erro de truncamento de um operador isolado não demonstra,
 portanto, a estabilidade nem a convergência de um \textit{solver}
@@ -50,7 +49,7 @@ correspondente \cite{leveque2007}. Na malha escalonada, as grandezas
 ocupam posições distintas, e cada uma é comparada com a expressão
 analítica avaliada na sua própria posição. Seja $q^h_{i,j}$ o resultado
 numérico e $q(x_{i,j}, y_{i,j})$ a expressão analítica na mesma
-posição. O erro pontual é
+posição. O erro pontual é:
 \begin{equation}
 	e_{i,j} = q^h_{i,j} - q(x_{i,j}, y_{i,j}).
 	\label{eq:erro-pontual}
@@ -60,7 +59,7 @@ Somar diretamente os valores $|e_{i,j}|$ daria uma medida enganosa,
 proporcional ao número de pontos: ao refinar a malha, ela poderia
 crescer mesmo que o erro em cada ponto diminuísse. A norma deve, por
 isso, discretizar a integral correspondente, com o fator de área da
-célula. Em duas dimensões, a norma $2$ de uma função de malha é
+célula. Em duas dimensões, a norma $2$ de uma função de malha é:
 \begin{equation}
 	\|e\|_2 = \left( \Delta x\,\Delta y
 	\sum_{j=1}^{N_y} \sum_{i=1}^{N_x} e_{i,j}^2 \right)^{1/2},
@@ -68,7 +67,7 @@ célula. Em duas dimensões, a norma $2$ de uma função de malha é
 \end{equation}
 enquanto a norma do máximo dispensa esse fator. Para um campo com
 $N_x N_y$ posições, registram-se a raiz da média dos quadrados dos
-erros e o maior erro absoluto,
+erros e o maior erro absoluto:
 \begin{equation}
 	E_{\mathrm{RMS}} = \left( \frac{1}{N_x N_y}
 	\sum_{j=1}^{N_y} \sum_{i=1}^{N_x} e_{i,j}^2 \right)^{1/2},
@@ -76,6 +75,7 @@ erros e o maior erro absoluto,
 	E_\infty = \max_{1 \leq i \leq N_x,\, 1 \leq j \leq N_y} |e_{i,j}|.
 	\label{eq:erros-rms-max}
 \end{equation}
+
 Na malha periódica uniforme, $N_x\Delta x = L_x$ e $N_y\Delta y = L_y$,
 e as duas medidas em norma $2$ diferem apenas por um fator constante:
 $\|e\|_2 = \sqrt{L_x L_y}\,E_{\mathrm{RMS}}$. A grandeza
@@ -109,8 +109,8 @@ $\varepsilon_n$ é $\sqrt{2}$ vezes o valor RMS da mudança entre passos.
 
 Se o método tem ordem $p$, espera-se que o erro, medido em alguma norma,
 se comporte como $E(h) \approx C h^p$ para $h$ suficientemente pequeno.
-Refinando a malha por um fator $2$, a razão entre os erros é
-$E(h)/E(h/2) \approx 2^p$, e a ordem pode ser estimada por
+Refinando a malha por um fator $2$, obtém-se $E(h)/E(h/2) \approx 2^p$.
+A ordem observada pode ser estimada por:
 \begin{equation}
 	p_{\mathrm{obs}} = \log_2 \frac{E(h)}{E(h/2)},
 	\qquad
@@ -152,14 +152,34 @@ de $2$, embora essa medida não isole a ordem temporal da espacial.
 
 Sem solução exata, uma hipótese assintótica para uma grandeza escalar
 é $q_h = q + Ch^r + o(h^r)$. Com três malhas de razão $2$ e valores
-comparáveis, as diferenças sucessivas permitem estimar
+comparáveis, as diferenças sucessivas permitem estimar a ordem aparente:
 \begin{equation}
 	r_{\mathrm{ap}} = \log_2\!\left(
 	\frac{\|q_h - q_{h/2}\|}{\|q_{h/2} - q_{h/4}\|} \right).
 	\label{eq:ordem-aparente}
 \end{equation}
+
 A estimativa requer diferenças não nulas, alinhamento dos campos nas
 mesmas posições físicas e domínio do termo principal $Ch^r$.
+
+O alinhamento é necessário porque, na malha escalonada, as posições de
+cada grandeza mudam com o refinamento. Com razão $2$, nenhum centro da
+malha grossa coincide com um centro da malha fina, e as faces só
+coincidem na direção normal a elas. Comparar valores deslocados de uma
+distância proporcional a $h$ acrescenta à diferença $q_h - q_{h/2}$ um
+termo de primeira ordem, proporcional ao gradiente do campo, que pode
+superar o erro de segunda ordem do esquema e reduzir a ordem aparente.
+Cada centro grosso, porém, é o ponto médio de quatro centros finos
+dispostos simetricamente, e cada face grossa contém duas faces finas
+simétricas em relação ao seu ponto médio. Na expansão de Taylor em
+torno desse ponto, os termos de primeira ordem dos pontos simétricos
+se cancelam, e a média aproxima o valor no centro ou na face com erro
+$O(h^2)$. Esse erro tem a ordem do esquema e altera a constante, mas
+não a taxa assintótica. Os vértices da malha grossa coincidem com
+vértices da malha fina, e os valores neles definidos, como a
+vorticidade, são comparados diretamente, sem erro de transferência. O
+procedimento adotado é detalhado na \autoref{sec:refinamento-de-malha}.
+
 Para uma grandeza escalar com convergência monotônica, a razão
 $R = (q_{h/2} - q_{h/4})/(q_h - q_{h/2})$ deve estar entre zero e um;
 razões negativas indicam oscilação entre malhas. A extrapolação de
@@ -168,6 +188,7 @@ Richardson usa a mesma hipótese:
 	q \approx q_{h/2} + \frac{q_{h/2} - q_h}{2^r - 1}.
 	\label{eq:extrapolacao-richardson}
 \end{equation}
+
 Essas relações fundamentam a análise por refinamento sem transformar
 uma ordem aparente isolada em prova de convergência ou validação física
 \cite{roache1998}.
@@ -175,13 +196,13 @@ uma ordem aparente isolada em prova de convergência ou validação física
 \subsection{Ordem temporal e pressão projetada}
 \label{subsec:ordem-temporal-projecao}
 
-Para solução suave e avanço estável, \mbox{Adams--Bashforth} de segunda
-ordem e \mbox{Crank--Nicolson} têm defeito local temporal
+Para solução suave e avanço estável, Adams--Bashforth de segunda
+ordem e Crank--Nicolson têm defeito local temporal
 $O(\delta t^3)$ e erro global $O(\delta t^2)$ em seus respectivos
 problemas. Isso não prova por si só a ordem do método de projeção
 completo, uma vez que o desacoplamento entre velocidade e pressão e a
 forma de atualização da pressão afetam o erro temporal observado
-\citeonline{guermond2006}. Se a pressão atualizada pela
+\cite{guermond2006}. Se a pressão atualizada pela
 \autoref{eq:atualizacao-pressao} \cite{danaila2007} representar
 efetivamente um tempo intermediário, compará-la com a pressão
 analítica no instante final pode introduzir uma defasagem de primeira

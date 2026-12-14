@@ -41,20 +41,24 @@ Para examinar a estabilidade do esquema explícito de Euler na equação do
 calor bidimensional (\autoref{eq:euler-explicito}), comparam-se duas
 soluções discretas obtidas com a mesma fonte $f$. Sua diferença $v^n$
 obedece à mesma atualização sem o termo $f$,
-$v^{n+1} = v^n + \delta t\,\Delta_h v^n$. Na malha periódica, um modo
+$v^{n+1} = v^n + \delta t\,\Delta_h v^n$. Na malha periódica,
+considere o modo de Fourier:
 \begin{equation}
 	v^n_{i,j} = G^n e^{\mathrm{i}(i\theta_x + j\theta_y)},
-	\qquad \theta_x, \theta_y \in [-\pi, \pi],
+	\qquad \theta_x, \theta_y \in [-\pi, \pi].
 	\label{eq:modo-fourier}
 \end{equation}
-é autovetor do laplaciano discreto $\Delta_h$, com autovalor
+
+Esse modo é autovetor do laplaciano discreto $\Delta_h$, com autovalor,
+para $\theta_x = 2\pi/N_x$ e $\theta_y = 2\pi/N_y$, esse valor coincide
+com $-\lambda_h$ da \autoref{eq:autovalor-discreto}. 
 \begin{equation}
 	-4\left( \frac{\sin^2(\theta_x/2)}{\Delta x^2}
 	+ \frac{\sin^2(\theta_y/2)}{\Delta y^2} \right).
 	\label{eq:autovalor-modo}
 \end{equation}
-Para $\theta_x = 2\pi/N_x$ e $\theta_y = 2\pi/N_y$, esse valor coincide
-com $-\lambda_h$ da \autoref{eq:autovalor-discreto}. Substituindo o
+
+Substituindo o
 modo na atualização, obtém-se o fator de amplificação bidimensional (aqui
 denotado por $G$, em correspondência a $g$ na análise unidimensional):
 \begin{equation}
@@ -67,24 +71,25 @@ denotado por $G$, em correspondência a $g$ na análise unidimensional):
 Para $\delta t > 0$, tem-se $G \leq 1$. Como
 $0 \leq \sin^2(\theta/2) \leq 1$, o menor valor de $G$ ocorre em
 $\theta_x = \theta_y = \pi$, e exigir $G \geq -1$ para todos os modos
-fornece a condição de estabilidade
+fornece a condição de estabilidade:
 \begin{equation}
 	\delta t\left( \frac{1}{\Delta x^2} + \frac{1}{\Delta y^2} \right)
 	\leq \frac{1}{2}.
 	\label{eq:condicao-estabilidade-calor}
 \end{equation}
+
 \citeonline{danaila2007} escrevem essa restrição na forma de um passo
-de tempo,
+de tempo, o parâmetro $c_{\mathrm{fl}}$ controla a fração do limite efetivamente
+utilizada. Sob essa condição, a amplitude discreta da
+\autoref{eq:euler-amplitude} evolui com o fator $1 - \delta t\,\lambda_h$,
+que permanece entre $-1$ e $1$.
 \begin{equation}
 	\delta t\left( \frac{1}{\Delta x^2} + \frac{1}{\Delta y^2} \right)
 	= \frac{c_{\mathrm{fl}}}{2},
-	\qquad 0 < c_{\mathrm{fl}} \leq 1,
+	\qquad 0 < c_{\mathrm{fl}} \leq 1.
 	\label{eq:passo-calor}
 \end{equation}
-em que o parâmetro $c_{\mathrm{fl}}$ controla a fração do limite
-efetivamente utilizada. Sob essa condição, a amplitude discreta da
-\autoref{eq:euler-amplitude} evolui com o fator $1 - \delta t\,\lambda_h$,
-permanecendo entre $-1$ e $1$.
+
 
 O valor $c_{\mathrm{fl}} = 1$ é limítrofe. Quando $N_x$ e $N_y$ são
 pares, o modo $\theta_x = \theta_y = \pi$ pertence à malha e tem
@@ -141,7 +146,7 @@ qualquer passo devido ao acoplamento global do sistema linear
 No \textit{solver} de \mbox{Navier--Stokes}, a difusão é tratada de
 forma semi-implícita e o termo convectivo é avançado explicitamente
 por \mbox{Adams--Bashforth}, o que impõe uma limitação do tipo CFL ao
-passo de tempo. Seguindo \citeonline{danaila2007}, adota-se
+passo de tempo. Seguindo \citeonline{danaila2007}, adota-se:
 \begin{equation}
 	\delta t = \frac{c_{\mathrm{fl}}}
 	{\max\left( \dfrac{|u|}{\Delta x} + \dfrac{|v|}{\Delta y} \right)},

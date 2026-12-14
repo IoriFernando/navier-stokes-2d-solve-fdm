@@ -129,13 +129,13 @@ A adimensionalização reduz o conjunto de parâmetros físicos do problema e pe
 	\label{eq:adimensionalizacao}
 \end{equation}
 
-Desse escalonamento emerge o número de Reynolds que expressa a razão entre os efeitos inerciais e os efeitos viscosos \cite{ferziger2020}. Valores elevados de $Re$ atenuam o peso relativo do termo difusivo $(1/Re)\Delta\mathbf{q}$, favorecendo a formação de gradientes intensos e estruturas vorticais de pequena escala, enquanto valores reduzidos acentuam a dissipação viscosa \cite{pozrikidis2017}.
+Desse escalonamento emerge o número de Reynolds, que expressa a razão entre os efeitos inerciais e os efeitos viscosos \cite{ferziger2020}:
 \begin{equation}
-	Re = \frac{V_0 L}{\nu}
+	Re = \frac{V_0 L}{\nu}.
 	\label{eq:reynolds}
 \end{equation}
 
-Em síntese, o problema contínuo consiste em determinar os campos $\mathbf{q}(x,y,t)$ e $p(x,y,t)$ no domínio $\Omega = [0, L_x] \times [0, L_y]$ que satisfaçam os balanços de massa e de quantidade de movimento, com condições iniciais e de contorno periódicas.
+Valores elevados de $Re$ atenuam o peso relativo do termo difusivo $(1/Re)\Delta\mathbf{q}$, favorecendo a formação de gradientes intensos e estruturas vorticais de pequena escala, enquanto valores reduzidos acentuam a dissipação viscosa \cite{pozrikidis2017}. Em síntese, o problema contínuo consiste em determinar os campos $\mathbf{q}(x,y,t)$ e $p(x,y,t)$ no domínio $\Omega = [0, L_x] \times [0, L_y]$ que satisfaçam os balanços de massa e de quantidade de movimento, com condições iniciais e de contorno periódicas.
 
 \subsection{Papel da pressão}
 \label{subsec:papel-da-pressao}
@@ -170,12 +170,12 @@ Considera-se um domínio retangular bidimensional $\Omega = [0, L_x] \times [0, 
     \label{eq:periodicidade}
 \end{equation}
 
-Como a pressão figura nas equações governantes apenas por meio de seu gradiente $\mathcal{G}p$, tanto $p$ quanto o potencial $\phi$ ficam determinados a menos de uma constante aditiva. Sob periodicidade pura, a existência de solução da equação de Poisson para $\phi$ exige a condição de compatibilidade
-garantida pelo teorema da divergência. Assim, é necessário fixar o nível de referência da solução. Na resolução discreta da equação de Poisson periódica, isso é feito, por exemplo, impondo média espacial nula \cite{danaila2007}.
+Como a pressão figura nas equações governantes apenas por meio de seu gradiente $\mathcal{G}p$, tanto $p$ quanto o potencial $\phi$ ficam determinados a menos de uma constante aditiva. Sob periodicidade pura, a existência de solução da equação de Poisson para $\phi$ exige ainda a condição de compatibilidade obtida pelo teorema da divergência, pois o fluxo de $\mathcal{G}\phi$ através de lados opostos se cancela:
 \begin{equation*}
-	\int_{\Omega} \operatorname{div}(\mathbf{q}^*) \, d\Omega = 0,
+	\int_{\Omega} \operatorname{div}(\mathbf{q}^*) \, d\Omega = 0.
 \end{equation*}
-No instante inicial $t = 0$, prescreve-se um campo de velocidade solenoidal $\mathbf{q}(x, y, 0) = \mathbf{q}_0(x, y)$ e inicializa-se o campo de pressão com $p(x, y, 0) = 0$, que é ajustado a partir do primeiro passo de integração \cite{danaila2007}.
+
+É necessário, portanto, fixar o nível de referência da solução. Na resolução discreta da equação de Poisson periódica, isso é feito, por exemplo, impondo média espacial nula \cite{danaila2007}. No instante inicial $t = 0$, prescreve-se um campo de velocidade solenoidal $\mathbf{q}(x, y, 0) = \mathbf{q}_0(x, y)$ e inicializa-se o campo de pressão com $p(x, y, 0) = 0$, que é ajustado a partir do primeiro passo de integração \cite{danaila2007}.
 
 \subsection{Vorticidade e função corrente}
 \label{subsec:vorticidade-e-funcao-corrente}
@@ -214,3 +214,14 @@ em que $Pe = V_0 L / \alpha$ é o número de Péclet, razão entre o transporte 
 \end{equation}
 
 A equação do escalar passivo é discretizada com os mesmos esquemas espaciais e temporais empregados na quantidade de movimento e integrada ao final de cada passo com o campo de velocidades solenoidal $\mathbf{q}^{n+1}$ já atualizado. A inspeção conjunta das isolinhas de $\chi$ e de $\omega$ auxilia no diagnóstico da evolução das estruturas coerentes do escoamento \cite{danaila2007}.
+
+\subsection{Fenômenos físicos dos casos simulados}
+\label{subsec:fenomenos-fisicos-dos-casos}
+
+Os escoamentos simulados ilustram dois mecanismos básicos da dinâmica de vórtices bidimensional: a instabilidade de uma camada de cisalhamento e o movimento de pares de vórtices de sinais opostos \cite{danaila2007}. Ambos se descrevem pela vorticidade da \autoref{eq:vorticidade}, que, em duas dimensões, é transportada pelo escoamento e alterada apenas pela difusão viscosa \cite{pozrikidis2017}. Os perfis iniciais, os parâmetros e as condições dos ensaios são definidos na \autoref{subsec:escoamentos-fisicos}.
+
+A instabilidade de \mbox{Kelvin--Helmholtz} ocorre em escoamentos com cisalhamento, cujo exemplo básico são duas correntes paralelas com velocidades diferentes \cite{danaila2007}. Em um escoamento paralelo com $u = U(y)$ e $v = 0$, a \autoref{eq:vorticidade} reduz-se a $\omega = -\mathrm{d}U/\mathrm{d}y$. A vorticidade concentra-se, portanto, na camada de cisalhamento, onde a velocidade varia, e anula-se nas correntes uniformes. O cisalhamento fornece a vorticidade que a instabilidade reorganiza. Quando uma perturbação ondula a camada, a velocidade induzida pela própria vorticidade amplifica a ondulação, e a camada enrola-se em uma sequência periódica de vórtices compactos, ligados por filamentos que se afinam \cite{pozrikidis2017}. Em um jato, o fluido injetado escoa entre regiões em repouso, e a instabilidade desenvolve-se nas duas camadas de cisalhamento que formam o contorno do jato \cite{danaila2007}. Como $\mathrm{d}U/\mathrm{d}y$ muda de sinal entre as bordas, as duas camadas têm vorticidades opostas. Os vórtices formados em cada uma giram no mesmo sentido, e sua distribuição espacial é ditada pelo comprimento de onda da perturbação inicial. Esses vórtices são os olhos de gato de Kelvin. O estágio seguinte da instabilidade é o emparelhamento de vórtices vizinhos \cite{danaila2007}.
+
+Um dipolo de vórtices é um par de vórtices de sinais opostos \cite{danaila2007}. Um vórtice com distribuição radialmente simétrica não induz em si próprio movimento de translação: ele é transportado pela velocidade que os demais vórtices induzem em sua posição, e essa velocidade decresce com o inverso da distância a cada vórtice \cite{pozrikidis2017}. No dipolo, cada vórtice desloca-se, portanto, pela velocidade induzida pelo outro. Quando as intensidades têm o mesmo módulo, as duas velocidades induzidas são iguais e perpendiculares à linha que une os centros. O par propaga-se ao longo de seu eixo de simetria com velocidade quase constante, mecanismo que \citeonline{danaila2007} denominam autoindução. Essa estrutura é estável. A velocidade induzida pelo dipolo também transporta o escalar passivo, inicialmente em repouso, que forma um padrão em forma de cogumelo \cite{danaila2007}.
+
+A interação entre dipolos decorre da mesma indução mútua. Na colisão frontal de dois dipolos de mesma intensidade, \citeonline{danaila2007} descrevem uma troca de parceiros: cada vórtice passa a formar par com o vórtice de sinal oposto do outro dipolo, e surgem dois novos dipolos que se propagam na direção perpendicular à original. Na descrição por vórtices pontuais, a dependência com o inverso da distância indica que a troca se torna possível quando os vórtices de dipolos distintos ficam mais próximos entre si do que de seus parceiros originais. Na caixa periódica, um dipolo que deixa o domínio reentra pelo lado oposto, o que permite novas colisões ao longo da integração \cite{danaila2007}. Esses mecanismos orientam a leitura qualitativa dos campos de vorticidade e do escalar nos casos simulados.

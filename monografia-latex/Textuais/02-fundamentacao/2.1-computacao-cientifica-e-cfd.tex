@@ -222,9 +222,12 @@ associado a uma estratégia de integração temporal que combina
 tratamentos explícito e implícito. A resolução dos sistemas
 de Helmholtz emprega a fatoração baseada no método implícito de
 direções alternadas (ADI, do inglês
-\textit{alternating direction implicit}), enquanto a equação de
-Poisson é resolvida mediante a combinação da FFT com sistemas
-tridiagonais periódicos.
+\textit{alternating direction implicit}). No \textit{solver} integrado,
+a equação de Poisson é resolvida por FFT nas duas direções (FFT2), que
+diagonaliza o laplaciano discreto periódico. A combinação da FFT em
+uma direção com sistemas tridiagonais periódicos na outra, proposta por
+\citeonline{danaila2007}, foi implementada em Python e verificada como
+\textit{solver} independente do mesmo sistema discreto.
 
 O desenvolvimento segue uma abordagem modular, com verificação
 progressiva dos componentes numéricos, inicialmente em Python,
