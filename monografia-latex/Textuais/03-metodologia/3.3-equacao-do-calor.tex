@@ -1,99 +1,324 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.3-equacao-do-calor.md
-\section{Equação do calor}
+\section{Implementação da equação do calor}
 \label{sec:equacao-do-calor-metodologia}
 \label{subsec:formulacao-calor}
 
-A equação do calor com fonte foi o primeiro problema de integração.
-A malha e o laplaciano discreto foram reutilizados no avanço por
-Euler explícito e, em seguida, por Crank--Nicolson com fatoração ADI.
-A solução analítica e o equilíbrio discreto forneceram as referências
-para os ensaios. As varreduras ADI, resolvidas com Thomas periódico,
-foram posteriormente reutilizadas no preditor de velocidade.
+A equação do calor foi usada como problema intermediário entre a
+verificação dos operadores espaciais e a integração do escoamento.
+O avanço por Euler explícito reutiliza a malha e o laplaciano
+discreto. O avanço semi-implícito acrescenta a resolução do
+incremento térmico por varreduras em direções alternadas (ADI).
+Os dois esquemas foram implementados em Python e Fortran.
 
-No problema do calor, o campo escalar $u^n_{i,j}$ é armazenado nas
-posições $(x_i^c, y_j^m)$, as mesmas da componente $u$ da velocidade, no
-instante $t_n = n\,\delta t$, e a fonte é amostrada nessas posições,
-$f_{i,j} = 5\pi^2\sin(2\pi x_i^c)\cos(\pi y_j^m)$. A malha de referência
-é a de \citeonline{danaila2007}, cujos
-$n_x = 21$ e $n_y = 51$ nós incluem os extremos duplicados: neste
-trabalho, $N_x = 20$, $N_y = 50$, $\Delta x = 0{,}05$ e
-$\Delta y = 0{,}04$.
+\subsection{Configuração do problema térmico}
+\label{subsec:configuracao-problema-termico}
 
-\subsection{Euler explícito}
+O campo térmico $u^n_{i,j}$ e a fonte são matrizes de dimensão
+$(N_x,N_y)$, amostradas nas posições $(x_i^c,y_j^m)$ da malha
+escalonada. A configuração usa o modo espacial
+$g_{i,j}=\sin(2\pi x_i^c)\cos(\pi y_j^m)$ para construir a fonte
+constante no tempo, $f_{i,j}=5\pi^2g_{i,j}$, e inicializa o campo
+com zeros.
 
-O avanço explícito é o da \autoref{eq:euler-explicito} \cite{danaila2007}, com o laplaciano
-da \autoref{eq:operadores-centrais}:
+A \autoref{tab:configuracao-problema-termico} reúne os parâmetros
+do caso de referência. Os $21\times51$ nós de
+\citeonline{danaila2007} incluem os extremos identificados pela
+periodicidade. Os $20\times50$ valores armazenados no código
+representam as posições independentes e preservam os espaçamentos
+do caso original.
+
+\begin{table}[htb]
+    \caption{Configuração do problema térmico de referência}
+    \label{tab:configuracao-problema-termico}
+    \centering
+    \small
+    \begin{tabularx}{0.84\linewidth}{|>{\raggedright\arraybackslash}p{0.31\linewidth}|X|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Valor adotado} \\ \hline
+        Domínio & $[0,1)\times[0,2)$ \\ \hline
+        Resolução & $N_x=20$ e $N_y=50$ \\ \hline
+        Espaçamentos & $\Delta x=0{,}05$ e $\Delta y=0{,}04$ \\ \hline
+        Condição inicial & $u^0_{i,j}=0$ \\ \hline
+        Difusividade & $\kappa=1$ \\ \hline
+        Contorno & Periódico nas duas direções \\ \hline
+        Passo de Euler explícito & $\delta t=1/2050$, com $c_{\mathrm{fl}}=1$ \\ \hline
+        Passo semi-implícito de referência & $\delta t=2/41$ \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+\subsection{Implementação do avanço explícito}
+\label{subsec:implementacao-calor-explicito}
+
+A rotina \texttt{stable\_time\_step} calcula o passo
+$c_{\mathrm{fl}}/[2(\Delta x^{-2}+\Delta y^{-2})]$, com
+$0<c_{\mathrm{fl}}\leq 1$, conforme o limite difusivo da
+\autoref{eq:passo-calor}. Nas duas linguagens, o cálculo é
+reescrito em função do menor espaçamento e da razão entre os
+espaçamentos para evitar a formação isolada de seus quadrados.
+O chamador escolhe o passo antes do laço, e cada chamada de
+\texttt{heat\_step} verifica se ele respeita o limite estável.
+
+A atualização soma a fonte ao laplaciano do campo corrente. O
+operador \texttt{laplacian} usa os vizinhos periódicos. A rotina
+calcula o novo campo pelas diferenças do instante atual:
 \begin{equation}
-	u^{n+1}_{i,j} = u^n_{i,j}
-	+ \delta t\left[ (\Delta_h u^n)_{i,j} + f_{i,j} \right],
-	\qquad u^0_{i,j} = 0.
-	\label{eq:calor-explicito-discreto}
+    u^{n+1}_{i,j}=u^n_{i,j}
+    +\delta t\left[(\Delta_h u^n)_{i,j}+f_{i,j}\right].
+    \label{eq:calor-explicito-discreto}
 \end{equation}
-O lado direito usa apenas valores de $u^n$, e todo o novo campo é
-calculado antes de substituir o anterior. O passo é constante e dado
-pela \autoref{eq:passo-calor}; com $c_{\mathrm{fl}} = 1$, a malha de
-referência dá $\delta t = 1/[2(1/\Delta x^2 + 1/\Delta y^2)] = 1/2050$,
-no limite de estabilidade (\autoref{subsec:estabilidade-euler}).
 
-\subsection{Crank--Nicolson com ADI}
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/heat_explicit.py#L55-L61}{\texttt{heat\_explicit.py}})
+\begin{lstlisting}[style=metodologia,language=Python,literate={é}{{\'e}}1 {ó}{{\'o}}1 {ã}{{\~a}}1 {ç}{{\c{c}}}1]
+# laplacian obtém os vizinhos periódicos; a expressão inteira usa u^n.
+# O novo array evita misturar valores de dois instantes no mesmo passo.
+u_next = u + dt * (laplacian(u, grid) + source)
+# Comunicar ao chamador qualquer resultado não finito produzido no passo.
+if not np.all(np.isfinite(u_next)):
+    raise FloatingPointError("A atualização produziu valores não finitos.")
+return u_next
+\end{lstlisting}
+\end{minipage}
 
-O esquema semi-implícito resolve, a cada passo, a equação de Helmholtz
-incremental de \citeonline{danaila2007}
-(\autoref{eq:helmholtz-calor}), cujo lado direito é montado a partir do
-campo atual:
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/heat_explicit.f90#L73-L81}{\texttt{heat\_explicit.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran},literate={ã}{{\~a}}1 {é}{{\'e}}1]
+allocate(lap(grid%nx, grid%ny))
+call laplacian(u, grid, lap, stat_field)
+if (stat_field /= OPERATORS_OK) then
+    stat = HEAT_ERR_OVERFLOW
+    return
+end if
+! A expressão inteira usa u^n; u_next é um array novo.
+u_next = u + dt * (lap + source)
+stat = HEAT_OK
+\end{lstlisting}
+\end{minipage}
+
+O Python retorna a nova matriz. A sub-rotina Fortran escreve em
+\texttt{u\_next} e informa o estado da operação por \texttt{stat}.
+O laço fica a cargo do chamador nas duas linguagens. No experimento
+Python, o script guarda o campo do passo 100 para a comparação
+transiente. O teste nativo Fortran reproduz a evolução até a parada.
+Em ambos, a norma do incremento é avaliada antes de substituir o
+campo corrente.
+
+\subsection{Implementação do avanço semi-implícito por ADI}
+\label{subsec:implementacao-calor-adi}
+
+A rotina \texttt{prepare\_adi} constrói um sistema tridiagonal
+periódico por direção. Para uma direção $d$ de espaçamento $h_d$,
+o coeficiente $\beta_d$ determina a diagonal principal
+$1+2\beta_d$ e os acoplamentos $-\beta_d$, inclusive nos cantos.
+Na malha térmica de referência, os valores são:
 \begin{equation}
-	\left( I - \frac{\delta t}{2}\Delta_h \right)\delta u = b, \qquad
-	b_{i,j} = \delta t\left[ f_{i,j} + (\Delta_h u^n)_{i,j} \right],
-	\qquad u^{n+1}_{i,j} = u^n_{i,j} + \delta u_{i,j}.
-	\label{eq:calor-implicito-discreto}
+    \beta_d=\frac{\kappa\,\delta t}{2h_d^2},\qquad
+    \beta_x=200\,\delta t,\qquad
+    \beta_y=312{,}5\,\delta t.
+    \label{eq:coeficientes-referencia}
 \end{equation}
-Como $u^0 = 0$, o primeiro lado direito é $b^0 = \delta t\,f$. A forma
-discreta do operador é o estêncil de cinco pontos da
-\autoref{eq:estencil-helmholtz}, com os coeficientes
-$r_x = \delta t/(2\Delta x^2)$ e $r_y = \delta t/(2\Delta y^2)$. Na malha de
-referência:
+
+As rotinas preparam as duas fatorações de Thomas periódico uma vez
+por conjunto de malha, passo e difusividade. O Python as armazena
+em \texttt{PreparedAdi}, e o Fortran, em \texttt{adi\_type}.
+Na malha de referência, a matriz global de Helmholtz teria
+$1000\times1000$ elementos e apenas cinco coeficientes por linha.
+A preparação guarda os fatores direcionais em vetores, dispensando
+a montagem e a fatoração da matriz global durante o avanço.
+
+Na forma incremental de Crank--Nicolson, a rotina térmica monta o
+lado direito com a fonte e o laplaciano do campo corrente. Se $A_x$ e $A_y$ são os operadores direcionais
+preparados conforme a fatoração de \citeonline{danaila2007}, as
+operações do passo são:
 \begin{equation}
-	r_x = 200\,\delta t, \qquad r_y = 312{,}5\,\delta t, \qquad
-	a_C = 1 + 2r_x + 2r_y = 1 + 1025\,\delta t.
-	\label{eq:coeficientes-referencia}
+    b=\delta t(f+\kappa\Delta_h u^n),\qquad
+    A_x A_y\,\delta u=b,\qquad
+    u^{n+1}=u^n+\delta u.
+    \label{eq:calor-implicito-discreto}
 \end{equation}
 
-Se as incógnitas forem ordenadas em um vetor pelo índice
-$k = i + N_x j$, o sistema é $\mathbf{A}\,\boldsymbol{\delta u} =
-\mathbf{b}$, com $\mathbf{A} = I_N - (\delta t/2)\mathbf{L}_h$ e
-$N = N_x N_y$ (\autoref{eq:helmholtz-sistema}). Na malha de referência,
-$N = 1000$: a matriz teria $10^6$ elementos, dos quais apenas
-$5N = 5000$ não nulos, ou seja, $99{,}5\,\%$ de zeros. Essa contagem,
-deduzida do estêncil, justifica não montar a matriz global. O sistema é
-resolvido pela fatoração ADI (\autoref{subsec:helmholtz-adi}): a
-varredura em $x$ resolve $N_y = 50$ sistemas tridiagonais periódicos de
-$N_x = 20$ incógnitas, e a varredura em $y$, $N_x = 20$ sistemas de
-$N_y = 50$ incógnitas, todos pelo algoritmo de Thomas periódico. Os
-coeficientes dessas matrizes dependem apenas da malha e de
-$\delta t$ e são preparados uma única vez, antes do laço temporal
-\cite{danaila2007}. Os casos térmicos de referência usam
-$\delta t = 2/41$.
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/heat_implicit.py#L36-L39}{\texttt{heat\_implicit.py}})
+\begin{lstlisting}[style=metodologia,language=Python]
+with np.errstate(over="raise", invalid="raise", divide="raise"):
+    rhs = dt * _heat_residual(u, source, grid, kappa)
+    delta_u = solve_adi(rhs, prepared)
+    return u + delta_u
+\end{lstlisting}
+\end{minipage}
 
-\subsection{Implementação das varreduras ADI}
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/heat_implicit.f90#L68-L75}{\texttt{heat\_implicit.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+call heat_residual(u, source, grid, kappa, rhs, stat_inner)
+stat = IMPLICIT_ERR_OVERFLOW
+if (stat_inner /= OPERATORS_OK) return
+rhs = dt * rhs
+if (.not. all(ieee_is_finite(rhs))) return
+call solve_adi(rhs, prepared, delta, stat_inner)
+if (stat_inner /= ADI_OK) return
+u_next = u + delta
+\end{lstlisting}
+\end{minipage}
 
-A preparação do ADI calcula $\beta_d = \kappa\,\delta t/(2h_d^2)$ para
-cada direção $d \in \{x, y\}$, com espaçamento $h_d$ e difusividade
-$\kappa$, que vale $1$ na equação do calor e $1/Re$ nas equações de
-\mbox{Navier--Stokes}, e prepara os dois sistemas periódicos com
-diagonal $1 + 2\beta_d$ e vizinhos $-\beta_d$, inclusive nos cantos
-(\autoref{eq:adi-equacoes}). A solução aplica o Thomas periódico em lote
-às colunas do lado direito, que são as linhas de $j$ fixo da malha,
-obtendo o campo intermediário $w$, e, depois, às linhas de $w$,
-transpostas para que cada uma ocupe uma coluna do lote. A transposição
-final restaura a forma $(N_x, N_y)$.
+O lado direito é organizado em colunas para que a primeira
+varredura resolva $N_y$ sistemas de tamanho $N_x$. A matriz
+intermediária $w$ é transposta para que a segunda varredura use
+$N_x$ sistemas de tamanho $N_y$. A transposição final recupera a
+forma $(N_x,N_y)$ do incremento. A \autoref{fig:varreduras-adi-calor}
+mostra a sequência.
 
-\subsection{Verificação do avanço difusivo}
+\begin{figure}[htb]
+    \caption{Varreduras direcionais do ADI no avanço térmico}
+    \label{fig:varreduras-adi-calor}
+    \centering
+    \begin{tikzpicture}[
+        node distance=7mm,
+        etapa/.style={
+            draw=black!65,
+            fill=black!4,
+            rounded corners=1.5pt,
+            text width=0.25\linewidth,
+            minimum height=12mm,
+            align=center,
+            font=\small
+        },
+        seta/.style={-{Stealth[length=1.8mm]}, draw=black!65, semithick}
+    ]
+        \node[etapa] (x) {Varredura em $x$\\$A_xw=b$};
+        \node[etapa, right=of x] (y) {Varredura em $y$\\$A_y\delta u=w$};
+        \node[etapa, right=of y] (u) {Atualização\\$u^{n+1}=u^n+\delta u$};
+        \draw[seta] (x) -- (y);
+        \draw[seta] (y) -- (u);
+    \end{tikzpicture}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
 
-O avanço por Euler explícito foi comparado à solução transiente. No
-ensaio de regime estacionário, o laço terminou quando a norma espacial
-do incremento ficou abaixo de $10^{-6}$ ou atingiu mil passos. O
-estado final foi confrontado com os equilíbrios contínuo e discreto.
-A formulação com ADI foi verificada com solução conhecida e pelo
-resíduo do sistema. Na comparação entre os dois esquemas até um mesmo
-regime estacionário, usou-se um limiar comum para o resíduo.
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/adi.py#L89-L91}{\texttt{adi.py}})
+\begin{lstlisting}[style=metodologia,language=Python]
+w = Thomas.solve_cyclic_thomas_batch(prepared.system_x, rhs)
+# Em y, cada linha de w passa a ser uma coluna do lote.
+return Thomas.solve_cyclic_thomas_batch(prepared.system_y, w.T).T
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/adi.f90#L156-L170}{\texttt{adi.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+allocate(w(prepared%nx, prepared%ny))
+call solve_cyclic_thomas_batch(prepared%system_x, rhs, w, stat_thomas)
+if (stat_thomas /= THOMAS_OK) then
+    stat = ADI_ERR_SOLVE
+    return
+end if
+! Em y, cada linha de w passa a ser uma coluna do lote, como w.T no Python.
+wt = transpose(w)
+allocate(deltat(prepared%ny, prepared%nx))
+call solve_cyclic_thomas_batch(prepared%system_y, wt, deltat, stat_thomas)
+if (stat_thomas /= THOMAS_OK) then
+    stat = ADI_ERR_SOLVE
+    return
+end if
+delta = transpose(deltat)
+\end{lstlisting}
+\end{minipage}
+
+No lote Python, cada etapa da recorrência de Thomas atua sobre
+as colunas em conjunto, e \texttt{w.T} fornece uma vista
+transposta. Em Fortran, o solucionador em lote percorre as
+colunas com um laço explícito, reutilizando os mesmos fatores
+em cada chamada. As transposições aparecem como operações sobre
+matrizes intermediárias. O mesmo solucionador ADI é reutilizado
+no preditor de Navier--Stokes, com $\kappa=1/Re$.
+
+\subsection{Verificação numérica}
+\label{subsec:verificacao-calor}
+
+Os laços de referência acompanham a norma espacial do incremento:
+\begin{equation*}
+    \varepsilon_n=\sqrt{\Delta x\Delta y}\,
+    \|u^{n+1}-u^n\|_2.
+\end{equation*}
+
+No ensaio explícito, o critério é $\varepsilon_n<10^{-6}$ em até
+1000 passos. A rotina semi-implícita \texttt{solve\_heat} também
+controla o incremento e aceita um limite adicional para o resíduo
+estacionário. Quando esse limite é informado, ambos os critérios
+devem ser satisfeitos antes de declarar a parada por tolerância.
+
+O resíduo estacionário $\|f+\kappa\Delta_hu\|_\infty$ mede o
+afastamento do equilíbrio térmico e foi o critério comum de parada
+na comparação entre os esquemas. O resíduo do ADI, por sua vez,
+mede quanto o incremento calculado satisfaz
+$A_xA_y\delta u=b$. A comparação com Helmholtz sem fatoração
+avalia a diferença introduzida pelo ADI na ação do operador e no
+incremento de um passo. O operador de referência nesse ensaio
+é $I-(\kappa\delta t/2)\Delta_h$.
+
+Na \autoref{tab:verificacao-problema-termico}, $E_2$ é a raiz
+da média dos quadrados do erro e $E_\infty$ é seu máximo absoluto.
+Os ensaios distinguem o equilíbrio contínuo $g$ do equilíbrio
+discreto, obtido ao resolver $f+\Delta_hu=0$ para o mesmo modo
+no caso de difusividade unitária.
+Os resultados medidos são apresentados no \autoref{cap:resultados}.
+
+\begin{table}[htb]
+    \caption{Procedimentos e critérios de verificação da equação do calor}
+    \label{tab:verificacao-problema-termico}
+    \centering
+    \small
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash\hsize=0.76\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.02\hsize}X
+        |>{\raggedright\arraybackslash\hsize=0.93\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.29\hsize}X|}
+        \hline
+        \textbf{Componente} & \textbf{Procedimento} &
+        \textbf{Referência} & \textbf{Métrica e aceite} \\ \hline
+        Euler explícito &
+        Comparar o passo 100 e o campo na parada por incremento &
+        Solução transiente contínua e equilíbrio contínuo &
+        $E_2\leq0{,}005$, $E_\infty\leq0{,}01$ e média final
+        em módulo $\leq10^{-12}$ \\ \hline
+        Passo semi-implícito &
+        Avançar a partir de $0$ e de $g/4$ &
+        Amplitude da recorrência fatorada do modo &
+        $E_\infty\leq10^{-12}$ \\ \hline
+        Transiente por ADI &
+        Refinar o passo com malha fixa &
+        Solução transiente semidiscreta &
+        Ordem da redução de $E_\infty$ entre $1{,}9$ e $2{,}1$ \\ \hline
+        Resolução ADI &
+        Resolver sistema fatorado em uma malha $4\times3$ &
+        Campo conhecido e solução densa do produto direcional &
+        Erro, diferença para a solução densa e resíduo do sistema
+        fatorado, todos relativos em norma $L_2$, de até
+        $10^{-12}$ \\ \hline
+        Aproximação da fatoração &
+        Comparar a ação dos operadores e um avanço a partir de zero &
+        Operador e avanço de Helmholtz sem fatoração &
+        Ordens da diferença máxima entre $1{,}99$ e $2{,}01$ no
+        operador, e entre $2{,}9$ e $3{,}05$ no avanço \\ \hline
+        Estabilidade modal do ADI &
+        Avançar um passo dos modos $(3,0)$, $(0,7)$ e $(3,7)$ com
+        $\delta t=2/41$, $1$ e $10$ &
+        Produto dos fatores de amplificação direcionais &
+        $E_\infty$ de até $10^{-10}$ frente ao modo amplificado e
+        norma $L_2$ não crescente \\ \hline
+        Equilíbrio semi-implícito &
+        Avançar até os limites de incremento e de resíduo &
+        Equilíbrios contínuo e discreto &
+        $\varepsilon_n<10^{-6}$, resíduo estacionário de até
+        $10^{-5}$ e $E_\infty$ de até $10^{-7}$ frente ao
+        equilíbrio discreto \\ \hline
+        Euler e ADI &
+        Avançar a mesma condição inicial até um alvo comum &
+        Equilíbrios contínuo e discreto &
+        Resíduo estacionário de até $10^{-5}$ em 1000 passos e
+        $E_\infty$ de até $3\times10^{-7}$ frente ao discreto \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}

@@ -38,34 +38,9 @@ equilíbrios é novamente decisiva para a interpretação.
 \fonte{Dados da verificação do esquema explícito na etapa 4; mesmos níveis para ambos os campos.}
 \end{figure}
 
-No Taylor--Green, a \autoref{tab:erro-tg-r5} seleciona o erro $L_2$
-integral em $t=1$. Para $u$, o erro decresce em toda a série. A
-pressão alinhada por extrapolação temporal acompanha esse padrão;
-a pressão bruta deixa de cair regularmente nas malhas finas.
-
-\begin{table}[htbp]
-\centering
-\caption{Erro $L_2$ frente à solução analítica de Taylor--Green, $Re=10$, $t=1$}
-\label{tab:erro-tg-r5}
-\small
-\begin{tabular}{rccc}
-\hline
-Malha & $u$ & $p$ alinhada & $p$ bruta \\
-\hline
-$16^2$ & $6,585\times10^{-3}$ & $3,488\times10^{-2}$ & $3,363\times10^{-2}$ \\
-$64^2$ & $4,131\times10^{-4}$ & $2,197\times10^{-3}$ & $8,870\times10^{-4}$ \\
-$256^2$ & $2,582\times10^{-5}$ & $1,372\times10^{-4}$ & $5,201\times10^{-4}$ \\
-\hline
-\end{tabular}
-\fonte{Tabelas auditadas da etapa 12; pressão bruta conservada sem correção no solver.}
-\end{table}
-
-A pressão bruta inclui a defasagem temporal de primeira ordem
-discutida na fundamentação e observada na verificação com
-Taylor--Green. Nas velocidades, a contribuição temporal estimada por
-metade do passo ficou abaixo de $1,22\times10^{-4}$ do erro espacial.
-Nos casos físicos, essa fração foi de 0,17--0,24\% em
-Kelvin--Helmholtz $128^2$ e 0,03--0,04\% no dipolo $256^2$ para
-velocidade e vorticidade, mas 3,2\% e 6,1\% para a pressão.
+Nos casos físicos, a contribuição temporal estimada pela repetição
+com metade do passo correspondeu a 0,17--0,24\% da diferença espacial
+em Kelvin--Helmholtz $128^2$ e a 0,03--0,04\% no dipolo $256^2$ para
+velocidade e vorticidade, mas a 3,2\% e 6,1\% para a pressão.
 A diferença entre malhas físicas é apenas referência numérica, não
 erro contra solução exata.

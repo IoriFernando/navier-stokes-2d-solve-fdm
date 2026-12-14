@@ -1,98 +1,105 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.7-implementacao-em-fortran.md
-\section{Implementação em Fortran e verificação cruzada}
+\section{Verificação cruzada das implementações}
 \label{sec:implementacao-em-fortran}
 
-A implementação de referência em Python orientou a tradução modular
-para Fortran. Os componentes foram verificados com testes próprios e
-as trajetórias das duas versões foram comparadas com malha, condições
-iniciais, parâmetros e passos iguais. A concordância dos campos foi
-avaliada antes das comparações de refinamento e de desempenho.
+A verificação cruzada avalia a concordância entre os campos discretos
+calculados em Python e Fortran sob as mesmas condições numéricas. Essa
+concordância permite comparar o custo computacional das duas
+implementações para o mesmo problema discreto
+(\autoref{sec:metricas-de-erro-convergencia-e-desempenho}).
 
-\subsection{Tradução modular e precisão}
-\label{subsec:traducao-modular-fortran}
-
-A migração da etapa 10 partiu dos módulos Python já verificados e
-preservou a separação entre malha, operadores, sistemas lineares,
-avanço temporal, condições iniciais e diagnósticos. Em
-\texttt{src/fortran/}, \texttt{precision.f90} define a precisão real
-dupla; \texttt{linear\_solvers.f90} contém Thomas convencional e
-periódico; \texttt{grid.f90} e \texttt{operators.f90} reproduzem a
-malha e os estênceis. Os módulos \texttt{heat\_explicit.f90},
-\texttt{adi.f90} e \texttt{heat\_implicit.f90} tratam os problemas
-térmicos. \texttt{poisson\_fft.f90}, \texttt{convection.f90},
-\texttt{time\_integration.f90}, \texttt{predictor.f90},
-\texttt{projection.f90} e \texttt{navier\_stokes.f90} compõem o
-solucionador hidrodinâmico. \texttt{passive\_scalar.f90},
-\texttt{initial\_conditions.f90} e \texttt{case\_diagnostics.f90}
-completam os casos físicos. A correspondência entre módulos e
-verificações foi registrada na auditoria da etapa 10.
-
-Cada campo tem $N_x\times N_y$ posições periódicas distintas, com o
-primeiro índice associado a $x$. Parâmetros e campos são passados
-explicitamente; as rotinas devolvem um código \texttt{stat} em caso
-de entrada inválida ou falha numérica, preservando o estado anterior
-quando o avanço falha. A dupla precisão e as operações de arrays
-mantêm a correspondência com os valores \texttt{float64} do Python,
-sem pressupor identidade bit a bit entre compilador, NumPy e
-bibliotecas de FFT \cite{metcalf2023}.
-
-\subsection{Poisson, projeção e avanço}
-\label{subsec:poisson-avanco-fortran}
-
-O laço integrado usa o solucionador de Poisson por FFT bidimensional
-em ambas as linguagens. Em Fortran, \texttt{poisson\_fft\_mod}
-transforma os campos nas duas direções, divide cada modo não nulo
-pelo autovalor do laplaciano discreto e fixa a média nula no modo
-constante antes da transformada inversa. A FFT complexa provém do
-subconjunto do \texttt{fftpack} identificado pelo commit
-\texttt{0fffe7c}, conservado em
-\texttt{src/fortran/third\_party/fftpack/} com licença e proveniência.
-A transformada inversa é normalizada por $N_xN_y$, como em
-\texttt{numpy.fft.ifft2}. O método híbrido, FFT em $x$ e Thomas
-periódico em $y$, foi verificado separadamente em Python; ele não é
-o solucionador usado pelo avanço integrado
-(\autoref{subsec:poisson-fft}).
-
-\texttt{prepare\_navier\_stokes} prepara ADI e Poisson uma vez por
-execução. \texttt{advance\_step} aplica preditor, projeção e
-atualização da pressão, guardando o termo convectivo para o passo
-seguinte; o primeiro passo usa Euler na convecção por ausência de
-histórico. \texttt{solve\_navier\_stokes} implementa o laço de
-passo constante com diagnósticos em cada instante. O escalar passivo
-é avançado após a projeção da velocidade, com estado e histórico
-próprios, sem realimentar o momento. \texttt{run\_component} expõe
-componentes isolados, enquanto \texttt{run\_case} constrói e
-integra as seis configurações físicas por parâmetros lidos de
-\textit{namelist}, exportando campos e diagnósticos. As condições
-iniciais são construídas em Fortran e projetadas antes da integração.
-
-\subsection{Verificação cruzada e compilação}
+\subsection{Procedimento de comparação}
 \label{subsec:verificacao-cruzada-fortran}
 
-A verificação incremental combina testes nativos, soluções conhecidas
-ou referências independentes e comparação Python--Fortran. Para
-operações elementares, verifica-se concordância estrita quando
-pertinente; para FFT, projeção e trajetórias, empregam-se tolerâncias
-que incluem arredondamento e amplificação temporal. Para cada campo
-armazenado $q\in\{u,v,p,\omega,\chi\}$, o critério relativo da
-etapa 10 é
-\begin{equation}
- \frac{\|q_F-q_P\|_\infty}{\max|q_P|}\leq64NG\varepsilon,
- \label{eq:criterio-equivalencia-fortran}
-\end{equation}
-com $N$ passos, $G$ fixado pela calibração anterior e $\varepsilon$
-da dupla precisão. Em $t=0$, usa-se $64\varepsilon$. A comparação
-mantém malha, parâmetros, passo e instantes iguais; ela verifica a
-equivalência com a referência Python, e não a reprodução quantitativa
-dos campos do livro. A definição dos casos de referência está na
-\autoref{sec:casos-fisicos-metodologia}.
+Nos casos físicos da \autoref{sec:casos-fisicos-metodologia}, as
+simulações Python já registradas serviram de referência. O
+executável Fortran reconstruiu os campos iniciais com as mesmas
+prescrições, incluindo a projeção inicial da velocidade. O script
+de comparação forneceu ao executável a mesma malha, os parâmetros
+físicos, o passo fixo $\delta t$, o número total de passos e os
+índices dos passos em que os campos deveriam ser armazenados.
 
-O projeto usa CMake e Ninja. O perfil Debug adota
-\texttt{-std=f2008 -O0 -g -Wall -Wextra -Wimplicit-interface
--fcheck=all -fbacktrace -ffpe-trap=invalid,zero,overflow}; o perfil
-Release adota \texttt{-std=f2008 -O3}. O código de terceiros do
-\texttt{fftpack} tem configuração própria. Hardware, versões das
-bibliotecas e condições de medição são especificados na
-\autoref{sec:ambiente-computacional-dos-testes}. A equivalência é
-restrita às configurações e tolerâncias ensaiadas.
+Os campos Python foram lidos de arquivos \texttt{.npz}, e os
+diagnósticos por passo, de arquivos \texttt{.csv}. O Fortran exportou
+os campos e diagnósticos em formato binário. O script leu os dados
+em dupla precisão, reconstituiu os arranjos na ordem de armazenamento
+do Fortran e pareou os campos pelos passos registrados. Em cada
+instante armazenado, do inicial ao final, foram comparadas as
+componentes da velocidade $u$ e $v$, a pressão $p$, a vorticidade
+$\omega$ e o escalar passivo $\chi$ nas posições correspondentes da
+malha. Os registros por passo permitiram conferir a igualdade dos
+índices, dos tempos de simulação e dos valores de $\delta t$.
+
+\subsection{Critérios de equivalência numérica}
+\label{subsec:criterios-equivalencia-numerica}
+
+Sejam $q_P$ e $q_F$ os valores de um mesmo campo em Python e Fortran
+no instante comparado. O erro absoluto máximo é
+$E_\infty=\lVert q_F-q_P\rVert_\infty=\max_{i,j}|q_{F,ij}-q_{P,ij}|$.
+Com $S=\lVert q_P\rVert_\infty>0$, o erro relativo é $D=E_\infty/S$.
+Quando a referência é identicamente nula, como a pressão inicial,
+usa-se $D=E_\infty$ e o limite é aplicado em valor absoluto.
+
+A condição de aceitação para cada um dos cinco campos dos casos
+físicos, em cada instante armazenado, é dada por
+\begin{equation}
+    D \leq
+    \begin{cases}
+        64\varepsilon, & t=0,\\
+        64NG\varepsilon, & t>0,
+    \end{cases},
+    \label{eq:criterio-equivalencia-fortran}
+\end{equation}
+em que $\varepsilon=2^{-52}$ é o épsilon de máquina da dupla precisão
+(\texttt{float64} em Python e \texttt{real64} em Fortran). O número
+total de passos $N$ e o fator empírico $G$ determinam um limite
+único para todos os instantes armazenados após o inicial.
+
+Para calibrar $G$, cada configuração física foi reintegrada em
+Python na malha $64\times64$, com o mesmo passo temporal da
+referência e duas sementes fixas. Após a preparação dos campos
+iniciais, $u_0$ e $v_0$ receberam perturbações uniformes de
+amplitude máxima
+$\varepsilon\max(\lVert u_0\rVert_\infty,\lVert v_0\rVert_\infty)$.
+Adotou-se como $G$ o maior $D/\varepsilon$ em relação aos campos
+Python sem perturbação, considerando todos os campos, instantes
+armazenados e as duas sementes. As sementes, os valores de $G$ e
+os limites de cada configuração constam no
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/fortran/resultados/calibracao_trajetoria/calibracao_trajetoria.json}{registro de calibração}.
+O limite $64NG\varepsilon$ é um critério empírico, que pressupõe
+acúmulo linear das diferenças ao longo dos passos. No refinamento
+dos casos físicos, o mesmo $G$, calibrado em $64\times64$, foi
+estendido às demais malhas com o $N$ de cada execução, como
+limite extrapolado.
+
+A aprovação dos casos físicos também exigiu a igualdade dos
+registros temporais e aplicou $64NG\varepsilon$ a séries de
+diagnósticos como energia cinética e enstrofia, com a escala dada
+pelo maior módulo da série Python. A divergência máxima e as
+derivas das médias de velocidade e da massa do escalar tiveram
+limite absoluto estrito de $10^{-10}$. Também se exigiram valores
+finitos e que o número CFL máximo respeitasse o alvo do caso, com
+margem relativa de $10^{-12}$.
+
+Os ensaios isolados usaram critérios próprios. Os dados da malha
+foram comparados bit a bit. Para os operadores, aplicou-se
+$64\varepsilon$ à diferença normalizada por uma escala da operação.
+Na comparação das soluções de Thomas, ADI e Poisson e das saídas
+da projeção, empregou-se $64\max(\varepsilon,s_{\mathrm{ULP}})$,
+em que $s_{\mathrm{ULP}}$ mede a variação normalizada na saída Python
+quando se perturba a entrada em uma unidade no último lugar (ULP).
+Nos ensaios de avanço hidrodinâmico e de transporte isolado do
+escalar, calibrou-se $G$ pelos campos finais de referência com norma
+positiva, com mínimo de um. O ensaio hidrodinâmico sem avanço usou
+$64\varepsilon$.
+
+Nos ensaios de desempenho, as diferenças máximas entre os campos
+foram registradas a partir das saídas da última execução de
+aquecimento de cada configuração, conforme a carga medida descrita
+na \autoref{sec:metricas-de-erro-convergencia-e-desempenho}.
+A comparação entre as linguagens mede a concordância das soluções
+discretas. A verificação com soluções analíticas avalia a
+exatidão numérica, enquanto a comparação com a literatura
+subsidia a interpretação física dos escoamentos. Os resultados
+da comparação entre implementações são apresentados na \autoref{sec:comparacao-python-fortran}.

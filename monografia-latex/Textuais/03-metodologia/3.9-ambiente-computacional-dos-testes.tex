@@ -1,52 +1,127 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.9-ambiente-computacional-dos-testes.md
+
 \section{Ambiente computacional dos testes}
 \label{sec:ambiente-computacional-dos-testes}
 
-Os registros dos ensaios identificam o hardware, as versões das
-bibliotecas e os perfis de compilação. Essas informações permitem
-reproduzir as condições dos testes e interpretar os tempos e o
-consumo de memória da comparação Python--Fortran.
+Os experimentos de refinamento, verificação cruzada e avaliação
+de desempenho das implementações em Python e Fortran foram
+realizados no ambiente computacional apresentado na
+\autoref{tab:ambiente-computacional}.
 
-Os ensaios das primeiras etapas usaram Python 3.10.11 e NumPy 2.2.6.
-A comparação entre Euler explícito e ADI da etapa 5.7 foi executada
-em outro ambiente: Windows build 26100, Intel Xeon E5-2640 v3 a
-2,60 GHz, Python 3.12.10 e NumPy 2.2.6. Por essa diferença de máquina
-e de protocolo, seus tempos não integram os \textit{benchmarks}
-Python--Fortran da etapa 13.
+\begin{table}[htb]
+    \caption{Configuração do ambiente computacional}
+    \label{tab:ambiente-computacional}
+    \centering
+    \small
 
-A migração, o refinamento e as medições finais foram realizados no
-Windows 11 Pro 10.0.26200, com Intel Xeon E3-1225 v5 a 3,30 GHz
-(quatro núcleos) e 31,93 GiB de RAM. O ambiente utilizou Python
-3.10.11, NumPy 2.2.6, GNU Fortran 13.2.0 (MinGW-W64 UCRT), CMake
-3.29.2 e Ninja 1.12.0. A FFT Python é fornecida pelo pocketfft do
-NumPy; a FFT Fortran usa fftpack na revisão registrada como
-\texttt{0fffe7c}. O perfil Release foi compilado com
-\texttt{-std=f2008 -O3}; o perfil Debug ativou verificações de limites,
-interfaces e exceções aritméticas, além de \texttt{-O0 -g}. A
-configuração exata dos comandos e dependências está no guia de
-reprodução do projeto.
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash\hsize=0.8\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.2\hsize}X|}
 
-Os \textit{benchmarks} foram feitos em execução serial, com
-\texttt{OMP\_NUM\_THREADS}, \texttt{OPENBLAS\_NUM\_THREADS} e
-\texttt{MKL\_NUM\_THREADS} iguais a 1. O plano de energia do Windows
-era ``Equilibrado''; a frequência da CPU não foi fixada e processos
-ociosos do usuário permaneceram ativos. Esses fatores limitam a
-generalização dos tempos absolutos. O processo Python medido foi o
-interpretador base com os pacotes do ambiente virtual, pois seu
-\texttt{python.exe} funciona como lançador. A sessão e as versões
-exatas foram preservadas no registro experimental da etapa 13.
+        \hline
+        \textbf{Componente} & \textbf{Especificação} \\ \hline
 
-O refinamento da etapa 11 usou o mesmo ambiente e o perfil Release,
-mas incluiu execuções simultâneas e não mediu memória. Por isso, os
-tempos correspondentes servem apenas para rastrear os ensaios de
-refinamento. Os protocolos e os resultados da conferência final
-permanecem nos registros das etapas 13 e 14; aqui fica descrito o
-ambiente em que foram produzidos.
+        Sistema operacional &
+        Windows 11 Pro (10.0.26200) \\ \hline
 
-Na auditoria final da etapa 14, o ambiente e os comandos de reprodução
-foram registrados, os resumos de convergência e desempenho foram
-reconstruídos em diretório temporário somente a partir dos dados
-gravados, e foram conferidos o inventário, a integridade dos artefatos
-e as regressões de referência. A reconstrução dos resumos não
-reexecutou os casos físicos.
+        Processador &
+        Intel Xeon E3-1225 v5, 3,30 GHz, quatro núcleos \\ \hline
+
+        Memória RAM &
+        31,93 GiB \\ \hline
+
+        Python &
+        Versão 3.10.11 \\ \hline
+
+        NumPy &
+        Versão 2.2.6 \\ \hline
+
+        Compilador Fortran &
+        GNU Fortran 13.2.0 (MinGW-W64 UCRT) \\ \hline
+
+        Biblioteca de Fourier &
+        FFTPACK \\ \hline
+
+        Sistema de configuração de compilação &
+        CMake 3.29.2 \\ \hline
+
+        Ferramenta de compilação &
+        Ninja 1.12.0 \\ \hline
+
+    \end{tabularx}
+
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+A implementação em Fortran foi compilada utilizando dois
+perfis: \textit{Debug}, destinado à verificação das rotinas
+e à identificação de falhas durante a execução, e
+\textit{Release}, utilizado nos experimentos de refinamento
+e desempenho. Os testes nativos registrados no CTest foram
+executados nos dois perfis. As opções de compilação são
+apresentadas na \autoref{tab:perfis-compilacao}.
+
+\begin{table}[htb]
+    \caption{Perfis de compilação da implementação em Fortran}
+    \label{tab:perfis-compilacao}
+    \centering
+    \small
+
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash\hsize=0.5\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.5\hsize}X|}
+
+        \hline
+        \textbf{Perfil} & \textbf{Opções de compilação} \\ \hline
+
+        \textit{Debug} &
+        \texttt{-std=f2008 -O0 -g -Wall -Wextra}
+        \texttt{-Wimplicit-interface -fcheck=all}
+        \texttt{-fbacktrace}
+        \texttt{-ffpe-trap=invalid,zero,overflow}
+        \\ \hline
+
+        \textit{Release} &
+        \texttt{-std=f2008 -O3}
+        \\ \hline
+
+    \end{tabularx}
+
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+A biblioteca FFTPACK foi compilada separadamente, com as
+opções adicionais \texttt{-std=f2018} e \texttt{-w}.
+
+Para padronizar as condições de medição, os experimentos de
+desempenho foram executados sequencialmente, limitando o
+número de \textit{threads} das bibliotecas computacionais
+por meio das variáveis de ambiente
+\texttt{OMP\_NUM\_THREADS},
+\texttt{OPENBLAS\_NUM\_THREADS} e
+\texttt{MKL\_NUM\_THREADS}, todas configuradas com valor
+unitário.
+
+O sistema operacional permaneceu com o plano de energia
+equilibrado, sem fixação da frequência do processador.
+Processos ociosos do usuário também permaneceram ativos,
+constituindo fatores de variabilidade das medições.
+Consequentemente, os tempos absolutos obtidos estão
+condicionados ao ambiente experimental adotado.
+
+As medições em Python consideraram o processo do
+interpretador base, utilizando os pacotes instalados
+no ambiente virtual.
+
+Os ensaios preliminares da equação do calor realizados
+em outro ambiente computacional, assim como os tempos
+registrados durante execuções simultâneas dos experimentos
+de refinamento, não foram incorporados à comparação final
+de desempenho, devido às diferenças nas condições de
+execução e nos protocolos de medição.
+
+As configurações do ambiente, as dependências, os comandos
+de compilação e os registros experimentais foram preservados
+no repositório do projeto. Os comandos de compilação, teste e
+reprodução estão resumidos no Apêndice~\ref{apen:reproducao}.

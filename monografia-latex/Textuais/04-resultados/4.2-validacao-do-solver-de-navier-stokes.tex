@@ -33,23 +33,7 @@ e o caso com pressão não constante reduziu a divergência à escala de
 arredondamento. O resíduo pequeno verifica o Poisson discreto; não é
 medida de concordância com um escoamento físico.
 
-\subsection{Verificação analítica com Taylor--Green}
-
-Em $Re=10$ e $t=1$, o erro $L_2$ integral de $u$ frente à solução
-analítica caiu de $6,58539\times10^{-3}$ em $16^2$ para
-$4,13064\times10^{-4}$ em $64^2$ e $2,582\times10^{-5}$ em $256^2$.
-Vorticidade e pressão temporalmente alinhada também diminuíram com o
-refinamento; a pressão bruta requer análise separada
-(\autoref{sec:analise-de-erro}). A solução analítica complementar
-segue \citeonline{fambri2016}.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.86\textwidth]{../experiments/convergencia/resultados/figuras/tg_convergencia_espacial.png}
-\caption{Erro espacial de Taylor--Green em $t=1$, por campo e malha}
-\label{fig:tg-erro-espacial-r5}
-\fonte{Dados da etapa 12, comparados com a solução analítica.}
-\end{figure}
+\subsection{Escalar passivo e integridade dos registros}
 
 Na verificação isolada do escalar passivo, o erro $L_2$ foi
 $1,65010\times10^{-4}$, $4,15012\times10^{-5}$ e
@@ -61,8 +45,7 @@ campos hidrodinâmicos, como esperado para um escalar sem retroação.
 A auditoria da etapa 12 aprovou 224 verificações de formas, tempos,
 reprodução dos erros a partir dos campos gravados e critérios dos
 casos físicos. Ela também identificou séries insuficientes:
-Kelvin--Helmholtz Python acima de $64^2$, escalar do dipolo e algumas
-métricas da referência temporal da etapa 9. Aprovação da auditoria
+Kelvin--Helmholtz Python acima de $64^2$ e escalar do dipolo. Aprovação da auditoria
 indica consistência dos arquivos disponíveis, não completude dessas
 séries.
 

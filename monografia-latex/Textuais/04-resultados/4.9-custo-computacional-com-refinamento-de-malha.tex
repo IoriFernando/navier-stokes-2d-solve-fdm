@@ -19,23 +19,23 @@ $T_{\mathrm{passo}}\propto N_c^\alpha$ produziu os expoentes da
 \caption{Expoente empírico do tempo por passo no intervalo de malhas medido}
 \label{tab:escalabilidade-r5}
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \hline
-Implementação & Taylor--Green 16--256 & KH 16--64 & Dipolo 32--256 \\
+Implementação & KH 16--64 & Dipolo 32--256 \\
 \hline
-Python & 0,539 & 0,308 & 0,587 \\
-Fortran & 1,120 & 1,037 & 1,077 \\
+Python & 0,308 & 0,587 \\
+Fortran & 1,037 & 1,077 \\
 \hline
 \end{tabular}
 \fonte{Regressões log--log da etapa 13; números de células por direção nos títulos.}
 \end{table}
 
-O custo por célula e passo de Taylor--Green variou de 6468 ns em
-$16^2$ para 506 ns em $256^2$ no Python e de 220 para 379 ns no
-Fortran. Os expoentes locais Python cresceram de 0,22--0,38 nas
-malhas menores para 0,71--0,88 entre $128^2$ e $256^2$.
-As vazões registradas variaram de 0,11 a 1,98 milhão de
-células--passo por segundo no Python e de 2,05 a 5,04 milhões no
+No dipolo 3B, o custo por célula e passo variou de 4004 ns em
+$32^2$ para 689 ns em $256^2$ no Python e de 369 para 482 ns no
+Fortran. Os expoentes locais Python cresceram de 0,21--0,38 nas
+malhas menores para 0,71--0,72 entre $128^2$ e $256^2$.
+As vazões registradas variaram de 0,10 a 1,58 milhão de
+células--passo por segundo no Python e de 1,81 a 3,31 milhões no
 Fortran, conforme a configuração.
 No intervalo estudado, os expoentes Fortran são compatíveis com a
 combinação de operações locais $O(N_c)$ e FFT2

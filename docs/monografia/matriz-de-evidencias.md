@@ -6,9 +6,9 @@ Inventário editorial retrospectivo. Os códigos E1–E14 apontam para registros
 
 | Objetivo da [seção 1.5](capitulos/1-introdução/1.5-objetivos-especificos.md) | Etapas que fornecem evidência | Alcance comprovado |
 | --- | --- | --- |
-| 1 — fundamentos matemáticos | E7–E9; seções 2.2 e 3.3 | Atendido no âmbito teórico e metodológico; os ensaios não provam as equações contínuas. |
-| 2 — discretização espacial e temporal | E3–E8; seções 2.3–2.4, 3.2–3.3 e 4.1–4.2 | Atendido: operadores, malha e avanço aplicados e verificados nas configurações testadas. |
-| 3 — implementação modular em Fortran | E10, E12–E14; seções 3.5 e 4.7 | Atendido: tradução modular e equivalência numérica dentro de tolerância, sem identidade bit a bit. |
+| 1 — fundamentos matemáticos | E7–E9; seções 2.2 e 3.4–3.6 | Atendido no âmbito teórico e metodológico; os ensaios não provam as equações contínuas. |
+| 2 — discretização espacial e temporal | E3–E8; seções 2.3–2.4, 3.2–3.5 e 4.1–4.2 | Atendido: operadores, malha e avanço aplicados e verificados nas configurações testadas. |
+| 3 — implementação modular em Fortran | E10, E12–E14; seções 3.7 e 4.7 | Atendido: tradução modular e equivalência numérica dentro de tolerância, sem identidade bit a bit. |
 | 4 — estabilidade e convergência | E4–E5, E8–E9, E11–E12, E14; seções 4.5–4.6 | Parcialmente atendido: ordens analíticas de Taylor–Green e indicadores monitorados; limite geral não determinado; KH sem regime assintótico ou GCI. |
 | 5 — validação em problema clássico | E8–E10; seções 3.6 e 4.2–4.3 | Atendido analiticamente por Taylor–Green, com alcance físico parcial nas comparações com o livro. |
 | 6 — desempenho computacional | E11, E13–E14; seções 3.8–3.9 e 4.8–4.9 | Atendido nas implementações e na máquina medidas: tempo, memória, custo e variabilidade. |
@@ -63,15 +63,15 @@ As chaves citadas são as entradas existentes em [referencias.bib](../../monogra
 
 | Subseção | Algoritmo, parâmetros e evidência a transferir |
 | --- | --- |
-| [3.1](capitulos/3-metodologia/3.1-problema-e-dominio-computacional.md) | Domínios e hipóteses de E8–E9; [configurações dos casos](../../experiments/solver/resultados/README.md). |
-| [3.2](capitulos/3-metodologia/3.2-malha-e-condicoes-de-contorno.md) | Malha periódica escalonada, posições de $p,u,v,\chi$ e índices E3, E6–E7, E9. |
-| [3.3](capitulos/3-metodologia/3.3-formulacao-discretizada.md) | Operadores, convecção, ADI, Poisson FFT2, AB2, projeção E3–E8 e transporte conservativo do escalar E9; primeiro passo e pressão bruta. Poisson FFT–Thomas foi verificado separadamente em E6. |
-| [3.4](capitulos/3-metodologia/3.4-implementacao-de-referencia-em-python.md) | Interfaces e ordem do avanço E1–E9; [nota do solver](etapas/08-solver-navier-stokes.md). |
-| [3.5](capitulos/3-metodologia/3.5-implementacao-em-fortran.md) | Migração modular, FFTPACK, equivalência calibrada e diferenças de interface E10; [registro 10.15](../../experiments/fortran/registros/resultado-auditoria-final-10-15.md). Redigida em R4. |
-| [3.6](capitulos/3-metodologia/3.6-casos-de-validacao.md) | Soluções conhecidas E1–E7, Taylor–Green E8, KH/dipolos/escalar E9, comparação Fortran E10, restrições de malha E11–E12 e conferência E14; métodos separados dos resultados. |
-| [3.7](capitulos/3-metodologia/3.7-refinamento-de-malha.md) | Séries, transferências e referência de malha E11–E12; [execuções](../../experiments/refinamento/resultados/execucoes_refinamento.csv). |
-| [3.8](capitulos/3-metodologia/3.8-metricas-de-erro-convergencia-e-desempenho.md) | Normas, pressão alinhada, critérios, ordens locais e aparentes, regressões, fronteira de medição, dez repetições e três aquecimentos E11–E13. |
-| [3.9](capitulos/3-metodologia/3.9-ambiente-computacional-dos-testes.md) | Ambiente de E13–E14; [guia de reprodução](../guia-de-reproducao.md). |
+| [3.1](capitulos/3-metodologia/3.1-problema-e-dominio-computacional.md) | Domínio periódico, problema de valor inicial e sequência de testes das etapas 1–9. |
+| [3.2](capitulos/3-metodologia/3.2-malha-operadores-e-sistemas-tridiagonais.md) | Thomas convencional e periódico, malha e posições de avaliação, estênceis e verificações E1–E3. |
+| [3.3](capitulos/3-metodologia/3.3-equacao-do-calor.md) | Equação do calor por Euler explícito e Crank–Nicolson com ADI, com referências contínua e discreta (E4–E5). |
+| [3.4](capitulos/3-metodologia/3.4-poisson-e-metodo-de-projecao.md) | Poisson híbrido e FFT2, compatibilidade, resíduo e verificação da projeção (E6–E7). |
+| [3.5](capitulos/3-metodologia/3.5-integracao-do-solver-de-navier-stokes.md) | Convecção, AB2, preditor ADI e laço integrado do solver com FFT2 (E8). Discretização e integração do escalar passivo (E9). |
+| [3.6](capitulos/3-metodologia/3.6-casos-fisicos.md) | Condições iniciais, quatro casos de Danaila e seis configurações de Kelvin–Helmholtz e dipolos com escalar, com diagnósticos de E9. |
+| [3.7](capitulos/3-metodologia/3.7-implementacao-em-fortran.md) | Migração modular, FFTPACK, compilação e equivalência calibrada (E10). |
+| [3.8](capitulos/3-metodologia/3.8-refinamento-metricas-e-desempenho.md) | Refinamento, referências entre malhas, ordens de convergência e protocolo de tempo e memória (E11–E13). |
+| [3.9](capitulos/3-metodologia/3.9-ambiente-computacional-dos-testes.md) | Ambiente de execução e conferência dos artefatos (E13–E14). |
 
 ## Capítulo 4 — Resultados e discussão
 
@@ -104,7 +104,7 @@ Os CSVs e registros são a fonte dos números; as figuras selecionadas em R5 sã
 | --- | --- |
 | [Resumo e *abstract*](elementos-complementares/pre-textuais.md) | Síntese de 4.5, 4.7, 5.1 e 5.2; números de E12–E13 já citados no corpo; sem resultado novo. |
 | Siglas e símbolos | Siglas e notação efetivamente usadas nos arquivos LaTeX dos capítulos. |
-| [Apêndice A](elementos-complementares/pos-textuais.md) | Algoritmos das seções 2.6 e 3.3 (E1–E2, E8). |
+| [Apêndice A](elementos-complementares/pos-textuais.md) | Algoritmos das seções 2.6, 3.2 e 3.5 (E1–E2, E8). |
 | Apêndice B | [Guia de reprodução](../guia-de-reproducao.md) e ambiente de 3.9 (E14). |
 | Apêndice C | Registro principal de cada etapa E1–E14, conforme o índice desta matriz. |
 | Anexos | Nenhum: não há material de terceiros reproduzido. |

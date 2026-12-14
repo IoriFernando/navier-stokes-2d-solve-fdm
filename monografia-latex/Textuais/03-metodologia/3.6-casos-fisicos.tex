@@ -1,239 +1,314 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.6-casos-fisicos.md
-\section{Casos físicos e transporte passivo}
+\section{Configuração e execução dos casos físicos}
 \label{sec:casos-fisicos-metodologia}
 
-O \textit{solver} integrado foi aplicado ao jato de
-Kelvin--Helmholtz e aos dipolos de vórtices descritos por
-\citeonline{danaila2007}. A evolução foi examinada por campos de
-vorticidade e diagnósticos do escoamento. Após a verificação isolada
-do transporte passivo, os mesmos casos foram executados com escalar,
-e a ausência de retroação foi conferida comparando as soluções
-hidrodinâmicas com e sem transporte.
+Os jatos de Kelvin--Helmholtz e os dipolos de vórtices foram usados
+para avaliar o \textit{solver} integrado em escoamentos periódicos
+com convecção, difusão e transporte de um escalar passivo. As
+configurações de \citeonline{danaila2007} orientaram os ensaios do
+desenvolvimento do jato, da propagação de um dipolo e da colisão
+entre dois dipolos.
 
-\subsection{Escoamentos físicos}
+\subsection{Configurações experimentais}
 \label{subsec:escoamentos-fisicos}
 
-\citeonline{danaila2007} propõem duas classes de escoamentos
-relativamente simples que ilustram mecanismos básicos encontrados em
-escoamentos reais mais complexos. Ambos partem de um campo de velocidade
-prescrito; a pressão inicial é nula, e o campo de pressão correto se
-estabelece pelo cálculo após o primeiro passo de tempo
-\cite{danaila2007}. A \autoref{tab:parametros-casos-fisicos}
-reúne os parâmetros dos casos simulados, definidos por
-\citeonline{danaila2007}.
+A \autoref{tab:parametros-casos-fisicos} reúne as seis configurações
+executadas em Python e Fortran, com $c_{\mathrm{fl}}$ indicando o
+CFL de referência. A resolução do livro inclui o
+extremo duplicado de cada direção. O armazenamento de posições
+independentes preserva o espaçamento da malha de referência.
 
-\subsubsection{Jato de Kelvin--Helmholtz}
-
-A instabilidade de \mbox{Kelvin--Helmholtz} ocorre em escoamentos com
-cisalhamento. Em um jato, ela se desenvolve nas camadas de
-cisalhamento entre o fluido injetado e o fluido em repouso e enrola
-essas camadas em vórtices, os chamados olhos de gato de Kelvin
-\cite{danaila2007}. A condição inicial é o perfil de um
-jato com uma perturbação senoidal:
-\begin{equation}
-	\begin{aligned}
-		v(x, y) &= 0, \qquad u(x, y) = u_1(y)\left[ 1 + u_2(x) \right], \\
-		u_1(y) &= \frac{U_0}{2}\left[ 1 + \tanh\left( \frac{P_j}{2}
-		\left( 1 - \frac{|L_y/2 - y|}{R_j} \right) \right) \right], \qquad
-		u_2(x) = A_x \sin\left( \frac{2\pi x}{\lambda_x} \right).
-	\end{aligned}
-	\label{eq:condicao-inicial-kh}
-\end{equation}
-O perfil médio $u_1$ vale aproximadamente $U_0$ na faixa central, de
-meia largura $R_j$, e se anula fora dela, com uma transição cuja
-espessura é controlada por $P_j$; a perturbação $u_2$, de amplitude
-$A_x$ e comprimento de onda $\lambda_x$, dispara a instabilidade. Os dois
-perfis respeitam a periodicidade nos contornos. Os casos 1 e 2 diferem
-apenas no comprimento de onda e no número de Courant de referência; os
-autores mostram a vorticidade do caso 1 em $t = 0{,}15$,
-$0{,}45$ e $1{,}05$ \cite{danaila2007}.
-
-\subsubsection{Dipolo de vórtices}
-
-Um dipolo é um par de vórtices de sinais opostos. Quando os dois têm a
-mesma intensidade, a estrutura é estável e se propaga ao longo de seu
-eixo de simetria com velocidade quase constante, por autoindução
-\cite{danaila2007}. Cada vórtice, de centro $(x_v, y_v)$,
-tamanho $l_v$ e intensidade $\psi_0$, é descrito pela função de
-corrente da qual derivam as velocidades:
-\begin{equation}
-	\psi(x, y) = \psi_0 \exp\left( -\frac{(x - x_v)^2 + (y - y_v)^2}{l_v^2}
-	\right), \qquad
-	u = \frac{\partial \psi}{\partial y}, \qquad
-	v = -\frac{\partial \psi}{\partial x}.
-	\label{eq:vortice}
-\end{equation}
-O dipolo é a superposição de dois vórtices de mesmo tamanho e
-intensidades $\pm\psi_0$, dispostos simetricamente em relação à direção
-de propagação. Essa construção não é compatível com as equações de
-\mbox{Navier--Stokes}, e os campos de velocidade e pressão se ajustam
-após o primeiro passo \cite{danaila2007}. No caso 3, os
-vórtices estão em $x_v = L_x/4$ e $y_v = L_y/2 \pm 0{,}05$, e o dipolo
-se propaga no sentido positivo de $x$; os autores mostram a
-vorticidade em $t = 0{,}070822$, $0{,}92068$ e $2{,}0538$
-\cite{danaila2007}. O caso 4 acrescenta um segundo dipolo que
-se propaga no sentido oposto, sem fixar suas coordenadas
-\cite{danaila2007}.
-
-\begin{table}[htb]
-	\caption{Parâmetros dos escoamentos físicos}
-	\label{tab:parametros-casos-fisicos}
-	\centering
-	\small
-	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=1.2\hsize}X|>{\raggedright\arraybackslash\hsize=0.8\hsize}X|>{\raggedright\arraybackslash\hsize=0.8\hsize}X|>{\raggedright\arraybackslash\hsize=1.2\hsize}X|}
-		\hline
-		\textbf{Parâmetro} & \textbf{Jato, caso 1} & \textbf{Jato, caso 2} &
-		\textbf{Dipolo, caso 3} \\ \hline
-		Domínio $\Omega$ & $[0, 2) \times [0, 1)$ & $[0, 2) \times [0, 1)$ &
-		$[0, 1)^2$ \\ \hline
-		Pontos no livro; células neste trabalho &
-		$65^2$; $64^2$ & $65^2$; $64^2$ & $65^2$; $64^2$ \\ \hline
-		$Re$ & $1000$ & $1000$ & $1000$ \\ \hline
-		$c_{\mathrm{fl}}$ de referência & $0{,}2$ & $0{,}1$ & $0{,}4$ \\ \hline
-		Perfil do jato & $U_0 = 1$, $P_j = 20$, $R_j = L_y/4$, $A_x = 0{,}5$ &
-		$U_0 = 1$, $P_j = 20$, $R_j = L_y/4$, $A_x = 0{,}5$ & --- \\ \hline
-		$\lambda_x$ & $0{,}5L_x$ & $0{,}25L_x$ & --- \\ \hline
-		Vórtices & --- & --- & $\psi_0 = \pm 0{,}01$, centros
-		$(0{,}25;\, 0{,}5 \pm 0{,}05)$ \\ \hline
-		$l_v$ & --- & --- &
-		$0{,}4\sqrt{2}\min\{x_v, y_v,$ $L_x - x_v, L_y - y_v\}$ \\ \hline
-		Instantes de comparação & $0{,}15$; $0{,}45$; $1{,}05$ & $0{,}15$; $0{,}45$; $0{,}875$ &
-		$0{,}070822$; $0{,}92068$; $2{,}0538$ \\ \hline
-	\end{tabularx}
-	\fonte{Elaborado pelo autor (2026), a partir de
-	\citeonline{danaila2007}.}
+\begin{table}[H]
+    \caption{Configurações dos casos físicos}
+    \label{tab:parametros-casos-fisicos}
+    \centering
+    \small
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash\hsize=1.02\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.18\hsize}X
+        |>{\centering\arraybackslash\hsize=0.58\hsize}X
+        |>{\centering\arraybackslash\hsize=0.66\hsize}X
+        |>{\centering\arraybackslash\hsize=0.66\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.90\hsize}X|}
+        \hline
+        \multicolumn{6}{|l|}{Malha $64\times64$, $Re=1000$, $Pe=1000$ e estado inicial registrado em $t=0$.} \\ \hline
+        \textbf{Caso} & \textbf{Domínio} & $c_{\mathrm{fl}}$ &
+        $\lambda_x/L_x$ & $|\psi_0|$ & \textbf{Instantes solicitados ($t>0$)} \\ \hline
+        Jato 1 & $[0,2)\times[0,1)$ & $0{,}2$ & $0{,}5$ & --- &
+        $0{,}15$, $0{,}45$, $1{,}05$ \\ \hline
+        Jato 2 & $[0,2)\times[0,1)$ & $0{,}1$ & $0{,}25$ & --- &
+        $0{,}15$, $0{,}45$, $0{,}875$ \\ \hline
+        Dipolo 3A & $[0,1)^2$ & $0{,}4$ & --- & $0{,}01$ &
+        $0{,}070822$, $0{,}92068$, $2{,}0538$ \\ \hline
+        Dipolo 3B & $[0,1)^2$ & $0{,}4$ & --- & $0{,}1$ &
+        $0{,}070822$, $0{,}92068$, $2{,}0538$ \\ \hline
+        Colisão 4A & $[0,1)^2$ & $0{,}4$ & --- & $0{,}01$ &
+        $0{,}070822$, $1{,}3456$, $2{,}0538$ \\ \hline
+        Colisão 4B & $[0,1)^2$ & $0{,}4$ & --- & $0{,}1$ &
+        $0{,}070822$, $1{,}3456$, $2{,}0538$ \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor (2026) com base em
+    \citeonline{danaila2007} e nas configurações do projeto.}
 \end{table}
 
-\subsubsection{Adaptações adotadas}
+Os parâmetros dos jatos e a intensidade das variantes A seguem o
+Exercício 12.6 de \citeonline{danaila2007}. As variantes B testam
+uma intensidade alternativa como hipótese experimental deste
+trabalho. Para a colisão, o livro especifica a propagação em
+sentidos opostos. Neste trabalho, o segundo dipolo foi posicionado
+pelo espelhamento em relação a $x=L_x/2$, com inversão dos sinais
+dos vórtices.
 
-Os casos físicos foram executados com os parâmetros explicitados no
-livro e com as seguintes adaptações metodológicas:
-\begin{enumerate}[label=(\alph*)]
-	\item \textbf{Malha.} Os $65$ pontos por direção do livro incluem o
-	ponto final, que a periodicidade identifica com o primeiro; neste
-	trabalho, a mesma malha tem $64 \times 64$ células independentes
-	(\autoref{sec:malha-e-condicoes-de-contorno}).
-	\item \textbf{Projeção inicial.} As expressões das
-	\autoref{eq:condicao-inicial-kh} e \autoref{eq:vortice}, amostradas na
-	malha, não têm divergência discreta nula, e a gaussiana do vórtice não
-	é exatamente periódica. Em vez de deixar o ajuste para o primeiro
-	passo, o campo inicial é projetado antes da integração, pela solução
-	de uma equação de Poisson e pela correção da
-	\autoref{sec:metodo-de-projecao}, de modo que $\mathbf{q}_0$ satisfaça
-	a \autoref{eq:problema-valor-inicial} na forma discreta. O potencial
-	dessa projeção não é tratado como pressão, e a pressão inicial
-	permanece nula, como no livro.
-	\item \textbf{Escalar passivo.} Os primeiros ensaios físicos foram
-	hidrodinâmicos. A execução completa acrescentou o transporte de
-	$\chi$ com $Pe=1000$, sem realimentação da velocidade, para todos
-	os seis conjuntos de parâmetros (\autoref{subsec:escalar-discreto}).
-	\item \textbf{Caso 4.} As coordenadas do segundo dipolo são fixadas em
-	$(0{,}75;\, 0{,}55)$ e $(0{,}75;\, 0{,}45)$, com os sinais invertidos,
-	espelhando o primeiro em relação a $x = L_x/2$. Ambos os casos de
-	dipolo foram integrados até $t=2{,}0538$.
-	\item \textbf{Intensidade alternativa.} Além dos casos 3A e 4A,
-	com $\psi_0=\pm0{,}01$ do exercício, foram executados 3B e 4B com
-	$\psi_0=\pm0{,}1$. A segunda intensidade é hipótese experimental,
-	não um valor atribuído a \citeonline{danaila2007}.
-\end{enumerate}
-
-Os jatos 1 e 2 e os dipolos 3A, 3B, 4A e 4B constituem as seis
-configurações completas. A tabela resume os três conjuntos de parâmetros
-publicados que serviram de ponto de partida; os parâmetros do caso 4 e
-da hipótese alternativa foram explicitados acima.
-
-\subsection{Condições iniciais discretas}
+\subsection{Implementação das condições iniciais}
 \label{subsec:condicoes-iniciais-discretas}
 
-As condições iniciais analíticas são amostradas nas posições de cada
-variável: $u$ nas faces oeste $(x_i^c, y_j^m)$, $v$ nas faces sul
-$(x_i^m, y_j^c)$ e, quando houver, $p$ nos centros $(x_i^m, y_j^m)$. No jato, o perfil da \autoref{eq:condicao-inicial-kh} é
-amostrado nas faces de $u$, com $v = 0$.
-
-No dipolo, as velocidades de cada vórtice são as derivadas analíticas da
-função de corrente \cite{danaila2007},
-avaliadas diretamente nas faces:
+Nos jatos, as rotinas \texttt{jet\_profile} e
+\texttt{jet\_perturbation} geram o perfil transversal e a perturbação
+longitudinal. O perfil usa $U_0=1$, $P_j=20$, $R_j=L_y/4$ e
+$A_x=0{,}5$, conforme \citeonline{danaila2007}. Antes da projeção,
+as componentes da velocidade e seus perfis são dados por:
 \begin{equation}
-	u^*_{i,j} = -\frac{2(y_j^m - y_v)}{l_v^2}\,\psi(x_i^c, y_j^m),
-	\qquad
-	v^*_{i,j} = \frac{2(x_i^m - x_v)}{l_v^2}\,\psi(x_i^m, y_j^c),
-	\label{eq:dipolo-discreto}
+    \begin{gathered}
+        u(x,y)=u_1(y)\bigl[1+u_2(x)\bigr]\qquad v(x,y)=0 \\[4pt]
+        u_1(y)=\frac{U_0}{2}\left[1+\tanh\left(
+            \frac{P_j}{2}\left(1-\frac{\lvert L_y/2-y\rvert}{R_j}\right)
+        \right)\right]
+        \qquad
+        u_2(x)=A_x\sin\left(\frac{2\pi x}{\lambda_x}\right)
+    \end{gathered}
+    \label{eq:condicao-inicial-kh}
 \end{equation}
-e as contribuições dos vórtices são somadas em cada face.
 
-Nos dois casos físicos, o campo amostrado $\mathbf{q}^*$ é projetado
-antes da integração (\autoref{subsec:escoamentos-fisicos}):
-resolve-se $\Delta_h\phi = \operatorname{div}_h(\mathbf{q}^*)$ pelo
-método FFT2 e adota-se $\mathbf{q}^0 = \mathbf{q}^* - G_h\phi$. Essa
-operação não envolve $\delta t$ nem altera a pressão, que começa nula, e
-o potencial $\phi$ não se confunde com a função de corrente $\psi$. O
-\textit{solver} só inicia a integração se a divergência inicial
-normalizada for no máximo $10^{-12}$, de modo que todos os casos partem
-de um campo discretamente solenoidal.
+A rotina \texttt{kelvin\_helmholtz} amostra $u$ nas faces oeste.
+Em Python, os dois perfis unidimensionais são multiplicados por
+expansão dos eixos. Em Fortran, os perfis são combinados em laços
+sobre as posições de $u$. O escalar inicial dos jatos é obtido do
+mesmo perfil analítico, amostrado nos centros das células.
 
-Para acompanhar o dipolo, a posição de cada núcleo é o vértice de
-máximo ou de mínimo de $\omega_{i,j}$, e o centro do dipolo é o ponto
-médio entre eles, calculado com a menor distância periódica em cada
-direção. Entre passos sucessivos, a posição é desenrolada para que a
-trajetória não salte $L_x$ ou $L_y$ quando o dipolo atravessa o
-contorno. Essa estimativa tem resolução limitada pelos espaçamentos da
-malha.
+Nos dipolos, cada vórtice é descrito pela função de corrente
+gaussiana de \citeonline{danaila2007}:
+\begin{equation}
+    \psi(x,y)=\psi_0
+    \exp\left(-\frac{(x-x_v)^2+(y-y_v)^2}{l_v^2}\right).
+    \label{eq:vortice}
+\end{equation}
 
-\subsection{Execução dos casos físicos e do escalar}
+A escala $l_v=0{,}4\sqrt{2}\min\{x_v,y_v,L_x-x_v,L_y-y_v\}$
+é calculada para cada centro. O dipolo inicial tem vórtices em
+$x_v=L_x/4$, com $y_v=L_y/2+0{,}05$ para o de sinal positivo e
+$y_v=L_y/2-0{,}05$ para o de sinal negativo. Nas colisões, o par
+adicional ocupa $x_v=3L_x/4$. As contribuições de um vórtice são
+calculadas nas faces próprias de $u$ e de $v$:
+\begin{equation}
+    u^*_{i,j}=-\frac{2(y_j^m-y_v)}{l_v^2}\,\psi(x_i^c,y_j^m),
+    \qquad
+    v^*_{i,j}=\frac{2(x_i^m-x_v)}{l_v^2}\,\psi(x_i^m,y_j^c).
+    \label{eq:dipolo-discreto}
+\end{equation}
+
+A rotina \texttt{superpose\_vortices} soma as contribuições de dois
+ou quatro vórtices. O Python avalia as matrizes de cada componente
+a partir dos vetores de coordenadas, e o Fortran acumula as
+contribuições em cada face por laços explícitos.
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/initial_conditions.py#L159-L165}{\texttt{initial\_conditions.py}})
+\begin{lstlisting}[style=metodologia,language=Python]
+lv = vortex_length(x_center, y_center, grid["lx"], grid["ly"])
+u_vortex, _ = vortex_velocity(xu[:, None], yu[None, :], psi0,
+                               x_center, y_center, lv)
+_, v_vortex = vortex_velocity(xv_grid[:, None], yv_grid[None, :], psi0,
+                               x_center, y_center, lv)
+u += u_vortex
+v += v_vortex
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/initial_conditions.f90#L258-L268}{\texttt{initial\_conditions.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+do j = 1, grid%ny
+    do i = 1, grid%nx
+        ! u nas faces (x_primary, y_secondary); v em (x_secondary, y_primary).
+        call vortex_velocity(grid%x_primary(i), grid%y_secondary(j), vortices(k)%psi0, &
+                             vortices(k)%xv, vortices(k)%yv, lv, u_vortex, v_vortex)
+        u(i, j) = u(i, j) + u_vortex
+        call vortex_velocity(grid%x_secondary(i), grid%y_primary(j), vortices(k)%psi0, &
+                             vortices(k)%xv, vortices(k)%yv, lv, u_vortex, v_vortex)
+        v(i, j) = v(i, j) + v_vortex
+    end do
+end do
+\end{lstlisting}
+\end{minipage}
+
+Nos dipolos, o escalar é inicializado com valor unitário em uma
+faixa de 21 colunas próximas ao centro do domínio e zero no restante.
+O procedimento usa os mesmos centros de célula em ambas as
+linguagens, com o deslocamento correspondente à base dos índices.
+
+O campo amostrado $\mathbf q^*$ passa por uma projeção inicial
+antes da integração. Essa adaptação resolve
+$\Delta_h\phi_0=\operatorname{div}_h\mathbf q^*$ por FFT2 e usa
+$\mathbf q^0=\mathbf q^*-G_h\phi_0$. O potencial $\phi_0$ serve
+para corrigir a velocidade inicial. A pressão $p^0$ é inicializada
+separadamente com valor nulo.
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/solver/comum/passive_scalar_common.py#L50-L55}{\texttt{passive\_scalar\_common.py}})
+\begin{lstlisting}[style=metodologia,language=Python]
+grid = create_grid(case3.LX, case3.LY, nx, ny)
+u_star, v_star = vortex_dipole(grid, case=case, psi0=psi0)
+u, v = project_initial_velocity(u_star, v_star, grid)
+chi = vortex_dipole_scalar(grid)
+times = case3.SNAPSHOT_TIMES if case == 3 else CASE4_TIMES
+return grid, u, v, np.zeros_like(u), chi, case3.RE, case3.CFL, times
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/app/run_case.f90#L131-L136}{\texttt{run\_case.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+call vortex_dipole(grid, caso, psi0, u_star, v_star, stat_inner)
+if (stat_inner /= IC_OK) return
+call project_initial_velocity(u_star, v_star, grid, poisson, u, v, stat_inner)
+if (stat_inner /= IC_OK) return
+call vortex_dipole_scalar(grid, chi, stat_inner)
+if (stat_inner /= IC_OK) return
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Execução das simulações}
 \label{subsec:casos-fisicos-python}
 
-Os scripts de Kelvin--Helmholtz reutilizam preparação ADI e Poisson
-FFT2 durante cada trajetória a passo constante e preservam o estado
-convectivo ao reter os quatro instantes de comparação. Os dados de
-diagnóstico por passo são exportados em CSV e os campos em NPZ;
-as animações são derivadas desses campos. A comparação dos dois jatos
-usa os mesmos instantes e uma escala cromática comum. O experimento
-do dipolo emprega o mesmo avanço, acrescentando a posição dos núcleos
-e o desenrolamento periódico da trajetória.
+Em Python, os scripts consultam a configuração do jato ou a
+variante de dipolo, constroem a malha e escolhem o passo pela
+política de CFL. Em Fortran, o executável \texttt{run\_case}
+lê o \textit{namelist} \texttt{caso\_fisico}, que especifica
+a geometria, os parâmetros físicos, o passo, a quantidade de
+avanços e os índices dos estados a armazenar. A rotina de
+execução preenche esse arquivo a partir da configuração
+Python, preservando a agenda temporal da referência.
 
-O módulo \texttt{passive\_scalar.py} calcula a divergência dos fluxos
-de face da \autoref{eq:fluxo-escalar-discreto} e reutiliza as rotinas
-ADI com difusividade $Pe^{-1}$. Um estado separado guarda o escalar e
-seu histórico convectivo. O script de casos completos avança primeiro
-o estado hidrodinâmico e, com a nova velocidade projetada, atualiza o
-escalar; não modifica o núcleo de Navier--Stokes. Cada uma das seis
-configurações tem campos e diagnósticos próprios. Para consolidar a
-etapa 9, um script lê os arquivos já salvos, verifica formas,
-finitude, instantes e diagnósticos, calcula métricas e produz figuras
-sem repetir a simulação. O inventário registra tamanho e SHA-256 dos
-artefatos usados.
+As duas versões inicializam o estado com uma chamada de zero
+passos a \texttt{solve\_navier\_stokes}. A preparação do avanço
+hidrodinâmico e a preparação do escalar são então feitas antes
+do laço e reutilizadas em todos os passos.
 
-\subsection{Referências e diagnósticos}
+\noindent\begin{minipage}{\linewidth}
+\textbf{Python} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/experiments/solver/comum/passive_scalar_common.py#L122-L127}{\texttt{passive\_scalar\_common.py}})
+\begin{lstlisting}[style=metodologia,language=Python]
+grid, u0, v0, p0, chi0, re, cfl, times = prepare_case(label, nx, ny)
+dt, count, targets, per_interval = time_schedule(label, u0, v0, grid, n_steps)
+hydro, _ = solve_navier_stokes(u0, v0, p0, grid, dt, re, 0)
+hydro_prepared = prepare_navier_stokes(grid, dt, re)
+scalar_prepared = prepare_passive_scalar(grid, dt, PE)
+scalar = initial_scalar_state(chi0, u0, v0, grid)
+\end{lstlisting}
+\end{minipage}
 
-Para Kelvin--Helmholtz 1, adotaram-se $Re=1000$, domínio
-$[0,2)\times[0,1)$, malha $64^2$, CFL de referência $0,2$ e
-$\lambda_x=1$; para o caso 2, CFL de referência $0,1$ e
-$\lambda_x/L_x=0,25$. Os campos foram retidos nos instantes das
-figuras correspondentes de \citeonline{danaila2007}. Em cada passo,
-registraram-se CFL, divergência, médias das velocidades, energia e
-enstrofia. A comparação com a vorticidade impressa é qualitativa e
-não define erro de reprodução física.
+\noindent\begin{minipage}{\linewidth}
+\textbf{Fortran} (\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/app/run_case.f90#L146-L154}{\texttt{run\_case.f90}})
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+call solve_navier_stokes(u, v, p, grid, dt, re, 0, hydro, dados, stat_inner)
+if (stat_inner /= NS_OK) return
+call prepare_navier_stokes(grid, dt, re, hydro_prepared, stat_inner)
+if (stat_inner /= NS_OK) return
+stat = 5
+call prepare_passive_scalar(grid, dt, pe, scalar_prepared, stat_inner)
+if (stat_inner /= SCALAR_OK) return
+call initial_scalar_state(chi, u, v, grid, scalar, stat_inner)
+if (stat_inner /= SCALAR_OK) return
+\end{lstlisting}
+\end{minipage}
 
-Para o dipolo, as velocidades iniciais nas faces foram comparadas com
-as expressões de \citeonline{danaila2007}; a
-vorticidade foi confrontada, no interior do domínio, com a expressão
-analítica obtida da \autoref{eq:vortice},
-$\omega = -\Delta\psi = 4\psi\,(1 - r^2/l_v^2)/l_v^2$, com
-$r^2 = (x - x_v)^2 + (y - y_v)^2$. A projeção inicial e o avanço até o último instante da figura publicada
-foram acompanhados por divergência, CFL, médias, extremos de
-vorticidade e posições dos núcleos. A intensidade $\psi_0=0,01$ foi
-preservada como parâmetro publicado; $\psi_0=0,1$ é uma hipótese
-experimental alternativa, sustentada pela investigação do
-deslocamento, sem atribuição aos autores e sem reivindicação de
-reprodução quantitativa integral.
+A cada passo, o laço avança o estado hidrodinâmico, usa as
+velocidades projetadas no módulo do escalar e registra os
+diagnósticos. Os campos $u$, $v$, $p$, $\omega$ e $\chi$ são
+gravados nos passos selecionados. Nos jatos, os instantes
+solicitados coincidem com a malha temporal dentro da tolerância
+de arredondamento. Nos dipolos, cada instante intermediário é
+associado ao passo mais próximo. Os tempos solicitados e efetivos
+podem ser consultados nos
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/tree/581b7b520ce91def75e644d92da5216ae3e04618/experiments/solver/resultados}{registros de execução}.
 
-O transporte passivo foi verificado isoladamente por advecção e
-difusão periódicas com referência analítica, difusão pura, conservação
-de massa, malha retangular e refinamento. Depois foi integrado aos
-seis casos completos com $Pe=1000$. A ausência de retroação foi
-verificada comparando, elemento a elemento e sob o mesmo passo, os
-campos hidrodinâmicos com e sem escalar. Massa, variância, extremos e
-saída da faixa inicial foram registrados. Um consolidador conferiu
-formas, finitude, tempos e diagnósticos nos arquivos salvos, sem nova
-simulação.
+Os scripts Python gravam metadados em JSON, diagnósticos em CSV
+e campos em arquivos NPZ. A partir desses dados, são produzidos
+painéis dos campos, séries temporais em PNG e animações em GIF.
+O executável Fortran grava as matrizes de diagnósticos e campos
+em um fluxo binário sem formatação. A rotina de pós-processamento
+em Python lê esse fluxo, exporta os dados em CSV e NPZ e gera os
+painéis de comparação.
+
+\subsection{Diagnósticos e critérios de comparação}
+\label{subsec:diagnosticos-casos-fisicos}
+
+Os diagnósticos da \autoref{tab:diagnosticos-casos-fisicos} foram
+usados para examinar a evolução e conferir a consistência
+numérica das trajetórias. A notação $\langle\cdot\rangle$ indica
+a média espacial dos valores amostrados.
+
+Para o dipolo isolado, os núcleos são localizados nos vértices de
+máximo e mínimo de vorticidade. O centro é o ponto médio obtido
+pela menor distância periódica entre os núcleos. O deslocamento é
+acumulado usando a menor distância entre centros sucessivos, o
+que evita saltos ao cruzar uma borda. Nas colisões, o pós-processamento
+busca até dois extremos locais por sinal e associa os núcleos aos
+do instante anterior pela distância periódica. A posição permanece
+ausente quando o núcleo não é identificado. Nos campos Fortran,
+as posições são extraídas em pós-processamento nos instantes
+armazenados.
+
+\begin{table}[H]
+    \caption{Diagnósticos dos casos físicos}
+    \label{tab:diagnosticos-casos-fisicos}
+    \centering
+    \small
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash\hsize=0.86\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.14\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.00\hsize}X|}
+        \hline
+        \textbf{Diagnóstico} & \textbf{Registro} &
+        \textbf{Uso ou critério} \\ \hline
+        Vorticidade &
+        Campo nos vértices da malha &
+        Painéis dos escoamentos e localização dos núcleos \\ \hline
+        Divergência e médias da velocidade &
+        Norma máxima e RMS de $\operatorname{div}_h\mathbf q$,
+        médias de $u$ e $v$ &
+        Divergência máxima e deriva das médias inferiores a
+        $10^{-10}$ \\ \hline
+        Número de Courant &
+        Diagnóstico a cada passo com a escala advectiva da malha &
+        Máximo de até $c_{\mathrm{fl}}(1+10^{-12})$ \\ \hline
+        Energia cinética e enstrofia &
+        $\tfrac12\langle u^2+v^2\rangle$ e
+        $\tfrac12\langle\omega^2\rangle$ &
+        Séries temporais do escoamento \\ \hline
+        Núcleos dos vórtices &
+        Posições dos extremos e deslocamento do centro no dipolo isolado &
+        Trajetória no domínio periódico \\ \hline
+        Escalar passivo &
+        Massa por soma ponderada pela área, variância,
+        mínimo, máximo e desvios da faixa inicial &
+        Deriva absoluta de massa inferior a $10^{-10}$ e
+        acompanhamento da faixa de valores \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+As Figuras 12.5--12.8 de \citeonline{danaila2007} fornecem a
+referência visual para os campos de vorticidade e do escalar. Os
+painéis dos dipolos usaram as variantes B no cotejo visual. Para
+estimar as posições dos núcleos nas Figuras 12.7 e 12.8, as páginas
+282 e 283 da obra foram renderizadas a 200 dpi. As coordenadas
+foram obtidas pelos centroides dos pixels saturados de cada núcleo,
+convertidos para as coordenadas do domínio. Nas simulações das
+variantes A e B, as posições foram extraídas dos extremos discretos
+da vorticidade. A comparação quantitativa com as figuras
+restringiu-se a essas posições.
+A conferência dos arquivos incluiu dimensões, finitude e consistência
+da vorticidade e da massa do escalar com os dados de cada passo.
+A verificação cruzada entre as linguagens é apresentada na
+\autoref{sec:implementacao-em-fortran}.

@@ -7,29 +7,39 @@ a [matriz de evidências](../../matriz-de-evidencias.md) e as
 
 ## Estrutura vigente
 
-A implementação de referência em Python foi desenvolvida por etapas.
-Primeiro, foram implementados e verificados isoladamente os
-solucionadores tridiagonais, a malha periódica e os operadores de
-diferenças finitas. A equação do calor serviu como primeiro problema
-de integração para verificar o avanço difusivo com o laplaciano
-discreto e, na formulação implícita, as varreduras ADI. Em seguida,
-foram verificados os solucionadores de Poisson e o método de projeção.
-Esses componentes foram integrados ao avanço de Navier–Stokes e
-aplicados aos casos físicos. A versão em Fortran foi desenvolvida a
-partir dos módulos de referência e comparada à implementação em
-Python.
+O [fluxograma de abertura](../../../../monografia-latex/Textuais/03-Metodologia.tex)
+mostra a sequência de implementação e verificação em Python, da
+resolução tridiagonal aos casos físicos, seguida da tradução modular
+para Fortran e da comparação das duas implementações.
 
-- [3.1 Problema e domínio computacional](3.1-problema-e-dominio-computacional.md)
-- [3.2 Malha, operadores e sistemas tridiagonais](3.2-malha-operadores-e-sistemas-tridiagonais.md)
-- [3.3 Equação do calor](3.3-equacao-do-calor.md)
-- [3.4 Poisson e método de projeção](3.4-poisson-e-metodo-de-projecao.md)
-- [3.5 Integração do solver de Navier–Stokes](3.5-integracao-do-solver-de-navier-stokes.md)
-- [3.6 Casos físicos e transporte passivo](3.6-casos-fisicos.md)
-- [3.7 Implementação em Fortran e verificação cruzada](3.7-implementacao-em-fortran.md)
-- [3.8 Refinamento, métricas e desempenho](3.8-refinamento-metricas-e-desempenho.md)
-- [3.9 Ambiente computacional dos testes](3.9-ambiente-computacional-dos-testes.md)
+### Roteiro por seção
+
+| Seção | O que explicar |
+| --- | --- |
+| [3.1 Problema computacional](3.1-problema-e-dominio-computacional.md) | Delimite as hipóteses do escoamento bidimensional incompressível e do domínio periódico. |
+| [3.2 Malha, operadores e sistemas tridiagonais](3.2-malha-operadores-e-sistemas-tridiagonais.md) | Apresente Thomas convencional e periódico, a malha escalonada e os operadores. Descreva os testes com soluções ou campos conhecidos, o refinamento e a verificação da identidade $D_hG_h=\Delta_h$. |
+| [3.3 Equação do calor](3.3-equacao-do-calor.md) | Mostre o reaproveitamento da malha e do laplaciano no avanço por Euler explícito e do Thomas periódico no avanço por Crank–Nicolson com ADI. Descreva a comparação com a solução analítica. |
+| [3.4 Poisson e método de projeção](3.4-poisson-e-metodo-de-projecao.md) | Descreva a verificação separada do Poisson híbrido e da FFT2 e os testes de projeção pelo resíduo de Poisson e pela divergência após a correção. |
+| [3.5 Integração do solver de Navier–Stokes](3.5-integracao-do-solver-de-navier-stokes.md) | Descreva a sequência do avanço, da convecção e da extrapolação por Adams–Bashforth ao preditor por ADI, à solução de Poisson por FFT2, à correção da velocidade e à atualização da pressão. Inclua os ensaios integrados e o avanço do escalar passivo com a velocidade projetada. |
+| [3.6 Casos físicos e comparação das implementações](3.6-casos-fisicos.md) | Descreva Kelvin–Helmholtz, os dipolos e os diagnósticos. Trate a migração para Fortran, a equivalência e os protocolos de refinamento e desempenho nas seções 3.7 e 3.8. |
+
+O detalhamento da comparação fica em [3.7 Implementação em Fortran e verificação cruzada](3.7-implementacao-em-fortran.md)
+e [3.8 Refinamento, métricas e desempenho](3.8-refinamento-metricas-e-desempenho.md).
+As condições de reprodução estão em [3.9 Ambiente computacional dos testes](3.9-ambiente-computacional-dos-testes.md).
+
+### Apresentação do código
+
+Apresente trechos curtos das rotinas que executam a mesma operação em
+Python e Fortran. Identifique a linguagem e o arquivo de cada bloco,
+apresente a diferença de implementação que ajuda a entender o método
+e vincule o trecho à revisão correspondente do repositório. Consulte
+o [exemplo de malha e operadores](3.2-malha-operadores-e-sistemas-tridiagonais.md#trechos-da-etapa-3).
 
 ## Registro da reorganização
+
+Esta revisão define a ordem das seções e seus parágrafos de abertura.
+O desenvolvimento do texto segue a partir das notas e dos trechos
+já redigidos que foram redistribuídos abaixo.
 
 O capítulo passou de uma divisão por malha, formulação, linguagem e
 validação para uma sequência de implementação e verificação. Cada

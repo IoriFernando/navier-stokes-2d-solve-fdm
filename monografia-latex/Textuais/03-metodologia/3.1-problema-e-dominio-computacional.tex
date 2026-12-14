@@ -1,102 +1,296 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.1-problema-e-dominio-computacional.md
-\section{Problema e domínio computacional}
+
+\section{Problema computacional}
 \label{sec:problema-e-dominio-computacional}
 
-O problema resolvido é o escoamento bidimensional incompressível em
-um domínio retangular periódico. A periodicidade permite usar
-diferenças finitas com vizinhos em ambos os lados do domínio e
-soluções periódicas para os sistemas lineares. A implementação parte
-de problemas com solução conhecida para verificar cada componente
-antes de empregá-lo no avanço do escoamento.
+O problema computacional consistiu na simulação numérica de um
+escoamento bidimensional incompressível, sem forças externas, em
+um domínio retangular com condições de contorno periódicas nas
+duas direções. A partir da formulação estabelecida no
+\autoref{cap:fundamentacao}, foram definidos os parâmetros
+computacionais, a organização dos componentes numéricos e os
+procedimentos de verificação das implementações.
 
-\subsection{Formulação do problema}
+\subsection{Configuração do domínio computacional}
 \label{subsec:formulacao-do-problema}
 
-O domínio computacional é o retângulo semiaberto:
+O domínio computacional foi definido pelo retângulo semiaberto, definido por:
 \begin{equation}
-	\Omega = [0, L_x) \times [0, L_y),
-	\label{eq:dominio}
+    \Omega = [0,L_x) \times [0,L_y)
+    \label{eq:dominio}
 \end{equation}
-cujos lados opostos são identificados pela periodicidade. O problema
-consiste em determinar a velocidade $\mathbf{q} = (u, v)$ e a pressão
-$p$ em $\Omega \times (0, T]$ que satisfazem as equações adimensionais
-de \mbox{Navier--Stokes} incompressíveis, \autoref{eq:incompressibilidade-2d}
-e \autoref{eq:ns-u}, sem força externa, com as condições:
-\begin{equation}
-	\begin{aligned}
-		&\mathbf{q}(x + L_x, y, t) = \mathbf{q}(x, y + L_y, t)
-		= \mathbf{q}(x, y, t), \\
-		&p(x + L_x, y, t) = p(x, y + L_y, t) = p(x, y, t), \\
-		&\mathbf{q}(x, y, 0) = \mathbf{q}_0(x, y),
-		\quad \operatorname{div}\mathbf{q}_0 = 0,
-		\qquad
-		\int_\Omega p \,\mathrm{d}x\,\mathrm{d}y = 0.
-	\end{aligned}
-	\label{eq:problema-valor-inicial}
-\end{equation}
-A última condição fixa a constante aditiva da pressão, que as equações
-não determinam (\autoref{subsec:papel-da-pressao}). O único parâmetro
-físico é o número de Reynolds (\autoref{eq:reynolds}). A vorticidade
-$\omega$ (\autoref{eq:vorticidade}) não é incógnita: é calculada a
-partir da velocidade, para diagnóstico e visualização.
+As dimensões do domínio $(L_x,L_y)$, a resolução da malha
+$(N_x,N_y)$, o número de Reynolds $(Re)$, o passo de tempo
+$\delta t$, o tempo final de simulação $T$ e as condições
+iniciais foram definidos conforme as características de cada
+problema de teste.
 
-As três hipóteses do problema, fluido incompressível, escoamento
-bidimensional e periodicidade nas duas direções, são as que tornam as
-equações de \mbox{Navier--Stokes} tratáveis com métodos numéricos
-relativamente simples \cite{danaila2007}. A periodicidade, em
-particular, condiciona todos os métodos do \autoref{cap:fundamentacao}:
-elimina o tratamento de contornos físicos, pois os vizinhos de um ponto
-de fronteira são os pontos do lado oposto
-(\autoref{sec:metodo-das-diferencas-finitas}); faz com que cada
-varredura ADI produza sistemas tridiagonais periódicos, resolvidos pelo
-algoritmo de Thomas periódico (\autoref{subsec:helmholtz-adi}); permite
-diagonalizar o laplaciano por transformadas de Fourier
-(\autoref{subsec:poisson-fft}); e impõe a condição de compatibilidade da
-equação de Poisson, que só tem solução quando o lado direito tem média
-nula (\autoref{sec:metodo-de-projecao}). Do ponto de vista físico, a
-caixa periódica pode ser vista como uma janela que acompanha o
-escoamento com sua velocidade média, e as simulações periódicas
-fornecem informação útil sobre a evolução de estruturas de vórtices em
-jatos e camadas de mistura \cite{danaila2007}.
+Os campos de velocidade $\mathbf{q}=(u,v)$ e pressão $p$ foram
+representados por matrizes bidimensionais em uma malha cartesiana
+uniforme e escalonada. O problema de valor inicial impõe periodicidade,
+velocidade inicial solenoidal e pressão de média nula:
+\begin{equation}
+    \begin{aligned}
+        \mathbf{q}(x+L_x,y,t) &= \mathbf{q}(x,y+L_y,t) = \mathbf{q}(x,y,t), \\
+        p(x+L_x,y,t) &= p(x,y+L_y,t) = p(x,y,t), \\
+        \mathbf{q}(x,y,0) &= \mathbf{q}_0(x,y), \quad
+        \operatorname{div}\mathbf{q}_0=0, \qquad
+        \int_\Omega p\,\mathrm{d}x\,\mathrm{d}y=0
+    \end{aligned}
+    \label{eq:problema-valor-inicial}
+\end{equation}
+
+A periodicidade foi incorporada à indexação da malha, e a condição
+de média nula fixou a referência da pressão.
+
+\subsection{Visão funcional e arquitetura modular}
+\label{subsec:visao-funcional-arquitetura}
+
+A solução computacional foi estruturada em duas implementações
+modulares, desenvolvidas nas linguagens Python e Fortran,
+conforme ilustrado na \autoref{fig:visao-funcional-sistema}.
+Ambas utilizam a mesma formulação discretizada e parâmetros
+de entrada equivalentes, estabelecendo condições comuns para
+a comparação dos resultados numéricos e do desempenho
+computacional.
+
+\begin{figure}[htb]
+    \caption{Representação funcional da solução computacional}
+    \label{fig:visao-funcional-sistema}
+    \centering
+
+    \begin{tikzpicture}[
+        caixa/.style={
+            draw=black!70,
+            fill=black!4,
+            rounded corners=2pt,
+            text width=0.82\linewidth,
+            minimum height=11mm,
+            align=center,
+            font=\small
+        },
+        processo/.style={
+            caixa,
+            fill=blue!4,
+            text width=0.33\linewidth
+        },
+        seta/.style={
+            -{Stealth[length=1.8mm]},
+            draw=black!70,
+            semithick
+        }
+    ]
+
+        \node[caixa] (entradas) {
+            \textbf{Entradas do sistema}\\
+            Dimensões $(L_x,L_y)$, resolução $(N_x,N_y)$,
+            Reynolds $(Re)$, condições iniciais e parâmetros
+            temporais $(\delta t,T)$
+        };
+
+        \coordinate (linha-solvers) at ([yshift=-8mm]entradas.south);
+        \node[processo, anchor=north east] (py) at ([xshift=-4mm]linha-solvers) {
+            \textbf{\textit{Solver} em Python}
+        };
+        \node[processo, anchor=north west] (f90) at ([xshift=4mm]linha-solvers) {
+            \textbf{\textit{Solver} em Fortran}
+        };
+
+        \coordinate (centro-solvers) at ($(py.south)!0.5!(f90.south)$);
+        \node[caixa, below=8mm of centro-solvers] (saidas) {
+            \textbf{Saídas}\\
+            Campos de velocidade $(u,v)$, pressão $(p)$,
+            vorticidade $(\omega)$ e diagnósticos numéricos
+        };
+
+        \node[caixa, below=6mm of saidas] (analise) {
+            \textbf{Análise comparativa}\\
+            Erro numérico, ordem de convergência observada,
+            tempo de execução e consumo de memória
+        };
+
+        \coordinate (entrada-divisao)
+            at ([yshift=-4mm]entradas.south);
+
+        \coordinate (saida-uniao)
+            at ([yshift=4mm]saidas.north);
+
+        \draw[draw=black!70,semithick]
+            (entradas.south) -- (entrada-divisao);
+
+        \draw[seta]
+            (entrada-divisao) -| (py.north);
+
+        \draw[seta]
+            (entrada-divisao) -| (f90.north);
+
+        \draw[draw=black!70,semithick]
+            (py.south) |- (saida-uniao);
+
+        \draw[draw=black!70,semithick]
+            (f90.south) |- (saida-uniao);
+
+        \draw[seta]
+            (saida-uniao) -- (saidas.north);
+
+        \draw[seta]
+            (saidas.south) -- (analise.north);
+
+    \end{tikzpicture}
+
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+Além dos campos simulados, foram considerados diagnósticos
+numéricos como a divergência máxima, a energia cinética e a
+enstrofia, utilizados na avaliação do comportamento da solução.
+
+O desenvolvimento seguiu uma abordagem incremental, na qual
+os operadores discretos e os algoritmos numéricos foram
+organizados em arquivos com responsabilidades específicas.
+Cada componente foi submetido a verificações individuais
+antes de sua integração aos respectivos \textit{solvers},
+permitindo sua reutilização nas etapas subsequentes.
+
+A \autoref{tab:organizacao-modular} apresenta a correspondência
+funcional entre os componentes das implementações em Python
+e Fortran.
+
+\begin{table}[H]
+    \setlength{\intextsep}{6pt}
+    \caption{Correspondência modular entre as implementações
+    em Python e Fortran}
+    \label{tab:organizacao-modular}
+    \centering
+    \small
+
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash\hsize=1.0\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.0\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.0\hsize}X|}
+
+        \hline
+
+        \textbf{Componente} &
+        \textbf{Python} &
+        \textbf{Fortran} \\ \hline
+
+        Malha computacional &
+        \texttt{grid.py} &
+        \texttt{grid.f90} \\ \hline
+
+        Sistemas tridiagonais &
+        \texttt{thomas.py} &
+        \texttt{linear\_solvers.f90} \\ \hline
+
+        Operadores discretos &
+        \texttt{operators.py} &
+        \texttt{operators.f90} \\ \hline
+
+        Helmholtz por ADI &
+        \texttt{adi.py} &
+        \texttt{adi.f90} \\ \hline
+
+        Poisson &
+        \texttt{poisson.py}, \texttt{poisson\_fft.py} &
+        \texttt{poisson\_fft.f90} \\ \hline
+
+        Preditor &
+        \texttt{predictor.py} &
+        \texttt{predictor.f90} \\ \hline
+
+        Projeção &
+        \texttt{projection.py} &
+        \texttt{projection.f90} \\ \hline
+
+        Transporte passivo &
+        \texttt{passive\_scalar.py} &
+        \texttt{passive\_scalar.f90} \\ \hline
+
+        Condições iniciais &
+        \texttt{initial\_conditions.py} &
+        \texttt{initial\_conditions.f90} \\ \hline
+
+        \textit{Solver} principal &
+        \texttt{navier\_stokes.py} &
+        \texttt{navier\_stokes.f90} \\ \hline
+
+    \end{tabularx}
+
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+A separação dos componentes permitiu comparar cada módulo Fortran
+com o correspondente em Python, com os critérios próprios de cada
+ensaio descritos na \autoref{sec:implementacao-em-fortran}. O
+Poisson híbrido FFT--Thomas existe apenas em Python. O
+\textit{solver} integrado usa a FFT2 nas duas linguagens, com
+bibliotecas de FFT diferentes.
 
 \subsection{Sequência de problemas de teste}
 \label{subsec:sequencia-de-problemas}
 
-A \autoref{tab:problemas-de-teste} relaciona cada etapa de verificação
-à sua referência. Os componentes verificados nos problemas isolados
-foram reutilizados nas etapas que os sucederam.
+A verificação numérica foi organizada em etapas de complexidade
+crescente, conforme apresentado na
+\autoref{tab:problemas-de-teste}. A sequência foi estabelecida
+com base nos algoritmos e problemas propostos por
+\citeonline{danaila2007}, considerando as dependências entre
+os componentes da solução computacional.
 
-\begin{table}[htb]
-	\caption{Sequência de problemas de teste}
-	\label{tab:problemas-de-teste}
-	\centering
-	\small
-	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.8\hsize}X|>{\raggedright\arraybackslash\hsize=1.1\hsize}X|>{\raggedright\arraybackslash\hsize=1.1\hsize}X|}
-		\hline
-		\textbf{Problema} & \textbf{Componente verificado} &
-		\textbf{Referência de comparação} \\ \hline
-		Sistemas tridiagonais &
-		Algoritmo de Thomas e Thomas periódico &
-		Solução conhecida, solução direta densa e resíduo \\ \hline
-		Campos periódicos suaves &
-		Operadores de diferenças finitas na malha escalonada &
-		Derivadas analíticas na mesma posição \\ \hline
-		Equação do calor, $[0, 1) \times [0, 2)$ &
-		Avanço explícito; depois, Helmholtz por ADI &
-		Solução analítica e equilíbrio discreto \\ \hline
-		Equação de Poisson periódica &
-		\textit{Solver} híbrido FFT e Thomas &
-		Campos analíticos e \textit{solver} FFT2 independente \\ \hline
-		Projeção de campos construídos &
-		Poisson, correção da velocidade e pressão &
-		Campos com potencial conhecido \\ \hline
-		Campos de teste para Navier--Stokes &
-		\textit{Solver} completo &
-		Velocidade uniforme, difusão de um modo e campo construído \\ \hline
-		Jato e dipolo de vórtices &
-		\textit{Solver} em escoamentos não triviais &
-		Figuras de \citeonline{danaila2007} e diagnósticos \\ \hline
-	\end{tabularx}
-	\fonte{Elaborado pelo autor (2026).}
+\begin{table}[H]
+    \setlength{\intextsep}{6pt}
+    \caption{Sequência de problemas de teste}
+    \label{tab:problemas-de-teste}
+    \centering
+    \small
+
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash\hsize=0.8\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.1\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.1\hsize}X|}
+
+        \hline
+
+        \textbf{Problema} &
+        \textbf{Componente verificado} &
+        \textbf{Referência de comparação} \\ \hline
+
+        Sistemas tridiagonais &
+        Algoritmos de Thomas convencional e periódico &
+        Solução conhecida, método direto de referência e
+        resíduo do sistema \\ \hline
+
+        Campos periódicos suaves &
+        Operadores de diferenças finitas na malha escalonada &
+        Derivadas analíticas avaliadas nas posições
+        correspondentes da malha \\ \hline
+
+        Equação do calor, $[0,1) \times [0,2)$ &
+        Avanço explícito e Helmholtz por ADI &
+        Solução analítica e equilíbrio discreto \\ \hline
+
+        Equação de Poisson periódica &
+        \textit{Solver} híbrido FFT e Thomas &
+        Soluções analíticas e solução independente por
+        FFT bidimensional \\ \hline
+
+        Projeção de campos construídos &
+        Poisson, correção da velocidade e pressão &
+        Campos com potencial conhecido e verificação
+        da divergência \\ \hline
+
+        Campos de teste para Navier--Stokes &
+        \textit{Solver} completo &
+        Velocidade uniforme, difusão de um modo e
+        campo construído \\ \hline
+
+        Jato e dipolo de vórtices &
+        \textit{Solver} completo em escoamentos não triviais &
+        Comparação qualitativa com a literatura e
+        diagnósticos numéricos \\ \hline
+
+    \end{tabularx}
+
+    \fonte{Elaborado pelo autor (2026).}
 \end{table}

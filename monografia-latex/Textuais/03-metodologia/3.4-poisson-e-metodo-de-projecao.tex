@@ -1,52 +1,285 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
 % Rascunho: docs/monografia/capitulos/3-metodologia/3.4-poisson-e-metodo-de-projecao.md
-\section{Poisson e método de projeção}
+
+\section{Implementação da equação de Poisson e do método de projeção}
 \label{sec:poisson-e-projecao-metodologia}
 
-A equação de Poisson periódica foi resolvida pela combinação de FFT em
-uma direção e Thomas periódico na outra, e também pela FFT
-bidimensional. As duas rotinas foram comparadas para o mesmo sistema
-discreto. Em seguida, campos com potencial conhecido permitiram
-verificar a projeção pela redução da divergência e pelo resíduo de
-Poisson. A versão FFT2 foi usada no avanço de Navier--Stokes.
+Foram implementadas duas estratégias para resolver a equação de Poisson periódica: o método híbrido FFT--Thomas, desenvolvido em Python, e o método por transformada rápida de Fourier bidimensional (FFT2), implementado em Python e Fortran e empregado no \textit{solver} integrado de Navier--Stokes.
 
-\subsection{Solucionadores da equação de Poisson}
+Ambas as abordagens resolvem o mesmo sistema discreto apresentado na \autoref{sec:solucao-das-equacoes-de-helmholtz-e-de-poisson} e produzem o potencial escalar $\phi$ utilizado na projeção da velocidade. A \autoref{fig:fluxo-solucionadores-poisson} resume o fluxo computacional das duas estratégias.
 
-O \textit{solver} híbrido aplica a FFT ao longo do eixo $x$ e resolve,
-para cada modo, o sistema em $y$ da \autoref{eq:poisson-modo}. Dois
-casos exigem tratamento próprio. No modo $l = 1$, em que $k_l = 0$ e a
-matriz é singular (\autoref{subsec:poisson-fft}), a incógnita de índice
-$j = 0$ é fixada, o que elimina os cantos e deixa um sistema tridiagonal
-não periódico de $N_y - 1$ incógnitas; a média da solução é subtraída em
-seguida, impondo a média nula. Nos modos regulares, usa-se o Thomas
-periódico; quando o denominador $\eta$ desse modo fica abaixo do limiar,
-o que ocorre para $k_l$ pequeno, a solução separa a média em $y$ das flutuações, pois o vetor
-constante é autovetor da matriz do modo com autovalor $k_l$, e resolve as
-flutuações por um sistema tridiagonal não periódico. Após a transformada
-inversa, a parte imaginária residual é verificada contra uma tolerância
-de arredondamento.
+\begin{figure}[htb]
+    \caption{Fluxo dos solucionadores de Poisson periódico}
+    \label{fig:fluxo-solucionadores-poisson}
+    \centering
+    \begin{tikzpicture}[
+        node distance=4.2mm,
+        caixa/.style={
+            draw=black!70,
+            fill=black!4,
+            rounded corners=2pt,
+            text width=0.35\linewidth,
+            minimum height=9.5mm,
+            align=center,
+            font=\footnotesize
+        },
+        comum/.style={
+            caixa,
+            text width=0.78\linewidth
+        },
+        seta/.style={
+            -{Stealth[length=1.8mm]},
+            draw=black!70,
+            semithick
+        }
+    ]
+        \node[comum] (entrada) {Lado direito $Q$ e verificação de compatibilidade};
 
-O \textit{solver} FFT2 calcula uma vez os autovalores
-$\lambda_h(k_x, k_y)$ do laplaciano discreto, aplica a FFT bidimensional
-ao lado direito, anula o coeficiente do modo $(0, 0)$, divide os demais
-pelos autovalores e aplica a transformada inversa. Os dois
-\textit{solvers} verificam a condição de compatibilidade: o lado direito
-é recusado quando sua média, relativa ao maior valor absoluto, excede
-$64\varepsilon$, em que $\varepsilon$ é o épsilon da máquina em dupla
-precisão. Ambos retornam a solução de média nula.
+        \coordinate (ramos) at ([yshift=-7mm]entrada.south);
+        \node[caixa, anchor=north east] (h1) at ([xshift=-4mm]ramos)
+            {\textbf{FFT--Thomas} (Python)};
+        \node[caixa, anchor=north west] (f1) at ([xshift=4mm]ramos)
+            {\textbf{FFT2} (Python e Fortran)};
 
-As verificações usaram lados direitos obtidos de soluções prescritas
-e compararam a solução recuperada, o resíduo do sistema e a
-concordância entre os dois métodos.
+        \node[caixa, below=of h1] (h2) {FFT na direção $x$};
+        \node[caixa, below=of f1] (f2) {FFT nas duas direções};
 
-\subsection{Verificação da projeção}
+        \node[caixa, below=of h2] (h3) {Sistemas tridiagonais em $y$};
+        \node[caixa, below=of f2] (f3) {Divisão pelos autovalores};
 
-A rotina de projeção recebe a velocidade provisória nas faces e usa
-sua divergência no centro das células para montar o lado direito de
-Poisson. O gradiente do potencial corrige as velocidades nas faces, e
-a atualização incremental determina a pressão. Nos testes com campos
-construídos, compararam-se o potencial, a velocidade corrigida e a
-pressão com as referências prescritas. O resíduo de Poisson e a
-divergência após a correção foram medidos em ambas as variantes. Uma
-segunda projeção verificou, dentro da tolerância numérica, que a
-velocidade já projetada permanecia a mesma.
+        \node[caixa, below=of h3] (h4) {FFT inversa em $x$};
+        \node[caixa, below=of f3] (f4) {FFT2 inversa};
+
+        \coordinate (fim-ramos) at ($(h4.south)!0.5!(f4.south)$);
+        \node[comum, below=7mm of fim-ramos] (saida) {Potencial $\phi$ de média nula};
+        \coordinate (uniao) at ([yshift=3.5mm]saida.north);
+
+        \draw[seta] (entrada.south) -- ++(0,-3mm) -| (h1.north);
+        \draw[seta] (entrada.south) -- ++(0,-3mm) -| (f1.north);
+
+        \foreach \a/\b in {h1/h2, h2/h3, h3/h4, f1/f2, f2/f3, f3/f4}
+            \draw[seta] (\a.south) -- (\b.north);
+
+        \draw[draw=black!70, semithick] (h4.south) |- (uniao) -| (f4.south);
+        \draw[seta] (uniao) -- (saida.north);
+    \end{tikzpicture}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+\subsection{Implementação do solucionador híbrido FFT--Thomas}
+\label{subsec:implementacao-poisson-hibrido}
+
+No módulo \texttt{poisson.py}, a rotina \texttt{prepare\_poisson}
+calcula os autovalores associados e prepara os sistemas
+tridiagonais. A rotina \texttt{solve\_poisson} usa essa preparação
+para resolver o problema para cada lado direito.
+
+A preparação é executada uma vez para cada malha, permitindo reutilizar as fatorações do algoritmo de Thomas. Após a transformada em $x$, cada modo é resolvido independentemente ao longo de $y$, conforme o trecho a seguir.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Python} --
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/poisson.py#L174-L181}{\texttt{poisson.py}}
+\begin{lstlisting}[style=metodologia,language=Python]
+for m, system in enumerate(prepared.regular_systems, start=1):
+    if isinstance(system, _MeanSplitSystem):
+        phi_hat[m] = _solve_mean_split(system, q_hat[m], prepared.k[m])
+    else:
+        phi_hat[m] = Thomas.solve_cyclic_thomas(system, q_hat[m])
+
+with np.errstate(over="raise", invalid="raise"):
+    phi_complex = np.fft.ifft(phi_hat, axis=0)
+\end{lstlisting}
+\end{minipage}
+
+Para $k_x=0$, o sistema tridiagonal em $y$ é singular. A rotina fixa
+uma incógnita, resolve o sistema reduzido e subtrai a média da
+solução. O método preserva a variação em $y$ do modo constante em
+$x$ e fixa apenas a constante global do potencial. Essa é a
+adaptação adotada para o modo singular da formulação de
+\citeonline{danaila2007}. Nos modos regulares, quando a preparação
+cíclica falha pelo critério de pivô ou pelo denominador da
+correção, a rotina tenta uma resolução que separa a média das
+flutuações.
+
+O solucionador híbrido foi usado na verificação em Python. O avanço
+integrado em Python e Fortran usa a FFT2.
+
+\subsection{Implementação do solucionador FFT2}
+\label{subsec:implementacao-poisson-fft2}
+
+As versões FFT2 estão em \texttt{poisson\_fft.py} e
+\texttt{poisson\_fft.f90}. A preparação armazena os autovalores do
+laplaciano discreto para reutilização nas chamadas seguintes.
+
+Em Python, as transformadas utilizam \texttt{np.fft.fft2} e
+\texttt{np.fft.ifft2}, fornecidas pelo pocketfft do NumPy. Em
+Fortran, as rotinas complexas do FFTPACK mantido pela
+\textit{fortran-lang} são aplicadas em cada direção. O projeto
+inclui o subconjunto da revisão \texttt{0fffe7c} em
+\texttt{src/fortran/third\_party/fftpack/}, com o registro de
+proveniência e a licença MIT. Como a inversa do FFTPACK é fornecida
+sem normalização, o solucionador divide o resultado pelo número de
+pontos de cada eixo, o que equivale à divisão por $N_xN_y$.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Python} --
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/poisson_fft.py#L82-L96}{\texttt{poisson\_fft.py}}
+\begin{lstlisting}[style=metodologia,language=Python,literate={ã}{{\~a}}1 {ê}{{\^e}}1 {í}{{\'i}}1]
+with np.errstate(over="raise", invalid="raise", divide="raise"):
+    spectrum = np.fft.fft2(rhs)
+    if not np.isfinite(spectrum).all():
+        raise FloatingPointError("A FFT2 produziu coeficientes não finitos no Poisson.")
+    spectrum[0, 0] = 0.0
+    eigenvalues = prepared.eigenvalues
+    # Os dois blocos contêm todos os modos menos (0,0).
+    for block, divisor in (
+        (spectrum[1:, :], eigenvalues[1:, :]),
+        (spectrum[0, 1:], eigenvalues[0, 1:]),
+    ):
+        # Um divisor subnormal pode estourar no recíproco da divisão complexa.
+        block.real /= divisor
+        block.imag /= divisor
+    phi_complex = np.fft.ifft2(spectrum)
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Fortran} --
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/poisson_fft.f90#L241-L250}{\texttt{poisson\_fft.f90}}
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+re(1, 1) = 0.0_dp
+im(1, 1) = 0.0_dp
+do j = 1, prepared%ny
+    do i = 1, prepared%nx
+        if (i == 1 .and. j == 1) cycle
+        re(i, j) = re(i, j) / prepared%eigenvalues(i, j)
+        im(i, j) = im(i, j) / prepared%eigenvalues(i, j)
+    end do
+end do
+call ifft2(re, im, prepared)
+\end{lstlisting}
+\end{minipage}
+
+Enquanto Python executa a divisão espectral de forma vetorizada, Fortran percorre explicitamente os coeficientes espectrais. Em ambas as implementações, o modo constante é zerado para fixar a média do potencial, e as partes real e imaginária são divididas separadamente para evitar problemas numéricos associados a divisores subnormais.
+
+Antes da transformada, os solucionadores verificam a compatibilidade do lado direito. Para campos não nulos, aplica-se o critério:
+\begin{equation}
+    \left|
+    \frac{1}{N_x N_y}
+    \sum_{i,j}\frac{Q_{i,j}}{\max|Q|}
+    \right|
+    \leq 64\varepsilon,
+    \label{eq:criterio-compatibilidade-poisson}
+\end{equation}
+em que $\varepsilon$ denota o épsilon de máquina em dupla precisão. Um campo identicamente nulo é aceito como compatível. Violações de compatibilidade ou falhas numéricas disparam exceções em Python e retornam códigos de erro explícitos em Fortran.
+
+\subsection{Implementação do método de projeção}
+\label{subsec:implementacao-projecao}
+
+O método de projeção foi implementado em \texttt{projection.py} e \texttt{projection.f90}, reutilizando os operadores discretos de divergência, gradiente e laplaciano e os solucionadores de Poisson.
+
+A rotina \texttt{project\_velocity} recebe a velocidade provisória, a pressão, os parâmetros temporais e a estrutura preparada de Poisson para montar o lado direito, obter $\phi$ e corrigir as componentes de velocidade conforme a Eq.~\eqref{eq:correcao-discreta}.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Python} --
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/python/projection.py#L83-L87}{\texttt{projection.py}}
+\begin{lstlisting}[style=metodologia,language=Python]
+rhs = _projection_rhs(u_star, v_star, grid, dt)
+phi = solve(rhs, prepared)
+gx, gy = pressure_gradient(phi, grid)
+u_new = u_star - dt * gx
+v_new = v_star - dt * gy
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Fortran} --
+\href{https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/581b7b520ce91def75e644d92da5216ae3e04618/src/fortran/projection.f90#L115-L124}{\texttt{projection.f90}}
+\begin{lstlisting}[style=metodologia,language={[95]Fortran}]
+call solve_poisson_fft(rhs, prepared, phi, stat_inner)
+if (stat_inner /= POISSON_OK) then
+    stat = PROJECTION_ERR_POISSON
+    if (stat_inner == POISSON_ERR_INCOMPATIBLE) stat = PROJECTION_ERR_INCOMPATIBLE
+    return
+end if
+call pressure_gradient(phi, grid, gx, gy, stat_inner)
+if (stat_inner /= OPERATORS_OK) return
+u_new = u_star - dt * gx
+v_new = v_star - dt * gy
+\end{lstlisting}
+\end{minipage}
+
+Em Python, \texttt{project\_velocity} seleciona o solucionador híbrido ou FFT2 de acordo com a preparação fornecida. Em Fortran, utiliza-se o solucionador FFT2 com verificação explícita dos códigos de retorno após cada chamada.
+
+Na montagem do lado direito, a projeção avalia o ajuste da média
+quando ela excede a tolerância relativa do solucionador de Poisson.
+A média é subtraída se o desvio couber no limite estimado de
+arredondamento da divergência. A rotina também atualiza a pressão
+pela Eq.~\eqref{eq:atualizacao-pressao}, com o laplaciano discreto
+aplicado a $\phi$. A remoção da média da pressão e o registro do
+resíduo ocorrem na rotina de avanço temporal
+(\autoref{sec:integracao-solver-navier-stokes}).
+
+\subsection{Verificação numérica}
+\label{subsec:verificacao-poisson-projecao}
+
+Os solucionadores de Poisson e o método de projeção foram avaliados com soluções analíticas prescritas, métodos de referência e comparações diretas entre as implementações, conforme resumido na \autoref{tab:verificacao-poisson}.
+
+Os ensaios de projeção usam as escalas $S_D$ para a divergência e
+$S_Q$ para o resíduo, com $Q_{\mathrm{orig}}$ e $Q_{\mathrm{ef}}$
+denotando o lado direito antes e depois do eventual ajuste da média:
+\begin{equation*}
+    S_D=\frac{\|u^*\|_\infty}{\Delta x}+\frac{\|v^*\|_\infty}{\Delta y},
+    \qquad
+    S_Q=\max\left(\|Q_{\mathrm{orig}}\|_\infty,\frac{\varepsilon S_D}{\delta t}\right)
+\end{equation*}
+Quando a escala aplicável é nula, o limite é $10^{-12}$ em valor
+absoluto.
+
+Para comparar $u$, $v$ e $p$, o limite combina um termo absoluto
+proporcional a $S_f=\max(1,\|f_{\mathrm{entrada}}\|_\infty)$ com um
+termo relativo à norma da referência $f_{\mathrm{ref}}$.
+
+\begin{table}[htb]
+    \caption{Procedimentos de verificação de Poisson e da projeção}
+    \label{tab:verificacao-poisson}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash\hsize=0.8\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.1\hsize}X
+        |>{\raggedright\arraybackslash\hsize=1.1\hsize}X|}
+        \hline
+        \textbf{Componente} &
+        \textbf{Procedimento} &
+        \textbf{Critério de verificação} \\ \hline
+        Poisson híbrido &
+        Soluções prescritas e comparação com sistemas densos &
+        Erro máximo $\leq 10^{-12}$ e resíduo máximo $\leq 10^{-12}\|Q\|_\infty$ para $Q$ não nulo \\ \hline
+        Poisson FFT2 &
+        Soluções prescritas e comparação com solução direta &
+        Erro absoluto $\leq 10^{-12}$ e resíduo $\leq 10^{-12}\max|Q|$ \\ \hline
+        Compatibilidade &
+        Entradas com média não nula &
+        Rejeição quando a média normalizada excede $64\varepsilon$ \\ \hline
+        Híbrido e FFT2 &
+        Comparação das soluções para o mesmo lado direito &
+        Diferença máxima $\leq 10^{-12}$ \\ \hline
+        Método de projeção &
+        Campos prescritos e potencial conhecido &
+        Para $u$, $v$ e $p$, erro máximo de até $10^{-12}S_f$ mais
+        $10^{-10}\|f_{\mathrm{ref}}\|_\infty$ \\ \hline
+        Divergência e resíduo &
+        Divergência após a correção e resíduo
+        $\|Q_{\mathrm{ef}}-\Delta_h\phi\|_\infty$ &
+        Divergência máxima $\leq 10^{-10}S_D$ e resíduo máximo $\leq 10^{-10}S_Q$ \\ \hline
+        Equivalência Python--Fortran &
+        Comparação sob os mesmos parâmetros &
+        Tolerâncias específicas de arredondamento e sensibilidade numérica \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+Os resultados quantitativos são apresentados no capítulo de
+resultados. Os procedimentos de verificação cruzada são discutidos
+na \autoref{sec:implementacao-em-fortran}.

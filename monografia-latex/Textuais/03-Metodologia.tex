@@ -3,17 +3,16 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 
-A implementação de referência em Python foi desenvolvida por etapas.
-Primeiro, foram implementados e verificados isoladamente os
-solucionadores tridiagonais, a malha periódica e os operadores de
-diferenças finitas. A equação do calor serviu como primeiro problema
-de integração para verificar o avanço difusivo com o laplaciano
-discreto e, na formulação implícita, as varreduras ADI. Em seguida,
-foram verificados os solucionadores de Poisson e o método de projeção.
-Esses componentes foram integrados ao avanço de Navier--Stokes e
-aplicados aos casos físicos. A versão em Fortran foi desenvolvida a
-partir dos módulos de referência e comparada à implementação em
-Python.
+A construção do \textit{solver} partiu de uma implementação de referência em Python,
+estruturada de forma modular e incremental a partir dos algoritmos de \citeonline{danaila2007},
+de modo que cada componente pudesse ser verificado antes da integração completa. A sequência
+dos ensaios é apresentada na \autoref{subsec:sequencia-de-problemas}.
+
+A implementação em Fortran traduziu os componentes usados pelo \textit{solver} integrado e
+foi comparada com a de Python nos problemas e nas configurações descritos na
+\autoref{sec:implementacao-em-fortran}. Os trechos de código em Python e Fortran destacam
+operações equivalentes em cada etapa, e os códigos-fonte completos encontram-se no
+repositório do projeto.
 
 \input{Textuais/03-metodologia/3.1-problema-e-dominio-computacional}
 \input{Textuais/03-metodologia/3.2-malha-operadores-e-sistemas-tridiagonais}

@@ -11,6 +11,7 @@
 \usepackage{indentfirst}						% Indenta o primeiro parágrafo de cada seção.
 \usepackage[dvipsnames,table]{xcolor}			% Controle das cores
 \usepackage{graphicx}							% Inclusão de gráficos
+\usepackage{listings}							% Trechos de código-fonte
 \usepackage{microtype} 							% para melhorias de justificação
 \usepackage{lipsum}								% para geração de dummy text
 %\usepackage[brazilian,hyperpageref]{backref}	% Paginas com as citações na bibl (desativado: não faz parte da NBR 6023)
@@ -56,6 +57,19 @@
 \usetikzlibrary{shapes.geometric}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{external}
+
+\lstdefinestyle{metodologia}{
+    basicstyle=\small\ttfamily,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    framerule=0.3pt
+}
 
 %\tikzexternalize[]
 %\tikzexternalenable

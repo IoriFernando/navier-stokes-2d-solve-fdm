@@ -31,7 +31,6 @@ no cenário de tempo físico; o protocolo completo é descrito na
 \hline
 Caso & $16^2$ & $32^2$ & $64^2$ & $128^2$ & $256^2$ \\
 \hline
-Taylor--Green & 29,4 & 11,0 & 2,25 & 1,70 & 1,34 \\
 KH 1 & 30,0 & 11,3 & 3,97 & --- & --- \\
 Dipolo 3B & --- & 10,9 & 4,27 & 2,10 & 1,43 \\
 \hline
@@ -41,12 +40,11 @@ Dipolo 3B & --- & 10,9 & 4,27 & 2,10 & 1,43 \\
 
 No dipolo $256^2$, 1607 passos levaram 72,60 s em Python e 50,79 s
 em Fortran, redução de aproximadamente 30\%. No cenário de 100
-passos, os speedups variaram de 33,5 a 1,34. O custo de processo sem
+passos, os speedups variaram de 29,4 a 1,34. O custo de processo sem
 simulação foi 0,370 s em Python e 0,028 s em Fortran, relevante
 sobre o tempo total nas malhas pequenas. O coeficiente de variação
-do tempo do solver teve mediana 0,062 e superou 0,10 em 12 dos 48
-grupos; no Taylor--Green $256^2$, um par teve razão 0,98.
-Por isso, as medianas devem ser lidas com a dispersão e os pares
+do tempo do solver teve mediana 0,062 e superou 0,10 em 4 dos 28
+grupos. Por isso, as medianas devem ser lidas com a dispersão e os pares
 registrados, sem generalizar uma vantagem fixa.
 
 \begin{figure}[htbp]
@@ -61,8 +59,7 @@ registrados, sem generalizar uma vantagem fixa.
 
 O pico residente do processo sem simulação foi 26,4 MiB em Python e
 6,2 MiB em Fortran. No dipolo $256^2$, os picos foram 68,2 e 34,8
-MiB, redução de 49\%; em Taylor--Green $256^2$, 40,7 e 21,4 MiB,
-redução de 47\%. Nas malhas $16^2$--$64^2$, a redução de 71--77\%
+MiB, redução de 49\%. Nas malhas $16^2$--$64^2$, a redução de 71--77\%
 é fortemente influenciada pelo custo fixo do processo Python.
 
 \begin{figure}[htbp]
