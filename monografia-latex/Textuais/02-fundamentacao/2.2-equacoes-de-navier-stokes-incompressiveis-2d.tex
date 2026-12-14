@@ -1,57 +1,44 @@
 % !TEX root = ../../IoriFernando-TCC-v1.tex
-% Versao Markdown: docs/monografia/capitulos/2-fundamentacao/2.2-equacoes-de-navier-stokes-incompressiveis-2d.md
+% Versao Markdown: docs/monografia/capitulos/2-fundamentação/2.2-equacoes-de-navier-stokes-incompressiveis-2d.md
 
 \section{Equações de Navier--Stokes incompressíveis 2D}
 \label{sec:equacoes-de-navier-stokes-incompressiveis-2d}
 
-O sistema de equações diferenciais parciais de
-\mbox{Navier--Stokes} reúne as leis de conservação que descrevem a
-evolução do escoamento de um fluido. Neste trabalho, considera-se uma
-formulação bidimensional incompressível com condições de contorno
-periódicas, seguindo o modelo matemático apresentado por
-\citeonline{danaila2007}, referência principal do algoritmo numérico.
+O sistema de equações diferenciais parciais de Navier--Stokes reúne as leis de conservação que descrevem a evolução do escoamento de um fluido \cite{panton2013}. A formulação bidimensional incompressível com condições de contorno periódicas segue a notação e a estrutura algorítmica de referência \cite{danaila2007}.
 
 \subsection{Hipóteses e notação}
 \label{subsec:hipoteses-e-notacao}
 
-A resolução numérica das equações de \mbox{Navier--Stokes} é simplificada pela adoção das seguintes hipóteses, conforme \citeonline{danaila2007}:
-
+A formulação matemática do problema apoia-se nas seguintes hipóteses físicas e geométricas \cite{danaila2007}:
 \begin{enumerate}[label=(\alph*)]
-    \item massa específica constante, $\rho = \rho_0$ (modelo incompressível);
-    \item escoamento bidimensional, dependendo apenas de $x$ e $y$;
-    \item todas as variáveis são funções periódicas nas direções $x$ e $y$.
+    \item massa específica constante, $\rho = \rho_0$ (escoamento incompressível);
+    \item escoamento bidimensional, com variação espacial apenas nas coordenadas $x$ e $y$;
+    \item condições de contorno periódicas nas direções $x$ e $y$.
 \end{enumerate}
 
-Na formulação considerada, o fluido é newtoniano com viscosidade cinemática constante $\nu$, sem forças de corpo explícitas. O escoamento é descrito por dois campos:
+Admite-se ainda um fluido newtoniano de viscosidade cinemática constante $\nu$, na ausência de forças de corpo externas. O estado do escoamento é descrito por dois campos:
 \begin{itemize}
-    \item Campo de velocidades $\mathbf{q}(x,y,t) = (u(x,y,t), v(x,y,t)) \in \mathbb{R}^2$ com componentes $u$ (direção $x$) e $v$ (direção $y$);
-    \item Campo escalar de pressão $p(x,y,t) \in \mathbb{R}$.
+    \item campo de velocidades $\mathbf{q}(x,y,t) = (u(x,y,t), v(x,y,t)) \in \mathbb{R}^2$, com componentes $u$ (direção $x$) e $v$ (direção $y$);
+    \item campo escalar de pressão $p(x,y,t) \in \mathbb{R}$.
 \end{itemize}
 
-Seguindo a notação de \citeonline{danaila2007}, para um campo vetorial $\mathbf{a}=(a_x,a_y)$ e um campo escalar $\varphi$, adotam-se os operadores diferenciais em duas dimensões:
+Para um campo vetorial $\mathbf{a} = (a_x, a_y)$ e um campo escalar $\varphi$, definem-se os operadores diferenciais bidimensionais:
 \begin{equation}
-	\operatorname{div}(\mathbf{a})
-	= \frac{\partial a_x}{\partial x} + \frac{\partial a_y}{\partial y}, \qquad
-	\mathcal{G}\varphi
-	= \left( \frac{\partial \varphi}{\partial x}, \frac{\partial \varphi}{\partial y} \right), \qquad
-	\Delta\varphi
-	= \operatorname{div}(\mathcal{G}\varphi)
-	= \frac{\partial^2\varphi}{\partial x^2} + \frac{\partial^2\varphi}{\partial y^2}.
+	\operatorname{div}(\mathbf{a}) = \frac{\partial a_x}{\partial x} + \frac{\partial a_y}{\partial y}, \qquad
+	\mathcal{G}\varphi = \left( \frac{\partial \varphi}{\partial x},\; \frac{\partial \varphi}{\partial y} \right), \qquad
+	\Delta\varphi = \operatorname{div}(\mathcal{G}\varphi) = \frac{\partial^2\varphi}{\partial x^2} + \frac{\partial^2\varphi}{\partial y^2}.
 	\label{eq:operadores-2d}
 \end{equation}
-Quando aplicado a um campo vetorial, o laplaciano atua componente a componente, $\Delta\mathbf{a} = (\Delta a_x, \Delta a_y)$.
-
-Para o produto tensorial (denotado por $\otimes$), com $\mathbf{q}=(u,v)$, tem-se
+Quando aplicado a um campo vetorial, o operador laplaciano atua componente a componente, isto é, $\Delta\mathbf{a} = (\Delta a_x, \Delta a_y)$. O produto tensorial $\mathbf{q} \otimes \mathbf{q}$ e seu divergente são dados por:
 \begin{equation}
-    \mathbf{q}\otimes\mathbf{q}
+    \mathbf{q} \otimes \mathbf{q}
     = \begin{pmatrix}
         u^2 & uv \\
         uv & v^2
-    \end{pmatrix},
-    \qquad
-    \operatorname{div}(\mathbf{q}\otimes\mathbf{q})
+    \end{pmatrix}, \qquad
+    \operatorname{div}(\mathbf{q} \otimes \mathbf{q})
     = \begin{pmatrix}
-        \dfrac{\partial (u^2)}{\partial x} + \dfrac{\partial (uv)}{\partial y} \\[2ex]
+        \dfrac{\partial (u^2)}{\partial x} + \dfrac{\partial (uv)}{\partial y} \\[1.2em]
         \dfrac{\partial (uv)}{\partial x} + \dfrac{\partial (v^2)}{\partial y}
     \end{pmatrix}.
     \label{eq:produto-tensorial}
@@ -60,79 +47,68 @@ Para o produto tensorial (denotado por $\otimes$), com $\mathbf{q}=(u,v)$, tem-s
 \subsection{Conservação da massa}
 \label{subsec:conservacao-da-massa}
 
-Para o modelo incompressível de massa específica constante, a equação de conservação da massa é expressa na forma compacta por \cite{danaila2007}
+Para um fluido incompressível de massa específica constante, a conservação da massa reduz-se à condição de divergência nula do campo de velocidades \cite{ferziger2020}:
 \begin{equation}
     \operatorname{div}(\mathbf{q}) = 0,
     \label{eq:incompressibilidade}
 \end{equation}
-ou, na forma explícita do operador divergente,
+ou, em coordenadas cartesianas bidimensionais:
 \begin{equation}
-    \frac{\partial u}{\partial x}
-    + \frac{\partial v}{\partial y} = 0.
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0.
     \label{eq:incompressibilidade-2d}
 \end{equation}
 
-Essa equação estabelece que o campo de velocidades apresenta
-divergência nula em todo o domínio (campo solenoidal). Trata-se de
-uma restrição cinemática imposta ao longo da evolução temporal pela
-etapa de correção do método de projeção
-(\autoref{sec:metodo-de-projecao}).
+A divergência nula caracteriza $\mathbf{q}$ como um campo solenoidal em todo o domínio $\Omega$. Na integração numérica, a etapa de correção do método de projeção impõe essa restrição a cada passo temporal.
 
 \subsection{Conservação da quantidade de movimento}
 \label{subsec:conservacao-da-quantidade-de-movimento}
 
-As equações de conservação da quantidade de movimento, sob as hipóteses adotadas, na forma adimensional compacta \citeonline{danaila2007} são
+Sob as hipóteses estabelecidas, o balanço de quantidade de movimento na forma adimensional conservativa escreve-se como \cite{danaila2007}:
 \begin{equation}
-    \frac{\partial \mathbf{q}}{\partial t}
-    + \operatorname{div}(\mathbf{q}\otimes\mathbf{q})
+    \frac{\partial \mathbf{q}}{\partial t} + \operatorname{div}(\mathbf{q} \otimes \mathbf{q})
     = -\mathcal{G}p + \frac{1}{Re}\Delta\mathbf{q},
     \label{eq:ns-compacta}
 \end{equation}
-em que $Re$ é o número de Reynolds (\autoref{subsec:forma-adimensional}). Esta equação combina:
+em que $Re$ denota o número de Reynolds. O balanço reúne os seguintes termos:
 \begin{enumerate}[label=(\alph*)]
-    \item variação temporal: $\partial\mathbf{q}/\partial t$;
-    \item termo convectivo (não linear): $\operatorname{div}(\mathbf{q}\otimes\mathbf{q})$;
-    \item gradiente de pressão: $-\mathcal{G}p$;
+    \item taxa de variação local: $\partial\mathbf{q}/\partial t$;
+    \item transporte convectivo não linear: $\operatorname{div}(\mathbf{q} \otimes \mathbf{q})$;
+    \item força de gradiente de pressão: $-\mathcal{G}p$;
     \item difusão viscosa: $(1/Re)\Delta\mathbf{q}$.
 \end{enumerate}
 
-Pela regra do produto, as formas conservativa e advectiva relacionam-se via
+Pela regra do produto, as formas conservativa e advectiva do termo convectivo relacionam-se pela identidade:
 \begin{equation}
-    \operatorname{div}(\mathbf{q}\otimes\mathbf{q}) = (\mathbf{q}\cdot\mathcal{G})\mathbf{q} + \mathbf{q}\,\operatorname{div}(\mathbf{q}).
+    \operatorname{div}(\mathbf{q} \otimes \mathbf{q})
+    = (\mathbf{q} \cdot \mathcal{G})\mathbf{q} + \mathbf{q}\,\operatorname{div}(\mathbf{q}).
     \label{eq:convectivo-identidade}
 \end{equation}
-Como $\operatorname{div}(\mathbf{q})=0$ (Eq.~\eqref{eq:incompressibilidade-2d}), ambas as formas coincidem no contínuo.
+Como $\operatorname{div}(\mathbf{q}) = 0$, ambas as formulações são equivalentes no nível contínuo.
 
-Pela decomposição do \autoref{eq:produto-tensorial}, as equações das componentes $u$ e $v$ na forma conservativa são:
+Expandindo o divergente do produto tensorial, obtêm-se as equações escalares para as componentes $u$ e $v$:
 \begin{align}
-    \frac{\partial u}{\partial t}
-    + \frac{\partial (u^2)}{\partial x}
-    + \frac{\partial (uv)}{\partial y}
+    \frac{\partial u}{\partial t} + \frac{\partial (u^2)}{\partial x} + \frac{\partial (uv)}{\partial y}
     &= -\frac{\partial p}{\partial x}
     + \frac{1}{Re}\left(
-        \frac{\partial^2 u}{\partial x^2}
-        + \frac{\partial^2 u}{\partial y^2}
-    \right),
-    \label{eq:ns-u} \\
-    \frac{\partial v}{\partial t}
-    + \frac{\partial (uv)}{\partial x}
-    + \frac{\partial (v^2)}{\partial y}
+        \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}
+    \right), \label{eq:ns-u} \\[0.6em]
+    \frac{\partial v}{\partial t} + \frac{\partial (uv)}{\partial x} + \frac{\partial (v^2)}{\partial y}
     &= -\frac{\partial p}{\partial y}
     + \frac{1}{Re}\left(
-        \frac{\partial^2 v}{\partial x^2}
-        + \frac{\partial^2 v}{\partial y^2}
-    \right).
-    \label{eq:ns-v}
+        \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}
+    \right). \label{eq:ns-v}
 \end{align}
 
-Na formulação de passo fracionado, reescreve-se a \autoref{eq:ns-compacta} separando advecção, pressão e difusão:
+Na discretização temporal em passos fracionados, o balanço de quantidade de movimento é reescrito com o termo convectivo no lado direito \cite{danaila2007}:
 \begin{equation}
-    \frac{\partial\mathbf{q}}{\partial t} = -\mathcal{G}p + \mathcal{H} + \frac{1}{Re}\Delta\mathbf{q},
+    \frac{\partial\mathbf{q}}{\partial t}
+    = -\mathcal{G}p + \mathcal{H} + \frac{1}{Re}\Delta\mathbf{q},
     \label{eq:ns-h}
 \end{equation}
-em que $\mathcal{H} = -\operatorname{div}(\mathbf{q}\otimes\mathbf{q})$ agrupa os termos convectivos com componentes
+em que $\mathcal{H} = -\operatorname{div}(\mathbf{q} \otimes \mathbf{q})$. O vetor de fluxos convectivos positivos $-\mathcal{H}$ possui componentes:
 \begin{equation}
-    -\mathcal{H} = \left(
+    -\mathcal{H}
+    = \left(
         \frac{\partial (u^2)}{\partial x} + \frac{\partial (uv)}{\partial y},\;
         \frac{\partial (uv)}{\partial x} + \frac{\partial (v^2)}{\partial y}
     \right).
@@ -142,104 +118,99 @@ em que $\mathcal{H} = -\operatorname{div}(\mathbf{q}\otimes\mathbf{q})$ agrupa o
 \subsection{Forma adimensional e número de Reynolds}
 \label{subsec:forma-adimensional}
 
-As equações de \mbox{Navier--Stokes} são adimensionalizadas para reduzir o número de parâmetros e facilitar a comparação entre escoamentos distintos. Sejam $L$ e $V_0$ comprimento e velocidade de referência. Denotando por $*$ as grandezas em unidades físicas, as variáveis adimensionais \citeonline{danaila2007} definem-se como
+A adimensionalização reduz o conjunto de parâmetros físicos do problema e permite caracterizar regimes de escoamento dinamicamente semelhantes \cite{panton2013}. Sejam $L$ e $V_0$ um comprimento e uma velocidade de referência, e denote-se por $*$ as grandezas dimensionais. As variáveis adimensionais definem-se como \cite{danaila2007}:
 \begin{equation}
 	\begin{aligned}
-		\text{espaço e tempo} \quad &
-		x = \frac{x^*}{L}, \quad y = \frac{y^*}{L}, \quad t = \frac{t^* V_0}{L}, \\
-		\text{velocidade e pressão} \quad &
-		u = \frac{u^*}{V_0}, \quad v = \frac{v^*}{V_0}, \quad p = \frac{p^*}{\rho_0 V_0^2}.
+		\text{espaço e tempo:} \qquad &
+		x = \frac{x^*}{L}, \qquad y = \frac{y^*}{L}, \qquad t = \frac{t^* V_0}{L}, \\[0.4em]
+		\text{velocidade e pressão:} \qquad &
+		u = \frac{u^*}{V_0}, \qquad v = \frac{v^*}{V_0}, \qquad p = \frac{p^*}{\rho_0 V_0^2}.
 	\end{aligned}
 	\label{eq:adimensionalizacao}
 \end{equation}
 
-O adimensionamento introduz o número de Reynolds, que governa todo o comportamento do escoamento:
+Desse escalonamento emerge o número de Reynolds que expressa a razão entre os efeitos inerciais e os efeitos viscosos \cite{ferziger2020}. Valores elevados de $Re$ atenuam o peso relativo do termo difusivo $(1/Re)\Delta\mathbf{q}$, favorecendo a formação de gradientes intensos e estruturas vorticais de pequena escala, enquanto valores reduzidos acentuam a dissipação viscosa \cite{pozrikidis2017}.
 \begin{equation}
-	Re = \frac{V_0 L}{\nu},
+	Re = \frac{V_0 L}{\nu}
 	\label{eq:reynolds}
 \end{equation}
-Este número quantifica a razão entre efeitos inerciais (convectivos) e viscosos (difusivos) \cite{danaila2007}. Valores elevados de $Re$ reduzem a influência relativa da difusão (termo multiplicado por $1/Re$ na \autoref{eq:ns-compacta}), enquanto valores reduzidos favorecem efeitos viscosos.
 
-O problema matemático a resolver, em resumo, é:
-\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=2pt]
-	\item Equação de incompressibilidade: $\operatorname{div}(\mathbf{q}) = 0$ \quad (\autoref{eq:incompressibilidade-2d});
-	\item Equações de quantidade de movimento em $u$ e $v$ \quad (\eqref{eq:ns-u}--\eqref{eq:ns-v});
-	\item Condições iniciais e periódicas no domínio $\Omega = [0, L_x] \times [0, L_y]$.
-\end{enumerate}
-
+Em síntese, o problema contínuo consiste em determinar os campos $\mathbf{q}(x,y,t)$ e $p(x,y,t)$ no domínio $\Omega = [0, L_x] \times [0, L_y]$ que satisfaçam os balanços de massa e de quantidade de movimento, com condições iniciais e de contorno periódicas.
 
 \subsection{Papel da pressão}
 \label{subsec:papel-da-pressao}
 
-Nas equações de \mbox{Navier--Stokes} incompressíveis, a pressão atua via seu gradiente $\mathcal{G}p$ sem equação evolutiva própria, servindo para impor $\operatorname{div}(\mathbf{q})=0$. Para tratar esse acoplamento, \citeonline{danaila2007} empregam um método de passo fracionado (projeção).
-
-O método procede em duas etapas:
+No regime incompressível, a pressão não possui equação evolutiva própria e atua como um multiplicador de Lagrange que ajusta o campo de velocidades para preservar $\operatorname{div}(\mathbf{q}) = 0$ \cite{ferziger2020}. Para desacoplar velocidade e pressão no avanço temporal, emprega-se um método de projeção em passos fracionados \cite{danaila2007}, dividido em duas etapas principais:
 \begin{enumerate}[label=(\roman*)]
-    \item Avança-se a quantidade de movimento para obter um campo intermediário $\mathbf{q}^{*}$ que viola, em geral, $\operatorname{div}(\mathbf{q}^{*}) = 0$;
-    \item Projeta-se $\mathbf{q}^*$ em um campo solenoidal via potencial de correção $\phi$:
+    \item calcula-se um campo de velocidade intermediário $\mathbf{q}^{*}$ a partir da equação de quantidade de movimento, o qual não satisfaz, em geral, a restrição $\operatorname{div}(\mathbf{q}^{*}) = 0$;
+    \item projeta-se $\mathbf{q}^*$ no subespaço dos campos solenoidais por meio de um potencial escalar de correção $\phi$:
     \begin{equation}
         \mathbf{q}^{n+1} - \mathbf{q}^{*} = -\delta t\,\mathcal{G}\phi,
         \label{eq:correcao-velocidade-projecao}
     \end{equation}
 \end{enumerate}
-
-Aplicando o divergente e impondo $\operatorname{div}(\mathbf{q}^{n+1})=0$, obtém-se a equação de Poisson:
+em que $\delta t$ é o passo de tempo. Aplicando o divergente à correção da velocidade e impondo $\operatorname{div}(\mathbf{q}^{n+1}) = 0$, obtém-se a equação de Poisson para $\phi$:
 \begin{equation}
-    \Delta\phi = \frac{1}{\delta t}\operatorname{div}(\mathbf{q}^{*}),
+    \Delta\phi = \frac{1}{\delta t}\operatorname{div}(\mathbf{q}^{*}).
     \label{eq:poisson-potencial-projecao}
 \end{equation}
-em que $\delta t$ é o passo de tempo. O potencial $\phi$ é auxiliar de projeção (não pressão física). A pressão é atualizada conforme a \autoref{sec:metodo-de-projecao}.
+O escalar $\phi$ é o potencial auxiliar da projeção e também participa da atualização da pressão $p^{n+1}$.
 
 \subsection{Condições iniciais e de contorno}
 \label{subsec:condicoes-iniciais-e-de-contorno}
 
-O domínio computacional é retangular periódico $\Omega = [0,L_x]\times[0,L_y]$ \cite{danaila2007}. As condições de periodicidade são
+Considera-se um domínio retangular bidimensional $\Omega = [0, L_x] \times [0, L_y]$ com condições de contorno periódicas em ambas as direções \cite{danaila2007}:
 \begin{equation}
     \begin{aligned}
-        \mathbf{q}(0,y,t) &= \mathbf{q}(L_x,y,t), &
-        p(0,y,t) &= p(L_x,y,t), & &\forall y\in[0,L_y], \\
-        \mathbf{q}(x,0,t) &= \mathbf{q}(x,L_y,t), &
-        p(x,0,t) &= p(x,L_y,t), & &\forall x\in[0,L_x].
+        \mathbf{q}(0, y, t) &= \mathbf{q}(L_x, y, t), \qquad &
+        p(0, y, t) &= p(L_x, y, t), & &\forall y \in [0, L_y], \\[0.4em]
+        \mathbf{q}(x, 0, t) &= \mathbf{q}(x, L_y, t), \qquad &
+        p(x, 0, t) &= p(x, L_y, t), & &\forall x \in [0, L_x].
     \end{aligned}
     \label{eq:periodicidade}
 \end{equation}
 
-Desde que a pressão entra por $\mathcal{G}p$, determina-se a menos de uma constante aditiva a cada instante (preservando o campo de velocidades). Este aspecto requer cuidado na solução da equação de Poisson periódica \cite{danaila2007}.
-
-Condições iniciais: velocidade $\mathbf{q}(x,y,0) = \mathbf{q}_0(x,y)$ prescritas; pressão $p(x,y,0)=0$ \cite{danaila2007}, ajustada a partir do primeiro passo temporal. Detalhes em \autoref{sec:problema-e-dominio-computacional}.
+Como a pressão figura nas equações governantes apenas por meio de seu gradiente $\mathcal{G}p$, tanto $p$ quanto o potencial $\phi$ ficam determinados a menos de uma constante aditiva. Sob periodicidade pura, a existência de solução da equação de Poisson para $\phi$ exige a condição de compatibilidade
+garantida pelo teorema da divergência. Assim, é necessário fixar o nível de referência da solução. Na resolução discreta da equação de Poisson periódica, isso é feito, por exemplo, impondo média espacial nula \cite{danaila2007}.
+\begin{equation*}
+	\int_{\Omega} \operatorname{div}(\mathbf{q}^*) \, d\Omega = 0,
+\end{equation*}
+No instante inicial $t = 0$, prescreve-se um campo de velocidade solenoidal $\mathbf{q}(x, y, 0) = \mathbf{q}_0(x, y)$ e inicializa-se o campo de pressão com $p(x, y, 0) = 0$, que é ajustado a partir do primeiro passo de integração \cite{danaila2007}.
 
 \subsection{Vorticidade e função corrente}
 \label{subsec:vorticidade-e-funcao-corrente}
 
-Para escoamentos 2D, a vorticidade (componente perpendicular do rotacional) é \cite{danaila2007}
+Em escoamentos bidimensionais, o vetor vorticidade reduz-se à componente escalar perpendicular ao plano do movimento \cite{danaila2007}:
 \begin{equation}
     \omega = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}.
     \label{eq:vorticidade}
 \end{equation}
-Suas isolinhas identificam estruturas vorticais. A função corrente $\psi(x,y)$ define um campo solenoidal automaticamente:
+O campo $\omega(x, y, t)$ mede a rotação local dos elementos fluidos, e suas isolinhas permitem identificar e acompanhar estruturas vorticais sem dependência de referencial translacional.
+
+A função corrente $\psi(x, y, t)$ define-se de modo que as componentes da velocidade sejam obtidas por \cite{pozrikidis2017}:
 \begin{equation}
     u = \frac{\partial\psi}{\partial y}, \qquad
     v = -\frac{\partial\psi}{\partial x},
     \label{eq:funcao-corrente}
 \end{equation}
-satisfazendo $\operatorname{div}(\mathbf{q}) = 0$ automaticamente. Relaciona-se à vorticidade por $\omega = -\Delta\psi$. Em \citeonline{danaila2007}, $\psi$ auxilia a construção de campos iniciais, como em dipolos de vórtices.
-
+o que satisfaz identicamente $\operatorname{div}(\mathbf{q}) = 0$. Substituindo as componentes da velocidade na definição da vorticidade, obtém-se $\omega = -\Delta\psi$. A função corrente permite construir campos iniciais solenoidais, como os de dipolos de vórtices \cite{danaila2007}.
 
 \subsection{Escalar passivo}
 \label{subsec:escalar-passivo}
 
-Um escalar passivo $\chi(x,y,t)$ é transportado e difundido pelo escoamento \cite{danaila2007}, sem afetar a velocidade (técnica análoga a traçadores). Sua equação de convecção--difusão adimensional é
+Para analisar processos de mistura e transporte advectivo-difusivo, acopla-se ao escoamento um campo escalar passivo $\chi(x, y, t)$ que é transportado pelo fluido sem exercer retroação dinâmica sobre $\mathbf{q}$ ou $p$ \cite{danaila2007}. Sua equação adimensional de convecção--difusão é dada por:
 \begin{equation}
-    \frac{\partial\chi}{\partial t} + \frac{\partial(\chi u)}{\partial x} + \frac{\partial(\chi v)}{\partial y} = \frac{1}{Pe}\Delta\chi,
+    \frac{\partial\chi}{\partial t} + \frac{\partial(\chi u)}{\partial x} + \frac{\partial(\chi v)}{\partial y}
+    = \frac{1}{Pe}\Delta\chi,
     \label{eq:escalar-passivo}
 \end{equation}
-em que $Pe$ é o número de Péclet (razão convecção/difusão). Sujeito às mesmas condições periódicas em $x$ e em $y$:
+em que $Pe = V_0 L / \alpha$ é o número de Péclet, razão entre o transporte advectivo e a difusão molecular com difusividade $\alpha$. O campo $\chi$ obedece às mesmas condições de periodicidade do escoamento:
 \begin{equation}
     \begin{aligned}
-        \chi(0,y,t) &= \chi(L_x,y,t), \\
-        \chi(x,0,t) &= \chi(x,L_y,t).
+        \chi(0, y, t) &= \chi(L_x, y, t), \\[0.35em]
+        \chi(x, 0, t) &= \chi(x, L_y, t).
     \end{aligned}
     \label{eq:periodicidade-escalar-passivo}
 \end{equation}
 
-Seguindo \citeonline{danaila2007}, $\chi$ usa a mesma discretização de quantidade de movimento, avaliada ao final de cada passo com campo solenoidal atualizado. Isolinhas de $\chi$ e vorticidade combinadas auxiliam na interpretação das estruturas.
+A equação do escalar passivo é discretizada com os mesmos esquemas espaciais e temporais empregados na quantidade de movimento e integrada ao final de cada passo com o campo de velocidades solenoidal $\mathbf{q}^{n+1}$ já atualizado. A inspeção conjunta das isolinhas de $\chi$ e de $\omega$ auxilia no diagnóstico da evolução das estruturas coerentes do escoamento \cite{danaila2007}.
