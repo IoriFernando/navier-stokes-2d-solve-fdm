@@ -18,6 +18,19 @@ Siga esta ordem de prioridade ao tomar decisões:
 Não substitua um padrão local por outro apenas por considerá-lo mais moderno ou
 sofisticado.
 
+## Consulta para tarefas da monografia
+
+Antes de escrever, revisar ou alterar a monografia, leia obrigatoriamente
+[DIRETRIZES_ESCRITA.md](monografia-latex/DIRETRIZES_ESCRITA.md).
+Consulte [CONTEXTO.md](monografia-latex/CONTEXTO.md) somente quando precisar
+localizar um arquivo ou verificar uma correspondência. Leia apenas o
+mapeamento pertinente.
+
+Abra apenas as seções `.tex` envolvidas. Consulte a documentação `.md`,
+o código-fonte e as referências bibliográficas conforme a tarefa, limitando
+a leitura ao método, à rotina ou à evidência relevante. A tabela de consulta
+está no [README](README.md#fluxo-de-consulta-da-monografia-para-agentes-de-ia).
+
 ## Contexto atual do projeto
 
 Este é um Trabalho de Conclusão de Curso sobre a implementação numérica das

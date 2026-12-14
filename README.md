@@ -42,6 +42,7 @@ scripts/         Execução dos experimentos
 experiments/     Configurações e resultados experimentais
 docs/            Registros metodológicos
 figures/         Figuras produzidas pelos experimentos
+monografia-latex/ Projeto LaTeX da monografia
 ```
 
 ## Estado atual
@@ -137,3 +138,19 @@ Os critérios e resultados estão no
 Abra a pasta raiz deste repositório como vault e comece por [INICIO.md](INICIO.md).
 O mapa da monografia, os registros de etapas e os modelos de notas ficam em
 `docs/monografia/` e `docs/modelos/`.
+
+## Fluxo de consulta da monografia para agentes de IA
+
+Antes de qualquer tarefa de escrita, revisão ou alteração da monografia, leia
+as [diretrizes de escrita](monografia-latex/DIRETRIZES_ESCRITA.md). Depois,
+abra apenas os arquivos ligados à seção ou à afirmação em análise. Para
+compilar ou configurar o modelo, consulte o [manual LaTeX](monografia-latex/LEIAME.md).
+
+| Arquivo | Finalidade | Frequência de leitura |
+| --- | --- | --- |
+| [DIRETRIZES_ESCRITA.md](monografia-latex/DIRETRIZES_ESCRITA.md) | Padrões obrigatórios de escrita | Sempre, antes de escrever ou revisar |
+| [CONTEXTO.md](monografia-latex/CONTEXTO.md) | Mapeamento e localização de arquivos | Somente quando necessário |
+| Arquivos `.tex` | Conteúdo da monografia | Apenas as seções envolvidas |
+| Documentação `.md` | Referência das implementações | Conforme a tarefa |
+| Código-fonte | Verificação da implementação | Conforme a tarefa |
+| Referências bibliográficas | Fundamentação científica | Conforme a tarefa |
