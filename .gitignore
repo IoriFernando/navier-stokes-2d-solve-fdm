@@ -24,4 +24,21 @@ Thumbs.db
 
 .claude/
 .obsidian/
-.vscode/
+
+monografia-latex/DIRETRIZES_ESCRITA.md
+
+# Arquivos de compilação gerados fora de build/
+monografia-latex/**/*.aux
+monografia-latex/**/*.bbl
+monografia-latex/**/*.blg
+monografia-latex/**/*.fdb_latexmk
+monografia-latex/**/*.fls
+monografia-latex/**/*.idx
+monografia-latex/**/*.ilg
+monografia-latex/**/*.ind
+monografia-latex/**/*.lof
+monografia-latex/**/*.log
+monografia-latex/**/*.lot
+monografia-latex/**/*.toc
+monografia-latex/**/*.synctex.gz
+monografia-latex/*.pdf

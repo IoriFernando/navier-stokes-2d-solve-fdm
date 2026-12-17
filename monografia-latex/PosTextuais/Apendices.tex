@@ -235,7 +235,7 @@ organizado conforme a \autoref{tab:repositorio}.
 		\texttt{src/python/} & Implementação de referência em Python \\
 		\texttt{src/fortran/} & Implementação em Fortran e configuração do CMake \\
 		\texttt{tests/} & Testes das rotinas e comparação entre as linguagens \\
-		\texttt{experiments/} & Scripts, dados, figuras e registros dos ensaios (E1--E15), \\
+		\texttt{experiments/} & Scripts, dados, figuras e registros dos ensaios (E1--E16), \\
 		& com índice em \texttt{experiments/README.MD} \\
 		\texttt{docs/} & Documentação metodológica e guia de reprodução \\
 		\texttt{figures/} & Figuras da equação do calor \\
@@ -314,9 +314,38 @@ Capítulos~\ref{cap:metodologia} e~\ref{cap:resultados}.
 		E13 & Desempenho & \texttt{desempenho/registros/resultado-desempenho.md} \\
 		E14 & Ambiente & \texttt{consolidacao/registros/resultado-auditoria-final.md} \\
 		E15 & Taylor--Green & \texttt{solver/registros/resultado-validacao-taylor-green.md} \\
+		E16 & Comparação externa & \texttt{solver/registros/resultado-comparacao-taylor-green.md} \\
 		\bottomrule
 	\end{tabular}
 	\fonte{\me{2026}.}
+\end{table}
+
+\section{Dados da literatura para o vórtice de Taylor--Green}
+\label{sec:apendice-dados-taylor-green}
+
+A \autoref{tab:tg-dados-publicados} apresenta os erros $L_1$ e $L_2$ da
+velocidade horizontal $u$ e as ordens de convergência publicadas para o
+vórtice de Taylor--Green em $t_f=0{,}1$. A série da literatura na
+\autoref{fig:tg-comparacao-literatura} usa os valores da coluna de erro $L_2$.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Erros e ordens de convergência publicados para a velocidade horizontal em Taylor--Green}
+	\label{tab:tg-dados-publicados}
+	\small
+	\begin{tabular}{@{}lccccc@{}}
+		\toprule
+		\textbf{Malha} & \textbf{Elementos}
+		& \textbf{Erro $L_1$} & \textbf{Ordem $L_1$}
+		& \textbf{Erro $L_2$} & \textbf{Ordem $L_2$} \\
+		\midrule
+		M1 & $50\times50$   & $4{,}5913\times10^{-2}$ & ---      & $8{,}8420\times10^{-3}$ & --- \\
+		M2 & $100\times100$ & $1{,}2508\times10^{-2}$ & $1{,}87$ & $2{,}4232\times10^{-3}$ & $1{,}87$ \\
+		M3 & $200\times200$ & $3{,}3405\times10^{-3}$ & $1{,}90$ & $6{,}5442\times10^{-4}$ & $1{,}89$ \\
+		M4 & $400\times400$ & $8{,}8514\times10^{-4}$ & $1{,}92$ & $1{,}7394\times10^{-4}$ & $1{,}91$ \\
+		\bottomrule
+	\end{tabular}
+	\fonte{Adaptado da Tabela~1 de \citeonline{ferrari2024}.}
 \end{table}
 
 % ----------------------------------------------------------

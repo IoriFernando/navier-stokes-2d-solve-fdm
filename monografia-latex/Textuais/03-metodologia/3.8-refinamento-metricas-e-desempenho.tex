@@ -109,6 +109,19 @@ Em separado, a evolução com $Re=10$, $100$ e $1000$ na malha $64^2$, com
 $\delta t=0{,}01$ até $t=10$, acompanhou a energia cinética frente à
 solução exata, o número CFL e a divergência.
 
+Para comparar o refinamento de Taylor--Green com resultados publicados,
+adotaram-se o domínio periódico $[0,2\pi]^2$, a viscosidade cinemática
+$\nu=0{,}1$ ($Re=10$ na formulação deste trabalho), o tempo final
+$t_f=0{,}1$ e as malhas $50^2$, $100^2$, $200^2$ e $400^2$
+\cite{ferrari2024}. A implementação em Fortran,
+no perfil Release, usou respectivamente $10$, $20$, $40$ e $80$ passos.
+Cada execução foi repetida com metade do passo até o mesmo instante
+para estimar a sensibilidade temporal do erro. O erro $L_2$ de $u$
+foi calculado frente à solução analítica nas faces da malha e comparado
+com os valores publicados, reproduzidos na \autoref{tab:tg-dados-publicados},
+no Apêndice~\ref{apen:reproducao}. O método do artigo adotou um passo
+determinado pelo número de Courant.
+
 \subsection{Métricas de erro e convergência}
 
 Nos ensaios dos operadores e de Euler, a diferença $e$ em

@@ -113,6 +113,54 @@ gradiente de pressão. As ordens obtidas verificam, portanto, a
 discretização difusiva, a projeção e a defasagem da pressão, sem
 exercitar a convecção não linear em regime de interação entre escalas.
 
+A \autoref{tab:tg-comparacao-literatura} compara o erro da velocidade
+horizontal no ensaio complementar em $t_f=0{,}1$ com os dados de
+\citeonline{ferrari2024}, reproduzidos na \autoref{tab:tg-dados-publicados}.
+Em cada uma das quatro malhas,
+a redução de $\delta t$ à metade alterou o erro da solução em Fortran
+em menos de $0{,}005\,\%$, o que indica predominância do erro espacial
+nesse ensaio.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Erros $L_2$ e ordens locais da velocidade horizontal em Taylor--Green}
+    \label{tab:tg-comparacao-literatura}
+    \small
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Fortran do projeto}}
+        & \multicolumn{2}{c}{\textbf{Ferrari e Dumbser}} \\
+        \cmidrule(lr){2-3}\cmidrule(l){4-5}
+        \textbf{Malha} & \textbf{Erro $L_2$} & \textbf{Ordem}
+        & \textbf{Erro $L_2$} & \textbf{Ordem} \\
+        \midrule
+        $50^2$  & $8{,}09995\times10^{-5}$ & ---     & $8{,}8420\times10^{-3}$ & --- \\
+        $100^2$ & $2{,}02577\times10^{-5}$ & $1{,}9994$ & $2{,}4232\times10^{-3}$ & $1{,}8675$ \\
+        $200^2$ & $5{,}06490\times10^{-6}$ & $1{,}9999$ & $6{,}5442\times10^{-4}$ & $1{,}8886$ \\
+        $400^2$ & $1{,}26626\times10^{-6}$ & $2{,}0000$ & $1{,}7394\times10^{-4}$ & $1{,}9116$ \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Resultados da implementação em Fortran e erros publicados na
+    Tabela~1 de \citeonline{ferrari2024}. Ordens calculadas a partir dos
+    erros de cada série.}
+\end{table}
+
+As inclinações na \autoref{fig:tg-comparacao-literatura} mostram
+convergência próxima de segunda ordem nas duas séries. Nas quatro
+malhas, o erro $L_2$ de $u$ foi menor na implementação em Fortran.
+A comparação refere-se à velocidade horizontal do vórtice periódico
+em $t_f=0{,}1$, com o protocolo temporal adotado por cada método.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Comparação da convergência da velocidade horizontal em Taylor--Green}
+    \label{fig:tg-comparacao-literatura}
+    \includegraphics[width=0.85\textwidth]{../experiments/fortran/resultados/taylor_green/figuras/comparacao_convergencia_taylor_green.pdf}
+    \fonte{Elaborado pelo autor com os resultados em Fortran e os dados de
+    \citeonline{ferrari2024} apresentados na \autoref{tab:tg-dados-publicados}
+    do Apêndice~\ref{apen:reproducao}.}
+\end{figure}
+
 \subsection{Influência do refinamento nos casos físicos}
 \label{subsec:refinamento-casos-fisicos}
 

@@ -18,3 +18,8 @@ Execute os scripts a partir da raiz do repositório, com `python -m experiments.
 ```
 
 O registro final está em [`registros/resultado-consolidacao.md`](registros/resultado-consolidacao.md).
+
+O [plano de comparação externa para Taylor–Green](registros/plano-comparacao-taylor-green.md)
+define o protocolo para confrontar o solver Fortran com os resultados de
+Ferrari e Dumbser (2024). O [registro da comparação](registros/resultado-comparacao-taylor-green.md)
+reúne os erros medidos, as ordens de convergência e a figura.
