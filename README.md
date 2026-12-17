@@ -65,23 +65,47 @@ A próxima fase é a redação da monografia.
 
 ## Requisitos
 
-Para executar a validação em Python, instale as dependências de
-`requirements.txt`. As versões de Python e NumPy estão nos registros de
-cada experimento. Para compilar a monografia, entre em
-[monografia-latex/](monografia-latex/LEIAME.md) e use uma
-distribuição TeX, como o TeX Live no Windows.
-
-A compilação Fortran usa GNU Fortran, CMake e Ninja. As versões usadas e os
-comandos completos (compilação, testes e experimentos de cada etapa) estão no
+As versões específicas usadas para produzir as evidências estão abaixo. Os
+comandos completos de instalação, compilação, testes e experimentos estão no
 [guia de reprodução](docs/guia-de-reproducao.md).
 
+| Componente | Versão |
+| --- | --- |
+| Python | 3.10.11 (CPython, MSVC, 64 bits) |
+| NumPy | 2.2.6 |
+| Matplotlib | 3.10.9 |
+| GNU Fortran | 13.2.0 (MinGW-W64, Strawberry Perl) |
+| CMake | 3.29.2 |
+| Ninja | 1.12.0 |
+| TeX Live | Distribuição completa (para compilar a monografia) |
+
+### Python
+
 Na raiz do repositório, em PowerShell, crie o ambiente virtual e instale as
-dependências caso ainda não tenha feito isso:
+dependências:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+Para usar as mesmas versões das evidências:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install numpy==2.2.6 matplotlib==3.10.9
+```
+
+### Fortran
+
+A compilação Fortran requer GNU Fortran, CMake e Ninja. Para detalhes sobre
+flags, perfis de compilação (Debug e Release) e integração com fftpack, veja o
+[guia de reprodução](docs/guia-de-reproducao.md#3-compilação-fortran).
+
+### Monografia
+
+Para compilar a monografia em PDF, entre em
+[monografia-latex/](monografia-latex/LEIAME.md) e use uma distribuição TeX
+completa, como o TeX Live no Windows.
 
 ## Executar a validação do Thomas
 
@@ -133,22 +157,23 @@ Na raiz do repositório, execute a comparação e o refinamento espacial com
 Os critérios e resultados estão no
 [registro experimental da etapa 6](experiments/poisson/resultado-validacao-poisson.md).
 
-## Organização da monografia no Obsidian
+## Organização da monografia
 
-Abra a pasta raiz deste repositório como vault e comece por [INICIO.md](INICIO.md).
 O mapa da monografia, os registros de etapas e os modelos de notas ficam em
-`docs/monografia/` e `docs/modelos/`.
+`docs/monografia/` e `docs/modelos/`. Para navegação visual, abra
+[INICIO.md](INICIO.md). A configuração local do Obsidian (`.obsidian/`)
+não é versionada.
 
 ## Fluxo de consulta da monografia para agentes de IA
 
 Antes de qualquer tarefa de escrita, revisão ou alteração da monografia, leia
-as [diretrizes de escrita](monografia-latex/DIRETRIZES_ESCRITA.md). Depois,
-abra apenas os arquivos ligados à seção ou à afirmação em análise. Para
+as diretrizes de escrita (`monografia-latex/DIRETRIZES_ESCRITA.md` — local no seu repositório).
+Depois, abra apenas os arquivos ligados à seção ou à afirmação em análise. Para
 compilar ou configurar o modelo, consulte o [manual LaTeX](monografia-latex/LEIAME.md).
 
 | Arquivo | Finalidade | Frequência de leitura |
 | --- | --- | --- |
-| [DIRETRIZES_ESCRITA.md](monografia-latex/DIRETRIZES_ESCRITA.md) | Padrões obrigatórios de escrita | Sempre, antes de escrever ou revisar |
+| `DIRETRIZES_ESCRITA.md` | Padrões obrigatórios de escrita | Sempre, antes de escrever ou revisar |
 | [CONTEXTO.md](monografia-latex/CONTEXTO.md) | Mapeamento e localização de arquivos | Somente quando necessário |
 | Arquivos `.tex` | Conteúdo da monografia | Apenas as seções envolvidas |
 | Documentação `.md` | Referência das implementações | Conforme a tarefa |
