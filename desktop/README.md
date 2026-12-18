@@ -92,19 +92,6 @@ cmake --build build/release --target run_component run_case
 Abra o aplicativo no mesmo terminal para que o solver encontre as DLLs do
 GNU Fortran no `PATH`.
 
-### Abrir a janela do NS-Sim
-
-```powershell
-.\.venv\Scripts\python.exe -B -X utf8 .\desktop\main.py --dev
-```
-
-O aplicativo inicia o Vite ou reutiliza o servidor deste checkout. Se outro
-servidor estiver usando a porta `5173`, encerre-o e abra a janela novamente.
-As alterações no frontend (`desktop/frontend/src/`) aparecem na janela ao
-salvar, sem executar `npm run build`. Se alterar o código Python, feche a
-janela e execute o comando `--dev` novamente. Este README é a documentação do
-projeto e pode ser lido diretamente no VS Code.
-
 ### Ativar a `.venv` pelo Prompt de Comando (opcional)
 
 No `cmd.exe`, use `py -m venv .venv` para criar o ambiente se ele ainda não
@@ -130,72 +117,6 @@ No PowerShell aberto pelo comando acima, ative o ambiente.
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
-
-## Estrutura da interface
-
-A janela tem navegação à esquerda, conteúdo no centro e um painel contextual
-recolhível à direita quando a tela oferece informações adicionais. A tela
-**Início** abre por padrão. O React controla a navegação, as abas de simulação
-e o **Modo apresentação**, que amplia a área dos gráficos em tela cheia e
-mantém a execução em andamento. [AppLayout.tsx](frontend/src/components/AppLayout.tsx)
-e [main.tsx](frontend/src/main.tsx).
-
-| Tela ou aba | Função | Componente |
-| --- | --- | --- |
-| Início | Mostra o fluxograma do solver e os cartões de casos. **Carregar Caso** abre a aba de simulação correspondente. | [HomePage.tsx](frontend/src/pages/HomePage.tsx) |
-| Simular → Fortran ao vivo | Configura e executa Taylor–Green. Mostra a prévia em `t = 0`, o progresso e o mapa de vorticidade em cada instante disponível. | [SimulationPage.tsx](frontend/src/pages/SimulationPage.tsx) |
-| Simular → Python × Fortran | Compara os campos `u`, `v`, `p` e `ω` nos instantes comuns aos dois solvers. Exibe três mapas (Python, Fortran e a diferença), erro e tolerância. | [ComparisonPage.tsx](frontend/src/pages/ComparisonPage.tsx) |
-| Validações anteriores | Consulta as fichas do TCC com parâmetros, critérios, métricas, figuras e artefatos registrados. | [ValidationsPage.tsx](frontend/src/pages/ValidationsPage.tsx) |
-| Histórico | Reabre execuções locais. Em uma execução concluída, permite escolher o campo, navegar pelos snapshots ou usar **Reproduzir** até o último quadro. | [HistoryPage.tsx](frontend/src/pages/HistoryPage.tsx) |
-| Sobre | Mostra o contexto acadêmico, as versões do ambiente e a disponibilidade dos componentes. | [AboutPage.tsx](frontend/src/pages/AboutPage.tsx) |
-
-### Da janela ao gráfico
-
-```text
-Tela React → API do pywebview → backend Python → processos dos solvers
-Mapa Plotly ← campos do snapshot ← backend Python ← arquivos da execução
-```
-
-- A janela usa pywebview e WebView2. Em `--dev`, carrega o frontend servido
-  pelo Vite. Na distribuição, carrega os arquivos compilados em `frontend/dist`.
-  [main.py](main.py)
-- O contrato TypeScript define as chamadas de `window.pywebview.api`. A API
-  Python delega as operações aos módulos de simulação, comparação, histórico
-  e validações. [bridge.ts](frontend/src/services/bridge.ts) e [api.py](backend/api.py)
-- Para Taylor–Green, `run_component.exe` avança a solução e publica os
-  snapshots nos passos configurados. A tela agenda consultas ao progresso
-  com intervalo de 300 ms e pede o último snapshot disponível ao acompanhar
-  ao vivo. Na comparação dos casos físicos, `run_case.exe` disponibiliza os
-  snapshots Fortran ao concluir. [simulation_manager.py](backend/simulation_manager.py)
-  e [comparison_manager.py](backend/comparison_manager.py)
-- Plotly desenha os mapas de campo. O navegador temporal permite selecionar
-  passos nas duas abas de **Simular**. [VorticityPlot.tsx](frontend/src/components/VorticityPlot.tsx)
-  e [TimeNavigator.tsx](frontend/src/components/TimeNavigator.tsx)
-
-Os snapshots e metadados do **Histórico** ficam em
-`%LOCALAPPDATA%\NS-Sim\runs`. As **Validações anteriores** consultam as
-evidências oficiais dos experimentos pelo manifesto. [history_repository.py](backend/history_repository.py)
-e [validation_manifest.json](validation_manifest.json).
-
-## Autoverificação (opcional)
-
-Na pasta `NS-Sim`, em um terminal `cmd`, execute cada verificação com
-`start /wait` (o programa é de interface e, sem isso, o terminal não espera
-o término) e confira o código de saída, que deve ser 0:
-
-```bat
-start /wait "" NS-Sim.exe --probe-fortran
-echo %errorlevel%
-```
-
-| Argumento | O que verifica |
-| --- | --- |
-| `--probe-fortran` | `run_case` executa um passo do caso 1 (Kelvin–Helmholtz) em malha 16×16 |
-| `--probe-compare-physical` | Python × Fortran no dipolo oficial (`caso3_001`): u, v, p e ω no instante final dentro da tolerância calibrada |
-| `--probe-gui` | janela, interface e ponte local |
-| `--probe-gui-presentation` | ensaio do modo apresentação; compara o campo final com execução sem interface |
-
-Os probes gráficos abrem e fecham a janela sozinhos.
 
 ## Limites
 

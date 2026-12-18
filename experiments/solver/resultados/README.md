@@ -1,4 +1,4 @@
-# Resultados da etapa 9
+# Resultados das simulações de Navier–Stokes
 
 Uma pasta por caso físico do capítulo 12 de Danaila et al.
 

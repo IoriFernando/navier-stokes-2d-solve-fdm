@@ -1,8 +1,8 @@
 # Experimentos
 
-Este diretório reúne as configurações, os scripts e os resultados das etapas de
-verificação numérica, simulação dos casos físicos e avaliação de desempenho. O
-levantamento abaixo relaciona os arquivos à redação do
+Este diretório reúne as configurações, os scripts e os resultados da
+verificação das implementações, da simulação dos casos físicos e da avaliação
+de desempenho. O levantamento relaciona os arquivos à redação do
 [capítulo 4 da monografia](../monografia-latex/Textuais/04-Resultados.tex).
 
 ## Arquivos presentes em 14 de dezembro de 2026
@@ -32,7 +32,7 @@ enumera 544 dos caminhos atuais, com tipo, tamanho e SHA-256 da versão
 inventariada. Oito caminhos presentes ficam fora desse catálogo.
 
 - O próprio catálogo, o [resumo da auditoria](consolidacao/resultados/inventario_resumo.csv)
-  e o [inventário da etapa 9](solver/resultados/consolidacao_etapa09/inventario_evidencias.csv).
+  e o [inventário dos casos físicos](solver/resultados/consolidacao_etapa09/inventario_evidencias.csv).
 - O [script de figuras do calor](calor/visualiza_calor_explicit.py).
 - O [script de animação Taylor–Green](solver/simulacao/anima_taylor_green.py),
   sua [configuração](solver/resultados/taylor_green/configuracao.json) e os
@@ -40,8 +40,8 @@ inventariada. Oito caminhos presentes ficam fora desse catálogo.
   e [escalar](solver/resultados/taylor_green/figuras/evolucao_escalar_passivo.gif).
 
 O inventariador exclui os nomes `inventario_evidencias.csv` e
-`inventario_resumo.csv` em qualquer subpasta. Isso também exclui o inventário
-da etapa 9 da contagem produzida pelo script.
+`inventario_resumo.csv` em qualquer subpasta, inclusive o inventário dos casos
+físicos.
 
 ## Evidências para o capítulo 4
 

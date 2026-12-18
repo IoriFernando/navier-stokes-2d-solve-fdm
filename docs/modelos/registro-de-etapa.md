@@ -1,7 +1,7 @@
 # {{title}}
 
 **Data:** {{date}}
-**Microetapa do roteiro:**
+**Implementação ou análise:**
 **Estado:** planejada / em andamento / validada / bloqueada
 **Seções da monografia:**
 
@@ -40,6 +40,6 @@
 **Evidências:**
 **Decisões:**
 **Pendências:**
-**Próxima microetapa:**
+**Próxima implementação ou análise:**
 
-Para iniciar ou concluir a microetapa em uma entrega, siga os 20 itens e o checkpoint de [[docs/roteiro-de-desenvolvimento|roteiro de desenvolvimento]].
+Para documentar o início ou a conclusão do trabalho, siga os 20 itens e o checkpoint do [[docs/roteiro-de-desenvolvimento|roteiro de desenvolvimento]].

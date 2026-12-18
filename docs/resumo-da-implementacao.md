@@ -1,10 +1,9 @@
 # Resumo da implementação
 
-Síntese objetiva do que foi implementado e validado nas 14 etapas do
-[roteiro](roteiro-de-desenvolvimento.md). Este documento não registra novas
-execuções: todos os números vêm das
-[notas de etapa](monografia/etapas/) e dos registros em `experiments/`. Os
-comandos de reprodução estão no [guia de reprodução](guia-de-reproducao.md).
+O resumo reúne os métodos implementados, suas verificações e os resultados
+da comparação entre Python e Fortran. Os valores vêm dos
+[registros de implementação](monografia/etapas/) e dos registros em
+`experiments/`. Os comandos estão no [guia de reprodução](guia-de-reproducao.md).
 
 ## Visão geral
 
@@ -21,19 +20,20 @@ Algoritmo 12.1 de Danaila et al. (2006, cap. 12):
 4. projeção $\mathbf u^{n+1}=\mathbf u^*-\delta t\,G_h\phi$ e atualização
    incremental da pressão.
 
-A implementação de referência foi feita em Python/NumPy (etapas 1–9),
-traduzida módulo a módulo para Fortran 2008 (etapa 10) e então comparada nas
-etapas 11–14.
+A implementação de referência em Python/NumPy orientou a tradução dos
+módulos para Fortran 2008. Os estudos de refinamento, convergência e desempenho
+compararam as duas implementações.
 
 ## Situação final
 
-[RESULTADO EXPERIMENTAL] Última verificação (etapa 14, 2026-12-10):
+[RESULTADO EXPERIMENTAL] A auditoria de 10 de dezembro de 2026 registrou os
+seguintes resultados.
 
 - compilação do zero em Debug e Release, sem avisos;
 - CTest 14/14 nos dois perfis;
 - regressão Python 360/360, nenhum teste ignorado;
-- 22/22 arquivos consolidados das etapas 12–13 regenerados idênticos byte a
-  byte, sem nova simulação.
+- 22/22 arquivos consolidados de convergência e desempenho regenerados
+  idênticos byte a byte a partir das execuções gravadas.
 
 ## Código produzido
 
@@ -59,9 +59,9 @@ etapas 11–14.
 Os testes ficam em `tests/` (Python, incluindo os `test_fortran_*` de
 equivalência) e `tests/fortran/` (14 programas nativos do CTest).
 
-## Etapas
+## Implementações e verificações
 
-### 1–2. Thomas e Thomas periódico
+### Algoritmo de Thomas regular e periódico
 
 - **Implementado:** eliminação tridiagonal $O(n)$; sistema cíclico por duas
   resoluções de Thomas e correção de posto um (Sherman–Morrison).
@@ -70,7 +70,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   (convencional) e diferença para NumPy `6,38e-16` (periódico); 11 testes.
 - **Evidência:** `experiments/tomas/`.
 
-### 3. Malha e operadores
+### Malha escalonada e operadores discretos
 
 - **Implementado:** malha escalonada periódica sem pontos duplicados;
   derivadas, Laplaciano, gradiente, divergência e vorticidade.
@@ -78,7 +78,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   com desvio máximo `9,09e-13`; 26 testes.
 - **Evidência:** `experiments/operadores/resultado-validacao.md`.
 
-### 4. Equação do calor (explícito)
+### Solução explícita da equação do calor
 
 - **Implementado:** Euler explícito com limite de estabilidade e solução
   analítica de referência.
@@ -87,7 +87,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
 - **Evidência:** `experiments/calor/resultado-calor-explicito.md`;
   `figures/heat_contours.png`, `figures/heat_convergence.png`.
 
-### 5. ADI/Helmholtz
+### Fatoração ADI e sistemas de Helmholtz
 
 - **Implementado:** fatoração ADI incremental com Thomas periódico preparado e
   resolução em lote.
@@ -97,7 +97,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
 - **Evidência:** `experiments/calor/resultado-calor-implicito.md`,
   `resultado-desempenho-calor.md`.
 
-### 6. Poisson periódico
+### Solvers de Poisson periódico
 
 - **Implementado:** solver híbrido (FFT em $x$, diferenças finitas em $y$) e
   referência FFT2 para o mesmo Laplaciano discreto; compatibilidade e média
@@ -106,7 +106,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   `1,973–2,012` no refinamento; 100 testes após a revisão pós-auditoria.
 - **Evidência:** `experiments/poisson/`.
 
-### 7. Método de projeção
+### Método de projeção
 
 - **Implementado:** projeção da velocidade, Poisson e atualização incremental
   da pressão.
@@ -115,7 +115,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   comparação híbrido × FFT2; 113 testes.
 - **Evidência:** `experiments/projection/`.
 
-### 8. Solver de Navier–Stokes 2D
+### Solver de Navier–Stokes 2D
 
 - **Implementado:** integração de convecção, AB2, preditor ADI, Poisson e
   projeção.
@@ -124,7 +124,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   máxima `3,44e-15` em 28 ensaios; 173 testes.
 - **Evidência:** `experiments/solver/registros/resultado-validacao-*.md`.
 
-### 9. Casos físicos
+### Simulação dos casos físicos
 
 - **Implementado:** Kelvin–Helmholtz (casos 1 e 2), dipolo de vórtices
   (caso 3) e colisão de dipolos (caso 4), com escalar passivo ($Pe=1000$), em
@@ -136,7 +136,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   hipótese experimental; o parâmetro publicado $\psi_0=0{,}01$ continua padrão.
 - **Evidência:** `experiments/solver/resultados/`.
 
-### 10. Migração para Fortran (10.1–10.15)
+### Implementação em Fortran
 
 - **Implementado:** 17 módulos Fortran 2008 em `real64`, build com CMake e
   Ninja, troca de dados com Python por arquivos binários e `namelist` (sem
@@ -147,7 +147,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   $1{,}6\times10^{-14}$; 13 validações cruzadas; regressão 315/315.
 - **Evidência:** `experiments/fortran/`.
 
-### 11. Refinamento de malha
+### Refinamento de malha
 
 - **Implementado:** protocolo retomável de $16^2$ a $256^2$, transferência
   entre malhas escalonadas, 47 execuções.
@@ -156,7 +156,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   Python × Fortran $\le3{,}43\times10^{-14}$ nas malhas comuns.
 - **Evidência:** `experiments/refinamento/`.
 
-### 12. Erro e convergência
+### Erro e convergência
 
 - **Resultados:** Taylor–Green com regressão espacial 16–256 entre `1,998` e
   `2,001` ($R^2\ge0{,}99999$) e ordem temporal `2,0000` nas velocidades;
@@ -164,7 +164,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   `1,955–1,975`; KH sem regime assintótico. Auditoria 224/224.
 - **Evidência:** `experiments/convergencia/`.
 
-### 13. Desempenho
+### Desempenho computacional
 
 - **Resultados:** 650 execuções. Fortran 10–34 vezes mais rápido em
   $16^2$–$32^2$, caindo para 1,3–1,4 vez em $256^2$. Pico de memória ~47–49 %
@@ -174,7 +174,7 @@ equivalência) e `tests/fortran/` (14 programas nativos do CTest).
   das linguagens.
 - **Evidência:** `experiments/desempenho/`.
 
-### 14. Ambiente e consolidação
+### Ambiente experimental e reprodutibilidade
 
 - **Implementado:** guia de reprodução, verificação de reprodutibilidade sem
   simulação e inventário SHA-256 das evidências.

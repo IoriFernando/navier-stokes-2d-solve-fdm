@@ -1,0 +1,5 @@
+# Materiais de consulta e desenvolvimento fora do ZIP de apresentação.
+/.vscode export-ignore
+/desktop/ui-reference export-ignore
+/docs/referencias/*.pdf export-ignore
+/template-abntex2 export-ignore

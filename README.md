@@ -1,181 +1,122 @@
-# Implementação Numérica das Equações de Navier-Stokes
+# Navier–Stokes 2D por diferenças finitas
 
-Implementação Numérica das Equações de Navier-Stokes em Fortran
-Utilizando o Método das Diferenças Finitas.
+O solver resolve as equações de Navier–Stokes incompressíveis em duas dimensões
+por diferenças finitas e projeção da velocidade. A implementação de referência
+em Python/NumPy orientou a implementação em Fortran. O vórtice de Taylor–Green
+fornece uma solução analítica de referência para as duas versões. Os casos de
+Kelvin–Helmholtz, propagação e colisão de dipolos ilustram a evolução da
+vorticidade e o transporte de um escalar passivo.
 
-## Objetivo
 
-Desenvolver inicialmente uma implementação de referência em Python
-para compreensão e validação dos métodos numéricos utilizados na
-solução das equações de Navier-Stokes bidimensionais incompressíveis.
 
-Após a validação da implementação Python, os algoritmos serão
-migrados para Fortran e avaliados em termos de erro, convergência,
-estabilidade e desempenho computacional.
+## Equações do modelo
 
-## Estratégia de desenvolvimento
+O modelo adimensional descreve um fluido newtoniano de densidade e viscosidade
+constantes em um retângulo periódico em $x$ e $y$, sem força de corpo. A
+velocidade é $\mathbf{q}=(u,v)$, a pressão $p$ tem média nula e $Re$ é o número
+de Reynolds.
 
-O projeto será desenvolvido progressivamente:
+$$
+\begin{aligned}
+\frac{\partial \mathbf{q}}{\partial t}
++\nabla\cdot(\mathbf{q}\otimes\mathbf{q})
+&=-\nabla p+\frac{1}{Re}\Delta\mathbf{q},\\
+\nabla\cdot\mathbf{q}&=0.
+\end{aligned}
+$$
 
-1. Algoritmo de Thomas;
-2. Sistema tridiagonal periódico;
-3. Operadores de diferenças finitas;
-4. Equação do calor;
-5. Método ADI / Helmholtz;
-6. Equação de Poisson;
-7. Método de projeção;
-8. Navier-Stokes 2D;
-9. Validação;
-10. Implementação em Fortran;
-11. Refinamento de malha;
-12. Erro e convergência;
-13. Análise de desempenho;
-14. Ambiente computacional e consolidação.
+O mesmo campo de velocidade transporta o escalar passivo $\chi$, com
+difusividade adimensional $1/Pe$, em que $Pe$ é o número de Péclet.
 
-## Estrutura
+$$
+\frac{\partial\chi}{\partial t}
++\nabla\cdot(\chi\mathbf{q})
+=\frac{1}{Pe}\Delta\chi.
+$$
 
-```text
-src/python/      Implementação de referência em Python
-src/fortran/     Implementação posterior em Fortran
-tests/           Testes de corretude
-scripts/         Execução dos experimentos
-experiments/     Configurações e resultados experimentais
-docs/            Registros metodológicos
-figures/         Figuras produzidas pelos experimentos
-monografia-latex/ Projeto LaTeX da monografia
-```
+Os painéis dos casos físicos mostram $\chi$ ao lado da vorticidade
+$\omega=\partial_x v-\partial_y u$.
 
-## Estado atual
+## Implementação do solver
 
-As 14 etapas do [roteiro](docs/roteiro-de-desenvolvimento.md) estão
-concluídas, e a fase experimental foi encerrada em 2026-12-10:
+A malha cartesiana uniforme é escalonada, com $p$ e $\chi$ nos centros das
+células, $u$ nas faces normais a $x$ e $v$ nas faces normais a $y$.
+A discretização calcula a convecção com diferenças centradas de fluxos e
+usa Adams–Bashforth de segunda ordem (AB2), com partida por Euler.
+Para a difusão, a fatoração implícita em direções alternadas (ADI) do
+esquema de Crank–Nicolson produz sistemas tridiagonais periódicos, resolvidos
+pelo algoritmo de Thomas cíclico.
 
-- implementação de referência em Python (etapas 1–9);
-- migração para Fortran (etapa 10);
-- refinamento de malha (etapa 11);
-- erro e convergência (etapa 12);
-- desempenho (etapa 13);
-- ambiente e auditoria final (etapa 14).
+No passo de tamanho $\delta t$, o preditor calcula o incremento
+$\delta\mathbf{q}=\mathbf{q}^{*}-\mathbf{q}^{n}$ a partir da pressão em $t_n$.
+O termo $\mathbf{H}_h^n$ é a convecção discreta com sinal negativo e
+$\Delta_h=\delta_{xx}+\delta_{yy}$ é a soma das diferenças centradas de
+segunda derivada em $x$ e $y$. O operador $G_h$ é o gradiente discreto.
 
-Na última verificação, CTest 14/14 nos perfis Debug e Release e 360/360
-testes Python passaram. A situação de cada etapa está na
-[nota da etapa 14](docs/monografia/etapas/14-ambiente-computacional.md), e os
-comandos de reprodução no [guia de reprodução](docs/guia-de-reproducao.md).
-A próxima fase é a redação da monografia.
+$$
+\begin{aligned}
+A_x A_y\,\delta\mathbf{q}
+&=\delta t\left(
+-G_h p^n+\tfrac32\mathbf{H}_h^n-\tfrac12\mathbf{H}_h^{n-1}
++\tfrac{1}{Re}\Delta_h\mathbf{q}^n
+\right),\\
+A_x&=I-\tfrac{\delta t}{2Re}\delta_{xx},\qquad
+A_y=I-\tfrac{\delta t}{2Re}\delta_{yy}.
+\end{aligned}
+$$
 
-## Requisitos
+Na projeção, a divergência discreta $D_h\mathbf{q}^*$ determina o potencial
+$\phi$ de média nula. A compatibilidade $\Delta_h=D_hG_h$ permite eliminar a
+divergência da velocidade até o erro numérico da solução de Poisson.
 
-As versões específicas usadas para produzir as evidências estão abaixo. Os
-comandos completos de instalação, compilação, testes e experimentos estão no
-[guia de reprodução](docs/guia-de-reproducao.md).
+$$
+\begin{aligned}
+\Delta_h\phi &= \frac{D_h\mathbf{q}^{*}}{\delta t},\\
+\mathbf{q}^{n+1} &= \mathbf{q}^{*}-\delta t\,G_h\phi,\\
+p^{n+1} &= p^n+\phi-\frac{\delta t}{2Re}\Delta_h\phi.
+\end{aligned}
+$$
 
-| Componente | Versão |
+As duas implementações resolvem o Poisson periódico por transformada rápida
+de Fourier bidimensional (FFT2). A formulação segue Danaila, Joly, Kaber e
+Postel, *An Introduction to Scientific Computing*, capítulo 12.
+[Resumo da implementação](docs/resumo-da-implementacao.md)
+
+## Principais resultados
+
+| Ensaio | Resultado observado | Evidência |
+| --- | --- | --- |
+| Convergência espacial em Taylor–Green | Ordem próxima de 2 para velocidades, vorticidade e pressão alinhada no tempo. Em $t=1$, o erro absoluto de $u$ em $L_2$ caiu de $6{,}59\times10^{-3}$ em $16\times16$ para $2{,}58\times10^{-5}$ em $256\times256$. | [Tabelas de convergência](experiments/convergencia/resultados/tabelas_resultados.md) |
+| Convergência temporal em Taylor–Green | Em $64\times64$, ordem próxima de 2 para velocidades e vorticidade e de 1 para a pressão bruta comparada em $t_{n+1}$. | [Análise de convergência](experiments/convergencia/registros/resultado-erro-convergencia.md) |
+| Incompressibilidade e conservação | Nas seis configurações físicas em $64\times64$, com $Re=Pe=1000$, a divergência discreta máxima ficou abaixo de $1{,}9\times10^{-13}$ e a deriva absoluta da massa do escalar ficou abaixo de $2{,}3\times10^{-16}$. | [Python](experiments/solver/registros/resultado-consolidacao.md) · [Fortran](experiments/fortran/registros/resultado-casos-fisicos-10-14.md) |
+| Equivalência Python × Fortran | Diferença relativa máxima de $1{,}58\times10^{-14}$ entre os campos dos seis casos físicos nos instantes armazenados após $t=0$. | [Validação cruzada](experiments/fortran/registros/resultado-casos-fisicos-10-14.md) |
+| Desempenho em Taylor–Green | Para o mesmo tempo físico final, a razão entre as medianas do tempo do solver Python e Fortran foi $2{,}25$ em $64\times64$ e $1{,}34$ em $256\times256$, com dez repetições por configuração. | [Protocolo e medições](experiments/desempenho/registros/resultado-desempenho.md) |
+
+Nos casos de Kelvin–Helmholtz, os modos de perturbação dos casos 1 e 2
+produziram, respectivamente, dois e quatro vórtices por camada. Nos casos de
+dipolos, $|\psi_0|=0{,}01$ é a intensidade publicada. O ensaio adicional com
+$|\psi_0|=0{,}1$ produziu trajetórias mais próximas das figuras de referência.
+O esquema centrado também produziu oscilações do escalar junto a interfaces
+abruptas.
+[Comparação dos casos físicos](experiments/solver/registros/resultado-consolidacao.md)
+
+![Evolução da vorticidade e do escalar passivo em quatro instantes no primeiro caso de Kelvin–Helmholtz](experiments/solver/resultados/consolidacao_etapa09/figuras/painel_4_instantes_caso1.png)
+
+*Kelvin–Helmholtz, caso 1, em malha $64\times64$. Vorticidade à esquerda e
+escalar passivo à direita.*
+
+Na auditoria experimental, passaram **360 testes em Python** e **14 testes
+Fortran em cada perfil**, Debug e Release.
+[Registro da auditoria](experiments/consolidacao/registros/resultado-auditoria-final.md)
+
+## Organização do projeto
+
+| Caminho | Conteúdo |
 | --- | --- |
-| Python | 3.10.11 (CPython, MSVC, 64 bits) |
-| NumPy | 2.2.6 |
-| Matplotlib | 3.10.9 |
-| GNU Fortran | 13.2.0 (MinGW-W64, Strawberry Perl) |
-| CMake | 3.29.2 |
-| Ninja | 1.12.0 |
-| TeX Live | Distribuição completa (para compilar a monografia) |
-
-### Python
-
-Na raiz do repositório, em PowerShell, crie o ambiente virtual e instale as
-dependências:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Para usar as mesmas versões das evidências:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install numpy==2.2.6 matplotlib==3.10.9
-```
-
-### Fortran
-
-A compilação Fortran requer GNU Fortran, CMake e Ninja. Para detalhes sobre
-flags, perfis de compilação (Debug e Release) e integração com fftpack, veja o
-[guia de reprodução](docs/guia-de-reproducao.md#3-compilação-fortran).
-
-### Monografia
-
-Para compilar a monografia em PDF, entre em
-[monografia-latex/](monografia-latex/LEIAME.md) e use uma distribuição TeX
-completa, como o TeX Live no Windows.
-
-## Executar a validação do Thomas
-
-Na raiz do repositório, em PowerShell, use o Python da `.venv`:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas
-```
-
-O primeiro comando executa os testes automatizados dos casos especiais. O segundo
-executa o caso numérico com solução conhecida, comparação com NumPy e resíduo.
-Os critérios e resultados observados estão no [registro experimental](experiments/tomas/resultado-validacao.md)
-e na [nota da etapa 1](docs/monografia/etapas/01-algoritmo-de-thomas.md).
-
-Para o Thomas periódico, execute:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m experiments.tomas.valida_thomas_periodico
-```
-
-O caso periódico, suas quatro métricas e os testes específicos estão no
-[registro experimental da etapa 2](experiments/tomas/resultado-validacao-periodico.md)
-e na [nota da etapa 2](docs/monografia/etapas/02-thomas-periodico.md).
-
-## Experimentos do calor
-
-Na raiz do repositório, execute o módulo correspondente com o Python do
-ambiente virtual. Por exemplo, `.\.venv\Scripts\python.exe -B -m experiments.calor.valida_calor_explicit`.
-
-| Experimento | Módulo | Registro |
-| --- | --- | --- |
-| Validação de Euler explícito | `experiments.calor.valida_calor_explicit` | [Euler explícito](experiments/calor/resultado-calor-explicito.md) |
-| Validação do ADI e do laço implícito | `experiments.calor.valida_calor_implicit` | [ADI/Helmholtz](experiments/calor/resultado-calor-implicito.md) |
-| Refinamento de Euler e do ADI | `experiments.calor.refina_calor` | [Euler explícito](experiments/calor/resultado-calor-explicito.md) · [ADI/Helmholtz](experiments/calor/resultado-calor-implicito.md) |
-| Comparação até o equilíbrio e varreduras em lote | `experiments.calor.compara_calor` | [Desempenho](experiments/calor/resultado-desempenho-calor.md) |
-
-Para gerar os [isocontornos](figures/heat_contours.png) e a curva de
-[convergência](figures/heat_convergence.png), execute:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m experiments.calor.visualiza_calor_explicit
-```
-
-## Validação de Poisson
-
-Na raiz do repositório, execute a comparação e o refinamento espacial com
-`.\.venv\Scripts\python.exe -B -m experiments.poisson.validation`.
-Os critérios e resultados estão no
-[registro experimental da etapa 6](experiments/poisson/resultado-validacao-poisson.md).
-
-## Organização da monografia
-
-O mapa da monografia, os registros de etapas e os modelos de notas ficam em
-`docs/monografia/` e `docs/modelos/`. Para navegação visual, abra
-[INICIO.md](INICIO.md). A configuração local do Obsidian (`.obsidian/`)
-não é versionada.
-
-## Fluxo de consulta da monografia para agentes de IA
-
-Antes de qualquer tarefa de escrita, revisão ou alteração da monografia, leia
-as diretrizes de escrita (`monografia-latex/DIRETRIZES_ESCRITA.md` — local no seu repositório).
-Depois, abra apenas os arquivos ligados à seção ou à afirmação em análise. Para
-compilar ou configurar o modelo, consulte o [manual LaTeX](monografia-latex/LEIAME.md).
-
-| Arquivo | Finalidade | Frequência de leitura |
-| --- | --- | --- |
-| `DIRETRIZES_ESCRITA.md` | Padrões obrigatórios de escrita | Sempre, antes de escrever ou revisar |
-| [CONTEXTO.md](monografia-latex/CONTEXTO.md) | Mapeamento e localização de arquivos | Somente quando necessário |
-| Arquivos `.tex` | Conteúdo da monografia | Apenas as seções envolvidas |
-| Documentação `.md` | Referência das implementações | Conforme a tarefa |
-| Código-fonte | Verificação da implementação | Conforme a tarefa |
-| Referências bibliográficas | Fundamentação científica | Conforme a tarefa |
+| [src/python/](src/python/) | Solver e módulos numéricos de referência em Python/NumPy |
+| [src/fortran/](src/fortran/) | Solver, módulos numéricos e programas de execução em Fortran |
+| [tests/](tests/) | Testes dos componentes, do solver integrado e da equivalência entre as linguagens |
+| [experiments/](experiments/) e [figures/](figures/) | Experimentos reproduzíveis, dados, figuras e registros de validação |
+| [desktop/](desktop/) e [validation-exports/](validation-exports/) | Interface NS-Sim e pacotes de evidências consultados pelo aplicativo |
+| [scripts/](scripts/) | Demonstração visual da periodicidade do domínio |
+| [docs/](docs/) e [monografia-latex/](monografia-latex/) | Documentação metodológica e fontes LaTeX da monografia |
