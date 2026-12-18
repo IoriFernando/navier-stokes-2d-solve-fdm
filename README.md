@@ -80,7 +80,6 @@ $$
 As duas implementações resolvem o Poisson periódico por transformada rápida
 de Fourier bidimensional (FFT2). A formulação segue Danaila, Joly, Kaber e
 Postel, *An Introduction to Scientific Computing*, capítulo 12.
-[Resumo da implementação](docs/resumo-da-implementacao.md)
 
 ## Principais resultados
 
@@ -116,7 +115,11 @@ Fortran em cada perfil**, Debug e Release.
 | [src/python/](src/python/) | Solver e módulos numéricos de referência em Python/NumPy |
 | [src/fortran/](src/fortran/) | Solver, módulos numéricos e programas de execução em Fortran |
 | [tests/](tests/) | Testes dos componentes, do solver integrado e da equivalência entre as linguagens |
-| [experiments/](experiments/) e [figures/](figures/) | Experimentos reproduzíveis, dados, figuras e registros de validação |
-| [desktop/](desktop/) e [validation-exports/](validation-exports/) | Interface NS-Sim e pacotes de evidências consultados pelo aplicativo |
+| [experiments/](experiments/) | Experimentos reproduzíveis, dados, figuras e registros de validação |
+| [validation-exports/](validation-exports/) | Pacotes de evidências consultados pelo NS-Sim |
 | [scripts/](scripts/) | Demonstração visual da periodicidade do domínio |
-| [docs/](docs/) e [monografia-latex/](monografia-latex/) | Documentação metodológica e fontes LaTeX da monografia |
+| [Monografia em PDF](IoriFernando-TCC-v1.1.pdf) | Fundamentação, metodologia e resultados do TCC |
+
+A [revisão completa do projeto](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/tree/904d20c08529ccc331af34e203bd60952ea82653)
+reúne o NS-Sim, os arquivos LaTeX, as figuras de apoio e o
+[guia de reprodução](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/904d20c08529ccc331af34e203bd60952ea82653/docs/guia-de-reproducao.md).

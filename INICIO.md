@@ -1,6 +1,6 @@
 # Projeto de monografia — Navier–Stokes por diferenças finitas
 
-Esta é a página de entrada do repositório no Obsidian. O vault é a **pasta raiz do projeto**, que contém `README.md`, `docs/`, `src/` e `experiments/`. Assim, as notas permanecem junto das implementações e das evidências que descrevem.
+Esta é a página de entrada do vault local do Obsidian, aberto na **pasta raiz do projeto**. Os links abaixo usam as notas locais de `docs/`. Para consultar essas notas no GitHub, abra a [revisão completa do projeto](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/tree/904d20c08529ccc331af34e203bd60952ea82653).
 
 ## Onde começar
 

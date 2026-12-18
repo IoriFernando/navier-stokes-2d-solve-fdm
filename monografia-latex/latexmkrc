@@ -1,9 +1,0 @@
-# Arquivo principal e pasta de saída: basta rodar `latexmk -pdf` nesta pasta.
-@default_files = ('IoriFernando-TCC-v1.tex');
-$out_dir = 'build';
-
-# Cria as subpastas de build/ usadas pelos \include{Pasta/Arquivo}.
-# Sem elas o LaTeX não consegue gravar os .aux e a compilação para.
-# As seções em Textuais/<capitulo>/ entram por \input e não precisam de pasta.
-use File::Path qw(make_path);
-make_path('build/PreTextuais', 'build/Textuais', 'build/PosTextuais');

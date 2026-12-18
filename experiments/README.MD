@@ -3,7 +3,7 @@
 Este diretório reúne as configurações, os scripts e os resultados da
 verificação das implementações, da simulação dos casos físicos e da avaliação
 de desempenho. O levantamento relaciona os arquivos à redação do
-[capítulo 4 da monografia](../monografia-latex/Textuais/04-Resultados.tex).
+[capítulo 4 da monografia](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/904d20c08529ccc331af34e203bd60952ea82653/monografia-latex/Textuais/04-Resultados.tex).
 
 ## Arquivos presentes em 14 de dezembro de 2026
 
@@ -47,7 +47,7 @@ físicos.
 
 As seções seguem a estrutura atual do capítulo. Os códigos E1–E15 são os da
 tabela de rastreabilidade do apêndice da monografia
-([`Apendices.tex`](../monografia-latex/PosTextuais/Apendices.tex)).
+([`Apendices.tex`](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/904d20c08529ccc331af34e203bd60952ea82653/monografia-latex/PosTextuais/Apendices.tex)).
 
 ### 4.1 — Verificação numérica (E1–E8, E10)
 
@@ -61,7 +61,7 @@ tabela de rastreabilidade do apêndice da monografia
 - **4.1.2 Calor e ADI.** Consultar [calor explícito](calor/resultado-calor-explicito.md)
   e [calor implícito](calor/resultado-calor-implicito.md) para as referências,
   os critérios de parada e os erros. O [script térmico](calor/visualiza_calor_explicit.py)
-  grava os contornos e o histórico do incremento em [`figures/`](../figures/).
+  grava os contornos e o histórico do incremento no diretório local `figures/`.
   O histórico do incremento está no texto; os contornos da solução analítica
   e a tabela das varreduras ADI estão no apêndice de diagnósticos complementares.
 - **4.1.3 Poisson e projeção.** Usar a [comparação híbrido–FFT2](poisson/resultado-validacao-poisson.md)
@@ -143,6 +143,6 @@ Taylor–Green, que não são discutidas na seção 4.5.
 Antes de transcrever um valor, conferir a configuração, a malha, o passo,
 o instante, a referência, a norma e a tolerância no registro e no dado
 tabular correspondente. A
-[matriz de evidências da monografia](../docs/monografia/matriz-de-evidencias.md#capítulo-4--resultados-e-discussão)
+[matriz de evidências da monografia](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/904d20c08529ccc331af34e203bd60952ea82653/docs/monografia/matriz-de-evidencias.md#capítulo-4--resultados-e-discussão)
 relaciona essas fontes ao restante do trabalho. Os comandos de geração e
-auditoria estão no [guia de reprodução](../docs/guia-de-reproducao.md).
+auditoria estão no [guia de reprodução](https://github.com/IoriFernando/navier-stokes-2d-solve-fdm/blob/904d20c08529ccc331af34e203bd60952ea82653/docs/guia-de-reproducao.md).
